@@ -12,10 +12,12 @@ import { updateStatus } from './updateMelding.svelte';
  * zodra er geen sessie loopt: meteen bij het opstarten, of anders zodra je
  * na de sessie de app verlaat (niemand ziet het herladen).
  *
- * Een nieuwe versie wordt alleen bij het opstarten gevonden (geen periodieke
- * controle), dus testen: deploy, app helemaal afsluiten en opnieuw openen.
+ * Een nieuwe versie wordt bij het opstarten gevonden (geen periodieke
+ * controle), of als je bij Instellingen op het versienummer tikt
+ * (`checkForUpdate`).
  */
 let waiting = false;
+let swRegistration: ServiceWorkerRegistration | undefined;
 
 const updateSW = registerSW({
   onNeedRefresh() {
@@ -24,6 +26,7 @@ const updateSW = registerSW({
   },
   onRegisteredSW(_url, registration) {
     if (!registration) return;
+    swRegistration = registration;
     if (registration.installing) showLoading(registration.installing);
     registration.addEventListener('updatefound', () => {
       if (registration.installing) showLoading(registration.installing);
@@ -45,7 +48,39 @@ async function showLoading(worker: ServiceWorker): Promise<void> {
   });
 }
 
-async function applyUpdateIfIdle(moment: 'start' | 'hidden'): Promise<void> {
+/**
+ * Uitkomst van zelf zoeken naar een update:
+ * - `latest`: dit is de nieuwste versie
+ * - `found`: nieuwe versie gevonden, die laadt nu (balkje onderin, daarna herladen)
+ * - `deferred`: nieuwe versie staat klaar, maar er loopt een sessie
+ * - `offline`: geen verbinding
+ * - `failed`: zoeken lukte niet (of deze browser heeft geen service worker)
+ */
+export type UpdateCheck = 'latest' | 'found' | 'deferred' | 'offline' | 'failed';
+
+/** Zoekt nu naar een nieuwe versie, op verzoek van de gebruiker. */
+export async function checkForUpdate(): Promise<UpdateCheck> {
+  if (!waiting) {
+    if (!swRegistration) return 'failed';
+    if (!navigator.onLine) return 'offline';
+    try {
+      await swRegistration.update();
+    } catch (error) {
+      logEvent('update_check_failed', { error: String(error) });
+      return navigator.onLine ? 'failed' : 'offline';
+    }
+    const found = Boolean(swRegistration.installing || swRegistration.waiting);
+    logEvent('update_check', { found });
+    if (!found) return 'latest';
+  }
+  if (await getActiveSession()) return 'deferred';
+  // Wacht er al een versie (onNeedRefresh geweest), dan nu laden; anders volgt
+  // onNeedRefresh vanzelf zodra de nieuwe versie geïnstalleerd is
+  if (waiting) void applyUpdateIfIdle('check');
+  return 'found';
+}
+
+async function applyUpdateIfIdle(moment: 'start' | 'hidden' | 'check'): Promise<void> {
   if (!waiting) return;
   if (await getActiveSession()) {
     // Alleen de eerste keer; verborgen gebeurt tijdens een sessie tientallen keren

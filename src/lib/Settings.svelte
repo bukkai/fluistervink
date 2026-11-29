@@ -3,6 +3,7 @@
   import { ApiError, getAccessCode, getTester, OWNER, ping, setAccessCode } from './api';
   import { APP_VERSION, CHANNEL } from './log';
   import { nativeAppVersion } from './native';
+  import { checkForUpdate, type UpdateCheck } from './update';
   import BackupSettings from './BackupSettings.svelte';
   import RecordingSettings from './RecordingSettings.svelte';
   import ShareSettings from './ShareSettings.svelte';
@@ -18,6 +19,15 @@
 
   let appVersion = $state<string>();
   nativeAppVersion().then((versie) => (appVersion = versie));
+
+  // Tik op het versienummer: zelf zoeken naar een nieuwe versie (update.ts)
+  let updateCheck = $state<UpdateCheck | 'checking'>();
+
+  async function searchUpdate() {
+    if (updateCheck === 'checking') return;
+    updateCheck = 'checking';
+    updateCheck = await checkForUpdate();
+  }
 
   async function save(event: SubmitEvent) {
     event.preventDefault();
@@ -66,12 +76,18 @@
 <ShareSettings showName={!isOwner} />
 
 <p class="version">
-  Fluistervink{CHANNEL === 'beta' ? ' beta' : ''} · {t('settings.version', {
-    version: APP_VERSION,
-  })}{#if appVersion}<br />{t('settings.androidApp', { version: appVersion })}{/if}<br /><a
-    class="link"
-    href="#nieuw"
+  Fluistervink{CHANNEL === 'beta' ? ' beta' : ''} ·
+  <button
+    class="link version-button"
+    onclick={searchUpdate}
+    disabled={updateCheck === 'checking'}
+    title={t('settings.checkUpdate')}
   >
+    {t('settings.version', { version: APP_VERSION })}
+  </button>{#if updateCheck}<br /><span class="update-check" role="status">
+      {t(`settings.update.${updateCheck}`)}
+    </span>{/if}{#if appVersion}<br />{t('settings.androidApp', { version: appVersion })}{/if}<br
+  /><a class="link" href="#nieuw">
     {t('update.whatsNew')}
   </a>
 </p>
@@ -140,6 +156,15 @@
     font-size: 0.8rem;
     text-align: center;
     color: var(--muted);
+  }
+
+  .version-button {
+    color: inherit;
+    text-decoration-style: dotted;
+  }
+
+  .update-check {
+    color: var(--fg);
   }
 
   .ok {

@@ -188,6 +188,13 @@ export const nl = {
   'settings.saveFailed': 'Opslaan mislukt: {error}',
   'settings.version': 'versie {version}',
   'settings.androidApp': 'Android-app {version}',
+  'settings.checkUpdate': 'Zoek naar een nieuwe versie',
+  'settings.update.checking': 'Zoeken naar een nieuwe versie…',
+  'settings.update.latest': 'Je hebt de nieuwste versie.',
+  'settings.update.found': 'Nieuwe versie gevonden, die wordt nu geladen.',
+  'settings.update.deferred': 'Er staat een nieuwe versie klaar. Die laadt na je sessie.',
+  'settings.update.offline': 'Geen verbinding. Zoek later opnieuw.',
+  'settings.update.failed': 'Zoeken naar een nieuwe versie lukte niet.',
   'settings.ownerCode': 'Code van de ontwikkelaar',
   'settings.codeLabel': 'Code',
   'settings.codeHint':
