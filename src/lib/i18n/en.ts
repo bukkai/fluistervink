@@ -34,6 +34,10 @@ export const en: Dictionary = {
   'menu.howItWorks': 'How does it work?',
   'menu.feedback': 'Feedback',
   'menu.feedbackUnsent': 'Feedback ({n})',
+  'menu.sessionsOpen': {
+    one: '1 session to review or export',
+    other: '{n} sessions to review or export',
+  },
   'menu.settings': 'Settings',
   'menu.privacy': 'Privacy',
   'app.dormantTitle': 'Fluistervink is open in another window',
@@ -226,7 +230,7 @@ export const en: Dictionary = {
     'If the app picks a species that is rare or very rare on waarneming.nl, the observation is marked uncertain, so you see it at the top when you review at home. Usually it’s a mix-up with a common species.',
   'prefs.exportHerinnering': 'Export reminder',
   'prefs.exportHerinneringHint':
-    'If sessions have been ready for waarneming.nl for a week, or have been waiting a week to be reviewed, you’ll see a note on the home screen. "Later" hides it for three days.',
+    'If sessions have been ready for waarneming.nl for a week, or have been waiting a week to be reviewed, you’ll see a note on the home screen. "Later" hides it for three days. As long as something is left to review or export, there’s also a dot on the menu.',
   'prefs.ebird': 'I use eBird',
   'prefs.ebirdHint':
     'When you stop, the app asks whether you recorded everything, and a session gets an eBird card with the duration and distance. Under Sessions you export the reviewed sessions in one file, which you upload to eBird yourself. Sessions from before you switched this on only count once you answer the question.',
@@ -437,10 +441,20 @@ export const en: Dictionary = {
     one: '1 session ready for waarneming.nl',
     other: '{n} sessions ready for waarneming.nl',
   },
-  'sessions.exportWaarneming': 'Export for waarneming.nl',
-  'sessions.importHintVoor': 'Import the file at',
-  'sessions.importHintNa':
-    ', with the site set to Dutch (NL, top right; that’s the default): behaviour and method are in Dutch in the file.',
+  'sessions.howToWaarneming': 'How your observations get to waarneming.nl',
+  'sessions.toReview': {
+    one: '1 session still to review: open it below and tap "All correct". Then it’s ready for step 1.',
+    other:
+      '{n} sessions still to review: open them below and tap "All correct". Then they’re ready for step 1.',
+  },
+  'sessions.step1': 'Export',
+  'sessions.step1Hint': 'The app makes one file with all sessions that are ready.',
+  'sessions.step1Nothing': 'No session is ready yet.',
+  'sessions.exportWaarneming': 'Export',
+  'sessions.step2': 'Import at waarneming.nl',
+  'sessions.step2Hint':
+    'Log in at waarneming.nl, choose the file and import it. Keep the site in Dutch (NL, top right; that’s the default): behaviour and method are in Dutch in the file.',
+  'sessions.toImport': 'Go to the waarneming.nl import',
   'sessions.forEbird': { one: '1 session for eBird', other: '{n} sessions for eBird' },
   'sessions.ebirdQuestion': 'Did you record everything you could identify?',
   'sessions.yes': 'Yes',
