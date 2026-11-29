@@ -18,6 +18,8 @@
   import { ApiError, claimOwnInstall, getAccessCode, getTester, OWNER, ping } from './lib/api';
   import { getInstallToken } from './lib/install';
   import { listDevNotes } from './lib/devNotes';
+  import { exportContent, openActions } from './lib/exportReminder';
+  import { preferenceOn } from './lib/preferences';
   import { CHANNEL } from './lib/log';
   import { vibrate } from './lib/feedback';
   import { DEV_OPTION_EVENT, devOptionOn } from './lib/devOptions';
@@ -119,6 +121,17 @@
       .replace(/^#\/?/, '')
       .replace(/^wandeling(en)?\b/, (m) => (m === 'wandeling' ? 'sessie' : 'sessies')),
   );
+
+  // Bolletje op de menuknop en een telling bij Vorige sessies, zolang er een
+  // sessie na te lopen of te exporteren is (exportReminder.ts). Uit met de
+  // herinnering aan de export; `route` erin, zodat het na Instellingen klopt.
+  const content = liveQuery(exportContent);
+  let open = $derived(
+    route !== undefined && preferenceOn('exportHerinnering')
+      ? openActions($sessions ?? [], $content)
+      : undefined,
+  );
+  let openCount = $derived(open ? open.toReview + open.ready : 0);
   const onHashChange = () => {
     hash = location.hash;
     scheduleShare();
@@ -349,6 +362,7 @@
       aria-expanded={menuOpen}
       onclick={() => (menuOpen = !menuOpen)}
     >
+      {#if openCount > 0}<span class="dot" aria-hidden="true"></span>{/if}
       <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
         <path
           d="M4 7h16M4 12h16M4 17h16"
@@ -363,7 +377,14 @@
       <button class="backdrop" aria-label={t('menu.close')} onclick={() => (menuOpen = false)}
       ></button>
       <nav>
-        <a href="#sessies">{t('menu.sessions')}</a>
+        <a href="#sessies">
+          {t('menu.sessions')}
+          {#if openCount > 0}
+            <span class="count" aria-label={t('menu.sessionsOpen', { n: openCount })}>
+              {openCount}
+            </span>
+          {/if}
+        </a>
         <a href="#uitleg">{t('menu.howItWorks')}</a>
         <a href="#feedback">
           {unsentNotes ? t('menu.feedbackUnsent', { n: unsentNotes }) : t('menu.feedback')}
@@ -526,6 +547,37 @@
     border-radius: 0.5rem;
     background: none;
     color: inherit;
+  }
+
+  /* Er staat iets open bij Vorige sessies: accentkleur, net als opnemen */
+  .menu-button {
+    position: relative;
+  }
+
+  .dot {
+    position: absolute;
+    top: 0.45rem;
+    right: 0.4rem;
+    width: 0.7rem;
+    height: 0.7rem;
+    border: 2px solid var(--brand);
+    border-radius: 50%;
+    background: var(--breast);
+  }
+
+  .count {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.4rem;
+    height: 1.4rem;
+    margin-left: 0.4rem;
+    padding: 0 0.4rem;
+    box-sizing: border-box;
+    border-radius: 0.7rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: white;
+    background: var(--breast-strong);
   }
 
   .menu-button:active {

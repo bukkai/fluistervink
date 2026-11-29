@@ -4,6 +4,7 @@ import { db, type Session } from './db';
 import {
   exportContent,
   exportReminder,
+  openActions,
   REMIND_AFTER_MS,
   reminderText,
   SNOOZE_MS,
@@ -120,5 +121,32 @@ describe('herinnering: alleen sessies met iets om te exporteren', () => {
     const { toReview, toExport } = await exportContent();
     expect([...toReview].sort()).toEqual(['met-plek', 'wacht', 'zonder-plek']);
     expect([...toExport].sort()).toEqual(['met-plek', 'wacht']);
+  });
+});
+
+describe('openstaande acties (bolletje in het menu)', () => {
+  it('telt meteen, zonder een week te wachten', () => {
+    const sessions = [
+      session({ endedAt: NOW - 1000 }),
+      session({ readyAt: NOW - 1000 }),
+      session({ readyAt: NOW - 1000 }),
+    ];
+    expect(openActions(sessions, all(sessions))).toEqual({ toReview: 1, ready: 2 });
+  });
+
+  it('niet voor geëxporteerd, lopend, tuintelling, alleen eBird of zonder inhoud', () => {
+    const sessions = [
+      session({ readyAt: NOW - DAY, exportedAt: NOW - 1000 }),
+      session({ status: 'active', endedAt: undefined }),
+      session({ tuintelling: true }),
+      session({ ebirdExportedAt: NOW - 1000 }),
+    ];
+    const empty = session({ readyAt: NOW - DAY });
+    const content = all(sessions);
+    expect(openActions([...sessions, empty], content)).toBeUndefined();
+  });
+
+  it('nog niet geladen: niets', () => {
+    expect(openActions([session({})], undefined)).toBeUndefined();
   });
 });

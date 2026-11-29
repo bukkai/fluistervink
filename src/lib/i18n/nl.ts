@@ -30,6 +30,10 @@ export const nl = {
   'menu.howItWorks': 'Hoe werkt het?',
   'menu.feedback': 'Feedback',
   'menu.feedbackUnsent': 'Feedback ({n})',
+  'menu.sessionsOpen': {
+    one: '1 sessie na te lopen of te exporteren',
+    other: '{n} sessies na te lopen of te exporteren',
+  },
   'menu.settings': 'Instellingen',
   'menu.privacy': 'Privacy',
   'app.dormantTitle': 'Fluistervink is in een ander venster geopend',
@@ -220,7 +224,7 @@ export const nl = {
     'Kiest de app een soort die bij waarneming.nl zeldzaam of zeer zeldzaam is, dan wordt de waarneming onzeker, zodat je hem thuis bovenaan ziet. Meestal is het een verwisseling met een gewone soort.',
   'prefs.exportHerinnering': 'Herinnering aan de export',
   'prefs.exportHerinneringHint':
-    'Staan sessies een week klaar voor waarneming.nl, of wachten ze al een week om nagelopen te worden, dan zie je een melding op het hoofdscherm. Met "Later" drie dagen niet.',
+    'Staan sessies een week klaar voor waarneming.nl, of wachten ze al een week om nagelopen te worden, dan zie je een melding op het hoofdscherm. Met "Later" drie dagen niet. Zolang er iets na te lopen of te exporteren is, staat er ook een bolletje op het menu.',
   'prefs.ebird': 'Ik gebruik eBird',
   'prefs.ebirdHint':
     'Na het stoppen vraagt de app of je alles hebt genoteerd, en bij een sessie staat een kaartje eBird met de duur en de afstand. Bij Sessies exporteer je de nagelopen sessies in één bestand, dat je zelf bij eBird uploadt. Sessies van vóór het aanzetten doen alleen mee als je de vraag erbij beantwoordt.',
@@ -430,10 +434,20 @@ export const nl = {
     one: '1 sessie klaar voor waarneming.nl',
     other: '{n} sessies klaar voor waarneming.nl',
   },
-  'sessions.exportWaarneming': 'Exporteren voor waarneming.nl',
-  'sessions.importHintVoor': 'Importeer het bestand bij',
-  'sessions.importHintNa':
-    ', met de site in het Nederlands (NL, rechtsboven; dat is de standaard): gedrag en methode staan in het Nederlands in het bestand.',
+  'sessions.howToWaarneming': 'Zo komen je waarnemingen op waarneming.nl',
+  'sessions.toReview': {
+    one: 'Nog 1 sessie om na te lopen: open hem hieronder en tik op "Alles klopt". Dan staat hij klaar voor stap 1.',
+    other:
+      'Nog {n} sessies om na te lopen: open ze hieronder en tik op "Alles klopt". Dan staan ze klaar voor stap 1.',
+  },
+  'sessions.step1': 'Exporteren',
+  'sessions.step1Hint': 'De app maakt één bestand met alle klaargezette sessies.',
+  'sessions.step1Nothing': 'Er staat nog geen sessie klaar.',
+  'sessions.exportWaarneming': 'Exporteren',
+  'sessions.step2': 'Importeren bij waarneming.nl',
+  'sessions.step2Hint':
+    'Log in bij waarneming.nl, kies het bestand en importeer het. Laat de site in het Nederlands staan (NL, rechtsboven; dat is de standaard): gedrag en methode staan in het Nederlands in het bestand.',
+  'sessions.toImport': 'Naar de import van waarneming.nl',
   'sessions.forEbird': { one: '1 sessie voor eBird', other: '{n} sessies voor eBird' },
   'sessions.ebirdQuestion': 'Heb je alles genoteerd wat je kon herkennen?',
   'sessions.yes': 'Ja',

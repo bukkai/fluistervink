@@ -31,6 +31,15 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: '2026-11-29',
+    topics: {
+      Export: [
+        'Bij Vorige sessies staat nu in twee stappen hoe je waarnemingen op waarneming.nl komen: 1. exporteren, 2. importeren, met een knop naar de importpagina van waarneming.nl.',
+        'Staat er een sessie klaar om na te lopen of te exporteren, dan zie je een bolletje op het menu en het aantal bij Vorige sessies. Dat gaat uit met de herinnering aan de export, bij Instellingen.',
+      ],
+    },
+  },
+  {
     date: '2026-11-27',
     topics: {
       Inspreken: [

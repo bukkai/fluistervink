@@ -11,6 +11,7 @@
     notForExport,
   } from './sessions';
   import { EBIRD_IMPORT_URL, exportForEbird, pendingForEbird, setChecklist } from './ebirdExport';
+  import { exportContent, openActions } from './exportReminder';
   import { preferenceOn, preferenceSince } from './preferences';
   import { IMPORT_URL, exportForWaarneming, readyForExport } from './waarnemingExport';
 
@@ -25,6 +26,9 @@
   /** Nagelopen sessies, samen in één bestand naar waarneming.nl */
   let ready = $derived(readyForExport(sessions));
   let exportResult = $state<string>();
+  /** Nog na te lopen: eerst "Alles klopt", dan pas exporteren */
+  const exportable = liveQuery(exportContent);
+  let toReview = $derived(openActions(sessions, $exportable)?.toReview ?? 0);
 
   async function exportReady() {
     exportResult = (await exportForWaarneming(ready)) ?? exportResult;
@@ -152,26 +156,51 @@
 {#if sessions.length === 0}
   <p class="muted">{t('sessions.none')}</p>
 {:else}
-  {#if !selecting && (ready.length > 0 || exportResult)}
+  {#if !selecting && (ready.length > 0 || exportResult || toReview > 0)}
+    <!-- Twee stappen naar waarneming.nl: hier het bestand maken, daar importeren -->
     <section class="card export">
       <div class="card-body">
-        {#if ready.length > 0}
-          <p>
-            <strong>{t('sessions.readyForWaarneming', { n: ready.length })}</strong>
-          </p>
-          <button class="btn block large" onclick={exportReady}>
-            {t('sessions.exportWaarneming')}
-          </button>
-        {/if}
-        {#if exportResult}
-          <p>{exportResult}</p>
-        {/if}
-        <p class="muted">
-          {t('sessions.importHintVoor')}
-          <a href={IMPORT_URL} target="_blank" rel="noopener">waarneming.nl</a>{t(
-            'sessions.importHintNa',
-          )}
+        <p>
+          <strong>
+            {ready.length > 0
+              ? t('sessions.readyForWaarneming', { n: ready.length })
+              : t('sessions.howToWaarneming')}
+          </strong>
         </p>
+        {#if toReview > 0}
+          <p class="muted">{t('sessions.toReview', { n: toReview })}</p>
+        {/if}
+        <ol class="steps">
+          <li>
+            <span class="nr" class:done={ready.length === 0 && exportResult} aria-hidden="true">
+              {ready.length === 0 && exportResult ? '✓' : '1'}
+            </span>
+            <div>
+              <strong>{t('sessions.step1')}</strong>
+              {#if ready.length > 0}
+                <p class="muted">{t('sessions.step1Hint')}</p>
+                <button class="btn block large" onclick={exportReady}>
+                  {t('sessions.exportWaarneming')}
+                </button>
+              {:else if !exportResult}
+                <p class="muted">{t('sessions.step1Nothing')}</p>
+              {/if}
+              {#if exportResult}
+                <p role="status">{exportResult}</p>
+              {/if}
+            </div>
+          </li>
+          <li>
+            <span class="nr" aria-hidden="true">2</span>
+            <div>
+              <strong>{t('sessions.step2')}</strong>
+              <p class="muted">{t('sessions.step2Hint')}</p>
+              <a class="btn secondary block large" href={IMPORT_URL} target="_blank" rel="noopener">
+                {t('sessions.toImport')}
+              </a>
+            </div>
+          </li>
+        </ol>
       </div>
     </section>
   {/if}
@@ -358,6 +387,52 @@
   .export p:last-child {
     margin: 0.75rem 0 0;
     font-size: 0.9rem;
+  }
+
+  /* Stappen naar waarneming.nl: een genummerd rondje, met de knop eronder */
+  .steps {
+    display: grid;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .steps li {
+    display: flex;
+    gap: 0.75rem;
+  }
+
+  .steps li + li {
+    padding-top: 1rem;
+  }
+
+  .steps li > div {
+    display: grid;
+    flex: 1;
+    gap: 0.4rem;
+    min-width: 0;
+  }
+
+  .export .steps p {
+    margin: 0;
+    font-size: 0.9rem;
+  }
+
+  .nr {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 50%;
+    font-weight: 700;
+    color: white;
+    background: var(--brand-strong);
+  }
+
+  .nr.done {
+    background: var(--success);
   }
 
   /* Vangnet voor eBird: per sessie de vraag, met knoppen van 48 px */
