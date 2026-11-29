@@ -36,6 +36,7 @@ export const CHANGELOG: ChangelogEntry[] = [
       Export: [
         'Bij Vorige sessies staat nu in twee stappen hoe je waarnemingen op waarneming.nl komen: 1. exporteren, 2. importeren, met een knop naar de importpagina van waarneming.nl.',
         'Staat er een sessie klaar om na te lopen of te exporteren, dan zie je een bolletje op het menu en het aantal bij Vorige sessies. Dat gaat uit met de herinnering aan de export, bij Instellingen.',
+        'Ook op het scherm van één sessie staan nu dezelfde twee stappen, als je alleen die sessie wilt exporteren: 1. exporteren, 2. importeren bij waarneming.nl, met de knop naar de importpagina.',
       ],
       'Over de app': [
         'Tik onderaan Instellingen op het versienummer om meteen naar een nieuwe versie te zoeken. Is er een, dan laadt de app die, of na je sessie als je aan het vogelen bent.',
