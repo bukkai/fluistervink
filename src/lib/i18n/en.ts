@@ -194,6 +194,13 @@ export const en: Dictionary = {
   'settings.saveFailed': 'Couldn’t save: {error}',
   'settings.version': 'version {version}',
   'settings.androidApp': 'Android app {version}',
+  'settings.checkUpdate': 'Check for a new version',
+  'settings.update.checking': 'Checking for a new version…',
+  'settings.update.latest': 'You have the latest version.',
+  'settings.update.found': 'New version found, loading it now.',
+  'settings.update.deferred': 'A new version is ready. It will load after your session.',
+  'settings.update.offline': 'No connection. Try again later.',
+  'settings.update.failed': 'Could not check for a new version.',
   'settings.ownerCode': 'Developer code',
   'settings.codeLabel': 'Code',
   'settings.codeHint':
