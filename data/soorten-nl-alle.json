@@ -1319,7 +1319,7 @@
 {"id":20927,"name":"Zwartstaartprairiehond","scientific":"Cynomys ludovicianus","type":"S","rarity":2,"group":2},
 {"id":437,"name":"Adder","scientific":"Vipera berus","type":"S","rarity":3,"group":3},
 {"id":79455,"name":"Adderringslang","scientific":"Natrix maura","type":"S","rarity":3,"group":3},
-{"id":205948,"name":"Afrikaanse Klauwkikker","scientific":"Xenopus laevis","type":"S","rarity":0,"group":3},
+{"id":205948,"name":"Afrikaanse Klauwkikker","scientific":"Xenopus laevis","type":"S","rarity":4,"group":3},
 {"id":703733,"name":"Agama spec.","scientific":"Agama spec.","type":"M","rarity":0,"group":3},
 {"id":689891,"name":"Agapad onbekend","scientific":"Rhinella spec.","type":"M","rarity":4,"group":3},
 {"id":80312,"name":"Alpenlandsalamander","scientific":"Salamandra atra","type":"S","rarity":4,"group":3},
