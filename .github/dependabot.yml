@@ -21,6 +21,10 @@ updates:
       # niet bij de nieuwste: tegelijk ophogen met de Node-versie
       - dependency-name: '@types/node'
         update-types: [version-update:semver-major]
+      # 2.0 is gemaakt voor Leaflet 2 (nog beta): eigen typen voor Leaflet 2 en
+      # geen MarkerCluster.css meer. Pas samen met Leaflet 2 ophogen (PR #425)
+      - dependency-name: leaflet.markercluster
+        update-types: [version-update:semver-major]
   - package-ecosystem: github-actions
     directory: /
     schedule:
