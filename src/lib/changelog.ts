@@ -36,6 +36,9 @@ export const CHANGELOG: ChangelogEntry[] = [
       Inspreken: [
         'Zeg je alleen "gehoord" ("buizerd gehoord"), dan wordt het nu altijd ter plaatse en gehoord. Een roepende vogel zeg je met "roepje" of "roept".',
       ],
+      'Back-up': [
+        'Een back-up met opnames terugzetten gaat nu veel sneller: bij een grote back-up scheelt dat minuten.',
+      ],
     },
   },
   {

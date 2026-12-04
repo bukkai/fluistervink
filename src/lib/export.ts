@@ -1,4 +1,5 @@
 import { t } from './i18n';
+import { base64ToBytes } from './base64';
 import {
   audioBlob,
   audioSize,
@@ -39,7 +40,7 @@ function toDataUrl(blob: Blob): Promise<string> {
 function fromDataUrl(url: string): StoredAudio {
   const [head, data] = url.split(',');
   const type = head.replace(/^data:/, '').replace(/;base64$/, '');
-  return { data: Uint8Array.from(atob(data), (c) => c.charCodeAt(0)).buffer, type };
+  return { data: base64ToBytes(data).buffer, type };
 }
 
 /**

@@ -1,3 +1,4 @@
+import { base64ToBytes } from './base64';
 import { db, type PositionLookup } from './db';
 import { devOptionOn } from './devOptions';
 import { vibrationPattern } from './feedback';
@@ -82,10 +83,7 @@ const NO_CHUNK_POSITION: PositionLookup = {
 };
 
 function toBlob(recording: ScreenOffRecording): Blob {
-  const binary = atob(recording.data);
-  const bytes = new Uint8Array(binary.length);
-  for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
-  return new Blob([bytes], { type: recording.type });
+  return new Blob([base64ToBytes(recording.data)], { type: recording.type });
 }
 
 /**
