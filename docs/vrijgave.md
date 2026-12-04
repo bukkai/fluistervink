@@ -30,7 +30,7 @@ Alles wat op `main` staat zonder schakelaar. Testers krijgen het met de volgende
 
 **Met v0.7 (#374), de nieuwe app-versie voor productie:** opnemen met het scherm uit, als keuze bij Instellingen (standaard uit): de volumeknop werkt dan ook met het scherm uit, en een trektelling telt door in de service. Getest: een lange telling (24 nov, ~10% accu per uur, geen gaten), bellen en Merlin met de service (dezelfde pauze bij een andere app, met het scherm aan of uit). De knop op de oortjes gaat niet mee (hieronder).
 
-Voor productie, pas na de goedkeuring van Google: #362 ("nieuw" in plaats van "nog in ontwikkeling") en #363 (link naar Google Play op de voorpagina), daarna `npm run release`.
+Voor productie, pas na de goedkeuring van Google: #362 ("nieuw" in plaats van "nog in ontwikkeling") en #363 (link naar Google Play op de voorpagina). Ze stonden op `main`, maar zijn voor de release van 4 dec teruggedraaid; op de lanceringsdag weer terugzetten (`docs/lancering.md`, punt 5, stap 2), daarna `npm run release`.
 
 ## Wacht nog
 
