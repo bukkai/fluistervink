@@ -24,7 +24,7 @@
   },
   "devDependencies": {
     "@capacitor/cli": "8.6.3",
-    "@cloudflare/vite-plugin": "^1.70.2",
+    "@cloudflare/vite-plugin": "^1.72.1",
     "@sveltejs/vite-plugin-svelte": "^7.3.2",
     "@tsconfig/svelte": "^5.0.9",
     "@types/leaflet": "^1.9.23",
@@ -40,7 +40,7 @@
     "vite": "^8.4.0",
     "vite-plugin-pwa": "^2.0.0",
     "vitest": "^5.1.2",
-    "wrangler": "^4.169.0"
+    "wrangler": "^4.171.0"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.14.0",
@@ -59,10 +59,13 @@
       "uuid": "^11.1.1"
     },
     "workbox-build": {
-      "glob": "^14.0.5"
+      "glob": "^14.0.6"
     },
     "rimraf": {
-      "glob": "^14.0.5"
+      "glob": "^14.0.6"
+    },
+    "@capacitor/cli": {
+      "tar": "^8.0.2"
     }
   }
 }
