@@ -324,6 +324,7 @@ Later corrections go per sex: "another pair" or "another male and female" → ad
 - "alarm", "alarm-calling", "alarming" → activity 25, method 49.
 - "feeding", "foraging" → activity 2, method 48.
 - "seen and heard" → method 51.
+- Only "heard", without behaviour ("Buzzard heard", "one Yellowhammer heard") → activity 1 (present), method 49. Not calling: the user says that with "call" or "calling".
 - "nest building", "carrying nest material" → activity 3119. "Carrying food", "feeding young", "with food in its bill" → activity 3116. "On the nest", "occupied nest" → activity 3051. "Recently fledged young", "fledglings" → activity 3121 and plumage 5 (juvenile).
 - "sick", "injured" → activity 3144. "Roost", "roosting" → activity 78.
 - "nocmig", "on the recorder", "on the sound recording" → method 588 (sound trapped), activity as said (usually 6, flying over).
