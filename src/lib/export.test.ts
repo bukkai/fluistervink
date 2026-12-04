@@ -242,7 +242,8 @@ describe('exportAllJson', () => {
       const restored = await db.utterances.get('u10');
       expect(restored?.transcript).toBe('vink 10 "met" \\ tekens');
       const audio = restored?.audio as { data: ArrayBuffer } | undefined;
-      expect(new Uint8Array(audio!.data)).toEqual(big);
+      // Buffer.equals: toEqual loopt 1,5 MB byte voor byte langs (ruim een seconde)
+      expect(Buffer.from(audio!.data).equals(big), 'andere opname').toBe(true);
       expect(await db.observations.count()).toBe(1);
     },
   );

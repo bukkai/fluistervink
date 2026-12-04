@@ -114,16 +114,22 @@ describe('sendSummaries', () => {
     );
   });
 
-  it('stuurt een oude sessie ook na honderden andere niet opnieuw', async () => {
-    const many = Array.from({ length: 250 }, (_, i) => `s${i}`);
-    for (const id of many) await session(id, DAY, { exportedAt: NOW });
-    vi.stubGlobal(
-      'fetch',
-      vi.fn(async () => Response.json({ ok: true })),
-    );
-    expect(await sendSummaries(NOW)).toBe(250);
-    expect(await sendSummaries(NOW)).toBe(0);
-  });
+  // Bewust zwaar (250 sessies): los onder de seconde, maar in de hele testset
+  // al 3 van de standaard 5 s, en onder belasting erover (4 dec)
+  it(
+    'stuurt een oude sessie ook na honderden andere niet opnieuw',
+    { timeout: 20_000 },
+    async () => {
+      const many = Array.from({ length: 250 }, (_, i) => `s${i}`);
+      for (const id of many) await session(id, DAY, { exportedAt: NOW });
+      vi.stubGlobal(
+        'fetch',
+        vi.fn(async () => Response.json({ ok: true })),
+      );
+      expect(await sendSummaries(NOW)).toBe(250);
+      expect(await sendSummaries(NOW)).toBe(0);
+    },
+  );
 
   it('vergeet verwijderde sessies', async () => {
     await session('s1', DAY, { exportedAt: NOW });
