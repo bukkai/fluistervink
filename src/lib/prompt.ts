@@ -476,6 +476,7 @@ Latere correcties gaan per geslacht: "nog een paartje erbij" of "nog een man en 
 - "alarmerend", "alarm" → activiteit 25, methode 49.
 - "foeragerend", "zoekt voedsel" → activiteit 2, methode 48.
 - "gezien en gehoord" → methode 51.
+- Alleen "gehoord", zonder gedrag ("buizerd gehoord", "één geelgors gehoord") → activiteit 1 (ter plaatse), methode 49. Niet roepend: dat zegt de gebruiker met "roepje" of "roept".
 - "nestbouw", "met nestmateriaal" → activiteit 3119. "Met voer", "voert jongen", "met voedsel in de snavel" → activiteit 3116. "Op het nest", "bezet nest" → activiteit 3051. "Pas uitgevlogen jong(en)" → activiteit 3121 en kleed 5 (juveniel).
 - "ziek", "gewond" → activiteit 3144. "Slaapplaats" → activiteit 78.
 - "nocmig", "op de recorder", "op de geluidsopname" → methode 588 (op geluidsrecorder), activiteit zoals gezegd (meestal 6, overvliegend).

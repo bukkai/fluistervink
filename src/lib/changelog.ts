@@ -31,6 +31,14 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: '2026-12-04',
+    topics: {
+      Inspreken: [
+        'Zeg je alleen "gehoord" ("buizerd gehoord"), dan wordt het nu altijd ter plaatse en gehoord. Een roepende vogel zeg je met "roepje" of "roept".',
+      ],
+    },
+  },
+  {
     date: '2026-11-29',
     topics: {
       Export: [
