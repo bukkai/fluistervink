@@ -1581,6 +1581,17 @@ describe('netwerk weg', () => {
     },
   );
 
+  /**
+   * De wachtrij is klaar met een stuk: mislukt, of bewaard tot er bereik is.
+   * Niet "alles behalve pending": midden in de verwerking staat het stuk op
+   * `processing`, en onder belasting (de hele testset tegelijk) las de test
+   * het dan te vroeg.
+   */
+  const settled = (u: Utterance | undefined) =>
+    u?.status === 'failed' || (u?.status === 'pending' && u.waitingSince !== undefined);
+  /** Standaard wacht `vi.waitFor` 1 s; met de hele testset tegelijk kan het langer duren */
+  const WAIT_UNDER_LOAD = { timeout: 5_000 };
+
   // Trektelling in de service (proef scherm uit): een stuk komt als bestand
   // van de service binnen en gaat dan dezelfde weg als een opname van de knop
   it.each(Object.entries(STORINGEN))(
@@ -1606,8 +1617,8 @@ describe('netwerk weg', () => {
       const stored = () => db.utterances.filter((utt) => utt.trektel === true).first();
       await vi.waitFor(async () => {
         const u = await stored();
-        expect(u?.status !== 'pending' || u.waitingSince !== undefined).toBe(true);
-      });
+        expect(settled(u)).toBe(true);
+      }, WAIT_UNDER_LOAD);
       stopWaiting();
       const u = (await stored())!;
       expect(u).toMatchObject({ trektel: true, audioDurationMs: 61_000, position: POSITION });
@@ -1647,9 +1658,9 @@ describe('netwerk weg', () => {
       const stored = () => db.utterances.filter((utt) => utt.trektel === true).first();
       await vi.waitFor(async () => {
         const u = await stored();
-        expect(u?.status !== 'pending' || u.waitingSince !== undefined).toBe(true);
+        expect(settled(u)).toBe(true);
         expect(u?.position).toEqual(good);
-      });
+      }, WAIT_UNDER_LOAD);
       stopWaiting();
       expect((await stored())?.positionLookup).toMatchObject({ source: 'trektel' });
 
