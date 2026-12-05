@@ -563,7 +563,7 @@ export interface SessionSummary {
   exported: 'none' | 'waarneming' | 'ebird' | 'both';
   platform: 'android' | 'ios' | 'web';
   /**
-   * Keuzes die bij het versturen anders stonden dan standaard, alleen de
+   * Keuzes die bij het stoppen anders stonden dan standaard, alleen de
    * namen en alleen keuzes die het toestel heeft. Ontbreekt bij een app van
    * vóór 5 dec 2026.
    */

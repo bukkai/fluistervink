@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { db } from './db';
 import { STORINGEN } from '../test-helpers';
 import { PREFERENCES } from './preferences';
+import { startSession, stopSession } from './sessions';
 import { SUMMARY_SETTINGS } from './stats';
 import { dueSessions, sendSummaries, setAnonStatsEnabled, summarize, WAIT_MS } from './summaries';
 
@@ -75,7 +76,7 @@ describe('summarize', () => {
     });
   });
 
-  it('noemt alleen de namen van keuzes die anders staan, en alleen die het toestel heeft', async () => {
+  it('sessie van vóór 5 dec: noemt de keuzes van nu die anders staan, alleen die het toestel heeft', async () => {
     await session('s1', DAY, { exportedAt: NOW });
     localStorage.setItem('fluistervink.pref.ebird', '1');
     localStorage.setItem('fluistervink.pref.soortgroepen', '0');
@@ -89,6 +90,22 @@ describe('summarize', () => {
     // Ontwikkelopties gaan niet mee
     localStorage.setItem('fluistervink.dev.insecten', '1');
     expect((await summarize('s1'))?.settings).toEqual(['soortgroepen', 'ebird', 'trektelmodus']);
+  });
+
+  it('neemt de stand bij het stoppen, niet die van nu', async () => {
+    localStorage.setItem('fluistervink.pref.ebird', '1');
+    const { id } = await startSession();
+    await stopSession(id, NOW - DAY);
+    expect((await db.sessions.get(id))?.settings).toEqual(['ebird']);
+    // Daarna anders gezet: telt niet voor deze sessie
+    localStorage.removeItem('fluistervink.pref.ebird');
+    localStorage.setItem('fluistervink.trektelmodus', '1');
+    expect((await summarize(id))?.settings).toEqual(['ebird']);
+  });
+
+  it('laat namen weg die de proxy niet kent (back-up van een nieuwere versie)', async () => {
+    await session('s1', DAY, { settings: ['nieuweKeuze', 'ebird'] });
+    expect((await summarize('s1'))?.settings).toEqual(['ebird']);
   });
 
   it('kent elke keuze van Instellingen ook als naam voor de proxy', () => {

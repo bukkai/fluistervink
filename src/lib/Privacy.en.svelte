@@ -80,8 +80,9 @@
     <p>
       If you say yes to sharing, then after each session your voice notes as text, what the app made
       of them, your corrections, remarks and notes, the name of the area, your feedback, the log
-      (with the kind of device and the version of Android or iOS) and the locations of your
-      observations go to the developer. Recordings only if you switch that on separately under
+      (with the kind of device and the version of Android or iOS), which choices under Settings you
+      had changed and the locations of your observations go to the developer. Recordings only if you
+      switch that on separately under
       <a href="{app}#instellingen">Settings</a>. Feedback you type outside a session goes straight
       away, with the log of the half hour before.
     </p>

@@ -8,14 +8,14 @@
 // dan zegt de samenvatting ook of er nagelopen en geëxporteerd is. Gaat het
 // mis (geen bereik), dan bij de volgende gelegenheid opnieuw. Alleen sessies
 // die stopten nadat deze functie op de telefoon kwam, niet de hele geschiedenis.
-// Sinds 5 dec ook welke keuzes bij Instellingen anders staan dan standaard
-// (alleen de namen, changedSettings.ts).
+// Sinds 5 dec ook welke keuzes bij Instellingen anders stonden dan standaard
+// toen de sessie stopte (alleen de namen, changedSettings.ts, `Session.settings`).
 
 import { ApiError, sendSummary } from './api';
 import { changedSettings } from './changedSettings';
 import { db } from './db';
 import { isAndroidApp, isIosApp } from './native';
-import type { SessionSummary } from './stats';
+import { SUMMARY_SETTINGS, type SessionSummary } from './stats';
 
 const ENABLED_KEY = 'fluistervink.anonStats';
 const SENT_KEY = 'fluistervink.anonStatsSent';
@@ -101,8 +101,12 @@ export async function summarize(sessionId: string): Promise<SessionSummary | und
     tuintelling: !!session.tuintelling,
     exported,
     platform: isAndroidApp ? 'android' : isIosApp ? 'ios' : 'web',
-    // De stand bij het versturen: meestal bij de export of een week na het stoppen
-    settings: changedSettings(),
+    // De stand bij het stoppen; een sessie die stopte vóór 5 dec heeft die
+    // niet, dan de stand van nu. Alleen namen die de proxy kent (een
+    // teruggezette back-up van een nieuwere versie kan er meer hebben).
+    settings: session.settings
+      ? SUMMARY_SETTINGS.filter((name) => session.settings!.includes(name))
+      : changedSettings(),
   };
 }
 
