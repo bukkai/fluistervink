@@ -31,6 +31,15 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: '2026-12-05',
+    topics: {
+      'Over de app': [
+        'Instellingen is korter en overzichtelijker: de meeste uitleg is weg of ingekort. Waar je meer wilt weten, tik je op het vraagteken.',
+        'Het veld voor je naam bij Instellingen is weg.',
+      ],
+    },
+  },
+  {
     date: '2026-12-04',
     topics: {
       Inspreken: [

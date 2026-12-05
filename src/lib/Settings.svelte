@@ -73,7 +73,7 @@
 
 <RecordingSettings />
 
-<ShareSettings showName={!isOwner} />
+<ShareSettings />
 
 <p class="version">
   Fluistervink{CHANNEL === 'beta' ? ' beta' : ''} ·
@@ -99,9 +99,6 @@
       {t('settings.codeLabel')}
       <input type="password" bind:value={code} autocomplete="off" />
     </label>
-    <p class="hint">
-      {t('settings.codeHint')}
-    </p>
     <button class="btn" disabled={status === 'busy'}>{t('settings.saveAndTest')}</button>
     {#if message}
       <p class="message {status}">{message}</p>

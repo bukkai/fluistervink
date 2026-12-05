@@ -214,11 +214,11 @@
           In de browser, of als Google Play het niet bevestigt, controleert Cloudflare Turnstile bij
           de eerste keer openen of er een echte browser achter zit, onder andere aan je IP-adres,
           volgens Cloudflare alleen om robots te herkennen en tegen te houden. Daarna heet je
-          installatie bijvoorbeeld "app-3f9a2b1c", zonder iets wat naar jou verwijst, tenzij je bij
-          <a href="{app}#instellingen">Instellingen</a> je naam invult (niet verplicht). Bij elke installatie
-          staat ook of het een iPhone, een Android-toestel of een computer is (dat stuurt je browser zelf
-          mee), zodat de ontwikkelaar ziet hoeveel mensen welk soort toestel gebruiken; het merk, het
-          model en de versie niet (die staan alleen in het logboek, als je deelt).
+          installatie bijvoorbeeld "app-3f9a2b1c", zonder iets wat naar jou verwijst. Bij elke
+          installatie staat ook of het een iPhone, een Android-toestel of een computer is (dat
+          stuurt je browser zelf mee), zodat de ontwikkelaar ziet hoeveel mensen welk soort toestel
+          gebruiken; het merk, het model en de versie niet (die staan alleen in het logboek, als je
+          deelt).
         </dd>
       </dl>
     </details>
