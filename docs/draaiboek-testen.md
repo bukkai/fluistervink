@@ -4,11 +4,11 @@ Eén lijst met alle proeven die nog openstaan, samengevoegd op 25 nov uit de dra
 
 Op de beta, met de Android-app, tenzij er iets anders staat. Vink af wat werkt; schrijf bij een afwijking op wat je zag en spreek het in als feedback ("feedback, …"). Na elke ronde de sessie stoppen en delen (met opnames), thuis `npm run feedback -- pull` en `npm run testset`. Een punt dat werkt, gaat hier en uit `NOTES.md` weg; als alles af is, gaat dit draaiboek naar `docs/archief/`.
 
-**Volgorde:** deel 1 aan tafel (een uur), deel 2 op één wandeling of fietsrit (een uur tot anderhalf), deel 3 een lange telling op een vaste plek (twee keer een uur), deel 4 met een kind (begin december), deel 5 met de iPhone (weekend).
+**Volgorde:** deel 1 aan tafel (een uur), deel 2 op één wandeling of fietsrit (een uur tot anderhalf), deel 3 met een kind (begin december), deel 4 met de iPhone (weekend).
 
 ## Voorbereiding
 
-- [ ] Accu van telefoon en oortjes noteren bij het begin van deel 2 en 3.
+- [ ] Accu van telefoon en oortjes noteren bij het begin van deel 2.
 
 ## 1. Thuis aan tafel
 
@@ -66,24 +66,7 @@ De twaalf zinnen (dezelfde als op 24 nov, zodat de rondes te vergelijken zijn):
 11. Een man en een vrouw grote bonte specht
 12. Vijftien graspiepers overvliegend naar het zuidwesten
 
-**2.4 Wat er van ronde 3 over is (oortjes, niet de koptelefoon)**
-
-- [ ] Tijdens een trektelling met `oortjesMicrofoon` aan één oortje in het doosje: één lange tril, de telling gaat verder met de telefoonmicrofoon.
-- [ ] Mobiele data even uit (niet wifi, buiten): lang-kort tril, na een minuut weer aan, alles komt binnen.
-
-**2.5 Opnames voor de testset (robuustheid #6, #7, #19; #157)**
-
-Eén sessie "Testset lastig". Achteraf bij het nalopen het juiste label zetten, ook als dat "niets" is.
-
-- [ ] **Iemand anders noemt een vogel:** een ander zegt "kijk, een reiger", jij zegt "een merel". Verwacht: alleen de merel.
-- [ ] **Radio of podcast** zonder dat jij iets zegt. Verwacht: niets.
-- [ ] **Wind:** tien seconden niets zeggen in de wind (niets of onzeker), daarna in dezelfde wind "twee aalscholvers".
-- [ ] **Verwijzing ver terug:** na minstens tien andere waarnemingen "die buizerd van een kwartier geleden vloog naar het oosten". Verwacht: de buizerd van toen wordt overvliegend, geen nieuwe.
-- [ ] **Latijnse namen:** "Fringilla coelebs", "Buteo buteo", "Erithacus rubecula". Verwacht: vink, buizerd, roodborst.
-- [ ] **"Drie houtduiven", dan "nee, het waren duiven".** Verwacht: houtduif blijft of wordt een duif, niet Vogel onbekend.
-- [ ] Een paar uit de tweede tabel van "Uitspraken om te proberen" in `docs/plan-robuustheid.md`.
-
-**2.6 Gebeld worden in een gewone opname (robuustheid #12)**
+**2.4 Gebeld worden in een gewone opname (robuustheid #12)**
 
 - [ ] Met oortjes in, midden in een opname laten bellen. Goed als: de opname tot dan toe staat erin en de knop hangt niet op "opnemen".
 
@@ -93,23 +76,7 @@ Eén sessie "Testset lastig". Achteraf bij het nalopen het juiste label zetten, 
 - [ ] "Klaar voor waarneming.nl", de CSV maken; hij opent zonder melding in de controlestap van de bulkimport.
 - [ ] Delen, `npm run feedback -- pull`, `npm run testset` per sessie. Accu noteren.
 
-## 3. Lange trektelling met het scherm uit
-
-Een vaste plek (vensterbank of vogelhut), `schermUit` aan, `oortjesMicrofoon` uit, niet aan de lader. Af en toe een zin inspreken.
-
-**3.1 Eerste telling, een uur (zoals nu)** — gedaan 26 nov, 22:54–23:49, met een podcast aan
-
-Uitslag uit het log: 55 minuten, 54 stukken zonder gat of dubbel stuk, ook rond de vijf keer scherm aan; alle stukken `hidden: false` en binnen 4–17 s verwerkt (mediaan 7 s). Accu 62 → 51% (`trektel_native_end`), ruwweg 12% per uur. De acht `page_frozen` hebben geen duur (een `resume` zonder `freeze`, geen stilstand). Redenen bij onzeker kort genoeg. Start- en stoptril waren met de podcast aan goed te voelen. De Android-terugknop stopte de telling zonder waarschuwing; de twee stukken van dat moment kwamen via `wachtend` toch binnen.
-
-**3.2 Tweede telling, even lang, zonder zichtbare WebView**
-
-Eerste poging 27 nov 10:15, na 8 minuten gestopt: slecht verstaan, maar de opnames zelf zijn in orde (geen gaten, zelfde formaat). De spraak was 15–20 dB zachter dan bij 3.1; de telefoon lag waarschijnlijk verder weg. Opnieuw op 27 nov 's avonds, met de telefoon op dezelfde plek als bij 3.1. **Gedaan 27 nov 12:48–13:46** (58 min, 52 stukken, 3 stil, geen gaten): accu 66 → 57% (ruwweg 9% per uur, bij 3.1 12%). Stukken kwamen pas bij het ontgrendelen binnen (tot 10 min later), zoals verwacht met `webviewSlapen`. De podcast op de luidspreker kwam als Engelse tekst mee en werd genegeerd. Eén stuk (13:44, zachte spraak) gaf de spraakherkenning terug als de soortenlijst uit de prompt; het model negeerde het, dus "niet begrepen" (zie NOTES, prompt teruggegeven).
-
-- [ ] Ontwikkeloptie **"Scherm uit: webcode laten slapen (accuproef)"** aan (Instellingen → In het veld; webcode, geen nieuwe app-versie). Log: `screen_off_on` met `zichtbaar: false`.
-- [ ] Een telling onder dezelfde omstandigheden als 3.1 (even lang, zelfde plek, podcast, oortjes en helderheid, niet aan de lader, ongeveer even vaak iets inspreken; welke vogels maakt niet uit). Verwacht: geen tril na een stuk, alles wordt pas verwerkt als het scherm aangaat. Het verschil in accu met 3.1 is wat de zichtbare WebView kost.
-- [ ] Daarna de optie weer uit.
-
-## 4. Met een kind (begin december; #327)
+## 3. Met een kind (begin december; #327)
 
 Voor de regel "Leuk met kinderen" op de tuintellingpagina. Liefst een jong en een ouder kind, elk een eigen sessie ("Kind 6 jaar", "Kind 10 jaar").
 
@@ -119,7 +86,7 @@ Voor de regel "Leuk met kinderen" op de tuintellingpagina. Liefst een jong en ee
 - [ ] Een paar soorten naar eigen keuze. Stoppen en delen, met opnames.
 - [ ] Gaat het grotendeels goed, dan blijft de regel staan; anders eruit.
 
-## 5. iPhone (weekend; #360, `docs/plan-ios.md` fase 1)
+## 4. iPhone (weekend; #360, `docs/plan-ios.md` fase 1)
 
 Een uur aan tafel, daarna een korte wandeling. Nodig: de Mac met Xcode (26.5 staat erop), de iPhone, een kabel die data doet, je Apple-account.
 
