@@ -37,23 +37,12 @@ export function getTester(): string | undefined {
 
 const DISPLAY_NAME_KEY = 'fluistervink.displayName';
 
-/** Naam die de gebruiker zelf opgaf (Instellingen), of ''. */
+/**
+ * Naam die de gebruiker zelf opgaf, of ''. Het veld bij Instellingen is op
+ * 5 dec 2026 weggehaald; een eerder opgegeven naam gaat nog mee in de feedback.
+ */
 export function getDisplayName(): string {
   return localStorage.getItem(DISPLAY_NAME_KEY) ?? '';
-}
-
-/**
- * Geeft de proxy de eigen naam van deze installatie, zodat de ontwikkelaar
- * weet van wie gebruik en feedback komen. Leeg haalt hem weg.
- */
-export async function setDisplayName(name: string): Promise<void> {
-  const { displayName } = await request<{ displayName: string }>('/api/install/name', {
-    method: 'PUT',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ name }),
-  });
-  if (displayName) localStorage.setItem(DISPLAY_NAME_KEY, displayName);
-  else localStorage.removeItem(DISPLAY_NAME_KEY);
 }
 
 export class ApiError extends Error {
