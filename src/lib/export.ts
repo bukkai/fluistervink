@@ -342,7 +342,15 @@ function checkImport(data: {
       !optional(s.ebirdExportedAt, isNumber) ||
       !optional(s.reviewMs, isNumber) ||
       !optional(s.tuintelling, (b) => b === true) ||
-      !optional(s.tuintelStartedAt, isNumber)
+      !optional(s.tuintelStartedAt, isNumber) ||
+      // Namen van keuzes; een back-up van een nieuwere versie kan een keuze
+      // hebben die deze nog niet kent, die laat summarize weg
+      !optional(
+        s.settings,
+        (list) =>
+          Array.isArray(list) &&
+          list.every((name) => typeof name === 'string' && /^[A-Za-z]{1,40}$/.test(name)),
+      )
     )
       fail('sessie');
   }

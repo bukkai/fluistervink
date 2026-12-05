@@ -2,8 +2,7 @@
   import { t, type Key } from './i18n';
   // Keuzes voor iedereen (preferences.ts); eBird en de gesproken bevestiging
   // staan standaard uit
-  import { screenOffSupported, speechSupported, volumeKeySupported } from './native';
-  import { wakeLockSupported } from './screenWakeLock';
+  import { PREFERENCE_AVAILABLE } from './changedSettings';
   import {
     preferenceOn,
     setPreference,
@@ -28,8 +27,6 @@
   interface Item {
     preference: Preference;
     group: Group;
-    /** Alleen tonen als de app het kan (Android-app) */
-    available?: boolean;
     /** Korte regel onder de keuze, alleen als de naam niet genoeg zegt */
     hint?: Key;
     /** Uitleg achter het vraagteken (Explained.svelte) */
@@ -44,23 +41,24 @@
     {
       preference: 'volumeknop',
       group: 'field',
-      available: volumeKeySupported,
       hint: 'prefs.volumeknopHint',
       more: 'prefs.volumeknopMore',
     },
     {
       preference: 'gesproken',
       group: 'field',
-      available: speechSupported,
       hint: 'prefs.gesprokenHint',
     },
-    { preference: 'schermAan', group: 'field', available: wakeLockSupported },
-    { preference: 'schermUit', group: 'field', available: screenOffSupported },
+    { preference: 'schermAan', group: 'field' },
+    { preference: 'schermUit', group: 'field' },
     { preference: 'exportHerinnering', group: 'review' },
     { preference: 'ebird', group: 'review', more: 'prefs.ebirdMore' },
   ];
 
-  const shown = items.filter((item) => item.group === group && item.available !== false);
+  // Alleen wat het toestel kan (volumeknop, oortjes, service: Android-app)
+  const shown = items.filter(
+    (item) => item.group === group && PREFERENCE_AVAILABLE[item.preference],
+  );
   let hasDevOptions = $derived(isOwner && devOptionsIn(group).length > 0);
 
   let checked = $state(

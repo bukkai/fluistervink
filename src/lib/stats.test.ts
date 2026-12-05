@@ -12,6 +12,7 @@ import {
   perDay,
   perSessionWeek,
   perWeek,
+  settingShares,
   topShare,
   unitCostPerWeek,
   utterancesPerLanguage,
@@ -391,5 +392,29 @@ describe('perSessionWeek', () => {
     });
     expect(result[2].exported).toBeCloseTo(2 / 3);
     expect(result[2].android).toBeCloseTo(2 / 3);
+  });
+
+  it('settingShares: per keuze het deel van de sessies die keuzes meestuurden', () => {
+    const shares = settingShares([
+      summary('2026-11-30', { settings: ['ebird', 'volumeknop'] }),
+      summary('2026-11-30', { settings: ['ebird'] }),
+      summary('2026-11-30', { settings: [], platform: 'web' }),
+      summary('2026-11-30', { settings: ['trektelmodus'], platform: 'web' }),
+      // Oudere app: telt niet mee
+      summary('2026-11-30'),
+    ]);
+    const bySetting = Object.fromEntries(shares.map((s) => [s.setting, s]));
+    expect(bySetting.ebird).toEqual({ setting: 'ebird', sessions: 4, share: 0.5 });
+    expect(bySetting.trektelmodus.share).toBe(0.25);
+    // Alleen de app heeft de volumeknop: van de twee sessies uit de app
+    expect(bySetting.volumeknop).toEqual({ setting: 'volumeknop', sessions: 2, share: 0.5 });
+    expect(bySetting.soortgroepen.share).toBe(0);
+    // Vaakst afwijkend eerst
+    expect(shares[0].share).toBe(0.5);
+    expect(shares.at(-1)!.share).toBe(0);
+  });
+
+  it('settingShares: zonder keuzes geen sessies en geen deling door nul', () => {
+    expect(settingShares([summary('2026-11-30')]).every((s) => !s.sessions && !s.share)).toBe(true);
   });
 });

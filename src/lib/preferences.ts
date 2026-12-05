@@ -9,15 +9,19 @@
 // wat afwijkt van de standaard wordt bewaard, zodat een nieuwe installatie de
 // standaard meteen heeft.
 
-export type Preference =
-  | 'soortgroepen'
-  | 'zeldzaamOnzeker'
-  | 'exportHerinnering'
-  | 'ebird'
-  | 'volumeknop'
-  | 'gesproken'
-  | 'schermAan'
-  | 'schermUit';
+/** Alle keuzes; de anonieme cijfers per sessie noemen ze bij deze namen (stats.ts) */
+export const PREFERENCES = [
+  'soortgroepen',
+  'zeldzaamOnzeker',
+  'exportHerinnering',
+  'ebird',
+  'volumeknop',
+  'gesproken',
+  'schermAan',
+  'schermUit',
+] as const;
+
+export type Preference = (typeof PREFERENCES)[number];
 
 /**
  * Groepen op Instellingen, van het veld naar thuis (PreferenceSettings.svelte;
@@ -30,8 +34,13 @@ const OFF_BY_DEFAULT: readonly Preference[] = ['ebird', 'gesproken', 'schermAan'
 const PREFIX = 'fluistervink.pref.';
 const SINCE = '.sinds';
 
+/** De stand van een keuze op een nieuwe installatie */
+export function preferenceDefault(preference: Preference): boolean {
+  return !OFF_BY_DEFAULT.includes(preference);
+}
+
 export function preferenceOn(preference: Preference): boolean {
-  const byDefault = !OFF_BY_DEFAULT.includes(preference);
+  const byDefault = preferenceDefault(preference);
   try {
     const stored = localStorage.getItem(PREFIX + preference);
     return stored === null ? byDefault : stored === '1';

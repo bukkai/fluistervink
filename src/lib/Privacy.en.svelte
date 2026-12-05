@@ -80,8 +80,9 @@
     <p>
       If you say yes to sharing, then after each session your voice notes as text, what the app made
       of them, your corrections, remarks and notes, the name of the area, your feedback, the log
-      (with the kind of device and the version of Android or iOS) and the locations of your
-      observations go to the developer. Recordings only if you switch that on separately under
+      (with the kind of device and the version of Android or iOS), which choices under Settings you
+      had changed and the locations of your observations go to the developer. Recordings only if you
+      switch that on separately under
       <a href="{app}#instellingen">Settings</a>. Feedback you type outside a session goes straight
       away, with the log of the half hour before.
     </p>
@@ -174,12 +175,16 @@
         lasted (to 5 minutes), how many voice notes, observations and different species, how many of
         those were uncertain, not understood, corrected by voice or failed, whether it waited for a
         connection, whether it was a migration or garden count, whether you reviewed and exported,
-        and whether it was the Android app, an iPhone or the browser. This happens when you export
-        the session, or a week after stopping. Not where, on which day, which species or what you
-        said. The server stores it without your installation, only with the week in which it arrived
-        and the week in which your installation started, so it can’t be traced back to you. This
-        lets the developer see how well the app works in the field. On by default; switch it off
-        under <a href="{app}#instellingen">Settings</a>.
+        whether it was the Android app, an iPhone or the browser, and which choices under Settings
+        you changed (only which ones, such as “I use eBird”). This happens when you export the
+        session, or a week after stopping. Not where, on which day, which species or what you said.
+        The server stores it without your installation, only with the week in which it arrived and
+        the week in which your installation started, so it can’t be traced back to you. This lets
+        the developer see how well the app works in the field. On by default; switch it off under <a
+          href="{app}#instellingen"
+        >
+          Settings
+        </a>.
       </p>
     </details>
 

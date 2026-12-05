@@ -1,4 +1,5 @@
 import { nameFromSession } from './area';
+import { changedSettings } from './changedSettings';
 import { t } from './i18n';
 import { db, type Session } from './db';
 import { newEffort, resumedEffort, stoppedEffort } from './effort';
@@ -36,6 +37,9 @@ export async function stopSession(id: string, endedAt = Date.now()): Promise<voi
     await db.sessions.update(id, {
       status: 'ended',
       endedAt,
+      // De stand van de keuzes tijdens de sessie, voor de anonieme cijfers
+      // (summaries.ts): die gaan pas bij de export of een week later
+      settings: changedSettings(),
       ...(session.effort && { effort: stoppedEffort(session.effort, endedAt) }),
     });
   });

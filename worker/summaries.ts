@@ -2,11 +2,13 @@
 // D1 zonder installatie, sessie of tijdstip, alleen met de week waarin ze
 // binnenkwamen en de week waarin de installatie begon (om groepen te
 // vergelijken). Alleen bekende velden en waarden; al het andere wordt
-// geweigerd, zodat niemand vrije tekst in de tabel kan zetten.
+// geweigerd, zodat niemand vrije tekst in de tabel kan zetten. Afwijkende
+// keuzes (sinds 5 dec) staan als namen met komma's in `settings`: leeg = geen,
+// NULL = een oudere app die ze niet meestuurde.
 
 import { dayOf } from '../src/lib/costs';
-import type { SessionSummary } from '../src/lib/stats';
-import { weekOf } from '../src/lib/stats';
+import type { SessionSummary, SummarySetting } from '../src/lib/stats';
+import { SUMMARY_SETTINGS, weekOf } from '../src/lib/stats';
 
 const SCHEMA = `CREATE TABLE IF NOT EXISTS session_summaries (
   week TEXT NOT NULL,
@@ -24,14 +26,26 @@ const SCHEMA = `CREATE TABLE IF NOT EXISTS session_summaries (
   offline INTEGER NOT NULL,
   trektel INTEGER NOT NULL,
   tuintelling INTEGER NOT NULL,
-  exported TEXT NOT NULL
+  exported TEXT NOT NULL,
+  settings TEXT
 )`;
+/** Een tabel van vóór 5 dec heeft de kolom nog niet; staat hij er al, dan faalt dit en is het goed */
+const ADD_SETTINGS = 'ALTER TABLE session_summaries ADD COLUMN settings TEXT';
 
 const ready = new WeakMap<D1Database, Promise<unknown>>();
 function ensureTable(db: D1Database): Promise<unknown> {
   let promise = ready.get(db);
   if (!promise) {
-    promise = db.prepare(SCHEMA).run();
+    promise = db
+      .prepare(SCHEMA)
+      .run()
+      .then(async () => {
+        try {
+          await db.prepare(ADD_SETTINGS).run();
+        } catch {
+          // Kolom bestaat al
+        }
+      });
     promise.catch(() => ready.delete(db));
     ready.set(db, promise);
   }
@@ -62,7 +76,14 @@ const count = (value: unknown, max: number) =>
 export function checkSummary(body: unknown): SessionSummary | null {
   if (!body || typeof body !== 'object' || Array.isArray(body)) return null;
   const b = body as Record<string, unknown>;
-  const allowed = new Set<string>(['minutes', ...COUNTS, ...FLAGS, 'exported', 'platform']);
+  const allowed = new Set<string>([
+    'minutes',
+    ...COUNTS,
+    ...FLAGS,
+    'exported',
+    'platform',
+    'settings',
+  ]);
   if (Object.keys(b).some((key) => !allowed.has(key))) return null;
   // Een sessie van meer dan een dag of 10 000 uitspraken is geen echte
   if (!count(b.minutes, 24 * 60)) return null;
@@ -71,8 +92,19 @@ export function checkSummary(body: unknown): SessionSummary | null {
   if (!EXPORTED.includes(b.exported as string) || !PLATFORMS.includes(b.platform as string)) {
     return null;
   }
+  // Afwijkende keuzes: mag ontbreken (oudere app), anders alleen bekende namen, elk één keer
+  if (b.settings !== undefined) {
+    const settings = b.settings;
+    if (!Array.isArray(settings)) return null;
+    if (settings.some((s) => !SUMMARY_SETTINGS.includes(s as SummarySetting))) return null;
+    if (new Set(settings).size !== settings.length) return null;
+  }
   return b as unknown as SessionSummary;
 }
+
+/** Vaste volgorde, zodat dezelfde keuzes altijd dezelfde tekst geven */
+const settingsText = (settings: SummarySetting[] | undefined) =>
+  settings ? SUMMARY_SETTINGS.filter((s) => settings.includes(s)).join(',') : null;
 
 export async function storeSummary(
   db: D1Database,
@@ -86,8 +118,8 @@ export async function storeSummary(
     .prepare(
       `INSERT INTO session_summaries (week, cohort, platform, minutes, utterances,
          observations, species, uncertain, not_understood, corrections, failed, reviewed,
-         offline, trektel, tuintelling, exported)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+         offline, trektel, tuintelling, exported, settings)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     )
     .bind(
       weekOf(dayOf(now)),
@@ -106,6 +138,7 @@ export async function storeSummary(
       s.trektel ? 1 : 0,
       s.tuintelling ? 1 : 0,
       s.exported,
+      settingsText(s.settings),
     )
     .run();
 }
@@ -117,15 +150,21 @@ export async function summariesSince(db: D1Database, from: string): Promise<Stor
     .prepare(
       `SELECT week, cohort, platform, minutes, utterances, observations, species, uncertain,
          not_understood AS notUnderstood, corrections, failed, reviewed, offline, trektel,
-         tuintelling, exported
+         tuintelling, exported, settings
        FROM session_summaries WHERE week >= ? ORDER BY week`,
     )
     .bind(weekOf(from))
     .all<Record<string, unknown>>();
-  return results.map((row) => ({
-    ...(row as unknown as StoredSummary),
-    offline: !!row.offline,
-    trektel: !!row.trektel,
-    tuintelling: !!row.tuintelling,
-  }));
+  return results.map((row) => {
+    const { settings, ...rest } = row;
+    return {
+      ...(rest as unknown as StoredSummary),
+      offline: !!row.offline,
+      trektel: !!row.trektel,
+      tuintelling: !!row.tuintelling,
+      ...(typeof settings === 'string' && {
+        settings: (settings ? settings.split(',') : []) as SummarySetting[],
+      }),
+    };
+  });
 }

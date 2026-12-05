@@ -60,7 +60,7 @@ Doel: valideren dat herkenning en interpretatie in het veld goed genoeg werken. 
 
 ## Datamodel
 
-- **Session:** id, start- en eindtijd, status, inspanning (duur en afstand), checklist voor eBird, klaar voor export en geëxporteerd (tijdstippen, ook voor eBird), naam (gebied van waarneming.nl; met de hand aan te passen)
+- **Session:** id, start- en eindtijd, status, inspanning (duur en afstand), checklist voor eBird, klaar voor export en geëxporteerd (tijdstippen, ook voor eBird), naam (gebied van waarneming.nl; met de hand aan te passen), afwijkende keuzes bij het stoppen (voor de anonieme cijfers)
 - **Utterance:** id, sessionId, tijdstip, lat/lon/nauwkeurigheid, audio, transcript, LLM-uitvoer, verwerkingsstatus
 - **Observation:** id, sessionId, utteranceId (bron), soort-ID, aantal, telmethode, activiteit/gedrag, methode (gezien/gehoord), optioneel geslacht/leeftijd/kleed, tijdstip, lat/lon/nauwkeurigheid (bij een verzette plek ook de oorspronkelijke GPS-positie), `uncertain` (met eventueel kandidaat-soorten), opmerking (voor waarneming.nl), eigen notitie (niet geëxporteerd), vlag "niet exporteren", afscherming en embargo (voor waarneming.nl; zo'n waarneming gaat niet naar eBird), status (concept / gereviewd / geëxporteerd)
 

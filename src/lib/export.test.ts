@@ -164,6 +164,20 @@ describe('importJson', () => {
     }
   });
 
+  it('neemt de keuzes van een sessie mee, maar geen vrije tekst', async () => {
+    const session = { id: 'sessie', startedAt: 1, endedAt: 2, status: 'ended' };
+    // Ook een keuze die deze versie nog niet kent (back-up van een nieuwere)
+    const settings = ['ebird', 'nieuweKeuze'];
+    expect(await importJson(exportFile({ sessions: [{ ...session, settings }] }))).toMatchObject({
+      added: 1,
+    });
+    expect((await db.sessions.get('sessie'))?.settings).toEqual(settings);
+    for (const bad of ['ebird', [1], ['een zin met spaties'], [{}]]) {
+      const file = exportFile({ sessions: [{ ...session, id: 'ander', settings: bad }] });
+      await expect(importJson(file)).rejects.toThrow('Ongeldige export');
+    }
+  });
+
   it('weigert een prullenbak met een ongeldige waarneming', async () => {
     const file = exportFile({ deletedObservations: [{ ...observation(), count: '3' }] });
     await expect(importJson(file)).rejects.toThrow('Ongeldige export');

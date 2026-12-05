@@ -3,6 +3,7 @@ import type { Area } from './api';
 import type { Language } from './i18n';
 import type { Region } from './region';
 import type { LogEvent } from './log';
+import type { SummarySetting } from './stats';
 
 // Datamodel, zie CLAUDE.md. ID's zijn UUID's (crypto.randomUUID), zodat ze
 // later ook buiten dit apparaat uniek blijven. Tijden zijn epoch-milliseconden.
@@ -75,6 +76,12 @@ export interface Session {
   tuintelling?: true;
   /** Tuintelling: begin van het tellen (de eerste keer luisteren); daar loopt het half uur vanaf */
   tuintelStartedAt?: number;
+  /**
+   * Keuzes die bij het stoppen anders stonden dan standaard (alleen de namen,
+   * `changedSettings.ts`), voor de anonieme cijfers per sessie; leeg bij
+   * sessies die stopten vóór 5 dec 2026
+   */
+  settings?: SummarySetting[];
 }
 
 /**
