@@ -183,10 +183,11 @@
         5 minuten), hoeveel uitspraken, waarnemingen en verschillende soorten, hoeveel daarvan
         onzeker, niet begrepen, met de stem verbeterd of mislukt waren, of er op bereik gewacht is,
         of het een trektelling of tuintelling was, of je hebt nagelopen en geëxporteerd, en of het
-        de Android-app, een iPhone of de browser was. Dat gebeurt als je de sessie exporteert, of
-        een week na het stoppen. Niet waar, op welke dag, welke soorten of wat je zei. De server
-        bewaart het zonder je installatie, alleen met de week waarin het binnenkwam en de week
-        waarin je installatie begon, dus het is niet terug te leiden naar jou. Zo ziet de
+        de Android-app, een iPhone of de browser was, en welke keuzes bij Instellingen je anders
+        hebt gezet (alleen welke, zoals "Ik gebruik eBird"). Dat gebeurt als je de sessie
+        exporteert, of een week na het stoppen. Niet waar, op welke dag, welke soorten of wat je
+        zei. De server bewaart het zonder je installatie, alleen met de week waarin het binnenkwam
+        en de week waarin je installatie begon, dus het is niet terug te leiden naar jou. Zo ziet de
         ontwikkelaar hoe goed de app in het veld werkt. Staat standaard aan; uitzetten bij
         <a href="{app}#instellingen">Instellingen</a>.
       </p>

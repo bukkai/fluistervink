@@ -2143,6 +2143,52 @@ describe('/api/summaries (anonieme cijfers per sessie)', () => {
     expect(await list()).toEqual([]);
   });
 
+  it('bewaart afwijkende keuzes als namen, en een oudere app zonder keuzes blijft werken', async () => {
+    expect((await post({ ...summary, settings: ['trektelmodus', 'ebird'] })).status).toBe(200);
+    expect((await post({ ...summary, settings: [] })).status).toBe(200);
+    expect((await post(summary)).status).toBe(200);
+    const rows = await list();
+    // Vaste volgorde (SUMMARY_SETTINGS); leeg = geen afwijkingen; zonder veld = oudere app
+    expect(rows.map((r) => r.settings)).toEqual([['ebird', 'trektelmodus'], [], undefined]);
+    expect(rows[2]).not.toHaveProperty('settings');
+  });
+
+  it('weigert onbekende keuzes, dubbele namen en vrije tekst in de keuzes', async () => {
+    for (const settings of [
+      'ebird',
+      ['ebird', 'ebird'],
+      ['onbekend'],
+      // Een ontwikkeloptie gaat niet mee
+      ['insecten'],
+      ['ebird,trektelmodus'],
+      [1],
+      [null],
+      { ebird: true },
+      null,
+    ]) {
+      expect((await post({ ...summary, settings })).status).toBe(400);
+    }
+    expect(await list()).toEqual([]);
+  });
+
+  it('voegt de kolom voor keuzes toe aan een tabel van vóór 5 dec', async () => {
+    const db = env.USAGE as ReturnType<typeof memoryD1>;
+    db.exec(`CREATE TABLE session_summaries (
+      week TEXT NOT NULL, cohort TEXT NOT NULL, platform TEXT NOT NULL,
+      minutes INTEGER NOT NULL, utterances INTEGER NOT NULL, observations INTEGER NOT NULL,
+      species INTEGER NOT NULL, uncertain INTEGER NOT NULL, not_understood INTEGER NOT NULL,
+      corrections INTEGER NOT NULL, failed INTEGER NOT NULL, reviewed INTEGER NOT NULL,
+      offline INTEGER NOT NULL, trektel INTEGER NOT NULL, tuintelling INTEGER NOT NULL,
+      exported TEXT NOT NULL)`);
+    db.exec(`INSERT INTO session_summaries VALUES
+      ('2026-11-30', '', 'web', 30, 1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 'none')`);
+    expect((await post({ ...summary, settings: ['ebird'] })).status).toBe(200);
+    const rows = await list();
+    expect(rows).toHaveLength(2);
+    expect(rows[0]).not.toHaveProperty('settings');
+    expect(rows[1].settings).toEqual(['ebird']);
+  });
+
   it('neemt ook sessies uit de iOS-app aan', async () => {
     expect((await post({ ...summary, platform: 'ios' })).status).toBe(200);
     expect(await list()).toEqual([expect.objectContaining({ platform: 'ios' })]);

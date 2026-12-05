@@ -8,8 +8,11 @@
 // dan zegt de samenvatting ook of er nagelopen en geëxporteerd is. Gaat het
 // mis (geen bereik), dan bij de volgende gelegenheid opnieuw. Alleen sessies
 // die stopten nadat deze functie op de telefoon kwam, niet de hele geschiedenis.
+// Sinds 5 dec ook welke keuzes bij Instellingen anders staan dan standaard
+// (alleen de namen, changedSettings.ts).
 
 import { ApiError, sendSummary } from './api';
+import { changedSettings } from './changedSettings';
 import { db } from './db';
 import { isAndroidApp, isIosApp } from './native';
 import type { SessionSummary } from './stats';
@@ -98,6 +101,8 @@ export async function summarize(sessionId: string): Promise<SessionSummary | und
     tuintelling: !!session.tuintelling,
     exported,
     platform: isAndroidApp ? 'android' : isIosApp ? 'ios' : 'web',
+    // De stand bij het versturen: meestal bij de export of een week na het stoppen
+    settings: changedSettings(),
   };
 }
 
