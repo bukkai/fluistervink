@@ -240,7 +240,7 @@
 </section>
 
 <p class="sources">
-  Bijgewerkt op 25 november 2026. Bronnen, nagekeken op 25 november 2026:
+  Bijgewerkt op 5 december 2026. Bronnen, nagekeken op 25 november 2026:
   <a href="https://developers.openai.com/api/docs/guides/your-data" target="_blank" rel="noopener">
     OpenAI
   </a>,

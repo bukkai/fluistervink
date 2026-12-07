@@ -237,7 +237,7 @@
 </section>
 
 <p class="sources">
-  Updated on 25 November 2026. Sources, checked on 25 November 2026:
+  Updated on 5 December 2026. Sources, checked on 25 November 2026:
   <a href="https://developers.openai.com/api/docs/guides/your-data" target="_blank" rel="noopener">
     OpenAI
   </a>,
