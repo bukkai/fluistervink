@@ -1481,7 +1481,7 @@
  },
  {
   "id": 682007,
-  "name": "Havik of Sperwer onbekend",
+  "name": "Havik of Sperwer (Accipiter) onbekend",
   "scientific": "Accipiter spec.",
   "type": "M",
   "rarity": 1,
@@ -2657,7 +2657,7 @@
  },
  {
   "id": 1986,
-  "name": "Noordse Stern of Visdief",
+  "name": "Visdief of Noordse Stern",
   "scientific": "Sterna hirundo/paradisaea",
   "type": "M",
   "rarity": 1,
@@ -2769,7 +2769,7 @@
  },
  {
   "id": 534639,
-  "name": "Water- of Oeverpieper",
+  "name": "Oever- of Waterpieper",
   "scientific": "Anthus petrosus / spinoletta",
   "type": "M",
   "rarity": 2,
