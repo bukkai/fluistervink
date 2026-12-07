@@ -75,7 +75,7 @@ Op volgorde (25 nov). Wat de proxy en Play al hebben: daglimiet van het model pe
   - Een track heeft óf een e-maillijst óf een Google Group. Daarom sinds 26 nov een tweede gesloten track **"Stabiel – Sovon"** met de stabiele v0.8 en de groep `fluistervink-sovon` (iedereen mag lid worden), voor wie zich op de Landelijke Sovon-dag (28 nov) aanmeldt. Aanmelden: lid worden van de groep (`https://groups.google.com/g/fluistervink-sovon`), dan tester worden via de deelnamelink (`https://play.google.com/apps/testing/nl.hegmus.fluistervink`) en de app uit Play installeren. Dezelfde link staat in het welkomstbericht van de groep. Printkaartje met QR-codes: `docs/play-store/sovon-kaartje.html`.
   - Niet zeker of Google de testers van beide tracks samen telt voor de 12. Na de eerste aanmelding in de Console kijken of het aantal aangemelde testers van 12 omhoog gaat. Zo niet: de adressen uit de ledenlijst van de groep ook op de e-maillijst van "Stabiel" zetten (extra testers zetten de teller niet terug).
 - [x] Feedback ophalen (`npm run feedback -- pull` en `notes`) en de testset, voor het verhaal bij de aanvraag (punt 4). Gedaan 4 dec: geen nieuwe feedback, testers 79–94% helemaal goed, alle soorten gevonden (NOTES, Met de testset nagaan).
-- [ ] Productietoegang aanvragen in de Play Console (na 14 dagen, als het dashboard het toestaat). Concept voor de vragenlijst, de release notes en de bedankmail: `docs/play-store/productietoegang.md`; de cijfers tussen `[ ]` eerst bijwerken.
+- [ ] Productietoegang aanvragen in de Play Console (na 14 dagen, als het dashboard het toestaat): **gepland op 8 dec.** Concept voor de vragenlijst, de release notes en de bedankmail: `docs/play-store/productietoegang.md`; de gedeelde cijfers zijn van 7 dec, alleen `[X]` en `[Y]` nog van Statistieken overnemen.
 
 **Op de dag van de goedkeuring**
 
@@ -84,7 +84,7 @@ Op volgorde (25 nov). Wat de proxy en Play al hebben: daglimiet van het model pe
 3. [ ] `LAUNCH_DAY` in `src/lib/testers.ts` op de datum van vandaag (PR van één regel, mergen): Statistieken begint schoon, de testers van daarvóór staan achter een vinkje (`docs/proxy.md`, Statistieken).
 4. [ ] `npm run release` (`docs/draaiboek-uitbrengen.md`, stap 1, 2 en 5; de changelog is klaar sinds #416). Daarmee gaan ook `ALERT_WEBHOOK` (#394) en de nachtelijke cron (#401) op stable werken.
 5. [ ] Nalopen op `fluistervink.nl`: de voorpagina met de Play-link, `/app/`, `#nieuw`, `/privacy`; de stabiele Android-app en een geïnstalleerde PWA openen meteen de app (`docs/vrijgave.md`, Mee met de lancering).
-6. [ ] `NOTES.md` en `CLAUDE.md` bijwerken (productie, stable op welke commit).
+6. [ ] `NOTES.md` en `CLAUDE.md` bijwerken (productie, stable op welke commit), en in `README.md` bij Gebruiken "(tot de openbare lancering alleen voor testers)" vervangen door de link naar de winkelpagina.
 
 **De dagen erna**
 
