@@ -2,7 +2,7 @@
 
 Concept van 25 nov 2026, voor `docs/lancering.md`, punt 5. De vragenlijst staat in de Play Console bij Dashboard → **Productietoegang aanvragen**, zodra de gesloten test 14 dagen met 12 testers heeft gelopen. De antwoorden zijn in het Engels: de beoordelaars van Google lezen dat het makkelijkst. Geen namen van testers: deze map is publiek.
 
-**Vlak voor het indienen bijwerken:** de cijfers tussen `[ ]` uit Statistieken en Developer, en de feedback van na 25 nov (`npm run feedback -- pull` en `notes`, Discord, mail). De gedeelde cijfers hieronder zijn van de feedback-pull van 25 nov, zonder de eigenaar: 22 installaties, 49 sessies, 453 uitspraken, 511 waarnemingen. Dat is alleen wat testers zelf deelden; de anonieme cijfers per sessie op Statistieken tellen ook wie niet deelt.
+**Vlak voor het indienen bijwerken:** de cijfers tussen `[ ]` uit Statistieken en Developer, en de feedback van na 25 nov (`npm run feedback -- pull` en `notes`, Discord, mail). De gedeelde cijfers hieronder zijn van de feedback-pull van 7 dec, zonder de eigenaar: 30 installaties, 71 sessies, 577 uitspraken, 687 waarnemingen (eigenaar: 162 sessies). Geen nieuwe feedback sinds 4 dec. Dat is alleen wat testers zelf deelden; de anonieme cijfers per sessie op Statistieken tellen ook wie niet deelt.
 
 De vragen staan hier zoals Google ze ongeveer stelt; de precieze vorm kan anders zijn. Bij een vraag met keuzes staat de keuze erbij.
 
@@ -22,7 +22,7 @@ Keuze: redelijk makkelijk (het midden van de schaal of één erboven). Toelichti
 
 ### Describe the engagement you received from testers during your closed test.
 
-> Testers used the app on real birding trips: walks, bike rides, migration counts and garden watching. Testers who chose to share their sessions with me shared 49 sessions with about 450 spoken notes and 510 observations from 22 installations. Usage across all installations was higher: [X] sessions from [Y] active installations in the anonymous statistics. Several testers used it repeatedly over several weeks, and some used the export to waarneming.nl, the Dutch national observation database, for real. Testers gave feedback in the Discord server, and in the app itself by starting a spoken note with "feedback", which reaches me with the session. I also used the app myself almost daily (150 sessions) to reproduce what testers reported.
+> Testers used the app on real birding trips: walks, bike rides, migration counts and garden watching. Testers who chose to share their sessions with me shared 71 sessions with about 580 spoken notes and 690 observations from 30 installations. Usage across all installations was higher: [X] sessions from [Y] active installations in the anonymous statistics. Several testers used it repeatedly over several weeks, and some used the export to waarneming.nl, the Dutch national observation database, for real. Testers gave feedback in the Discord server, and in the app itself by starting a spoken note with "feedback", which reaches me with the session. I also used the app myself almost daily (160 sessions) to reproduce what testers reported.
 
 ### Provide a summary of the feedback you received and how you collected it.
 
