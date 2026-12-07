@@ -486,11 +486,17 @@ for (const s of allSpecies) {
 for (const s of previous)
   if (!after.has(s.id)) changes.push(`- Weg: ${s.name} (*${s.scientific}*)`);
 
-// Bijnamen die naar een soort verwijzen die niet meer in de prompt staat
+// Bijnamen die naar een soort verwijzen die niet meer in de prompt staat. Een
+// dwaalgast staat er bewust niet in: zijn bijnaam ("korenwolf") is alleen om
+// hem op te zoeken (findVagrant in src/lib/vocab.ts, zelfde regel als daar).
 const aliases = JSON.parse(await readFile('data/bijnamen.json', 'utf8'));
 const promptIds = new Set(species.map((s) => s.id));
+const isVagrant = (id) => {
+  const s = after.get(id);
+  return s?.type === 'S' && s.rarity === 4;
+};
 for (const a of aliases)
-  if (!promptIds.has(a.soort))
+  if (!promptIds.has(a.soort) && !isVagrant(a.soort))
     changes.push(
       `- **Let op:** bijnaam voor ${a.naam} (${a.soort}) verwijst naar een soort die niet meer in de prompt staat`,
     );
