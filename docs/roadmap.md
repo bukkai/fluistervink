@@ -10,16 +10,16 @@ Werkdefinitie (13 okt): een vogelaar die je niet persoonlijk begeleidt, kan de a
 
 De vier sporen van 13 okt, met de stand op 12 nov:
 
-1. **Veldgebruik met de native laag** (`docs/plan-capacitor.md`): trillen op de achtergrond en met het scherm uit, foreground service, Play (interne en gesloten test), volumeknop als inspreekknop: klaar. Opnemen met het scherm uit: na de productierelease (`docs/roadmap-android.md`, stap 3).
+1. **Veldgebruik met de native laag** (`docs/plan-capacitor.md`): trillen op de achtergrond en met het scherm uit, foreground service, Play (interne en gesloten test), volumeknop als inspreekknop: klaar. Opnemen met het scherm uit: sinds v0.7 een keuze voor iedereen (`docs/roadmap-android.md`, stap 3).
 2. **Herkenning breder bewijzen:** meer sprekers en omgevingen via de testers; testset van 401 opnames van vier sprekers (6 nov), overgestapt op `gpt-transcribe`. Blijft doorlopen met elke feedback-pull.
 3. **Klaar voor vreemden:** twee omgevingen (`docs/omgevingen.md`), aanmelden zonder code (`docs/plan-laagdrempelig.md`), welkom voor nieuwelingen, back-up bij Instellingen: klaar.
 4. **Thuis meer waarde dan alleen exporteren:** kaart met clusters, snel nalopen (onzekere één voor één, "Alles klopt"), samenvatting van een sessie: klaar.
 
-## Komende stappen (22 nov)
+## Komende stappen (7 dec)
 
 1. **Proeven op de telefoon:** alles wat nog moet in `docs/draaiboek-testen.md` (thuis, buiten en de telling deels gedaan op 22–24 nov).
 2. **Tot 8 dec:** de aanvraag voorbereiden (`docs/lancering.md`, punt 4): feedback van de testers en de testset, de afvinklijst bijwerken, de laatste release een paar dagen laten staan.
-3. **Na de goedkeuring:** de stabiele AAB naar Productie; dan opnemen met het scherm uit, de microfoon delen en het wake word (geparkeerd sinds 19 nov, #290), eerst als proef die alleen logt.
+3. **Na de goedkeuring:** de stabiele AAB naar Productie; dan de microfoon delen en het wake word (geparkeerd sinds 19 nov, #290), eerst als proef die alleen logt.
 
 De stand per plan staat in `docs/README.md`.
 
