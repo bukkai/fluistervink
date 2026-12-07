@@ -23,7 +23,7 @@
     "testset:laadtest": "node scripts/testset.mjs --laadtest"
   },
   "devDependencies": {
-    "@capacitor/cli": "8.6.3",
+    "@capacitor/cli": "9.0.0",
     "@cloudflare/vite-plugin": "^1.72.1",
     "@sveltejs/vite-plugin-svelte": "^7.3.2",
     "@tsconfig/svelte": "^5.0.9",
