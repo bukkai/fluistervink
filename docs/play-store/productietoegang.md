@@ -115,3 +115,32 @@ BCC vanuit de e-maillijst van de gesloten test, op de dag dat de app openbaar is
 >
 > Groet,
 > Stephan
+
+### Bericht in Discord
+
+Op de dag dat de app openbaar is, na de bedankmail. Voor de testers: dank, een eerlijke recensie vragen (zonder iets ervoor te bieden, regel van Google) en doorvertellen. Link met een eigen `referrer`, zodat de Play Console de installaties uit Discord apart toont (`docs/plan-marketing.md`, Meten).
+
+> 🎉 **Fluistervink staat in Google Play!**
+>
+> Vanaf vandaag kan iedereen de app installeren, niet alleen testers. Dat kon alleen dankzij jullie: Google wil eerst twee weken een test met minstens twaalf testers, en dat waren jullie. Dank je wel!
+>
+> Je hoeft zelf niets te doen: de app blijft werken met al je sessies, en updates komen voortaan gewoon uit de Play Store.
+>
+> Twee kleine vragen:
+>
+> - Wil je een **eerlijke recensie** in Play schrijven? De eerste paar bepalen hoe anderen de app zien. Ook wat nog beter kan, mag erin.
+> - Ken je vogelaars die liever niet typen in het veld? Stuur ze deze link: https://play.google.com/store/apps/details?id=nl.hegmus.fluistervink&referrer=utm_source%3Ddiscord
+>
+> Feedback blijft hier welkom, of in de app met een uitspraak die begint met "feedback".
+
+### Bericht voor eigen kring
+
+Voor vrienden en vogelmaatjes (WhatsApp, Signal, mail), in december alleen eigen kring (`docs/plan-marketing.md`, Besloten). Kort, met het herkenbare probleem voorop en eerlijk over de iPhone.
+
+> Ik heb een app gemaakt voor vogelaars: **Fluistervink**. Je spreekt je waarnemingen in terwijl je de verrekijker gewoon vasthoudt ("zes overvliegende houtduiven", "nee, keep in plaats van vink"), de app legt tijd en plek vast en trilt als hij het heeft. Thuis loop je de lijst na en zet je alles in één keer op waarneming.nl of eBird.
+>
+> Hij staat sinds vandaag in Google Play, gratis en zonder account: https://play.google.com/store/apps/details?id=nl.hegmus.fluistervink&referrer=utm_source%3Deigenkring
+>
+> Op een iPhone werkt hij als webapp via https://fluistervink.nl in Safari (dan zonder trillen).
+>
+> Ik hoor graag wat je ervan vindt, en vertel het gerust door aan andere vogelaars.
