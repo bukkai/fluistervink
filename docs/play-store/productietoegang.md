@@ -66,6 +66,20 @@ Keuze: de laagste reeks (tot 10.000). Bekendheid komt in stappen, eerst in eigen
 
 > I set a definition beforehand: a birdwatcher I don't guide personally can install the app, use it for a whole walk without looking at the screen, and export to waarneming.nl at home without trouble. Testers did exactly that. On a test set of [994] real spoken notes, [85]% come out right without any correction, and most of the rest are fixed by a spoken correction in the field. Before release I did a full review of the code and the data flows. Server-side limits per installation and per day keep costs under control, and I get an alert if a limit is reached. Remaining issues from testers were fixed or are tracked.
 
+## Ingevuld op 8 dec (formulier: hooguit 300 tekens per antwoord)
+
+Het echte formulier laat per antwoord 300 tekens toe; de langere teksten hierboven zijn de bron. Dit zijn de ingekorte versies.
+
+- **Recruit:** "I asked friends and family, and a birding community I'm an active member of."
+- **How easy:** Easy.
+- **Engagement:** "Testers used the app on real birding trips: walks, bike rides, migration counts and garden watching. Shared data: 71 sessions, 580 spoken notes, 690 sightings from 30 installs. They used most features, including export to waarneming.nl. This matches real use; I expect more short, casual sessions."
+- **Feedback:** "Via our Discord server, spoken notes starting with 'feedback' in the app, and email. Main themes: similar bird names confused, waarneming.nl import failing at first, hands-free use (pocket, bike, screen off), longer recordings for migration counts, privacy of recordings. All fixed or tracked."
+- **Audience:** "Adult recreational birdwatchers in the Netherlands and Belgium who record sightings on waarneming.nl or eBird. They are usually walking or cycling with binoculars in hand and do not want to type on a phone in the field."
+- **Value:** "Birders log sightings by speaking ('six wood pigeons flying over'). The app saves time and place, turns it into species, count and behaviour, and confirms with a vibration, so no need to look. Corrections by voice. Works offline, no account. At home: check, then export to waarneming.nl or eBird."
+- **Installs:** 0 – 10K.
+- **Changes:** "Better speech recognition, with unclear names marked uncertain. Fixed the waarneming.nl import, added eBird export. Hands-free use: volume key, screen off. A migration count mode. Requested features: scientific names, location in a sentence, hiding sensitive sightings. Clearer privacy page."
+- **Ready:** "I set a goal: a birder I don't guide can do a full walk without looking at the screen and export at home. Testers did. On 994 real spoken notes, 85% are right without correction. I reviewed all code and data flows, and server limits with alerts keep costs under control."
+
 ## Teksten voor de lanceringsdag
 
 ### Release notes, eerste productierelease
