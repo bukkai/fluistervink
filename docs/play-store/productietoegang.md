@@ -2,7 +2,7 @@
 
 Concept van 25 nov 2026, voor `docs/lancering.md`, punt 5. De vragenlijst staat in de Play Console bij Dashboard → **Productietoegang aanvragen**, zodra de gesloten test 14 dagen met 12 testers heeft gelopen. De antwoorden zijn in het Engels: de beoordelaars van Google lezen dat het makkelijkst. Geen namen van testers: deze map is publiek.
 
-**Vlak voor het indienen bijwerken:** de cijfers tussen `[ ]` uit Statistieken en Developer, en de feedback van na 25 nov (`npm run feedback -- pull` en `notes`, Discord, mail). De gedeelde cijfers hieronder zijn van de feedback-pull van 7 dec, zonder de eigenaar: 30 installaties, 71 sessies, 577 uitspraken, 687 waarnemingen (eigenaar: 162 sessies). Geen nieuwe feedback sinds 4 dec. Dat is alleen wat testers zelf deelden; de anonieme cijfers per sessie op Statistieken tellen ook wie niet deelt.
+**Vlak voor het indienen bijwerken:** de cijfers tussen `[ ]` uit Statistieken en Developer, en de feedback van na 25 nov (`npm run feedback -- pull` en `notes`, Discord, mail). De gedeelde cijfers hieronder zijn van de feedback-pull van 8 dec (gelijk aan 7 dec), zonder de eigenaar: 30 installaties, 71 sessies, 577 uitspraken, 687 waarnemingen (eigenaar: 162 sessies). Geen nieuwe feedback sinds 4 dec. Dat is alleen wat testers zelf deelden; de anonieme cijfers per sessie op Statistieken tellen ook wie niet deelt.
 
 De vragen staan hier zoals Google ze ongeveer stelt; de precieze vorm kan anders zijn. Bij een vraag met keuzes staat de keuze erbij.
 
