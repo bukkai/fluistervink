@@ -39,7 +39,7 @@ Recreatieve vogelaars in Nederland en België die waarneming.nl of waarnemingen.
 
 Op volgorde van wat ze waarschijnlijk opleveren tegen wat ze kosten.
 
-1. **Vogelbescherming:** de tuintelling, hun nieuwsbrief, sociale media en het blad *Vogels*. Gesprekken in de week van 23 nov (`docs/plan-tuintelling.md`, punt 4); daar ook vragen of ze Fluistervink buiten de telling willen noemen.
+1. **Vogelbescherming:** de tuintelling, hun nieuwsbrief, sociale media en het blad *Vogels*. Uitkomst (25 nov, `docs/plan-tuintelling.md`, punt 4): dit jaar geen officiële samenwerking, niet aandringen; de lead merk & campagnes stuurt de app wel door aan collega's die hem misschien verspreiden. Komt er toch een repost, dan vooraf het dagbudget verhogen.
 2. **Vroege Vogels** (BNNVARA, radio en tv): precies de doelgroep, en een app waarin je vogels influistert is een verhaal voor de radio. Een kort bericht met het filmpje.
 3. **waarneming.nl en waarnemingen.be:** de export naar hun bulkimport levert hun meer en betere meldingen op. Vragen of ze het willen noemen (nieuws of forum), zonder te suggereren dat het hun app is.
 4. **Natuurpunt** (België): beheert waarnemingen.be en het Grote Vogelweekend (30–31 jan 2027).

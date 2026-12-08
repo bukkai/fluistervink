@@ -34,6 +34,10 @@ export const en: Dictionary = {
   'menu.howItWorks': 'How does it work?',
   'menu.feedback': 'Feedback',
   'menu.feedbackUnsent': 'Feedback ({n})',
+  'menu.sessionsOpen': {
+    one: '1 session to review or export',
+    other: '{n} sessions to review or export',
+  },
   'menu.settings': 'Settings',
   'menu.privacy': 'Privacy',
   'app.dormantTitle': 'Fluistervink is open in another window',
@@ -61,7 +65,7 @@ export const en: Dictionary = {
   'home.toSessions': 'Go to sessions',
   'home.shareTitle': 'Share with the developer?',
   'home.shareText':
-    'Fluistervink is new and gets better from what you say. After each session, may the app send the developer what you said (as text), what the app made of it, your corrections, notes and feedback, a log of what the app did, and the locations of your observations? Not the recordings, unless you switch that on in Settings. Only the developer can read it; you can switch it off at any time.',
+    'Fluistervink is still being developed. After each session, may the app send the developer what you said (as text), what the app made of it, your corrections, notes and feedback, a log of what the app did, and the locations of your observations? Not the recordings, unless you switch that on in Settings. Only the developer can read it; you can switch it off at any time.',
   'home.privacyLink': 'More about privacy',
   'home.shareYes': 'Yes, share',
   'home.shareNo': 'Rather not',
@@ -119,7 +123,7 @@ export const en: Dictionary = {
   'welcome.tuintelSkip': 'Just get started',
   'welcome.shareTitle': 'Will you help?',
   'welcome.shareLead':
-    'Fluistervink is new, and the work of a single developer, Stephan. What you say and correct shows where the app still gets things wrong.',
+    'Fluistervink is still being developed, by a single developer, Stephan. What you say and correct shows where the app still gets things wrong.',
   'welcome.shareText':
     'After each session, may the app send the developer what you said (as text), what the app made of it, your corrections, notes and feedback, a log of what the app did, and the locations of your observations? Not the recordings, unless you switch that on in Settings. Only the developer can read it, and you can switch it off at any time.',
   'welcome.asking': 'One moment…',
@@ -182,18 +186,18 @@ export const en: Dictionary = {
 
   // Instellingen
   'settings.title': 'Settings',
-  'settings.nameLabel': 'Name (optional)',
-  'settings.nameHint':
-    'Only for the developer, so they know who usage and feedback come from. Leave it empty and save to remove your name.',
-  'settings.nameSaved': 'Saved.',
-  'settings.nameRemoved': 'Name removed.',
-  'settings.saveFailed': 'Couldn’t save: {error}',
   'settings.version': 'version {version}',
   'settings.androidApp': 'Android app {version}',
+  'settings.checkUpdate': 'Check for a new version',
+  'settings.update.checking': 'Checking for a new version…',
+  'settings.update.latest': 'You have the latest version.',
+  'settings.update.found': 'New version found, loading it now.',
+  'settings.update.deferred': 'A new version is ready. It will load after your session.',
+  'settings.update.offline': 'No connection. Try again later.',
+  'settings.update.failed': 'Could not check for a new version.',
   'settings.ownerCode': 'Developer code',
+  'settings.explain': 'Explanation',
   'settings.codeLabel': 'Code',
-  'settings.codeHint':
-    'Only for the developer; the app works without a code. Leave it empty and save to remove the code.',
   'settings.saveAndTest': 'Save and test',
   'settings.connectedAs': 'Connected as {tester}.',
   'settings.connected': 'Connected to the proxy.',
@@ -207,44 +211,37 @@ export const en: Dictionary = {
   'prefs.groupCounting': 'Counting',
   'prefs.groupReview': 'Review and export',
   'prefs.soortgroepen': 'Other wildlife too',
-  'prefs.soortgroepenHint':
-    'Besides birds, also mammals, reptiles and amphibians, butterflies and dragonflies ("two Roe Deer", "a Common Toad", "a Red Admiral"). They go to waarneming.nl; eBird only takes birds. Off: the app only picks birds, which avoids mix-ups with short names.',
+  'prefs.soortgroepenHint': 'Mammals, reptiles, amphibians, butterflies and dragonflies.',
   'prefs.volumeknop': 'Volume button to speak',
-  'prefs.volumeknopHint':
-    'During a session, pressing a volume button (up or down) starts a recording and the next press stops it. Handy with gloves on or binoculars in your other hand; a Bluetooth selfie button works the same way. You can’t change the volume with that button during a session. Works with the app on screen; with the screen off only with "Record with the screen off".',
-  'prefs.gesproken': 'Spoken confirmation in your earbuds (trial)',
-  'prefs.gesprokenHint':
-    'After the buzz, the app says what it logged ("woodpigeon, 6, flying over"). Only with earbuds or a headset connected, never through the speaker. A podcast goes quieter for a moment.',
+  'prefs.volumeknopHint': 'A Bluetooth selfie button works too.',
+  'prefs.volumeknopMore':
+    'During a session, pressing a volume button (up or down) starts a recording and the next press stops it. You can’t change the volume with that button during a session. Works with the app on screen; with the screen off only with "Record with the screen off".',
+  'prefs.gesproken': 'Spoken confirmation in your headphones (trial)',
+  'prefs.gesprokenHint': 'Only through headphones, never through the speaker.',
   'prefs.schermAan': 'Keep the screen on during a session',
-  'prefs.schermAanHint':
-    'The screen doesn’t turn off by itself while a session is running. That way you can keep speaking with the volume button without unlocking. Uses more battery; the power button still locks the screen as usual.',
   'prefs.schermUit': 'Record with the screen off',
-  'prefs.schermUitHint':
-    'During a session the volume button starts and stops a recording, even with the screen off and the phone in your pocket; you feel a buzz at the start and the end. A migration count also keeps counting with the screen off. With the screen off you can’t change the volume with that button during a session. Takes effect from the next session.',
   'prefs.zeldzaamOnzeker': 'Mark rare species as uncertain',
-  'prefs.zeldzaamOnzekerHint':
+  'prefs.zeldzaamOnzekerMore':
     'If the app picks a species that is rare or very rare on waarneming.nl, the observation is marked uncertain, so you see it at the top when you review at home. Usually it’s a mix-up with a common species.',
   'prefs.exportHerinnering': 'Export reminder',
-  'prefs.exportHerinneringHint':
-    'If sessions have been ready for waarneming.nl for a week, or have been waiting a week to be reviewed, you’ll see a note on the home screen. "Later" hides it for three days.',
   'prefs.ebird': 'I use eBird',
-  'prefs.ebirdHint':
+  'prefs.ebirdMore':
     'When you stop, the app asks whether you recorded everything, and a session gets an eBird card with the duration and distance. Under Sessions you export the reviewed sessions in one file, which you upload to eBird yourself. Sessions from before you switched this on only count once you answer the question.',
 
   // Back-up
   'backup.title': 'Backup',
-  'backup.hint':
-    'Your sessions are only on this device. A backup saves them as a file, so you can restore them on a new phone or after the app was removed. Put the file somewhere else (Drive, your computer) to be really safe. Recordings are only included for sessions you haven’t reviewed yet.',
-  'backup.hintNative':
-    'Your sessions are only on this device. A backup saves them as a file in Downloads, so you can restore them on a new phone or after the app was removed. Put the file somewhere else (Drive, your computer) to be really safe. Recordings are only included for sessions you haven’t reviewed yet.',
+  'backup.hint': 'Your sessions are only on this device.',
+  'backup.more':
+    'A backup saves them as a file, so you can restore them on a new phone or after the app was removed. Put the file somewhere else (Drive, your computer) to be really safe. Recordings are only included for sessions you haven’t reviewed yet.',
+  'backup.moreNative':
+    'A backup saves them as a file in Downloads, so you can restore them on a new phone or after the app was removed. Put the file somewhere else (Drive, your computer) to be really safe. Recordings are only included for sessions you haven’t reviewed yet.',
   'backup.last': 'Last backup: {date}.',
   'backup.since': '{sessions} added since.',
   'backup.noneYetOf': 'No backup of your {sessions} yet.',
   'backup.noneYet': 'No backup yet.',
   'backup.make': 'Make a backup',
   'backup.restore': 'Restore a backup',
-  'backup.restoreHint':
-    'Restoring only adds sessions that aren’t here yet; anything already here stays as it is. Settings aren’t included.',
+  'backup.restoreHint': 'Restoring only adds sessions that aren’t here yet.',
   'backup.savedIn': 'Saved in {folder}.',
   'backup.downloaded': 'Backup downloaded.',
   'backup.failed': 'Backup failed: {error}',
@@ -252,8 +249,7 @@ export const en: Dictionary = {
 
   // Delen
   'share.title': 'Share with the developer',
-  'share.hintVoor':
-    'After each session, what you said, what the app made of it, your corrections when reviewing, your notes, your feedback and a log of what the app did go to the developer, to improve the recognition. So do the locations of your observations. See',
+  'share.hintVoor': 'To improve the recognition. What exactly is shared: see',
   'share.hintNa': '.',
   'share.sessions': 'Share sessions and feedback',
   'share.audio': 'Recordings too (helps to compare speech recognition)',
@@ -264,13 +260,11 @@ export const en: Dictionary = {
   'share.lastSent': 'Last sent: {date}.',
   'share.nothingSent': 'Nothing sent yet.',
   'share.anon': 'Share anonymous numbers per session',
-  'share.anonHint':
-    'Only numbers, such as the duration, the number of voice notes and whether you exported. Not where, on which day, which species or what you said, and not from which phone.',
+  'share.anonHint': 'Only numbers: not where, when or what you said.',
 
   // Opnames
   'recordings.title': 'Recordings',
-  'recordings.hint':
-    'The app keeps what you say on your phone, so you can listen back at home. If you delete the recordings, the sessions, what you said as text and the observations all stay. You can also do it per session, at the bottom of that session.',
+  'recordings.hint': 'If you delete the recordings, the sessions and observations stay.',
   'recordings.onDevice': 'On this device: {recordings}.',
   'recordings.deleteAll': 'Delete all recordings',
   'recordings.none': 'There are no recordings on this device.',
@@ -292,13 +286,14 @@ export const en: Dictionary = {
 
   // Trektelmodus
   'trektel.label': 'Migration count mode',
-  'trektel.hint1':
-    'For when you count from one spot with the phone beside you. During a session you get a "Start migration count" button: the app then keeps listening and processes everything you say, without you having to press each time. Silence isn’t sent.',
-  'trektel.hint2':
+  'trektel.hint': 'For counting from one spot: the app keeps listening.',
+  'trektel.more1':
+    'During a session you get a "Start migration count" button: the app then processes everything you say, without you having to press each time. Silence isn’t sent.',
+  'trektel.more2':
     'The screen stays on while the count runs, which uses battery. If you switch to another app (such as Merlin) or the screen locks, the count pauses: the microphone goes off (one long buzz) and back on when you return. After a quarter of an hour away the count stops (two long buzzes), and after four hours it stops by itself.',
-  'trektel.hintScreenOff':
+  'trektel.moreScreenOff':
     'With "Record with the screen off" on (under Controls in the field), the count also carries on with the screen locked; only another app using the microphone pauses it then.',
-  'trektel.hint3':
+  'trektel.more3':
     'The app processes at most 5 hours of speech a day. Beyond that the count stops; anything you say after that is kept, and you can have it processed the next day with "Retry".',
   // Sessiescherm
   'session.gpsAccuracy': 'Location ±{m} m',
@@ -437,10 +432,20 @@ export const en: Dictionary = {
     one: '1 session ready for waarneming.nl',
     other: '{n} sessions ready for waarneming.nl',
   },
-  'sessions.exportWaarneming': 'Export for waarneming.nl',
-  'sessions.importHintVoor': 'Import the file at',
-  'sessions.importHintNa':
-    ', with the site set to Dutch (NL, top right; that’s the default): behaviour and method are in Dutch in the file.',
+  'sessions.howToWaarneming': 'How your observations get to waarneming.nl',
+  'sessions.toReview': {
+    one: '1 session still to review: open it below and tap "All correct". Then it’s ready for step 1.',
+    other:
+      '{n} sessions still to review: open them below and tap "All correct". Then they’re ready for step 1.',
+  },
+  'sessions.step1': 'Export',
+  'sessions.step1Hint': 'The app makes one file with all sessions that are ready.',
+  'sessions.step1Nothing': 'No session is ready yet.',
+  'sessions.exportWaarneming': 'Export',
+  'sessions.step2': 'Import at waarneming.nl',
+  'sessions.step2Hint':
+    'Log in at waarneming.nl, choose the file and import it. Keep the site in Dutch (NL, top right; that’s the default): behaviour and method are in Dutch in the file.',
+  'sessions.toImport': 'Go to the waarneming.nl import',
   'sessions.forEbird': { one: '1 session for eBird', other: '{n} sessions for eBird' },
   'sessions.ebirdQuestion': 'Did you record everything you could identify?',
   'sessions.yes': 'Yes',
@@ -572,8 +577,7 @@ export const en: Dictionary = {
     'The observations then count as reviewed. You export sessions that are ready later, in one file for waarneming.nl and one for eBird, under Sessions.',
   'past.exportOnlyThis': 'Export just this session',
   'past.exportOnlyThisEbird': 'Export just this session for waarneming.nl',
-  'past.importHintVoor': 'Import the file at',
-  'past.importHintNa': ', with the site set to Dutch.',
+  'past.step1Hint': 'A separate file with only this session, even if it is not ready yet.',
   'past.resume': 'Stopped by accident? Resume',
   'past.deleteRecordings': 'Delete only the recordings',
   'past.delete': 'Delete session',

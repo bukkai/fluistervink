@@ -86,11 +86,10 @@
     <p>
       Zeg je ja tegen delen, dan gaan na elke sessie je uitspraken als tekst, wat de app ervan
       maakte, je correcties, opmerkingen en notities, de naam van het gebied, je feedback, het
-      logboek (met het type toestel en de versie van Android of iOS) en de locaties van je
-      waarnemingen naar de ontwikkelaar. Opnames alleen als je dat bij <a href="{app}#instellingen">
-        Instellingen
-      </a> apart aanzet. Feedback die je buiten een sessie typt, gaat meteen, met het logboek van het
-      half uur ervoor.
+      logboek (met het type toestel en de versie van Android of iOS), welke keuzes bij Instellingen
+      je anders had gezet en de locaties van je waarnemingen naar de ontwikkelaar. Opnames alleen
+      als je dat bij <a href="{app}#instellingen"> Instellingen </a> apart aanzet. Feedback die je buiten
+      een sessie typt, gaat meteen, met het logboek van het half uur ervoor.
     </p>
     <p>
       Zeg je per ongeluk een lang getal (zoals een telefoon- of rekeningnummer) of een e-mailadres,
@@ -183,10 +182,11 @@
         5 minuten), hoeveel uitspraken, waarnemingen en verschillende soorten, hoeveel daarvan
         onzeker, niet begrepen, met de stem verbeterd of mislukt waren, of er op bereik gewacht is,
         of het een trektelling of tuintelling was, of je hebt nagelopen en geëxporteerd, en of het
-        de Android-app, een iPhone of de browser was. Dat gebeurt als je de sessie exporteert, of
-        een week na het stoppen. Niet waar, op welke dag, welke soorten of wat je zei. De server
-        bewaart het zonder je installatie, alleen met de week waarin het binnenkwam en de week
-        waarin je installatie begon, dus het is niet terug te leiden naar jou. Zo ziet de
+        de Android-app, een iPhone of de browser was, en welke keuzes bij Instellingen je anders
+        hebt gezet (alleen welke, zoals "Ik gebruik eBird"). Dat gebeurt als je de sessie
+        exporteert, of een week na het stoppen. Niet waar, op welke dag, welke soorten of wat je
+        zei. De server bewaart het zonder je installatie, alleen met de week waarin het binnenkwam
+        en de week waarin je installatie begon, dus het is niet terug te leiden naar jou. Zo ziet de
         ontwikkelaar hoe goed de app in het veld werkt. Staat standaard aan; uitzetten bij
         <a href="{app}#instellingen">Instellingen</a>.
       </p>
@@ -214,11 +214,11 @@
           In de browser, of als Google Play het niet bevestigt, controleert Cloudflare Turnstile bij
           de eerste keer openen of er een echte browser achter zit, onder andere aan je IP-adres,
           volgens Cloudflare alleen om robots te herkennen en tegen te houden. Daarna heet je
-          installatie bijvoorbeeld "app-3f9a2b1c", zonder iets wat naar jou verwijst, tenzij je bij
-          <a href="{app}#instellingen">Instellingen</a> je naam invult (niet verplicht). Bij elke installatie
-          staat ook of het een iPhone, een Android-toestel of een computer is (dat stuurt je browser zelf
-          mee), zodat de ontwikkelaar ziet hoeveel mensen welk soort toestel gebruiken; het merk, het
-          model en de versie niet (die staan alleen in het logboek, als je deelt).
+          installatie bijvoorbeeld "app-3f9a2b1c", zonder iets wat naar jou verwijst. Bij elke
+          installatie staat ook of het een iPhone, een Android-toestel of een computer is (dat
+          stuurt je browser zelf mee), zodat de ontwikkelaar ziet hoeveel mensen welk soort toestel
+          gebruiken; het merk, het model en de versie niet (die staan alleen in het logboek, als je
+          deelt).
         </dd>
       </dl>
     </details>
@@ -240,7 +240,7 @@
 </section>
 
 <p class="sources">
-  Bijgewerkt op 25 november 2026. Bronnen, nagekeken op 25 november 2026:
+  Bijgewerkt op 5 december 2026. Bronnen, nagekeken op 25 november 2026:
   <a href="https://developers.openai.com/api/docs/guides/your-data" target="_blank" rel="noopener">
     OpenAI
   </a>,

@@ -30,7 +30,7 @@ Alles wat op `main` staat zonder schakelaar. Testers krijgen het met de volgende
 
 **Met v0.7 (#374), de nieuwe app-versie voor productie:** opnemen met het scherm uit, als keuze bij Instellingen (standaard uit): de volumeknop werkt dan ook met het scherm uit, en een trektelling telt door in de service. Getest: een lange telling (24 nov, ~10% accu per uur, geen gaten), bellen en Merlin met de service (dezelfde pauze bij een andere app, met het scherm aan of uit). De knop op de oortjes gaat niet mee (hieronder).
 
-Voor productie, pas na de goedkeuring van Google: #362 ("nieuw" in plaats van "nog in ontwikkeling") en #363 (link naar Google Play op de voorpagina), daarna `npm run release`.
+Voor productie, pas na de goedkeuring van Google: #362 ("nieuw" in plaats van "nog in ontwikkeling") en #363 (link naar Google Play op de voorpagina). Ze stonden op `main`, maar zijn voor de release van 4 dec teruggedraaid; op de lanceringsdag weer terugzetten met draft #433 (`docs/lancering.md`, punt 5, stap 2), daarna `npm run release`.
 
 ## Wacht nog
 
@@ -62,7 +62,7 @@ Opnemen met de microfoon van Bluetooth-oortjes in plaats van die van de telefoon
 Een half uur tellen met een resultaat per soort (`docs/plan-tuintelling.md`).
 
 - **Soort:** web. Gebruikt de trektelmodus (die is voor iedereen); met het scherm uit alleen met de keuze "Opnemen met het scherm uit".
-- **Nog testen:** de woorden van beginners ("duif", "mus", "mees"; `draaiboek-testen.md`, 2.5), de kinderstem (`draaiboek-testen.md`, deel 4, begin december), en de fixes van 22 nov bij een volgende telling.
+- **Nog testen:** de kinderstem (`draaiboek-testen.md`, deel 3, begin december) en de fixes van 22 nov bij een volgende telling.
 - **Open:** de beslissingen onderaan het plan, na het gesprek met Vogelbescherming.
 - **Lanceren:** vóór de Nationale Tuinvogeltelling (29–31 jan 2027): de knop op het startscherm voor iedereen, met uitleg en changelog.
 

@@ -12,11 +12,15 @@
     perSessionWeek,
     perWeek,
     RETENTION_WEEKS,
+    settingShares,
     STAY_DAYS,
     weekOf,
     type ActivityRow,
     type SummaryRow,
+    type SummarySetting,
   } from './stats';
+  import { t } from './i18n';
+  import { preferenceDefault } from './preferences';
   import { dayOf } from './costs';
   import {
     asOwner,
@@ -53,9 +57,15 @@
   listSummaries(addDays(dayOf(new Date()), -7 * 12))
     .then((result) => (summaries = result))
     .catch(() => (summaries = undefined));
-  let sessionWeeks = $derived(
-    perSessionWeek(withTestPhase ? (summaries ?? []) : withoutTestPhase(summaries ?? [])),
-  );
+  let sessionRows = $derived(withTestPhase ? (summaries ?? []) : withoutTestPhase(summaries ?? []));
+  let sessionWeeks = $derived(perSessionWeek(sessionRows));
+  /** Welke keuzes anders stonden dan standaard (changedSettings.ts) */
+  let settings = $derived(settingShares(sessionRows));
+  /** "Ik gebruik eBird: aan", "Ook andere dieren inspreken: uit": wat afwijken betekent */
+  const settingLabel = (setting: SummarySetting) =>
+    setting === 'trektelmodus'
+      ? `${t('trektel.label')}: aan`
+      : `${t(`prefs.${setting}`)}: ${preferenceDefault(setting) ? 'uit' : 'aan'}`;
   let allSessions = $derived(sessionWeeks.at(-1));
   /** Een deel als percentage, alleen bij een groep van minstens MIN_GROUP sessies */
   const pct = (share: number, sessions: number) =>
@@ -403,6 +413,34 @@
           geëxporteerd is, of een week na het stoppen; de week is die van binnenkomst. Niet
           begrepen, verbeterd en mislukt: van de uitspraken. Onzeker en nagelopen: van de
           waarnemingen. De rest: van de sessies. Een percentage pas bij {MIN_GROUP} sessies.
+        </p>
+      </div>
+    </section>
+  {/if}
+
+  {#if settings.some((s) => s.sessions)}
+    <section class="card">
+      <div class="card-head">
+        <h2>Keuzes anders dan standaard</h2>
+        <span class="muted">anoniem, laatste 12 weken</span>
+      </div>
+      <div class="card-body table">
+        <dl class="facts">
+          <div>
+            <dt>Sessies met keuzes</dt>
+            <dd>{Math.max(...settings.map((s) => s.sessions))}</dd>
+          </div>
+          {#each settings as s (s.setting)}
+            <div>
+              <dt>{settingLabel(s.setting)}</dt>
+              <dd>{pct(s.share, s.sessions)}</dd>
+            </div>
+          {/each}
+        </dl>
+        <p class="muted hint">
+          Van de sessies die de keuzes meestuurden (de app sinds 5 dec), welk deel deze keuze anders
+          had dan standaard, bij het stoppen van de sessie. Volumeknop, gesproken bevestiging en
+          scherm uit: alleen van de sessies uit de app. Een percentage pas bij {MIN_GROUP} sessies.
         </p>
       </div>
     </section>

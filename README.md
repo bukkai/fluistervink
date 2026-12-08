@@ -2,7 +2,14 @@
 
 Spraakgestuurde vogelwaarnemingen. Tijdens het vogelen druk je op een knop en spreek je in wat je ziet of hoort ("zes overvliegende houtduiven", "roepje vink"). De app legt tijd en plek vast, maakt er een waarneming van en bevestigt met een tril, zodat je niet naar het scherm hoeft te kijken. Thuis loop je de waarnemingen na en exporteer je ze naar [waarneming.nl](https://waarneming.nl).
 
-Fluistervink is een Android-app (in test in Google Play) en werkt ook in de browser op [fluistervink.nl](https://fluistervink.nl). Hoe het werkt en wat er met je gegevens gebeurt, staat in de app onder "Hoe werkt het?" en "Privacy".
+## Gebruiken
+
+- **Android:** de app Fluistervink in Google Play (tot de openbare lancering alleen voor testers).
+- **Andere telefoons en de computer:** open [fluistervink.nl](https://fluistervink.nl) in Chrome of Safari. Op een iPhone werkt alles behalve trillen.
+
+Geen account, e-mailadres of code nodig. Hoe het werkt en wat er met je gegevens gebeurt, staat in de app onder "Hoe werkt het?" en "Privacy" (ook op [fluistervink.nl/privacy](https://fluistervink.nl/privacy)). Contact: info@fluistervink.nl.
+
+Fluistervink is gratis. Feedback en ideeën zijn welkom, in de app of als issue op GitHub: zie [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Waar staat wat
 
@@ -68,7 +75,7 @@ De WebView komt alleen op de domeinen in `WKAppBoundDomains` (`ios/App/App/Info.
 
 ## Deploy
 
-Eén Cloudflare Worker serveert de app en de `/api`-routes. Workers Builds bouwt en deployt automatisch bij elke push naar GitHub. Er zijn twee omgevingen: de **beta** (branch `main`, workers.dev, voor testers) en de **stabiele** versie (branch `stable`, `fluistervink.nl`, bijwerken met `npm run release`). Hieronder de beta; de stabiele staat in `docs/omgevingen.md`.
+Eén Cloudflare Worker serveert de app en de `/api`-routes. Workers Builds bouwt en deployt automatisch bij elke push naar GitHub. Er zijn twee omgevingen: de **beta** (branch `main`, workers.dev, voor nieuwe functies vóór ze naar iedereen gaan) en de **stabiele** versie (branch `stable`, `fluistervink.nl`, bijwerken met `npm run release`). Hieronder de beta; de stabiele staat in `docs/omgevingen.md`.
 
 Eenmalig instellen in het Cloudflare-dashboard:
 
@@ -78,20 +85,20 @@ Eenmalig instellen in het Cloudflare-dashboard:
 
 Handmatig deployen kan ook: `npm run deploy`.
 
-## Testers
+## Installaties en eigenaar
 
-Er zijn geen testercodes meer: iedereen installeert de app (Android uit Google Play, zie `docs/google-play.md`; anders de site in Chrome of Safari) en de app meldt zich vanzelf aan als installatie ("app-3f9a2b1c"). Op het scherm **Developer** (menu, alleen voor de eigenaar) staan alle installaties, met de naam die iemand bij Instellingen opgaf, en een knop om er een af te sluiten.
+Gebruikers hebben geen account of code: de app meldt zich bij het openen vanzelf aan als installatie ("app-3f9a2b1c"), met Play Integrity in de Android-app en anders Cloudflare Turnstile (`docs/proxy.md`). Op het scherm **Developer** (menu, alleen voor de eigenaar) staan alle installaties, met een knop om er een af te sluiten.
 
-Alleen jij hebt een code, `ACCESS_CODE`: vul hem in bij **Instellingen → Code van de ontwikkelaar**, dan ben je "eigenaar" (Developer, Statistieken, kosten, geen snelheidslimiet). In Workers Logs staat bij elk verzoek welke installatie het deed.
+Alleen de eigenaar heeft een code, `ACCESS_CODE`: in te vullen bij **Instellingen → Code van de ontwikkelaar**. Daarmee komen Developer, Statistieken en de kosten in beeld, en geldt er geen snelheidslimiet. In Workers Logs staat bij elk verzoek welke installatie het deed.
 
-### Wat testers delen ophalen
+### Wat gebruikers delen ophalen
 
-De app deelt gestopte sessies (met feedback, correcties en het log) automatisch met de proxy; opnames alleen als de tester dat aanzet op het Feedback-scherm.
+Na toestemming deelt de app gestopte sessies (met feedback, correcties en het log) automatisch met de proxy; opnames alleen als de gebruiker dat apart aanzet (Instellingen → Delen met de ontwikkelaar).
 
 ```bash
 npm run feedback -- pull    # nieuwe en gewijzigde sessies ophalen → testset/feedback/
-npm run feedback -- notes   # alle feedback van testers als Markdown
-npm run feedback -- wipe anna   # alles van één tester wissen (online en lokaal), op verzoek
+npm run feedback -- notes   # alle feedback als Markdown
+npm run feedback -- wipe anna   # alles van één installatie wissen (online en lokaal), op verzoek
 npm run testset -- testset/feedback/anna.json
 ```
 

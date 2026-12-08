@@ -25,6 +25,14 @@ const { SAVE_CHUNK_BYTES, saveFileNative } = await import('./native');
 const written = () =>
   Buffer.concat(bestand.stuk.mock.calls.map(([{ data }]) => Buffer.from(data, 'base64')));
 
+/**
+ * Precies dezelfde bytes. Met Buffer.equals: `toEqual` loopt 1 MB byte voor
+ * byte langs (bijna een seconde), en onder belasting ging de test zo over
+ * de 5 s (4 dec)
+ */
+const sameBytes = (actual: Buffer, expected: Uint8Array) =>
+  expect(actual.equals(expected), 'andere bytes').toBe(true);
+
 beforeEach(() => {
   vi.resetAllMocks();
   bestand.opslaan.mockResolvedValue({ opgeslagen: true, map: 'Downloads' });
@@ -40,7 +48,7 @@ describe('saveFileNative', () => {
   it('een groot bestand in stukken, en die samen zijn precies het bestand', async () => {
     expect(await saveFileNative(big, 'back-up.json')).toEqual({ folder: 'Downloads' });
     expect(bestand.stuk).toHaveBeenCalledTimes(3);
-    expect(new Uint8Array(written())).toEqual(bytes);
+    sameBytes(written(), bytes);
     expect(bestand.opslaan).toHaveBeenCalledWith({
       naam: 'back-up.json',
       type: 'application/json',
@@ -59,7 +67,7 @@ describe('saveFileNative', () => {
     await saveFileNative(big, 'back-up.json');
     expect(bestand.stuk).not.toHaveBeenCalled();
     const { data } = bestand.opslaan.mock.calls[0][0];
-    expect(new Uint8Array(Buffer.from(data, 'base64'))).toEqual(bytes);
+    sameBytes(Buffer.from(data, 'base64'), bytes);
   });
 
   it('gaat een stuk mis, dan het tijdelijke bestand weg en de fout door', async () => {

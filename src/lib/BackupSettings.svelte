@@ -1,4 +1,5 @@
 <script lang="ts">
+  import Explained from './Explained.svelte';
   import { t } from './i18n';
   import { dateYearTimeFormat, errorText } from './format';
   // Back-up maken en terugzetten, voor een nieuwe telefoon of als de app weg
@@ -70,9 +71,12 @@
 <section class="card">
   <div class="card-head"><h2>{t('backup.title')}</h2></div>
   <div class="card-body stack">
-    <p class="hint">
-      {nativeFileSaveSupported ? t('backup.hintNative') : t('backup.hint')}
-    </p>
+    {#snippet head()}
+      <p class="hint">{t('backup.hint')}</p>
+    {/snippet}
+    <Explained {head}>
+      <p class="hint">{nativeFileSaveSupported ? t('backup.moreNative') : t('backup.more')}</p>
+    </Explained>
     <p class="hint" class:warn={status && status.sinceBackup > 0 && status.sessions > 0}>
       {#if backedUpAt}
         {t('backup.last', { date: dateYearTimeFormat.format(backedUpAt) })}

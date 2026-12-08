@@ -1410,6 +1410,30 @@ describe('netwerk weg', () => {
     expect(await db.observations.count()).toBe(1);
   });
 
+  it('teruggegeven prompt gaat niet naar het model, en staat in het log', async () => {
+    // Zoals op 27 nov: een stuk zonder spraak werd de voorbeeldzinnen uit de prompt
+    const echo =
+      'Fluistervink, zes overvliegende houtduiven. Roepje vink. Twee zingende tjiftjaffen. ' +
+      'Nee, keep in plaats van vink. Nog drie erbij. Die laatste weg. Wielewaal, een lifer! ' +
+      'Feedback: de knop reageert traag.';
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => new Response(JSON.stringify({ text: echo }), { status: 200 })),
+    );
+    const id = await record();
+    await processQueue();
+    const u = await db.utterances.get(id);
+    expect(u).toMatchObject({ status: 'done', result: 'ignored', transcript: '' });
+    expect(u?.transcription?.promptEcho).toBe(12);
+    expect(interpret).not.toHaveBeenCalled();
+    expect(await db.observations.count()).toBe(0);
+    await vi.waitFor(async () =>
+      expect(
+        await db.events.where('type').equals('transcribe_prompt_echo').toArray(),
+      ).toMatchObject([{ utteranceId: id, data: { parts: 12, kept: 0 } }]),
+    );
+  });
+
   it('spraakherkenning van een verouderde poging schrijft geen transcript', async () => {
     const id = await record();
     // Terwijl de spraakherkenning loopt, neemt een ander exemplaar het over
@@ -1557,6 +1581,17 @@ describe('netwerk weg', () => {
     },
   );
 
+  /**
+   * De wachtrij is klaar met een stuk: mislukt, of bewaard tot er bereik is.
+   * Niet "alles behalve pending": midden in de verwerking staat het stuk op
+   * `processing`, en onder belasting (de hele testset tegelijk) las de test
+   * het dan te vroeg.
+   */
+  const settled = (u: Utterance | undefined) =>
+    u?.status === 'failed' || (u?.status === 'pending' && u.waitingSince !== undefined);
+  /** Standaard wacht `vi.waitFor` 1 s; met de hele testset tegelijk kan het langer duren */
+  const WAIT_UNDER_LOAD = { timeout: 5_000 };
+
   // Trektelling in de service (proef scherm uit): een stuk komt als bestand
   // van de service binnen en gaat dan dezelfde weg als een opname van de knop
   it.each(Object.entries(STORINGEN))(
@@ -1582,8 +1617,8 @@ describe('netwerk weg', () => {
       const stored = () => db.utterances.filter((utt) => utt.trektel === true).first();
       await vi.waitFor(async () => {
         const u = await stored();
-        expect(u?.status !== 'pending' || u.waitingSince !== undefined).toBe(true);
-      });
+        expect(settled(u)).toBe(true);
+      }, WAIT_UNDER_LOAD);
       stopWaiting();
       const u = (await stored())!;
       expect(u).toMatchObject({ trektel: true, audioDurationMs: 61_000, position: POSITION });
@@ -1623,9 +1658,9 @@ describe('netwerk weg', () => {
       const stored = () => db.utterances.filter((utt) => utt.trektel === true).first();
       await vi.waitFor(async () => {
         const u = await stored();
-        expect(u?.status !== 'pending' || u.waitingSince !== undefined).toBe(true);
+        expect(settled(u)).toBe(true);
         expect(u?.position).toEqual(good);
-      });
+      }, WAIT_UNDER_LOAD);
       stopWaiting();
       expect((await stored())?.positionLookup).toMatchObject({ source: 'trektel' });
 

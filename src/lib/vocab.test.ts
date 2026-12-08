@@ -234,7 +234,12 @@ describe('searchSpecies', () => {
 
   it('zet namen die met de tekst beginnen voorop, algemene soorten eerst', () => {
     const found = names('noordse');
-    expect(found.every((n) => n.startsWith('Noordse'))).toBe(true);
+    // Eerst alle namen die met de tekst beginnen, daarna namen waar hij alleen
+    // in voorkomt (zoals "Visdief of Noordse Stern")
+    const firstOther = found.findIndex((n) => !n.startsWith('Noordse'));
+    if (firstOther >= 0)
+      expect(found.slice(firstOther).some((n) => n.startsWith('Noordse'))).toBe(false);
+    expect(found[0]).toMatch(/^Noordse/);
     expect(found.indexOf('Noordse Stern')).toBeLessThan(found.indexOf('Noordse Boszanger'));
   });
 

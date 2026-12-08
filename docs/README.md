@@ -19,13 +19,13 @@ Wat waar staat. Ontwerp en werkafspraken staan in `CLAUDE.md` in de hoofdmap, de
 
 Elk plan begint met datum en status. Een afgerond plan gaat naar `archief/`; de code verwijst ernaar, dus pas die verwijzingen mee aan.
 
-**Lopend** (stand 22 nov):
+**Lopend** (stand 7 dec):
 
 | Plan | Status |
 | --- | --- |
 | `roadmap-android.md` | vogelen zonder naar de telefoon te kijken, vijf stappen; stap 1–2 gebouwd, stap 3 (scherm uit) sinds v0.7 voor iedereen (keuze bij Instellingen), knop op de oortjes nog een ontwikkeloptie, de rest na de productierelease |
 | `plan-trektelmodus.md` | trektelmodus; gebouwd, proef met tester Maarten; met het scherm uit sinds v0.7 voor iedereen (keuze bij Instellingen) |
-| `plan-tuintelling.md` | Nationale Tuinvogeltelling (29–31 jan 2027): kern gebouwd als ontwikkeloptie (21 nov); gesprekken met Vogelbescherming week van 23 nov |
+| `plan-tuintelling.md` | Nationale Tuinvogeltelling (29–31 jan 2027): kern gebouwd als ontwikkeloptie (21 nov); in januari voor iedereen, zonder officiële samenwerking met Vogelbescherming (besloten 24 nov) |
 | `plan-insecten.md` | insecten inspreken: vangnet per groep met opzoeken (nu), korte lijst opvallende soorten in de prompt (april); laag 1 gebouwd als ontwikkeloptie `insecten` (22 nov) |
 | `plan-robuustheid.md` | edge cases die een tester zou proberen; code klaar, nog een paar gevallen op de telefoon en in de testset |
 | `plan-engels.md` | de app in het Engels; stap 1–3 en de schermen van stap 5 gedaan (ontwikkeloptie "English"); volgende: Engelse testset, na de betaalde laag |
@@ -51,11 +51,11 @@ Elk plan begint met datum en status. Een afgerond plan gaat naar `archief/`; de 
 
 - `omgevingen.md`: beta en stabiel, een release naar stable.
 - `google-play.md`: ondertekenen, taggen en uploaden naar Play.
-- `play-store/`: winkelvermelding, gegevensveiligheid, schermafbeeldingen.
+- `play-store/`: winkelvermelding, gegevensveiligheid, schermafbeeldingen; `productietoegang.md`: de vragenlijst voor productie, release notes en de bedankmail aan de testers.
 - `waarneming-nl.md`: importformaat, soortenlijst en codes van waarneming.nl.
 - `proxy.md`: de proxy: toegang, kosten, statistieken en wat testers delen.
 - `kwaliteitsronde.md`: de periodieke ronde over de hele codebase, met logboek.
-- `draaiboek-testen.md`: alle proeven op de telefoon die nog openstaan, in één lijst om af te vinken (thuis, buiten, een lange telling, met een kind, de iPhone).
+- `draaiboek-testen.md`: alle proeven op de telefoon die nog openstaan, in één lijst om af te vinken (buiten, met een kind, de iPhone).
 - `beheer.md`: API-sleutels, weetjes bij het bouwen van de Android-app, de branch-regel op `main`, twee sessies tegelijk.
 
 ## Archief

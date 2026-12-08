@@ -12,7 +12,7 @@ Een persoonlijk ontwikkelaarsaccount dat na november 2023 is aangemaakt, mag pas
 - Nieuwe versies tijdens de test mogen: de teller hoort bij de testers, niet bij de versie. Releases in de gesloten test worden wel door Google beoordeeld (uren tot dagen), de interne test niet.
 - Het dashboard in de Play Console toont de stand.
 
-Grove planning: gesloten test vanaf ~10 nov, aanvragen ~24 nov, openbaar rond begin december.
+Grove planning: gesloten test vanaf ~10 nov, aanvragen ~24 nov, openbaar rond begin december. Bijgesteld op 26 nov: de teller stond op 2 dagen (met precies 12 testers kostte één afmelding de hele telling), dus aanvragen op zijn vroegst ~8 dec en openbaar half december. Testers aanvullen tot 15 à 20.
 
 ## 1. Nu (vóór en tijdens de start van de gesloten test)
 
@@ -70,23 +70,26 @@ Op volgorde (25 nov). Wat de proxy en Play al hebben: daglimiet van het model pe
 
 **Vóór de aanvraag**
 
-- [ ] v0.8 (getagd 25 nov, AAB's in `apk/v0.8/`): de beta in de interne test, back-up nagelopen (25 nov); nog de stabiele naar de gesloten test, zodat Google hem beoordeeld heeft. Dezelfde AAB gaat straks naar Productie.
-- [ ] Feedback ophalen (`npm run feedback -- pull` en `notes`) en de testset, voor het verhaal bij de aanvraag (punt 4).
-- [ ] Productietoegang aanvragen in de Play Console (na 14 dagen, als het dashboard het toestaat).
+- [x] v0.8 (getagd 25 nov, AAB's in `apk/v0.8/`): de beta in de interne test, back-up nagelopen (25 nov); de stabiele op 26 nov naar de gesloten test, zodat Google hem beoordeeld heeft. Dezelfde AAB gaat straks naar Productie.
+- [ ] Testers aanvullen tot 15 à 20 (26 nov: met precies 12 begon de teller opnieuw), en in de Console nagaan dat de teller doorloopt.
+  - Een track heeft óf een e-maillijst óf een Google Group. Daarom sinds 26 nov een tweede gesloten track **"Stabiel – Sovon"** met de stabiele v0.8 en de groep `fluistervink-sovon` (iedereen mag lid worden), voor wie zich op de Landelijke Sovon-dag (28 nov) aanmeldt. Aanmelden: lid worden van de groep (`https://groups.google.com/g/fluistervink-sovon`), dan tester worden via de deelnamelink (`https://play.google.com/apps/testing/nl.hegmus.fluistervink`) en de app uit Play installeren. Dezelfde link staat in het welkomstbericht van de groep. Printkaartje met QR-codes: `docs/play-store/sovon-kaartje.html`.
+  - Niet zeker of Google de testers van beide tracks samen telt voor de 12. Na de eerste aanmelding in de Console kijken of het aantal aangemelde testers van 12 omhoog gaat. Zo niet: de adressen uit de ledenlijst van de groep ook op de e-maillijst van "Stabiel" zetten (extra testers zetten de teller niet terug).
+- [x] Feedback ophalen (`npm run feedback -- pull` en `notes`) en de testset, voor het verhaal bij de aanvraag (punt 4). Gedaan 4 dec: geen nieuwe feedback, testers 79–94% helemaal goed, alle soorten gevonden (NOTES, Met de testset nagaan).
+- [ ] Productietoegang aanvragen in de Play Console (na 14 dagen, als het dashboard het toestaat): **gepland op 8 dec.** Concept voor de vragenlijst, de release notes en de bedankmail: `docs/play-store/productietoegang.md`; de gedeelde cijfers zijn van 7 dec, alleen `[X]` en `[Y]` nog van Statistieken overnemen.
 
 **Op de dag van de goedkeuring**
 
 1. [ ] De stabiele AAB (v0.8) naar **Productie**, met de release notes van de gesloten test. Bij het maken van de release de landen kiezen: Nederland en België. De beta blijft in de interne test.
-2. [ ] Wachten tot de winkelpagina zonder testersaccount te openen is (`https://play.google.com/store/apps/details?id=nl.hegmus.fluistervink`, in een privévenster). Pas dan verder: de webcode op `main` heeft de Play-link op de voorpagina (#363) en "nieuw" in plaats van "nog in ontwikkeling" (#362), en die link geeft wie geen tester is tot dan "niet gevonden".
-3. [ ] PR "Lanceringsdag" (staat als draft klaar): de datum van vandaag op twee plekken, `LAUNCH_DAY` in `src/lib/testers.ts` en de enige dag in `src/lib/changelog.ts`, dan mergen. `LAUNCH_DAY` laat Statistieken schoon beginnen, de testers van daarvóór achter een vinkje (`docs/proxy.md`, Statistieken). De changelog begint opnieuw met één regel: de lange lijst was voor de testers, en een nieuwe gebruiker heeft er niets aan (besloten 25 nov; de oude regels staan in git).
+2. [ ] Wachten tot de winkelpagina zonder testersaccount te openen is (`https://play.google.com/store/apps/details?id=nl.hegmus.fluistervink`, in een privévenster). Pas dan verder: zet de Play-link op de voorpagina (#363) en "nieuw" in plaats van "nog in ontwikkeling" (#362) terug op `main`. Die zijn voor de release van 4 dec teruggedraaid (commits "Revert \"Merge pull request #362/#363 …\""); terugzetten is draft #433 (de twee revert-commits weer teruggedraaid): op "Ready for review" zetten en mergen vóór `npm run release`. De link geeft wie geen tester is tot de app openbaar is "niet gevonden".
+3. [ ] Draft #418 ("Lanceringsdag"): de datum van vandaag op twee plekken, `LAUNCH_DAY` in `src/lib/testers.ts` en de enige dag in `src/lib/changelog.ts`, dan mergen. `LAUNCH_DAY` laat Statistieken schoon beginnen, de testers van daarvóór achter een vinkje (`docs/proxy.md`, Statistieken). De changelog begint opnieuw met één regel: de lange lijst was voor de testers, en een nieuwe gebruiker heeft er niets aan (besloten 25 nov; de oude regels staan in git).
 4. [ ] `npm run release` (`docs/draaiboek-uitbrengen.md`, stap 1 en 5; de changelog zit in de PR van stap 3). Daarmee gaan ook `ALERT_WEBHOOK` (#394) en de nachtelijke cron (#401) op stable werken.
 5. [ ] Nalopen op `fluistervink.nl`: de voorpagina met de Play-link, `/app/`, `#nieuw`, `/privacy`; de stabiele Android-app en een geïnstalleerde PWA openen meteen de app (`docs/vrijgave.md`, Mee met de lancering).
-6. [ ] `NOTES.md` en `CLAUDE.md` bijwerken (productie, stable op welke commit).
+6. [ ] `NOTES.md` en `CLAUDE.md` bijwerken (productie, stable op welke commit), en in `README.md` bij Gebruiken "(tot de openbare lancering alleen voor testers)" vervangen door de link naar de winkelpagina.
 
 **De dagen erna**
 
 - [ ] De volgende ochtend in Workers Logs nagaan of de cron van #401 gelopen is.
-- [ ] Testers een bedankmail, en de gesloten test "Stabiel" uitfaseren (punt 6).
+- [ ] Testers een bedankmail, en de gesloten tests "Stabiel" en "Stabiel – Sovon" uitfaseren (punt 6).
 - [ ] Kwaliteitsronde op de beta (`docs/kwaliteitsronde.md`), direct na de release naar stable.
 - [ ] De eerste weken Statistieken en Kosten op Developer volgen; bij 80% van het dagbudget komt er een bericht in Discord (`docs/draaiboek-terugdraaien.md`, C).
 - [ ] Bekendheid geven in stappen, eerst in eigen kring: `docs/plan-marketing.md`.
@@ -97,7 +100,7 @@ Op volgorde (25 nov). Wat de proxy en Play al hebben: daglimiet van het model pe
 
 Plan: `docs/plan-testers.md`.
 
-- [ ] De gesloten test "Stabiel" uitfaseren: geen nieuwe releases meer, lijst leeg, de testers een bedankmail (stap 1 van het plan).
+- [ ] De gesloten tests "Stabiel" en "Stabiel – Sovon" uitfaseren: geen nieuwe releases meer, lijst leeg en groep `fluistervink-sovon` opheffen, de testers een bedankmail (stap 1 van het plan).
 - [ ] Google Group (alleen mededelingen) en een nieuwe gesloten track "Beta" met de beta-AAB (stap 2).
 - [ ] **Uitproberen met het tweede account**, zodra "Beta" er is: eerst via de link van de interne test "Programma verlaten" (het account is daar sinds 18 nov tester), de app verwijderen en Fluistervink uit productie installeren. Dan lid worden van de groep, tester worden van "Beta" en kijken of Play de app bijwerkt naar de beta of dat verwijderen nodig is. Ook nagaan of de back-up van stabiel goed terugkomt in de beta. De uitkomst bepaalt de stappen op de kaart (stap 4 van het plan).
 

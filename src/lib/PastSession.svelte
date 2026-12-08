@@ -17,7 +17,8 @@
   import { preferenceOn } from './preferences';
   import UncertainReview from './UncertainReview.svelte';
   import { trackReviewTime } from './reviewTime';
-  import { IMPORT_URL, approveSession, exportForWaarneming, markReady } from './waarnemingExport';
+  import { approveSession, exportForWaarneming, markReady } from './waarnemingExport';
+  import WaarnemingSteps from './WaarnemingSteps.svelte';
 
   // Een afgelopen sessie nalopen en klaarzetten voor waarneming.nl (de
   // export zelf gaat voor alle klaarstaande sessies tegelijk, op het
@@ -265,16 +266,14 @@
   <section class="card export">
     <div class="card-head">
       <h2>{t('past.readyTitle')}</h2>
-      {#if session.exportedAt && !exportResult}
+      {#if session.exportedAt}
         <span class="badge">{t('sessions.badgeExported')}</span>
-      {:else if session.readyAt && !exportResult}
+      {:else if session.readyAt}
         <span class="badge">{t('sessions.badgeReady')}</span>
       {/if}
     </div>
     <div class="card-body">
-      {#if exportResult}
-        <p>{exportResult}</p>
-      {:else if session.exportedAt}
+      {#if session.exportedAt}
         <p class="muted">
           {t('past.exportedOn', {
             date: dateFormat.format(session.exportedAt),
@@ -308,17 +307,27 @@
           {ebird ? t('past.readyHintEbird') : t('past.readyHint')}
         </p>
       {/if}
-      <div class="actions only-this">
-        <button class="btn secondary block" onclick={exportOnlyThis} disabled={!!$unprocessed}>
-          {ebird ? t('past.exportOnlyThisEbird') : t('past.exportOnlyThis')}
-        </button>
+      <!-- Of meteen, alleen deze sessie: dezelfde twee stappen als bij Vorige sessies -->
+      <div class="only-this">
+        <WaarnemingSteps
+          title={ebird ? t('past.exportOnlyThisEbird') : t('past.exportOnlyThis')}
+          done={!!exportResult && !!session.exportedAt}
+        >
+          {#snippet step1()}
+            <p class="muted">{t('past.step1Hint')}</p>
+            <button
+              class="btn secondary block large"
+              onclick={exportOnlyThis}
+              disabled={!!$unprocessed}
+            >
+              {t('sessions.exportWaarneming')}
+            </button>
+            {#if exportResult}
+              <p role="status">{exportResult}</p>
+            {/if}
+          {/snippet}
+        </WaarnemingSteps>
       </div>
-      <p class="muted">
-        {t('past.importHintVoor')}
-        <a href={IMPORT_URL} target="_blank" rel="noopener">waarneming.nl</a>{t(
-          'past.importHintNa',
-        )}
-      </p>
     </div>
   </section>
 
@@ -489,11 +498,9 @@
   }
 
   .only-this {
-    margin-top: 1rem;
-  }
-
-  .export .only-this + p {
-    margin-top: 0.4rem;
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
   }
 
   .more-export p {

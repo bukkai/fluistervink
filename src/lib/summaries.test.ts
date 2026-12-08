@@ -1,6 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { db } from './db';
 import { STORINGEN } from '../test-helpers';
+import { PREFERENCES } from './preferences';
+import { startSession, stopSession } from './sessions';
+import { SUMMARY_SETTINGS } from './stats';
 import { dueSessions, sendSummaries, setAnonStatsEnabled, summarize, WAIT_MS } from './summaries';
 
 // Anonieme cijfers per sessie (stap 3 van "Statistieken en Developer
@@ -69,7 +72,44 @@ describe('summarize', () => {
       tuintelling: false,
       exported: 'waarneming',
       platform: 'web',
+      settings: [],
     });
+  });
+
+  it('sessie van vóór 5 dec: noemt de keuzes van nu die anders staan, alleen die het toestel heeft', async () => {
+    await session('s1', DAY, { exportedAt: NOW });
+    localStorage.setItem('fluistervink.pref.ebird', '1');
+    localStorage.setItem('fluistervink.pref.soortgroepen', '0');
+    localStorage.setItem('fluistervink.trektelmodus', '1');
+    // Zoals standaard: zegt niets
+    localStorage.setItem('fluistervink.pref.zeldzaamOnzeker', '1');
+    // Bestaat in de browser niet (alleen de Android-app)
+    localStorage.setItem('fluistervink.pref.volumeknop', '0');
+    localStorage.setItem('fluistervink.pref.gesproken', '1');
+    localStorage.setItem('fluistervink.pref.schermUit', '1');
+    // Ontwikkelopties gaan niet mee
+    localStorage.setItem('fluistervink.dev.insecten', '1');
+    expect((await summarize('s1'))?.settings).toEqual(['soortgroepen', 'ebird', 'trektelmodus']);
+  });
+
+  it('neemt de stand bij het stoppen, niet die van nu', async () => {
+    localStorage.setItem('fluistervink.pref.ebird', '1');
+    const { id } = await startSession();
+    await stopSession(id, NOW - DAY);
+    expect((await db.sessions.get(id))?.settings).toEqual(['ebird']);
+    // Daarna anders gezet: telt niet voor deze sessie
+    localStorage.removeItem('fluistervink.pref.ebird');
+    localStorage.setItem('fluistervink.trektelmodus', '1');
+    expect((await summarize(id))?.settings).toEqual(['ebird']);
+  });
+
+  it('laat namen weg die de proxy niet kent (back-up van een nieuwere versie)', async () => {
+    await session('s1', DAY, { settings: ['nieuweKeuze', 'ebird'] });
+    expect((await summarize('s1'))?.settings).toEqual(['ebird']);
+  });
+
+  it('kent elke keuze van Instellingen ook als naam voor de proxy', () => {
+    expect(SUMMARY_SETTINGS).toEqual([...PREFERENCES, 'trektelmodus']);
   });
 });
 
@@ -105,6 +145,7 @@ describe('sendSummaries', () => {
         'offline',
         'platform',
         'reviewed',
+        'settings',
         'species',
         'trektel',
         'tuintelling',
@@ -114,16 +155,22 @@ describe('sendSummaries', () => {
     );
   });
 
-  it('stuurt een oude sessie ook na honderden andere niet opnieuw', async () => {
-    const many = Array.from({ length: 250 }, (_, i) => `s${i}`);
-    for (const id of many) await session(id, DAY, { exportedAt: NOW });
-    vi.stubGlobal(
-      'fetch',
-      vi.fn(async () => Response.json({ ok: true })),
-    );
-    expect(await sendSummaries(NOW)).toBe(250);
-    expect(await sendSummaries(NOW)).toBe(0);
-  });
+  // Bewust zwaar (250 sessies): los onder de seconde, maar in de hele testset
+  // al 3 van de standaard 5 s, en onder belasting erover (4 dec)
+  it(
+    'stuurt een oude sessie ook na honderden andere niet opnieuw',
+    { timeout: 20_000 },
+    async () => {
+      const many = Array.from({ length: 250 }, (_, i) => `s${i}`);
+      for (const id of many) await session(id, DAY, { exportedAt: NOW });
+      vi.stubGlobal(
+        'fetch',
+        vi.fn(async () => Response.json({ ok: true })),
+      );
+      expect(await sendSummaries(NOW)).toBe(250);
+      expect(await sendSummaries(NOW)).toBe(0);
+    },
+  );
 
   it('vergeet verwijderde sessies', async () => {
     await session('s1', DAY, { exportedAt: NOW });
@@ -161,13 +208,14 @@ describe('sendSummaries', () => {
 
   it.each(Object.entries(STORINGEN))('bij %s: later opnieuw, niets kwijt', async (_, storing) => {
     await session('s1', DAY, { exportedAt: NOW });
+    localStorage.setItem('fluistervink.pref.ebird', '1');
     vi.stubGlobal('fetch', storing.fetch());
     expect(await sendSummaries(NOW)).toBe(0);
-    // Weer bereik: nu gaat hij wel
-    vi.stubGlobal(
-      'fetch',
-      vi.fn(async () => Response.json({ ok: true })),
-    );
+    // Weer bereik: nu gaat hij wel, met de keuzes erbij
+    const fetch = vi.fn(async () => Response.json({ ok: true }));
+    vi.stubGlobal('fetch', fetch);
     expect(await sendSummaries(NOW)).toBe(1);
+    const [, init] = fetch.mock.calls[0] as unknown as [string, RequestInit];
+    expect(JSON.parse(init.body as string).settings).toEqual(['ebird']);
   });
 });

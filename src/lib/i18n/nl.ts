@@ -30,6 +30,10 @@ export const nl = {
   'menu.howItWorks': 'Hoe werkt het?',
   'menu.feedback': 'Feedback',
   'menu.feedbackUnsent': 'Feedback ({n})',
+  'menu.sessionsOpen': {
+    one: '1 sessie na te lopen of te exporteren',
+    other: '{n} sessies na te lopen of te exporteren',
+  },
   'menu.settings': 'Instellingen',
   'menu.privacy': 'Privacy',
   'app.dormantTitle': 'Fluistervink is in een ander venster geopend',
@@ -57,7 +61,7 @@ export const nl = {
   'home.toSessions': 'Naar de sessies',
   'home.shareTitle': 'Delen met de ontwikkelaar?',
   'home.shareText':
-    'Fluistervink is nieuw en wordt beter van wat je inspreekt. Mag de app na elke sessie je uitspraken (als tekst), wat de app ervan maakte, je correcties, notities en feedback, een logboek van wat de app deed, en de locaties van je waarnemingen naar de ontwikkelaar sturen? Opnames niet, tenzij je dat bij Instellingen aanzet. Alleen de ontwikkelaar kan het lezen; je kunt het altijd weer uitzetten.',
+    'Fluistervink is nog in ontwikkeling. Mag de app na elke sessie je uitspraken (als tekst), wat de app ervan maakte, je correcties, notities en feedback, een logboek van wat de app deed, en de locaties van je waarnemingen naar de ontwikkelaar sturen? Opnames niet, tenzij je dat bij Instellingen aanzet. Alleen de ontwikkelaar kan het lezen; je kunt het altijd weer uitzetten.',
   'home.privacyLink': 'Meer over privacy',
   'home.shareYes': 'Ja, delen',
   'home.shareNo': 'Liever niet',
@@ -113,7 +117,7 @@ export const nl = {
   'welcome.tuintelSkip': 'Gewoon beginnen',
   'welcome.shareTitle': 'Help je mee?',
   'welcome.shareLead':
-    'Fluistervink is nieuw, en het werk van één ontwikkelaar, Stephan. Wat jij inspreekt en verbetert, laat zien waar de app nog misgaat.',
+    'Fluistervink is nog in ontwikkeling, en het werk van één ontwikkelaar, Stephan. Wat jij inspreekt en verbetert, laat zien waar de app nog misgaat.',
   'welcome.shareText':
     'Mag de app na elke sessie je uitspraken (als tekst), wat de app ervan maakte, je correcties, notities en feedback, een logboek van wat de app deed, en de locaties van je waarnemingen naar de ontwikkelaar sturen? Opnames niet, tenzij je dat bij Instellingen aanzet. Alleen de ontwikkelaar kan het lezen, en je kunt het altijd weer uitzetten.',
   'welcome.asking': 'Even wachten…',
@@ -176,18 +180,18 @@ export const nl = {
 
   // Instellingen (Settings.svelte)
   'settings.title': 'Instellingen',
-  'settings.nameLabel': 'Naam (niet verplicht)',
-  'settings.nameHint':
-    'Alleen voor de ontwikkelaar, zodat die weet van wie gebruik en feedback komen. Leeg laten en opslaan haalt je naam weg.',
-  'settings.nameSaved': 'Opgeslagen.',
-  'settings.nameRemoved': 'Naam weggehaald.',
-  'settings.saveFailed': 'Opslaan mislukt: {error}',
   'settings.version': 'versie {version}',
   'settings.androidApp': 'Android-app {version}',
+  'settings.checkUpdate': 'Zoek naar een nieuwe versie',
+  'settings.update.checking': 'Zoeken naar een nieuwe versie…',
+  'settings.update.latest': 'Je hebt de nieuwste versie.',
+  'settings.update.found': 'Nieuwe versie gevonden, die wordt nu geladen.',
+  'settings.update.deferred': 'Er staat een nieuwe versie klaar. Die laadt na je sessie.',
+  'settings.update.offline': 'Geen verbinding. Zoek later opnieuw.',
+  'settings.update.failed': 'Zoeken naar een nieuwe versie lukte niet.',
   'settings.ownerCode': 'Code van de ontwikkelaar',
+  'settings.explain': 'Uitleg',
   'settings.codeLabel': 'Code',
-  'settings.codeHint':
-    'Alleen voor de ontwikkelaar; de app werkt zonder code. Leeg laten en opslaan haalt de code weg.',
   'settings.saveAndTest': 'Opslaan en testen',
   'settings.connectedAs': 'Verbonden als {tester}.',
   'settings.connected': 'Verbonden met de proxy.',
@@ -201,44 +205,37 @@ export const nl = {
   'prefs.groupCounting': 'Tellen',
   'prefs.groupReview': 'Nalopen en export',
   'prefs.soortgroepen': 'Ook andere dieren inspreken',
-  'prefs.soortgroepenHint':
-    'Naast vogels ook zoogdieren, reptielen en amfibieën, dagvlinders en libellen ("twee reeën", "een pad", "een atalanta"). Ze gaan mee naar waarneming.nl; eBird neemt alleen vogels. Uit: de app kiest alleen vogels, wat bij korte namen als "das" of "vos" een vergissing scheelt.',
+  'prefs.soortgroepenHint': 'Zoogdieren, reptielen, amfibieën, dagvlinders en libellen.',
   'prefs.volumeknop': 'Volumeknop als inspreekknop',
-  'prefs.volumeknopHint':
-    'Tijdens een sessie start een druk op de volumeknop (omhoog of omlaag) een opname, en de volgende druk stopt hem. Handig met handschoenen of met de verrekijker in je andere hand; een Bluetooth-knopje voor selfies werkt ook zo. Het volume regel je tijdens een sessie dan niet met die knop. Werkt met de app op het scherm; met het scherm uit alleen met "Opnemen met het scherm uit".',
-  'prefs.gesproken': 'Gesproken bevestiging in de oortjes (proef)',
-  'prefs.gesprokenHint':
-    'Na het trillen zegt de app wat hij heeft vastgelegd ("houtduif, 6, overvliegend"). Alleen als er oortjes of een headset aan zitten, nooit via de luidspreker. Een podcast gaat even zachter.',
+  'prefs.volumeknopHint': 'Een Bluetooth-knopje voor selfies werkt ook.',
+  'prefs.volumeknopMore':
+    'Tijdens een sessie start een druk op de volumeknop (omhoog of omlaag) een opname, en de volgende druk stopt hem. Het volume regel je tijdens een sessie dan niet met die knop. Werkt met de app op het scherm; met het scherm uit alleen met "Opnemen met het scherm uit".',
+  'prefs.gesproken': 'Gesproken bevestiging in de koptelefoon (proef)',
+  'prefs.gesprokenHint': 'Alleen via een koptelefoon, nooit via de luidspreker.',
   'prefs.schermAan': 'Scherm aan houden tijdens een sessie',
-  'prefs.schermAanHint':
-    'Het scherm gaat niet vanzelf uit zolang een sessie loopt. Zo kun je met de volumeknop blijven inspreken zonder te ontgrendelen. Kost meer accu; met de aan-uitknop zet je het scherm gewoon op slot.',
   'prefs.schermUit': 'Opnemen met het scherm uit',
-  'prefs.schermUitHint':
-    'Tijdens een sessie start en stopt de volumeknop een opname, ook als het scherm uit is en de telefoon in je zak zit; je voelt de tril bij het begin en het eind. Een trektelling telt dan ook door met het scherm uit. Het volume regel je met het scherm uit tijdens een sessie dan niet met die knop. Werkt vanaf de volgende sessie.',
   'prefs.zeldzaamOnzeker': 'Zeldzame soort wordt onzeker',
-  'prefs.zeldzaamOnzekerHint':
+  'prefs.zeldzaamOnzekerMore':
     'Kiest de app een soort die bij waarneming.nl zeldzaam of zeer zeldzaam is, dan wordt de waarneming onzeker, zodat je hem thuis bovenaan ziet. Meestal is het een verwisseling met een gewone soort.',
   'prefs.exportHerinnering': 'Herinnering aan de export',
-  'prefs.exportHerinneringHint':
-    'Staan sessies een week klaar voor waarneming.nl, of wachten ze al een week om nagelopen te worden, dan zie je een melding op het hoofdscherm. Met "Later" drie dagen niet.',
   'prefs.ebird': 'Ik gebruik eBird',
-  'prefs.ebirdHint':
+  'prefs.ebirdMore':
     'Na het stoppen vraagt de app of je alles hebt genoteerd, en bij een sessie staat een kaartje eBird met de duur en de afstand. Bij Sessies exporteer je de nagelopen sessies in één bestand, dat je zelf bij eBird uploadt. Sessies van vóór het aanzetten doen alleen mee als je de vraag erbij beantwoordt.',
 
   // Back-up (BackupSettings.svelte)
   'backup.title': 'Back-up',
-  'backup.hint':
-    'Je sessies staan alleen op dit apparaat. Een back-up bewaart ze als bestand, zodat je ze kunt terugzetten op een nieuwe telefoon of als de app verwijderd was. Zet het bestand ergens anders neer (Drive, je computer) om echt veilig te zijn. Opnames gaan alleen mee van sessies die je nog niet hebt nagelopen.',
-  'backup.hintNative':
-    'Je sessies staan alleen op dit apparaat. Een back-up bewaart ze als bestand in Downloads, zodat je ze kunt terugzetten op een nieuwe telefoon of als de app verwijderd was. Zet het bestand ergens anders neer (Drive, je computer) om echt veilig te zijn. Opnames gaan alleen mee van sessies die je nog niet hebt nagelopen.',
+  'backup.hint': 'Je sessies staan alleen op dit apparaat.',
+  'backup.more':
+    'Een back-up bewaart ze als bestand, zodat je ze kunt terugzetten op een nieuwe telefoon of als de app verwijderd was. Zet het bestand ergens anders neer (Drive, je computer) om echt veilig te zijn. Opnames gaan alleen mee van sessies die je nog niet hebt nagelopen.',
+  'backup.moreNative':
+    'Een back-up bewaart ze als bestand in Downloads, zodat je ze kunt terugzetten op een nieuwe telefoon of als de app verwijderd was. Zet het bestand ergens anders neer (Drive, je computer) om echt veilig te zijn. Opnames gaan alleen mee van sessies die je nog niet hebt nagelopen.',
   'backup.last': 'Laatste back-up: {date}.',
   'backup.since': 'Sindsdien {sessions} erbij.',
   'backup.noneYetOf': 'Nog geen back-up gemaakt van je {sessions}.',
   'backup.noneYet': 'Nog geen back-up gemaakt.',
   'backup.make': 'Back-up maken',
   'backup.restore': 'Back-up terugzetten',
-  'backup.restoreHint':
-    'Terugzetten voegt alleen sessies toe die hier nog niet staan; wat er al is, blijft zoals het is. Instellingen gaan niet mee.',
+  'backup.restoreHint': 'Terugzetten voegt alleen sessies toe die hier nog niet staan.',
   'backup.savedIn': 'Opgeslagen in {folder}.',
   'backup.downloaded': 'Back-up gedownload.',
   'backup.failed': 'Back-up mislukt: {error}',
@@ -246,8 +243,7 @@ export const nl = {
 
   // Delen (ShareSettings.svelte)
   'share.title': 'Delen met de ontwikkelaar',
-  'share.hintVoor':
-    'Na elke sessie gaan de uitspraken, wat de app ervan maakte, je correcties bij het nalopen, je notities, je feedback en een logboek van wat de app deed naar de ontwikkelaar, om de herkenning te verbeteren. Ook de locaties van je waarnemingen. Zie',
+  'share.hintVoor': 'Om de herkenning te verbeteren. Wat er precies meegaat: zie',
   'share.hintNa': '.',
   'share.sessions': 'Sessies en feedback delen',
   'share.audio': 'Ook de opnames (helpt om de spraakherkenning te vergelijken)',
@@ -258,13 +254,11 @@ export const nl = {
   'share.lastSent': 'Laatst verstuurd: {date}.',
   'share.nothingSent': 'Nog niets verstuurd.',
   'share.anon': 'Anonieme cijfers per sessie delen',
-  'share.anonHint':
-    'Alleen getallen, zoals de duur, het aantal uitspraken en of je hebt geëxporteerd. Niet waar, op welke dag, welke soorten of wat je zei, en niet van welke telefoon.',
+  'share.anonHint': 'Alleen getallen: niet waar, wanneer of wat je zei.',
 
   // Opnames (RecordingSettings.svelte, recordings.ts)
   'recordings.title': 'Opnames',
-  'recordings.hint':
-    'De app bewaart wat je inspreekt op je telefoon, zodat je het thuis kunt terugluisteren. Wis je de opnames, dan blijven de sessies, wat je zei als tekst en de waarnemingen gewoon staan. Per sessie kan het ook, onderaan bij die sessie.',
+  'recordings.hint': 'Wis je de opnames, dan blijven de sessies en waarnemingen staan.',
   'recordings.onDevice': 'Op dit apparaat: {recordings}.',
   'recordings.deleteAll': 'Alle opnames wissen',
   'recordings.none': 'Er staan geen opnames op dit apparaat.',
@@ -286,13 +280,14 @@ export const nl = {
 
   // Trektelmodus (TrektelSettings.svelte)
   'trektel.label': 'Trektelmodus',
-  'trektel.hint1':
-    'Voor als je op één plek telt en de telefoon naast je legt. Tijdens een sessie verschijnt dan de knop "Trektelling starten": de app luistert daarna door en verwerkt alles wat je zegt, zonder dat je steeds hoeft te drukken. Stilte wordt niet verstuurd.',
-  'trektel.hint2':
+  'trektel.hint': 'Voor tellen op één plek: de app luistert door.',
+  'trektel.more1':
+    'Tijdens een sessie verschijnt dan de knop "Trektelling starten": de app verwerkt daarna alles wat je zegt, zonder dat je steeds hoeft te drukken. Stilte wordt niet verstuurd.',
+  'trektel.more2':
     'Het scherm blijft aan zolang de telling loopt, dat kost accu. Ga je even naar een andere app (zoals Merlin) of gaat het scherm op slot, dan pauzeert de telling: de microfoon gaat uit (één lange tril) en weer aan als je terugkomt. Na een kwartier weg stopt de telling (twee lange trillen), en na vier uur stopt hij vanzelf.',
-  'trektel.hintScreenOff':
+  'trektel.moreScreenOff':
     'Staat "Opnemen met het scherm uit" aan (bij Bediening in het veld), dan telt de trektelling ook door met het scherm op slot; alleen een andere app die de microfoon gebruikt, pauzeert hem dan.',
-  'trektel.hint3':
+  'trektel.more3':
     'Per dag verwerkt de app hooguit 5 uur spraak. Daarboven stopt de telling; wat je daarna nog inspreekt, blijft bewaard en kun je de volgende dag met "Opnieuw" laten verwerken.',
   // Sessiescherm (ActiveSession.svelte)
   'session.gpsAccuracy': 'Locatie ±{m} m',
@@ -430,10 +425,20 @@ export const nl = {
     one: '1 sessie klaar voor waarneming.nl',
     other: '{n} sessies klaar voor waarneming.nl',
   },
-  'sessions.exportWaarneming': 'Exporteren voor waarneming.nl',
-  'sessions.importHintVoor': 'Importeer het bestand bij',
-  'sessions.importHintNa':
-    ', met de site in het Nederlands (NL, rechtsboven; dat is de standaard): gedrag en methode staan in het Nederlands in het bestand.',
+  'sessions.howToWaarneming': 'Zo komen je waarnemingen op waarneming.nl',
+  'sessions.toReview': {
+    one: 'Nog 1 sessie om na te lopen: open hem hieronder en tik op "Alles klopt". Dan staat hij klaar voor stap 1.',
+    other:
+      'Nog {n} sessies om na te lopen: open ze hieronder en tik op "Alles klopt". Dan staan ze klaar voor stap 1.',
+  },
+  'sessions.step1': 'Exporteren',
+  'sessions.step1Hint': 'De app maakt één bestand met alle klaargezette sessies.',
+  'sessions.step1Nothing': 'Er staat nog geen sessie klaar.',
+  'sessions.exportWaarneming': 'Exporteren',
+  'sessions.step2': 'Importeren bij waarneming.nl',
+  'sessions.step2Hint':
+    'Log in bij waarneming.nl, kies het bestand en importeer het. Laat de site in het Nederlands staan (NL, rechtsboven; dat is de standaard): gedrag en methode staan in het Nederlands in het bestand.',
+  'sessions.toImport': 'Naar de import van waarneming.nl',
   'sessions.forEbird': { one: '1 sessie voor eBird', other: '{n} sessies voor eBird' },
   'sessions.ebirdQuestion': 'Heb je alles genoteerd wat je kon herkennen?',
   'sessions.yes': 'Ja',
@@ -565,8 +570,7 @@ export const nl = {
     'De waarnemingen gelden dan als nagelopen. Klaargezette sessies exporteer je later in één bestand voor waarneming.nl en een voor eBird, bij Sessies.',
   'past.exportOnlyThis': 'Alleen deze sessie exporteren',
   'past.exportOnlyThisEbird': 'Alleen deze sessie exporteren voor waarneming.nl',
-  'past.importHintVoor': 'Importeer het bestand bij',
-  'past.importHintNa': ', met de site in het Nederlands.',
+  'past.step1Hint': 'Een eigen bestand met alleen deze sessie, ook als hij nog niet klaarstaat.',
   'past.resume': 'Per ongeluk gestopt? Voortzetten',
   'past.deleteRecordings': 'Alleen de opnames wissen',
   'past.delete': 'Sessie verwijderen',

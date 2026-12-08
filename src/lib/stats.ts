@@ -519,6 +519,26 @@ export function utterancesPerLanguage(rows: UsageRow[], now = new Date()): Recor
 // installatie. Per week waarin ze binnenkwamen: tot een week na het stoppen.
 
 /** Wat de app per sessie stuurt (summaries.ts); hier, zodat de proxy het type kan gebruiken zonder browsercode */
+/**
+ * Keuzes die een samenvatting kan noemen als ze anders staan dan standaard:
+ * die van Instellingen (preferences.ts, `PREFERENCES`) en de trektelmodus.
+ * Geen ontwikkelopties. De proxy neemt alleen deze namen aan; een nieuwe keuze
+ * hoort hier dus ook bij, anders weigert de proxy de samenvatting.
+ */
+export const SUMMARY_SETTINGS = [
+  'soortgroepen',
+  'zeldzaamOnzeker',
+  'exportHerinnering',
+  'ebird',
+  'volumeknop',
+  'gesproken',
+  'schermAan',
+  'schermUit',
+  'trektelmodus',
+] as const;
+
+export type SummarySetting = (typeof SUMMARY_SETTINGS)[number];
+
 export interface SessionSummary {
   /** Duur, afgerond op 5 minuten */
   minutes: number;
@@ -542,6 +562,12 @@ export interface SessionSummary {
   tuintelling: boolean;
   exported: 'none' | 'waarneming' | 'ebird' | 'both';
   platform: 'android' | 'ios' | 'web';
+  /**
+   * Keuzes die bij het stoppen anders stonden dan standaard, alleen de
+   * namen en alleen keuzes die het toestel heeft. Ontbreekt bij een app van
+   * vóór 5 dec 2026.
+   */
+  settings?: SummarySetting[];
 }
 
 /** Een samenvatting zoals de proxy hem teruggeeft (worker/summaries.ts) */
@@ -562,6 +588,8 @@ export interface SummaryRow {
   trektel: boolean;
   tuintelling: boolean;
   exported: string;
+  /** Afwijkende keuzes; ontbreekt bij een app van vóór 5 dec 2026 */
+  settings?: string[];
 }
 
 export interface SessionStats {
@@ -624,4 +652,36 @@ export function perSessionWeek(rows: SummaryRow[]): SessionStats[] {
       .map(([week, list]) => sessionStats(week, list)),
     ...(rows.length ? [sessionStats('alle', rows)] : []),
   ];
+}
+
+/** Keuzes die alleen de app heeft (volumeknop, oortjes, service), niet de browser */
+export const APP_ONLY_SETTINGS: readonly SummarySetting[] = [
+  'volumeknop',
+  'gesproken',
+  'schermUit',
+];
+
+export interface SettingShare {
+  setting: SummarySetting;
+  /** Sessies die deze keuze konden hebben en de keuzes meestuurden */
+  sessions: number;
+  /** Deel (0–1) daarvan waarin hij anders stond dan standaard */
+  share: number;
+}
+
+/**
+ * Per keuze welk deel van de sessies hem anders had dan standaard. Telt alleen
+ * sessies die de keuzes meestuurden (een oudere app doet dat niet), en voor
+ * een keuze die alleen de app heeft alleen sessies uit de app. Vaakst
+ * afwijkend eerst.
+ */
+export function settingShares(rows: SummaryRow[]): SettingShare[] {
+  const known = rows.filter((r) => Array.isArray(r.settings));
+  return SUMMARY_SETTINGS.map((setting) => {
+    const could = APP_ONLY_SETTINGS.includes(setting)
+      ? known.filter((r) => r.platform !== 'web')
+      : known;
+    const changed = could.filter((r) => r.settings!.includes(setting)).length;
+    return { setting, sessions: could.length, share: could.length ? changed / could.length : 0 };
+  }).sort((a, b) => b.share - a.share);
 }

@@ -83,6 +83,33 @@ export function exportReminder(
   return ready || unreviewed ? { ready, unreviewed } : undefined;
 }
 
+/** Wat er nu nog openstaat in Sessies, zonder te wachten (het bolletje in het menu) */
+export interface OpenActions {
+  /** Gestopt, nog niet nagelopen of geëxporteerd */
+  toReview: number;
+  /** Klaargezet, nog niet geëxporteerd */
+  ready: number;
+}
+
+/**
+ * Zoals de herinnering, maar meteen en zonder "Later": een sessie telt mee
+ * zolang hij in de lijst het label "niet geëxporteerd" of "klaar" heeft en
+ * er iets in zit om te exporteren. Een tuintelling niet, en een sessie die
+ * alleen naar eBird ging ook niet (dat label toont de lijst dan ook niet).
+ */
+export function openActions(
+  sessions: Session[],
+  content: ExportContent | undefined,
+): OpenActions | undefined {
+  if (!content) return undefined;
+  const open = sessions.filter((s) => s.status === 'ended' && !s.exportedAt);
+  const ready = open.filter((s) => s.readyAt && content.toExport.has(s.id)).length;
+  const toReview = open.filter(
+    (s) => !s.readyAt && !s.ebirdExportedAt && !notForExport(s) && content.toReview.has(s.id),
+  ).length;
+  return ready || toReview ? { toReview, ready } : undefined;
+}
+
 export function reminderText({ ready, unreviewed }: Reminder): string {
   if (!ready) return t('reminder.unreviewed', { n: unreviewed });
   const text = t('reminder.ready', { n: ready });

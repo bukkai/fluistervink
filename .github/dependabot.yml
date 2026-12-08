@@ -11,15 +11,29 @@ updates:
       interval: weekly
       day: monday
     groups:
+      # De vier Capacitor-pakketten moeten dezelfde versie hebben (core, android
+      # en ios eisen dat van elkaar): altijd samen in één PR. Staat vóór "klein",
+      # zodat ze daar niet tussen komen.
+      capacitor:
+        patterns: ['@capacitor/*']
       klein:
         update-types: [minor, patch]
     ignore:
+      # Een grote Capacitor-versie vraagt een migratie van de Android- en
+      # iOS-projecten (npx cap migrate), een nieuwe app-versie en vanaf 9 ook
+      # Node 24. Pas als geplande klus ophogen, niet via Dependabot (PR #439–#442)
+      - dependency-name: '@capacitor/*'
+        update-types: [version-update:semver-major]
       # TypeScript 7 pas als svelte-check het ondersteunt (nu alleen ^5 of ^6)
       - dependency-name: typescript
         update-types: [version-update:semver-major]
       # Hoort bij de versie van Node waarop we draaien (22, zie check.yml),
       # niet bij de nieuwste: tegelijk ophogen met de Node-versie
       - dependency-name: '@types/node'
+        update-types: [version-update:semver-major]
+      # 2.0 is gemaakt voor Leaflet 2 (nog beta): eigen typen voor Leaflet 2 en
+      # geen MarkerCluster.css meer. Pas samen met Leaflet 2 ophogen (PR #425)
+      - dependency-name: leaflet.markercluster
         update-types: [version-update:semver-major]
   - package-ecosystem: github-actions
     directory: /

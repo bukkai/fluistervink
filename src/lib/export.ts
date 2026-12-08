@@ -1,4 +1,5 @@
 import { t } from './i18n';
+import { base64ToBytes } from './base64';
 import {
   audioBlob,
   audioSize,
@@ -39,7 +40,7 @@ function toDataUrl(blob: Blob): Promise<string> {
 function fromDataUrl(url: string): StoredAudio {
   const [head, data] = url.split(',');
   const type = head.replace(/^data:/, '').replace(/;base64$/, '');
-  return { data: Uint8Array.from(atob(data), (c) => c.charCodeAt(0)).buffer, type };
+  return { data: base64ToBytes(data).buffer, type };
 }
 
 /**
@@ -341,7 +342,15 @@ function checkImport(data: {
       !optional(s.ebirdExportedAt, isNumber) ||
       !optional(s.reviewMs, isNumber) ||
       !optional(s.tuintelling, (b) => b === true) ||
-      !optional(s.tuintelStartedAt, isNumber)
+      !optional(s.tuintelStartedAt, isNumber) ||
+      // Namen van keuzes; een back-up van een nieuwere versie kan een keuze
+      // hebben die deze nog niet kent, die laat summarize weg
+      !optional(
+        s.settings,
+        (list) =>
+          Array.isArray(list) &&
+          list.every((name) => typeof name === 'string' && /^[A-Za-z]{1,40}$/.test(name)),
+      )
     )
       fail('sessie');
   }
