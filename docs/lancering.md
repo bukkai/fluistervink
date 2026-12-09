@@ -89,7 +89,7 @@ Op volgorde (25 nov). Wat de proxy en Play al hebben: daglimiet van het model pe
 **De dagen erna**
 
 - [ ] De volgende ochtend in Workers Logs nagaan of de cron van #401 gelopen is.
-- [ ] Testers een bedankmail, en de gesloten tests "Stabiel" en "Stabiel – Sovon" uitfaseren (punt 6).
+- [x] (9 dec) Testers een bedankmail, en de gesloten tests "Stabiel" en "Stabiel – Sovon" uitfaseren (punt 6).
 - [ ] Kwaliteitsronde op de beta (`docs/kwaliteitsronde.md`), direct na de release naar stable.
 - [ ] De eerste weken Statistieken en Kosten op Developer volgen; bij 80% van het dagbudget komt er een bericht in Discord (`docs/draaiboek-terugdraaien.md`, C).
 - [ ] Bekendheid geven in stappen, eerst in eigen kring: `docs/plan-marketing.md`.
@@ -100,7 +100,7 @@ Op volgorde (25 nov). Wat de proxy en Play al hebben: daglimiet van het model pe
 
 Plan: `docs/plan-testers.md`.
 
-- [ ] De gesloten tests "Stabiel" en "Stabiel – Sovon" uitfaseren: geen nieuwe releases meer, lijst leeg en groep `fluistervink-sovon` opheffen, de testers een bedankmail (stap 1 van het plan).
+- [x] (9 dec) De gesloten tests "Stabiel" en "Stabiel – Sovon" uitfaseren: geen nieuwe releases meer, lijst leeg en groep `fluistervink-sovon` opheffen, de testers een bedankmail (stap 1 van het plan).
 - [ ] Google Group (alleen mededelingen) en een nieuwe gesloten track "Beta" met de beta-AAB (stap 2).
 - [ ] **Uitproberen met het tweede account**, zodra "Beta" er is: eerst via de link van de interne test "Programma verlaten" (het account is daar sinds 18 nov tester), de app verwijderen en Fluistervink uit productie installeren. Dan lid worden van de groep, tester worden van "Beta" en kijken of Play de app bijwerkt naar de beta of dat verwijderen nodig is. Ook nagaan of de back-up van stabiel goed terugkomt in de beta. De uitkomst bepaalt de stappen op de kaart (stap 4 van het plan).
 

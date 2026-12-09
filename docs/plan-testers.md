@@ -14,7 +14,7 @@ De 12 testers van de gesloten test (sinds 17 nov) waren nodig voor de regel van 
 - De beta-app vraagt iedereen behalve de eigenaar om over te stappen naar stabiel (`src/lib/MoveToStable.svelte`).
 - Wie zich ooit via een deelnamelink heeft aangemeld, blijft tester van die track, ook na weghalen van de lijst (gemerkt 18 nov).
 
-## Stap 1: de huidige testers uitfaseren (direct na de productierelease)
+## Stap 1: de huidige testers uitfaseren (direct na de productierelease; gedaan 9 dec)
 
 Dit hoeft niet langzaam: de gesloten test en productie hebben dezelfde stabiele build en hetzelfde adres. Wie van de gesloten test af gaat, krijgt de updates uit productie, zonder iets te merken en zonder iets kwijt te raken.
 
