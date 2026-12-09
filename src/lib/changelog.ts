@@ -33,6 +33,17 @@ export interface ChangelogEntry {
 // staat in git (vóór de PR "Lanceringsdag").
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: '2026-12-10',
+    topics: {
+      Export: [
+        'Een waarneming met een soort die de app niet meer kent, wordt na het exporteren nog maar één keer genoemd.',
+      ],
+      'Over de app': [
+        'In het donker zijn de genummerde stappen naar waarneming.nl, het vraagteken bij Instellingen en het labeltje "klaar" beter te lezen.',
+      ],
+    },
+  },
+  {
     date: '2026-12-09',
     items: [
       'Fluistervink staat in Google Play. Wat de app kan, lees je bij Uitleg.',

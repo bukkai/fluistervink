@@ -80,7 +80,8 @@ export async function buildExport(
   const included = observations.filter((obs) => !obs.skipExport);
   const unknown = included.filter((obs) => !getSpecies(obs.speciesId));
   const exported = included.filter((obs) => obs.position && getSpecies(obs.speciesId));
-  const skipped = included.filter((obs) => !obs.position);
+  // Zonder plek én onbekende soort: alleen als onbekend gemeld, niet twee keer
+  const skipped = included.filter((obs) => !obs.position && getSpecies(obs.speciesId));
   const rows = exported.map(toRow);
   return {
     file: format === 'xlsx' ? toXlsx(rows) : toCsv(rows),

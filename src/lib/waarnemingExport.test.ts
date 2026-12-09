@@ -301,6 +301,15 @@ describe('exportForWaarneming', () => {
     expect((await db.observations.get(unknown.id))?.status).toBe('draft');
   });
 
+  it('meldt een onbekende soort zonder plek één keer, als onbekend', async () => {
+    await db.sessions.add(session);
+    const unknown = observation({ speciesId: 999_999_999 });
+    await db.observations.add(unknown);
+    const result = await buildExport([session]);
+    expect(result.unknown.map((o) => o.id)).toEqual([unknown.id]);
+    expect(result.skipped).toEqual([]);
+  });
+
   it('zegt in de app in welke map het bestand staat', async () => {
     await sessionWithObservation();
     saveFile.mockResolvedValueOnce({ folder: 'Downloads' });

@@ -108,6 +108,11 @@ describe('herinnering: alleen sessies met iets om te exporteren', () => {
   });
 
   it('leest uit de database wat mee kan', async () => {
+    await db.sessions.bulkAdd(
+      ['met-plek', 'zonder-plek', 'uitgevinkt', 'wacht', 'feedback', 'klaar'].map((id) =>
+        session({ id }),
+      ),
+    );
     await db.observations.bulkAdd([
       observation({ sessionId: 'met-plek', position: HERE }),
       observation({ sessionId: 'zonder-plek' }),
@@ -121,6 +126,24 @@ describe('herinnering: alleen sessies met iets om te exporteren', () => {
     const { toReview, toExport } = await exportContent();
     expect([...toReview].sort()).toEqual(['met-plek', 'wacht', 'zonder-plek']);
     expect([...toExport].sort()).toEqual(['met-plek', 'wacht']);
+  });
+
+  it('alleen gestopte sessies die nog niet naar waarneming.nl gingen', async () => {
+    await db.sessions.bulkAdd([
+      session({ id: 'lopend', status: 'active', endedAt: undefined }),
+      session({ id: 'gedaan', exportedAt: NOW - DAY }),
+      session({ id: 'open' }),
+    ]);
+    await db.observations.bulkAdd(
+      ['lopend', 'gedaan', 'open'].map((sessionId) => observation({ sessionId, position: HERE })),
+    );
+    await db.utterances.bulkAdd([
+      { id: 'u1', sessionId: 'lopend', recordedAt: NOW, status: 'pending' },
+      { id: 'u2', sessionId: 'gedaan', recordedAt: NOW, status: 'failed' },
+    ]);
+    const { toReview, toExport } = await exportContent();
+    expect([...toReview]).toEqual(['open']);
+    expect([...toExport]).toEqual(['open']);
   });
 });
 

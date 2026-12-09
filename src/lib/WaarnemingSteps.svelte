@@ -82,7 +82,8 @@
     border-radius: 50%;
     font-weight: 700;
     color: white;
-    background: var(--brand-strong);
+    /* --brand, niet --brand-strong: dat is in donker lichtgrijs (wit erop 2,3:1) */
+    background: var(--brand);
   }
 
   .nr.done {

@@ -380,7 +380,8 @@
         <a href="#sessies">
           {t('menu.sessions')}
           {#if openCount > 0}
-            <span class="count" aria-label={t('menu.sessionsOpen', { n: openCount })}>
+            <!-- role="img": op een kale span negeren schermlezers aria-label -->
+            <span class="count" role="img" aria-label={t('menu.sessionsOpen', { n: openCount })}>
               {openCount}
             </span>
           {/if}
