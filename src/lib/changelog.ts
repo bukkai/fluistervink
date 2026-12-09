@@ -33,7 +33,7 @@ export interface ChangelogEntry {
 // staat in git (vóór de PR "Lanceringsdag").
 export const CHANGELOG: ChangelogEntry[] = [
   {
-    date: '2026-12-03',
+    date: '2026-12-09',
     items: [
       'Fluistervink staat in Google Play. Wat de app kan, lees je bij Uitleg.',
       'Dank je wel aan de testers van de afgelopen weken.',

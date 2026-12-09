@@ -58,11 +58,11 @@ export function asOwner<T extends { tester: string }>(rows: T[], own: Set<string
 // Statistieken laat ze standaard weg (docs/proxy.md, Statistieken).
 
 /**
- * Dag van de productierelease in Google Play (`2026-12-03`). Wie zich daarvóór
+ * Dag van de productierelease in Google Play (`2026-12-09`). Wie zich daarvóór
  * aanmeldde, hoort bij de testfase. `undefined` zolang er geen productie is:
  * dan telt iedereen gewoon mee.
  */
-export const LAUNCH_DAY: string | undefined = '2026-12-03';
+export const LAUNCH_DAY: string | undefined = '2026-12-09';
 
 /** Een installatie uit de testfase: aangemeld vóór de productierelease. */
 export function inTestPhase(tester: Tester, launchDay = LAUNCH_DAY): boolean {
