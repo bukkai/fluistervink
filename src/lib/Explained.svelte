@@ -61,9 +61,9 @@
     place-items: center;
     width: 1.4rem;
     height: 1.4rem;
-    border: 1.5px solid var(--brand);
+    border: 1.5px solid var(--brand-strong);
     border-radius: 50%;
-    color: var(--brand);
+    color: var(--brand-strong);
     font-size: 0.85rem;
     font-weight: 700;
     line-height: 1;

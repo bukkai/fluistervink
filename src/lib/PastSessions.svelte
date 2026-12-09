@@ -496,7 +496,7 @@
   }
 
   .badge.ready {
-    color: var(--success);
+    color: var(--success-text);
     background: color-mix(in srgb, var(--success) 12%, transparent);
   }
 

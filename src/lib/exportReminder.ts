@@ -22,20 +22,36 @@ export interface ExportContent {
   toExport: Set<string>;
 }
 
+/**
+ * Alleen gestopte sessies die nog niet naar waarneming.nl gingen: herinnering
+ * en bolletje kijken alleen daarnaar. Niet de hele database: dit staat in een
+ * `liveQuery` die steeds meeloopt (ook tijdens een sessie), en las eerst bij
+ * elke nieuwe waarneming alle waarnemingen ooit (kwaliteitsronde 9 dec).
+ */
 export async function exportContent(): Promise<ExportContent> {
   const toReview = new Set<string>();
   const toExport = new Set<string>();
-  await db.observations.each((obs) => {
-    if (obs.skipExport) return;
-    toReview.add(obs.sessionId);
-    if (obs.position) toExport.add(obs.sessionId);
-  });
+  const open = await db.sessions
+    .where('status')
+    .equals('ended')
+    .filter((s) => !s.exportedAt)
+    .primaryKeys();
+  if (!open.length) return { toReview, toExport };
+  const isOpen = new Set(open);
+  await db.observations
+    .where('sessionId')
+    .anyOf(open)
+    .each((obs) => {
+      if (obs.skipExport) return;
+      toReview.add(obs.sessionId);
+      if (obs.position) toExport.add(obs.sessionId);
+    });
   // Via de index op status; normaal zijn dit er geen of een paar
   await db.utterances
     .where('status')
     .anyOf('failed', 'pending', 'processing')
     .each((u) => {
-      if (u.kind === 'dev_note') return;
+      if (u.kind === 'dev_note' || !isOpen.has(u.sessionId)) return;
       toReview.add(u.sessionId);
       toExport.add(u.sessionId);
     });

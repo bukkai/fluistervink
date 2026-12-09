@@ -847,10 +847,6 @@ async function authorize(
 }
 
 /**
- * Een 401/403 van OpenAI of Anthropic betekent een probleem met onze eigen
- * API-sleutel, niet met de toegangscode van de app. Geef dat door als 502.
- */
-/**
  * Ligt het aan onze sleutel of ons tegoed bij OpenAI of Anthropic, en dus voor
  * iedereen? 401/403, OpenAI's `insufficient_quota` (429), en Anthropic's
  * "credit balance is too low" (400). Gewone drukte (429, 529) niet: daarvoor
@@ -861,6 +857,10 @@ export function keyOrCreditProblem(status: number | undefined, detail = ''): boo
   return /insufficient_quota|credit balance/i.test(detail);
 }
 
+/**
+ * Een 401/403 van OpenAI of Anthropic betekent een probleem met onze eigen
+ * API-sleutel, niet met de toegangscode van de app. Geef dat door als 502.
+ */
 function upstreamStatus(status: number | undefined): number {
   if (!status || status === 401 || status === 403) return 502;
   return status;

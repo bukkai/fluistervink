@@ -18,6 +18,8 @@
   --red: #93582f;
   /* Gelukt (bv. "Sessie opgeslagen"): saliegroen, witte tekst 5,3:1 */
   --success: #55734f;
+  /* Tekst in die kleur op de kaart (labeltje "klaar") */
+  --success-text: #55734f;
   /* Onzeker: goudgeel, duidelijk anders dan het oranje van verwijderen */
   --amber: #7d6210;
   --amber-soft: #f8f0d8;
@@ -49,6 +51,7 @@
     --red: #d08a5e;
     --amber: #d9b04a;
     --amber-soft: #2c2614;
+    --success-text: #9cc394;
   }
 }
 
