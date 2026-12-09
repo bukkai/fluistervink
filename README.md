@@ -4,7 +4,7 @@ Spraakgestuurde vogelwaarnemingen. Tijdens het vogelen druk je op een knop en sp
 
 ## Gebruiken
 
-- **Android:** de app Fluistervink in Google Play (tot de openbare lancering alleen voor testers).
+- **Android:** [Fluistervink in Google Play](https://play.google.com/store/apps/details?id=nl.hegmus.fluistervink) (Nederland en België).
 - **Andere telefoons en de computer:** open [fluistervink.nl](https://fluistervink.nl) in Chrome of Safari. Op een iPhone werkt alles behalve trillen.
 
 Geen account, e-mailadres of code nodig. Hoe het werkt en wat er met je gegevens gebeurt, staat in de app onder "Hoe werkt het?" en "Privacy" (ook op [fluistervink.nl/privacy](https://fluistervink.nl/privacy)). Contact: info@fluistervink.nl.

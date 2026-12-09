@@ -6,7 +6,7 @@ Eén overzicht van waar Fluistervink naartoe gaat, met verwijzingen naar de plan
 
 Werkdefinitie (13 okt): een vogelaar die je niet persoonlijk begeleidt, kan de app installeren, een hele wandeling gebruiken zonder naar het scherm te kijken, en thuis zonder gedoe naar waarneming.nl exporteren.
 
-**Nu:** de lancering, `docs/lancering.md`: gesloten test met minstens 12 testers gedurende 14 dagen, dan productietoegang aanvragen: gepland op 8 dec (de teller begon rond 24 nov opnieuw); de beoordeling door Google duurt meestal tot een week, dus openbaar half december. Uploaden en ondertekenen: `docs/google-play.md`; winkelvermelding: `docs/play-store/README.md`.
+**Gelanceerd op 9 dec 2026:** openbaar in Google Play, in Nederland en België (`docs/lancering.md`; productietoegang aangevraagd 8 dec, goedgekeurd 9 dec). Wat de dagen erna nog moet, staat daar ook. Uploaden en ondertekenen: `docs/google-play.md`; winkelvermelding: `docs/play-store/README.md`.
 
 De vier sporen van 13 okt, met de stand op 12 nov:
 
@@ -15,11 +15,11 @@ De vier sporen van 13 okt, met de stand op 12 nov:
 3. **Klaar voor vreemden:** twee omgevingen (`docs/omgevingen.md`), aanmelden zonder code (`docs/plan-laagdrempelig.md`), welkom voor nieuwelingen, back-up bij Instellingen: klaar.
 4. **Thuis meer waarde dan alleen exporteren:** kaart met clusters, snel nalopen (onzekere één voor één, "Alles klopt"), samenvatting van een sessie: klaar.
 
-## Komende stappen (7 dec)
+## Komende stappen (9 dec)
 
 1. **Proeven op de telefoon:** alles wat nog moet in `docs/draaiboek-testen.md` (thuis, buiten en de telling deels gedaan op 22–24 nov).
-2. **Tot 8 dec:** de aanvraag voorbereiden (`docs/lancering.md`, punt 4): feedback van de testers en de testset, de afvinklijst bijwerken, de laatste release een paar dagen laten staan.
-3. **Na de goedkeuring:** de stabiele AAB naar Productie; dan de microfoon delen en het wake word (geparkeerd sinds 19 nov, #290), eerst als proef die alleen logt.
+2. **De dagen na de lancering** (`docs/lancering.md`, punt 5 en 6): kosten en Statistieken volgen, testers bedanken en de gesloten tests uitfaseren, kwaliteitsronde, bekendheid in stappen (`docs/plan-marketing.md`).
+3. **Daarna:** de microfoon delen en het wake word (geparkeerd sinds 19 nov, #290), eerst als proef die alleen logt.
 
 De stand per plan staat in `docs/README.md`.
 
