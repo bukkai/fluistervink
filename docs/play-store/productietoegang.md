@@ -99,19 +99,20 @@ The first public version of Fluistervink. Log your bird sightings by voice, with
 
 BCC vanuit de e-maillijst van de gesloten test, op de dag dat de app openbaar is (`docs/plan-testers.md`, stap 1).
 
+Definitieve tekst van 9 dec, zoals de eigenaar hem herschreef. Ook aan de leden van `fluistervink-sovon`, die niet op de e-maillijst staan.
+
 > **Onderwerp:** Fluistervink staat in Google Play, dank je wel!
 >
 > Hoi,
 >
-> Fluistervink staat sinds vandaag openbaar in Google Play. Dat kon alleen dankzij jullie: Google laat een nieuwe app pas toe na een test van twee weken met minstens twaalf testers, en jullie waren dat.
+> Fluistervink staat sinds vandaag openbaar in Google Play. Dat kon alleen dankzij jullie, dus dankjewel!
 >
-> Je hoeft niets te doen. De app blijft gewoon werken, met al je sessies, en de updates komen voortaan uit de gewone Play Store. Je kunt je afmelden als tester, maar dat hoeft niet.
+> Je hoeft niets te doen. De app blijft gewoon werken, en ik stuur je hierna geen mails meer. Mag ik nog één ding vragen? Schrijf je een eerlijke recensie in Google Play? De eerste paar bepalen hoe anderen de app zien, en wat nog beter kan, mag er ook in.
 >
-> Wat jullie meldden, heeft de app echt beter gemaakt: de import in waarneming.nl, de volumeknop en opnemen met het scherm uit, afschermen met de stem, en een hoop verbeteringen in het verstaan.
+> Wil je nieuwe dingen eerder blijven uitproberen? Over een tijdje komt daarvoor een uitnodiging in de app. Feedback blijft sowieso altijd welkom.
 >
-> Wil je nieuwe dingen eerder blijven uitproberen? Over een tijdje komt daarvoor een uitnodiging in de app. Feedback blijft welkom, via Discord of via Feedback in het menu.
->
-> Vertel het gerust door aan andere vogelaars: https://fluistervink.nl
+> Vertel het gerust door aan andere vogelaars: https://play.google.com/store/apps/details?id=nl.hegmus.fluistervink&referrer=utm_source%3Dtesters
+> (of voor nu als webapp via https://fluistervink.nl voor de iPhone-gebruikers, een iOS-app is in de maak)
 >
 > Groet,
 > Stephan
