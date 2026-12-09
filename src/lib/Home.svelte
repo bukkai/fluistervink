@@ -1,23 +1,15 @@
-<script module lang="ts">
-  // Blijft staan als je het startscherm verlaat en terugkomt, tot de app opnieuw opent
-  const later = $state({ move: false });
-</script>
-
 <script lang="ts">
   import { t } from './i18n';
   import { dayFormat, formatMoment } from './format';
   import type { Session } from './db';
   import { liveQuery } from 'dexie';
   import { exportContent, exportReminder, reminderText, snooze, snoozedAt } from './exportReminder';
-  import { CHANNEL } from './log';
-  import { isAndroidApp } from './native';
   import { preferenceOn } from './preferences';
   import type { StaleCheck } from './sessions';
   import { dismissTelweekendNotice, showTelweekendNotice } from './tuintelling';
-  import MoveToStable from './MoveToStable.svelte';
 
   // Startscherm als er geen sessie loopt: de startknop, met daarboven wat er
-  // eerst gezegd moet worden (aanmelden mislukt, overstappen, vergeten sessie,
+  // eerst gezegd moet worden (aanmelden mislukt, vergeten sessie,
   // herinnering aan de export, toestemming om te delen) en daaronder de
   // laatste sessie.
 
@@ -26,7 +18,6 @@
     sessions: Session[];
     now: number;
     installProblem?: string;
-    isOwner: boolean;
     stale?: StaleCheck;
     ondismissstale: () => void;
     askShare: boolean;
@@ -40,7 +31,6 @@
     sessions,
     now,
     installProblem,
-    isOwner,
     stale,
     ondismissstale,
     askShare,
@@ -63,10 +53,6 @@
 
   // Na het welkom, tot de eerste sessie: een tip onder de startknop
   let firstTime = $derived(sessions.length === 0);
-
-  // Wie de beta-app uit Play heeft (interne test), vragen over te stappen naar
-  // de gewone app (MoveToStable.svelte). De eigenaar blijft op de beta.
-  let askMove = $derived(CHANNEL === 'beta' && isAndroidApp && !isOwner && !later.move);
 
   // Herinnering aan de export (instelling, standaard aan; exportReminder.ts)
   let snoozed = $state(snoozedAt());
@@ -94,9 +80,6 @@
     <p class="notice">
       {t('home.installProblem', { problem: installProblem })}
     </p>
-  {/if}
-  {#if askMove}
-    <MoveToStable onlater={() => (later.move = true)} />
   {/if}
   {#if stale?.kind === 'stopped'}
     <p class="welcome">

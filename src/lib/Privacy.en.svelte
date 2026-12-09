@@ -203,7 +203,10 @@
           The first time you open the app, Google Play confirms that it’s the real app on a real
           device (Play Integrity), with a random number for this installation, without observations.
           Nothing else, except what you do yourself: installing the app from Google Play, opening a
-          link to a place in Google Maps, or putting an export in Google Drive.
+          link to a place in Google Maps, or putting an export in Google Drive. If you become a
+          tester of Fluistervink Beta, you join a Google Group: the developer then sees the email
+          address of your Google account in the member list, and only uses it for announcements to
+          testers. If you stop testing, you leave the group.
         </dd>
         <dt>Cloudflare</dt>
         <dd>
@@ -237,7 +240,7 @@
 </section>
 
 <p class="sources">
-  Updated on 5 December 2026. Sources, checked on 25 November 2026:
+  Updated on 9 December 2026. Sources, checked on 25 November 2026:
   <a href="https://developers.openai.com/api/docs/guides/your-data" target="_blank" rel="noopener">
     OpenAI
   </a>,

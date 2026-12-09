@@ -207,7 +207,10 @@
           Bij de eerste keer openen bevestigt Google Play dat het de echte app is op een echt
           toestel (Play Integrity), met een willekeurig nummer van deze installatie, zonder
           waarnemingen. Verder niets, behalve wat je zelf doet: de app uit Google Play installeren,
-          een link naar een plek openen in Google Maps, of een export in Google Drive zetten.
+          een link naar een plek openen in Google Maps, of een export in Google Drive zetten. Word
+          je tester van Fluistervink Beta, dan word je lid van een Google Group: de ontwikkelaar
+          ziet dan het e-mailadres van je Google-account in de ledenlijst, en gebruikt dat alleen
+          voor mededelingen aan de testers. Wie stopt met testen, verlaat de groep.
         </dd>
         <dt>Cloudflare</dt>
         <dd>
@@ -240,7 +243,7 @@
 </section>
 
 <p class="sources">
-  Bijgewerkt op 5 december 2026. Bronnen, nagekeken op 25 november 2026:
+  Bijgewerkt op 9 december 2026. Bronnen, nagekeken op 25 november 2026:
   <a href="https://developers.openai.com/api/docs/guides/your-data" target="_blank" rel="noopener">
     OpenAI
   </a>,
