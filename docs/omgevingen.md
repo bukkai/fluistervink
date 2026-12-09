@@ -10,7 +10,7 @@ Besloten 24 okt. Nieuwe versies komen eerst op de **beta**, waar de eigenaar ze 
 | Worker | `fluistervink` | `fluistervink-stable` (`env.stable` in `wrangler.jsonc`) |
 | Bouwen | `npm run build` | `npm run build:stable` |
 | In de app | label "beta" in de kop, heet "Fluistervink Beta" | heet "Fluistervink" |
-| Google Play | interne test (na de lancering ook een gesloten track "Beta") | productie (sinds 9 dec 2026) |
+| Google Play | interne test en de gesloten track "Flierefluiters" (testers, sinds 9 dec) | productie (sinds 9 dec 2026) |
 
 **Gedeeld:** de KV (`FEEDBACK`, `TESTERS`) en dezelfde geheimen. De code van de eigenaar werkt op beide adressen, en `npm run feedback -- pull` haalt alles op, waar het ook vandaan komt. Elke gedeelde sessie en elke JSON-export heeft een veld `channel` (`beta` of `stable`).
 
@@ -114,4 +114,4 @@ Zie `docs/google-play.md`. Kort: één app, twee tracks. De beta-AAB naar de **i
 
 - De eigenaar op de beta (workers.dev, en de interne test in Play); zijn gegevens staan daar.
 - Iedereen die gewoon wil vogelen: de stabiele versie (`fluistervink.nl`, of de app uit Play; tot de lancering de gesloten test). Een code is niet nodig.
-- Na de lancering: testers die er zelf voor kiezen, op de beta via een gesloten track "Beta" in Play (`docs/plan-testers.md`).
+- Na de lancering: testers die er zelf voor kiezen, op de beta via de gesloten track "Flierefluiters" in Play en de groep `fluistervink-testers` (`docs/plan-testers.md`).

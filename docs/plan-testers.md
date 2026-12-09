@@ -29,9 +29,9 @@ Hergebruik "Stabiel" en "Stabiel – Sovon" **niet** voor de nieuwe testers: wie
 
 ## Stap 2: een nieuwe track met een Google Group
 
-1. Een Google Group aanmaken, bv. `fluistervink-testers@googlegroups.com`. Instellingen: iedereen mag lid worden, ledenlijst alleen zichtbaar voor de eigenaar, berichten alleen van de eigenaar. De groep is alleen voor mededelingen aan de testers; feedback blijft op Discord.
-2. In de Play Console een nieuwe **gesloten test** "Beta" met die groep als testers. Daar komt de beta-AAB, naast de interne test van de eigenaar. De interne test blijft, want die wordt niet door Google beoordeeld; de nieuwe track wel (uren tot dagen).
-3. Bij elke tag: beta-AAB naar de interne test én naar "Beta", stabiele AAB naar Productie. Aanpassen in `docs/google-play.md` (Een nieuwe versie, Testers) en `docs/omgevingen.md`.
+1. Een Google Group aanmaken: `fluistervink-testers@googlegroups.com` (gedaan 9 dec, `https://groups.google.com/g/fluistervink-testers`). Instellingen: iedereen mag lid worden, ledenlijst alleen zichtbaar voor de eigenaar, berichten alleen van de eigenaar. De groep is alleen voor mededelingen aan de testers; feedback blijft op Discord.
+2. In de Play Console een nieuwe **gesloten test** met die groep als testers: heet **"Flierefluiters"** (gedaan 9 dec). Daar komt de beta-AAB, naast de interne test van de eigenaar. De interne test blijft, want die wordt niet door Google beoordeeld; de nieuwe track wel (uren tot dagen).
+3. Bij elke tag: beta-AAB naar de interne test én naar "Flierefluiters", stabiele AAB naar Productie. Aanpassen in `docs/google-play.md` (Een nieuwe versie, Testers) en `docs/omgevingen.md`.
 4. `MoveToStable.svelte` weghalen of beperken: anders vraagt de beta-app de nieuwe testers meteen weer om weg te gaan. Het eenvoudigst: weghalen, want de eerste testers zijn dan al over. Gedaan op 9 dec, samen met punt 5 (privacypagina) en punt 3 (`docs/google-play.md`).
 5. De privacypagina (Nederlands en Engels): wie lid wordt van de groep, deelt het eigen Google-account met de eigenaar (dat deden de testers op de e-maillijst ook al, maar het staat er nog niet).
 
@@ -61,7 +61,7 @@ Dat telt de app zelf uit de eigen database; er gaat niets naar de proxy. Een iPh
 - Kop: "Wil je nieuwe dingen eerder uitproberen?"
 - Kort wat een tester is: je krijgt Fluistervink Beta, met nieuwe dingen voordat iedereen ze krijgt. Soms gaat er iets mis; je feedback (via Discord of Feedback in het menu) helpt.
 - Wat er gebeurt met je gegevens: de beta is een aparte plek. Maak eerst een back-up bij Instellingen en zet die in de beta terug. Wat al bij waarneming.nl staat, blijft daar.
-- Stappen: (1) back-up maken, (2) lid worden van de groep (link), (3) via de deelnamelink van "Beta" tester worden (link), (4) Play werkt de app bij naar de beta, of anders opnieuw installeren, (5) back-up terugzetten.
+- Stappen: (1) back-up maken, (2) lid worden van de groep (link), (3) via de deelnamelink van "Flierefluiters" tester worden (link), (4) Play werkt de app bij naar de beta, of anders opnieuw installeren, (5) back-up terugzetten.
 - Terug naar de gewone app kan, maar alleen door de beta te verwijderen en Fluistervink opnieuw te installeren, weer met een back-up ertussen.
 - Knoppen: "Nee, dank je" en "Later".
 
@@ -78,4 +78,4 @@ Eerst nagaan op het tweede account (zie Besloten): werkt Play de stabiele app ge
 - **Feedback via Discord**, zoals nu; de groep is alleen voor mededelingen. De kaart en de welkomstmail van de groep noemen Discord (link) naast Feedback in het menu.
 - **Aantal:** een handjevol actieve testers is genoeg, zeg 5. Niet iedereen die lid wordt, blijft actief, dus de kaart blijft aan tot er een stuk of 8–10 lid zijn en gaat dan uit (een PR die hem uitzet, plus release). Valt het aantal actieve testers later terug, dan kan hij weer aan.
 - **Gegevens meenemen zonder back-up:** niet nodig voor nu; de back-up volstaat.
-- **Uitproberen met het tweede account:** na de productierelease, als de track "Beta" er is. Dat account is sinds 18 nov tester van de interne test, en daar wint de beta altijd; eerst "Programma verlaten" via de link van de interne test, de app verwijderen en Fluistervink uit productie installeren. Daarna lid worden van de groep, tester worden van "Beta" en kijken of Play de app bijwerkt of dat verwijderen nodig is. Ook nagaan: komt de back-up van stabiel goed terug in de beta.
+- **Uitproberen met het tweede account:** na de productierelease, als de track "Flierefluiters" er is. Dat account is sinds 18 nov tester van de interne test, en daar wint de beta altijd; eerst "Programma verlaten" via de link van de interne test, de app verwijderen en Fluistervink uit productie installeren. Daarna lid worden van de groep, tester worden van "Flierefluiters" en kijken of Play de app bijwerkt of dat verwijderen nodig is. Ook nagaan: komt de back-up van stabiel goed terug in de beta.

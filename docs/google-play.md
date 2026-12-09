@@ -2,7 +2,7 @@
 
 Een nieuwe app-versie bouwt GitHub Actions bij een tag (`.github/workflows/release.yml`): twee ondertekende AAB's (Android App Bundle, het formaat dat Play wil), als artifacts bij de run. De winkelvermelding en de verklaringen staan in `docs/play-store/README.md`, de lancering in `docs/lancering.md`.
 
-**Beta en stabiel** (`docs/omgevingen.md`): één app in Play (`nl.hegmus.fluistervink`), twee builds. De **beta** (`fluistervink-<tag>-beta`, heet "Fluistervink Beta", laadt de webcode van workers.dev) gaat naar de **interne test**. De **stabiele** (`fluistervink-<tag>-stable`, heet "Fluistervink", laadt `fluistervink.nl`) gaat naar **productie** (openbaar sinds 9 dec 2026). De beta gaat daarnaast naar de gesloten test **"Beta"**, voor testers die er zelf voor kiezen (`docs/plan-testers.md`). Wie in beide lijsten staat, krijgt de beta: die heeft bij dezelfde tag het hogere `versionCode`. Upload daarom bij elke tag **allebei**; anders kan een tester via een nieuwere stabiele build ongemerkt op `fluistervink.nl` belanden, zonder zijn sessies (die horen bij het adres).
+**Beta en stabiel** (`docs/omgevingen.md`): één app in Play (`nl.hegmus.fluistervink`), twee builds. De **beta** (`fluistervink-<tag>-beta`, heet "Fluistervink Beta", laadt de webcode van workers.dev) gaat naar de **interne test**. De **stabiele** (`fluistervink-<tag>-stable`, heet "Fluistervink", laadt `fluistervink.nl`) gaat naar **productie** (openbaar sinds 9 dec 2026). De beta gaat daarnaast naar de gesloten test **"Flierefluiters"**, voor testers die er zelf voor kiezen (`docs/plan-testers.md`). Wie in beide lijsten staat, krijgt de beta: die heeft bij dezelfde tag het hogere `versionCode`. Upload daarom bij elke tag **allebei**; anders kan een tester via een nieuwere stabiele build ongemerkt op `fluistervink.nl` belanden, zonder zijn sessies (die horen bij het adres).
 
 ## Een nieuwe versie
 
@@ -11,7 +11,7 @@ Alleen nodig bij wijzigingen in `android/` of `capacitor.config.ts`; webwijzigin
 1. Mergen naar `main`, dan `git tag v0.8 && git push origin v0.8` (elke tag een hoger nummer). Of op GitHub bij Actions → "Release Android" → **Run workflow** (zonder tag; versienaam `0.7+12`).
 2. Bij **Actions** wachten tot de run groen is (een paar minuten) en onderaan de artifacts `fluistervink-<tag>-beta` en `fluistervink-<tag>-stable` downloaden (elk een zip met `app-release.aab`). Uitpakken.
 3. Play Console → **Testen → Interne tests → Nieuwe release maken**: de beta-AAB, releasenaam, kort wat er nieuw is, Opslaan, Uitrollen.
-4. **Testen → Gesloten tests → Beta**: dezelfde beta-AAB. Die release beoordeelt Google eerst (uren tot dagen), de interne test niet.
+4. **Testen → Gesloten tests → Flierefluiters**: dezelfde beta-AAB. Die release beoordeelt Google eerst (uren tot dagen), de interne test niet.
 5. **Productie → Nieuwe release maken**: de stabiele AAB, met release notes in het Nederlands en het Engels. Ook die beoordeelt Google eerst. "Stabiel" en "Stabiel – Sovon" (de gesloten tests van vóór de lancering) krijgen geen releases meer.
 6. Als **releasenaam** de tag (`v0.8`): Play stelt zelf een naam voor, maar de naam van een eerdere release kan blijven hangen.
 
@@ -47,7 +47,7 @@ Een nieuwe upload-key (na verlies, via Google) maak je met `keytool -genkeypair 
 Sinds de productierelease (9 dec 2026) kiezen testers er zelf voor; plan en stand in `docs/plan-testers.md`.
 
 1. **Testen → Interne tests → Testers**: alleen de eigenaar (e-maillijst). Link: `https://play.google.com/apps/internaltest/4701242842814722001`.
-2. **Testen → Gesloten tests → Beta → Testers**: de Google Group van de testers (een track heeft óf een e-maillijst óf een groep). Een tester wordt lid van de groep, dan tester via de deelnamelink `https://play.google.com/apps/testing/nl.hegmus.fluistervink`, en installeert of werkt de app bij uit Play. Een code is niet nodig: de app meldt zich vanzelf aan (Play Integrity).
+2. **Testen → Gesloten tests → Flierefluiters → Testers**: de Google Group `fluistervink-testers` (`https://groups.google.com/g/fluistervink-testers`) (een track heeft óf een e-maillijst óf een groep). Een tester wordt lid van de groep, dan tester via de deelnamelink `https://play.google.com/apps/testing/nl.hegmus.fluistervink`, en installeert of werkt de app bij uit Play. Een code is niet nodig: de app meldt zich vanzelf aan (Play Integrity).
 3. Wie in meer tracks zit, krijgt de beta: die heeft bij dezelfde tag het hogere `versionCode`. Terug naar de gewone app kan alleen door de beta te verwijderen en Fluistervink opnieuw te installeren, met een back-up ertussen (gegevens horen bij het adres). Wie zich ooit via een deelnamelink aanmeldde, blijft tester van die track, ook als hij niet meer op de lijst of in de groep staat (gemerkt 18 nov met een tweede account); daarom eerst "Programma verlaten" via die link.
 4. Een iPhone-gebruiker krijgt het adres van de site (Safari, "Zet op beginscherm").
 
