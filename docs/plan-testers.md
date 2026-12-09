@@ -11,7 +11,7 @@ De 12 testers van de gesloten test (sinds 17 nov) waren nodig voor de regel van 
 - Eén app in Play, twee builds (`docs/google-play.md`, `docs/omgevingen.md`). De **beta** laadt workers.dev en staat in de interne test, alleen voor de eigenaar. De **stabiele** laadt `fluistervink.nl` en staat in de gesloten test ("Stabiel"), straks ook in productie.
 - De beta heeft bij dezelfde tag het hogere `versionCode`: wie in beide zit, krijgt de beta. Terug van de beta naar stabiel kan alleen door de app te verwijderen en opnieuw te installeren.
 - Gegevens horen bij het adres. Wie van stabiel naar de beta gaat, ziet de eigen sessies niet meer, tenzij er een back-up wordt teruggezet.
-- De beta-app vraagt iedereen behalve de eigenaar om over te stappen naar stabiel (`src/lib/MoveToStable.svelte`).
+- Tot 9 dec vroeg de beta-app iedereen behalve de eigenaar om over te stappen naar stabiel (`MoveToStable.svelte`, nu weg).
 - Wie zich ooit via een deelnamelink heeft aangemeld, blijft tester van die track, ook na weghalen van de lijst (gemerkt 18 nov).
 
 ## Stap 1: de huidige testers uitfaseren (direct na de productierelease; gedaan 9 dec)
@@ -32,7 +32,7 @@ Hergebruik "Stabiel" en "Stabiel – Sovon" **niet** voor de nieuwe testers: wie
 1. Een Google Group aanmaken, bv. `fluistervink-testers@googlegroups.com`. Instellingen: iedereen mag lid worden, ledenlijst alleen zichtbaar voor de eigenaar, berichten alleen van de eigenaar. De groep is alleen voor mededelingen aan de testers; feedback blijft op Discord.
 2. In de Play Console een nieuwe **gesloten test** "Beta" met die groep als testers. Daar komt de beta-AAB, naast de interne test van de eigenaar. De interne test blijft, want die wordt niet door Google beoordeeld; de nieuwe track wel (uren tot dagen).
 3. Bij elke tag: beta-AAB naar de interne test én naar "Beta", stabiele AAB naar Productie. Aanpassen in `docs/google-play.md` (Een nieuwe versie, Testers) en `docs/omgevingen.md`.
-4. `MoveToStable.svelte` weghalen of beperken: anders vraagt de beta-app de nieuwe testers meteen weer om weg te gaan. Het eenvoudigst: weghalen, want de eerste testers zijn dan al over.
+4. `MoveToStable.svelte` weghalen of beperken: anders vraagt de beta-app de nieuwe testers meteen weer om weg te gaan. Het eenvoudigst: weghalen, want de eerste testers zijn dan al over. Gedaan op 9 dec, samen met punt 5 (privacypagina) en punt 3 (`docs/google-play.md`).
 5. De privacypagina (Nederlands en Engels): wie lid wordt van de groep, deelt het eigen Google-account met de eigenaar (dat deden de testers op de e-maillijst ook al, maar het staat er nog niet).
 
 ## Stap 3: wat testers op de beta te zien krijgen

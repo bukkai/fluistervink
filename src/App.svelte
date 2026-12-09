@@ -473,7 +473,6 @@
       sessions={$sessions}
       {now}
       {installProblem}
-      {isOwner}
       {stale}
       ondismissstale={() => (stale = undefined)}
       {askShare}
