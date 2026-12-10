@@ -439,8 +439,9 @@
         </dl>
         <p class="muted hint">
           Van de sessies die de keuzes meestuurden (de app sinds 5 dec), welk deel deze keuze anders
-          had dan standaard, bij het stoppen van de sessie. Volumeknop, gesproken bevestiging en
-          scherm uit: alleen van de sessies uit de app. Een percentage pas bij {MIN_GROUP} sessies.
+          had dan standaard, bij het stoppen van de sessie. Volumeknop, gesproken bevestiging,
+          scherm uit en de knop op de oortjes: alleen van de sessies uit de app. Een percentage pas
+          bij {MIN_GROUP} sessies.
         </p>
       </div>
     </section>

@@ -7,6 +7,7 @@ import type { ScreenOffHandlers, ScreenOffRecording } from './native';
 
 const native = vi.hoisted(() => ({
   screenOffSupported: true,
+  earbudButtonSupported: vi.fn(),
   listenScreenOff: vi.fn(),
   pendingScreenOffRecordings: vi.fn(),
   doneScreenOffRecording: vi.fn(),
@@ -30,8 +31,10 @@ const preferenceOn = vi.hoisted(() => vi.fn());
 const setPreference = vi.hoisted(() => vi.fn());
 vi.mock('./preferences', () => ({ preferenceOn, setPreference }));
 
-// Van vóór v0.7: de ontwikkeloptie wordt bij het laden de keuze
+// Ontwikkelopties die een keuze werden (scherm uit in v0.7, de knop op de
+// oortjes op 10 dec): bij het laden overgenomen
 localStorage.setItem('fluistervink.dev.schermUit', '1');
+localStorage.setItem('fluistervink.dev.oortjesKnop', '1');
 
 // Positie per trektelstuk: opgevraagd toen de service het begin meldde
 const takeChunkLookup = vi.hoisted(() => vi.fn());
@@ -70,6 +73,7 @@ describe('opnemen met het scherm uit', () => {
     // Alle ontwikkelopties aan, behalve de accuproef die iets uitzet
     devOptionOn.mockImplementation((option: string) => option !== 'webviewSlapen');
     preferenceOn.mockReturnValue(true);
+    native.earbudButtonSupported.mockReturnValue(true);
     native.pendingScreenOffRecordings.mockResolvedValue([]);
     native.doneScreenOffRecording.mockResolvedValue(undefined);
     native.listenScreenOff.mockImplementation((_options, h: ScreenOffHandlers) => {
@@ -81,9 +85,13 @@ describe('opnemen met het scherm uit', () => {
     takeChunkLookup.mockReturnValue(undefined);
   });
 
-  it('neemt de oude ontwikkeloptie eenmalig over als keuze', () => {
-    expect(migrated).toEqual([['schermUit', true]]);
+  it('neemt de oude ontwikkelopties eenmalig over als keuze', () => {
+    expect(migrated).toEqual([
+      ['schermUit', true],
+      ['oortjesKnop', true],
+    ]);
     expect(localStorage.getItem('fluistervink.dev.schermUit')).toBeNull();
+    expect(localStorage.getItem('fluistervink.dev.oortjesKnop')).toBeNull();
   });
 
   it('doet niets zonder de keuze bij Instellingen', () => {
@@ -106,13 +114,22 @@ describe('opnemen met het scherm uit', () => {
     });
   });
 
-  it('zet de knop op de oortjes en het wake word alleen aan met hun eigen ontwikkeloptie', () => {
+  it('zet het wake word alleen aan met zijn ontwikkeloptie', () => {
     devOptionOn.mockReturnValue(false);
     startScreenOff('s1', 180_000, onPress);
-    expect(native.listenScreenOff.mock.calls[0][0]).toMatchObject({
-      oortjesKnop: false,
-      wekwoord: false,
-    });
+    expect(native.listenScreenOff.mock.calls[0][0]).toMatchObject({ wekwoord: false });
+  });
+
+  it('zet de knop op de oortjes alleen aan met de keuze', () => {
+    preferenceOn.mockImplementation((preference: string) => preference !== 'oortjesKnop');
+    startScreenOff('s1', 180_000, onPress);
+    expect(native.listenScreenOff.mock.calls[0][0]).toMatchObject({ oortjesKnop: false });
+  });
+
+  it('niet in een app die de spookdruk na het claimen nog telt, ook als de keuze aan staat', () => {
+    native.earbudButtonSupported.mockReturnValue(false);
+    startScreenOff('s1', 180_000, onPress);
+    expect(native.listenScreenOff.mock.calls[0][0]).toMatchObject({ oortjesKnop: false });
   });
 
   it('houdt de WebView in beeld, behalve met de ontwikkeloptie webviewSlapen', () => {

@@ -249,10 +249,35 @@ function toBase64(blob: Blob): Promise<string> {
 }
 
 interface VersiePlugin {
-  info(): Promise<{ versie: string; build: number }>;
+  info(): Promise<{ versie: string; build: number; mogelijkheden?: string[] }>;
 }
 
 const Versie = registerPlugin<VersiePlugin>('Versie');
+
+/**
+ * Wat de native code kan (`MOGELIJKHEDEN` in VersiePlugin.java). De webcode
+ * komt live van de site, ook naar een oudere app; een keuze die nieuwe native
+ * code nodig heeft, toont Instellingen pas als de app hem meldt.
+ * - `oortjesNaClaim`: de knop op de oortjes negeert de spookdruk van de
+ *   koptelefoon kort na het claimen (sinds de app-versie na v0.8, #461)
+ */
+export type NativeCapability = 'oortjesNaClaim';
+
+let capabilities: readonly string[] = [];
+
+/** Bij het opstarten één keer gevraagd; klaar binnen een paar milliseconden */
+export const nativeCapabilitiesLoaded: Promise<void> = (async () => {
+  if (!isAndroidApp) return;
+  try {
+    capabilities = (await Versie.info()).mogelijkheden ?? [];
+  } catch {
+    // Een app zonder Versie: dan kan hij niets nieuws
+  }
+})();
+
+export function nativeCan(capability: NativeCapability): boolean {
+  return capabilities.includes(capability);
+}
 
 /**
  * Versie van de geïnstalleerde Android-app (VersiePlugin.java), los van de
@@ -501,8 +526,8 @@ export interface ScreenOffOptions {
    */
   zichtbaar?: boolean;
   /**
-   * Ook de knop op de oortjes start en stopt een opname (ontwikkeloptie
-   * `oortjesKnop`). Een app-versie van vóór 24 nov kent dit niet en doet het altijd.
+   * Ook de knop op de oortjes start en stopt een opname (keuze `oortjesKnop`).
+   * Een app-versie van vóór 24 nov kent dit niet en doet het altijd.
    */
   oortjesKnop?: boolean;
   /** Proef wake word: met het scherm uit luisteren en loggen (ontwikkeloptie `wekwoord`) */
@@ -544,6 +569,15 @@ const SchermUit = registerPlugin<SchermUitPlugin>('SchermUit');
 
 /** Kan deze app opnemen met het scherm uit (SchermUitPlugin.java, proef)? */
 export const screenOffSupported = isNativeApp && Capacitor.isPluginAvailable('SchermUit');
+
+/**
+ * De knop op de oortjes (keuze `oortjesKnop`): alleen met de service, en pas
+ * in een app die de spookdruk na het claimen negeert. Een oudere app zou bij
+ * een koptelefoon als de Sony XM5 vanzelf een opname starten (docs/vrijgave.md).
+ */
+export function earbudButtonSupported(): boolean {
+  return screenOffSupported && nativeCan('oortjesNaClaim');
+}
 
 export interface ScreenOffHandlers {
   /** De service begon een opname (volumeknop met het scherm uit) */

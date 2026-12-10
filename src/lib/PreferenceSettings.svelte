@@ -31,6 +31,8 @@
     hint?: Key;
     /** Uitleg achter het vraagteken (Explained.svelte) */
     more?: Key;
+    /** Alleen tonen als deze keuze aan staat */
+    requires?: Preference;
   }
 
   // De naam staat in het woordenboek als `prefs.<keuze>`. Houd de pagina kort:
@@ -51,6 +53,12 @@
     },
     { preference: 'schermAan', group: 'field' },
     { preference: 'schermUit', group: 'field' },
+    {
+      preference: 'oortjesKnop',
+      group: 'field',
+      more: 'prefs.oortjesKnopMore',
+      requires: 'schermUit',
+    },
     { preference: 'exportHerinnering', group: 'review' },
     { preference: 'ebird', group: 'review', more: 'prefs.ebirdMore' },
   ];
@@ -71,7 +79,7 @@
   <section class="card">
     <div class="card-head"><h2>{t(GROUP_TITLES[group])}</h2></div>
     <div class="card-body stack">
-      {#each shown as item (item.preference)}
+      {#each shown.filter((item) => !item.requires || checked[item.requires]) as item (item.preference)}
         {#snippet check()}
           <div class="item">
             <label class="check">

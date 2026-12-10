@@ -46,7 +46,7 @@ Met "scherm uit" aan start en stopt ook de knop op de oortjes een opname. Daarvo
   - Met `oortjesKnop` aan werkt de knop alleen als geen andere app de mediaknop heeft: muziek op de laptop, of een muziek- of podcastapp die op de telefoon nog open staat (ook als hij niet speelt), pakt de druk.
   - De spookdrukken blijven met Speak-to-Chat uit: telkens een `KEYCODE_MEDIA_PAUSE` 4,5–4,7 s na het claimen (`sindsClaimMs`), en een druk als je de muziek op de laptop pauzeert of start. De koptelefoon geeft de toestand van het andere apparaat door als toets. Speak-to-Chat was het dus niet.
 - **Voorstel:** de knop alleen voor wie hem zelf aanzet (keuze, standaard uit, met de uitleg dat een muziek- of podcastapp hem kan afpakken). Native, bij een volgende app-versie: een mediatoets binnen ~6 s na het claimen negeren. Wie een betrouwbare knop wil: het sluiterknopje (volume omhoog) of de volumeknop.
-- **Lanceren:** als aparte keuze bij Instellingen ("Ook de knop op de oortjes"), standaard uit.
+- **Lanceren:** als aparte keuze bij Instellingen ("Ook de knop op de oortjes", standaard uit, onder "Opnemen met het scherm uit" en alleen als die aan staat). Gebouwd op 10 dec: de keuze verschijnt pas in een app die `oortjesNaClaim` meldt (`VersiePlugin.java`, `nativeCan` in `native.ts`), dus na #461 en een nieuwe app-versie; in de huidige v0.8 blijft hij weg. De ontwikkeloptie van de eigenaar gaat vanzelf over in de keuze.
 
 ### Microfoon van de oortjes (`oortjesMicrofoon`, #267)
 

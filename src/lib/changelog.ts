@@ -36,6 +36,7 @@ export const CHANGELOG: ChangelogEntry[] = [
     date: '2026-12-10',
     topics: {
       'Android-app': [
+        'Met "Opnemen met het scherm uit" aan kan ook de knop op je oortjes of koptelefoon een opname starten en stoppen: zet "Ook de knop op de oortjes" aan bij Instellingen. Dit werkt vanaf de volgende versie van de app.',
         'Neem je met het scherm uit op terwijl een andere app de microfoon heeft, bijvoorbeeld als je gebeld wordt, dan trilt de telefoon drie keer kort en wordt er niets bewaard. Wat je vóór het gesprek zei, blijft gewoon staan. Dit werkt vanaf de volgende versie van de app.',
       ],
       Export: [

@@ -5,7 +5,8 @@
 // gebruikt, mag er niets van merken (docs/archief/plan-ebird.md, punt 8), en de
 // gesproken bevestiging is nog een proef; het scherm aan houden kost accu;
 // opnemen met het scherm uit (ontwikkeloptie tot v0.7, 24 nov) neemt de
-// volumeknop over, ook met het scherm uit. Per telefoon in localStorage; alleen
+// volumeknop over, ook met het scherm uit; de knop op de oortjes (ontwikkeloptie
+// tot 10 dec) claimt de mediaknop, wat een muziek- of podcastapp kan storen. Per telefoon in localStorage; alleen
 // wat afwijkt van de standaard wordt bewaard, zodat een nieuwe installatie de
 // standaard meteen heeft.
 
@@ -19,6 +20,7 @@ export const PREFERENCES = [
   'gesproken',
   'schermAan',
   'schermUit',
+  'oortjesKnop',
 ] as const;
 
 export type Preference = (typeof PREFERENCES)[number];
@@ -29,7 +31,13 @@ export type Preference = (typeof PREFERENCES)[number];
  */
 export type SettingsGroup = 'understanding' | 'field' | 'review';
 
-const OFF_BY_DEFAULT: readonly Preference[] = ['ebird', 'gesproken', 'schermAan', 'schermUit'];
+const OFF_BY_DEFAULT: readonly Preference[] = [
+  'ebird',
+  'gesproken',
+  'schermAan',
+  'schermUit',
+  'oortjesKnop',
+];
 
 const PREFIX = 'fluistervink.pref.';
 const SINCE = '.sinds';

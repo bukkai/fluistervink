@@ -62,9 +62,10 @@
         Instellingen). Zet bij Instellingen "Scherm aan houden" aan, dan gaat het scherm tijdens een
         sessie niet vanzelf uit en blijft de volumeknop werken. Of zet "Opnemen met het scherm uit"
         aan: dan werkt de volumeknop ook met het scherm uit en de telefoon in je zak, en telt een
-        trektelling door. Met oortjes in kan de app na het trillen ook zeggen wat hij heeft
-        vastgelegd (een proef, aan te zetten bij Instellingen). Snel beginnen: houd het pictogram
-        van Fluistervink ingedrukt en kies "Begin met vogelen".
+        trektelling door. Daaronder kun je ook de knop op je oortjes een opname laten starten en
+        stoppen (in de nieuwste versie van de app). Met oortjes in kan de app na het trillen ook
+        zeggen wat hij heeft vastgelegd (een proef, aan te zetten bij Instellingen). Snel beginnen:
+        houd het pictogram van Fluistervink ingedrukt en kies "Begin met vogelen".
       </p>
     {/if}
   </div>

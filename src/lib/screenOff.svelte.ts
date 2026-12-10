@@ -7,6 +7,7 @@ import { logEvent } from './log';
 import { preferenceOn, setPreference } from './preferences';
 import {
   doneScreenOffRecording,
+  earbudButtonSupported,
   listenScreenOff,
   pendingScreenOffRecordings,
   screenOffSupported,
@@ -21,8 +22,9 @@ import { trektelLookup } from './trektelPosition';
 // Opnemen met het scherm uit (docs/roadmap-android.md stap 3; keuze
 // `schermUit` bij Instellingen, tot v0.7 een ontwikkeloptie). Met het scherm uit start en stopt de
 // volumeknop een opname in de service van de Android-app
-// (WandelingService.java). Met de aparte ontwikkeloptie `oortjesKnop` (sinds
-// 24 nov los, zodat ze apart te testen en te lanceren zijn) de hele sessie lang
+// (WandelingService.java). Met de aparte keuze `oortjesKnop` (sinds 24 nov
+// los, zodat ze apart te testen en te lanceren zijn; tot 10 dec een
+// ontwikkeloptie, alleen in een app die de spookdruk negeert) de hele sessie lang
 // ook de knop op de oortjes of een Bluetooth-afstandsbediening, als die bij
 // ons aankomt (`via` is dan
 // `oortjes`; welke toets en een dubbele druk staan in `screen_off_mediaknop`,
@@ -51,18 +53,32 @@ export const screenOff = $state<{
   ready?: boolean;
 }>({});
 
-/** De ontwikkeloptie van vóór v0.7 wordt eenmalig de keuze bij Instellingen */
-const OLD_DEV_OPTION = 'fluistervink.dev.schermUit';
-try {
-  if (localStorage.getItem(OLD_DEV_OPTION) === '1') setPreference('schermUit', true);
-  localStorage.removeItem(OLD_DEV_OPTION);
-} catch {
-  // Geen opslag: dan is er ook geen oude optie
+/**
+ * Ontwikkelopties die een keuze bij Instellingen werden, eenmalig overnemen:
+ * scherm uit (v0.7) en de knop op de oortjes (10 dec)
+ */
+const OLD_DEV_OPTIONS = {
+  schermUit: 'fluistervink.dev.schermUit',
+  oortjesKnop: 'fluistervink.dev.oortjesKnop',
+} as const;
+for (const [preference, key] of Object.entries(OLD_DEV_OPTIONS)) {
+  try {
+    if (localStorage.getItem(key) === '1')
+      setPreference(preference as keyof typeof OLD_DEV_OPTIONS, true);
+    localStorage.removeItem(key);
+  } catch {
+    // Geen opslag: dan is er ook geen oude optie
+  }
 }
 
 /** Kan het, en staat de keuze aan? */
 export function screenOffEnabled(): boolean {
   return screenOffSupported && preferenceOn('schermUit');
+}
+
+/** Ook de knop op de oortjes: alleen in een app die de spookdruk negeert (native.ts) */
+function earbudButtonEnabled(): boolean {
+  return earbudButtonSupported() && preferenceOn('oortjesKnop');
 }
 
 /** Al bewaard of bezig: niet nog eens (gebeurtenis én `wachtend` kunnen dezelfde geven) */
@@ -256,7 +272,7 @@ export function startScreenOff(
       trilStart: vibrationPattern('screenOffStart'),
       trilStop: vibrationPattern('screenOffStop'),
       zichtbaar,
-      oortjesKnop: devOptionOn('oortjesKnop'),
+      oortjesKnop: earbudButtonEnabled(),
       wekwoord: devOptionOn('wekwoord'),
     },
     {
