@@ -4,11 +4,13 @@ import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.os.Build;
 import androidx.core.content.pm.PackageInfoCompat;
+import com.getcapacitor.JSArray;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
+import java.util.Arrays;
 
 /**
  * Versie van de geïnstalleerde app (src/lib/native.ts), voor het log en
@@ -17,6 +19,12 @@ import com.getcapacitor.annotation.CapacitorPlugin;
  */
 @CapacitorPlugin(name = "Versie")
 public class VersiePlugin extends Plugin {
+
+    /**
+     * - `oortjesNaClaim`: de knop op de oortjes negeert de spookdruk kort na
+     *   het claimen (WandelingService.CLAIM_ECHO_MS, #461)
+     */
+    static final String[] MOGELIJKHEDEN = { "oortjesNaClaim" };
 
     @PluginMethod
     public void info(PluginCall call) {
@@ -29,6 +37,9 @@ public class VersiePlugin extends Plugin {
             JSObject result = new JSObject();
             result.put("versie", info.versionName);
             result.put("build", PackageInfoCompat.getLongVersionCode(info));
+            // Wat deze native code kan, zodat de webcode (die live van de site
+            // komt) een keuze pas toont als de app hem goed uitvoert
+            result.put("mogelijkheden", new JSArray(Arrays.asList(MOGELIJKHEDEN)));
             call.resolve(result);
         } catch (PackageManager.NameNotFoundException e) {
             call.reject(e.getMessage());

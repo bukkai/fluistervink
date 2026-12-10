@@ -92,6 +92,15 @@ public class WandelingService extends Service {
     /** Niet opnieuw claimen als het scherm binnen deze tijd weer uitgaat (even kijken) */
     private static final long CLAIM_AGAIN_MS = 15_000;
 
+    /**
+     * Mediatoetsen binnen deze tijd na het claimen tellen niet (alleen loggen).
+     * Een koptelefoon (Sony XM5) meldt het einde van onze stilte terug als
+     * pauzetoets: in de logs van 18 nov–4 dec telkens 3,2–4,7 s na het
+     * claimen, ook met Speak-to-Chat uit. Een echte druk zo snel na het
+     * claimen (scherm net uit) gaat dan verloren; de volumeknop werkt wel.
+     */
+    private static final long CLAIM_ECHO_MS = 6_000;
+
     /** Zoals "failed" in src/lib/feedback.ts: drie korte */
     private static final long[] TRIL_MISLUKT = { 0, 120, 150, 120, 150, 120 };
 
@@ -504,15 +513,30 @@ public class WandelingService extends Service {
     }
 
     private void mediaPress(String key, long at) {
-        boolean twice = lastMediaKeyAt > 0 && at - lastMediaKeyAt < MEDIA_DOUBLE_MS;
-        lastMediaKeyAt = at;
         boolean knop = config != null && config.oortjesKnop;
         JSObject data = mediaLog(key);
+        // Het einde van onze eigen stilte, teruggemeld door de koptelefoon.
+        // Telt ook niet als eerste druk van een dubbele.
+        if (knop && isClaimEcho(at, claimedAt)) {
+            data.put("actie", "na_claim");
+            log("mediaknop", data);
+            return;
+        }
+        boolean twice = lastMediaKeyAt > 0 && at - lastMediaKeyAt < MEDIA_DOUBLE_MS;
+        lastMediaKeyAt = at;
         // Knop uit: de koptelefoon stuurt soms zelf pauze als de bron wisselt
         // (Sony XM5, 24 nov); dat mag geen opname starten
         data.put("actie", !knop ? "knop_uit" : twice ? "dubbel" : "druk");
         log("mediaknop", data);
         if (knop && !twice) press("oortjes");
+    }
+
+    /**
+     * Of een toets kort na het claimen kwam. Beide in uptime (KeyEvent en
+     * SystemClock.uptimeMillis); `claimedAt` 0 = nooit geclaimd.
+     */
+    static boolean isClaimEcho(long at, long claimedAt) {
+        return claimedAt > 0 && at >= claimedAt && at - claimedAt < CLAIM_ECHO_MS;
     }
 
     /** Wat we bij elke mediatoets loggen: welke, en sinds wanneer we de knop hebben */

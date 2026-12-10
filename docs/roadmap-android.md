@@ -79,7 +79,7 @@ Nog uit te zoeken in het veld (en daarna de nette uitwerking):
 
 Hoe het nu werkt:
 
-- **Toetsen:** `HEADSETHOOK`, `MEDIA_PLAY_PAUSE`, `MEDIA_PLAY`, `MEDIA_PAUSE` (en "afspelen"/"pauzeren" zonder toets, `transport_play`/`_pause`). Een dubbele druk (binnen 0,5 s), vasthouden, lang indrukken (≥ 0,8 s) en andere toetsen doen niets; alles staat in `screen_off_mediaknop` met `actie`.
+- **Toetsen:** `HEADSETHOOK`, `MEDIA_PLAY_PAUSE`, `MEDIA_PLAY`, `MEDIA_PAUSE` (en "afspelen"/"pauzeren" zonder toets, `transport_play`/`_pause`). Een dubbele druk (binnen 0,5 s), vasthouden, lang indrukken (≥ 0,8 s) en andere toetsen doen niets, en sinds 10 dec ook een toets binnen 6 s na het claimen (`na_claim`: de koptelefoon die het einde van de stilte terugmeldt, `docs/vrijgave.md`); alles staat in `screen_off_mediaknop` met `actie`.
 - **De knop krijgen:** Android (8+) geeft de mediaknop aan de app die het laatst *begon* met geluid afspelen en een mediasessie heeft. De service speelt daarom 0,3 s stilte (media, zonder audiofocus) bij het begin van de sessie en als het scherm uitgaat (niet opnieuw binnen 15 s), log `screen_off_knop_claim`. De mediasessie bestaat de hele sessie (actief maken, voor de volumeknop, alleen met het scherm uit of tijdens een opname).
 - **Buiten de sessie of met de optie uit:** geen mediasessie; de knop doet wat hij altijd doet.
 - Geen nieuwe toestemming; de stabiele build verandert niet.
