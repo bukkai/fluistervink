@@ -83,6 +83,13 @@ android {
             release.manifest.srcFile 'src/stable/AndroidManifest.xml'
         }
     }
+    // Code die alleen in de beta hoort (een proef met een zware bibliotheek,
+    // zoals TensorFlow Lite voor het wake word): de echte in src/beta/java,
+    // een lege met dezelfde methoden in src/stable/java. Zo blijft de
+    // stabiele app even klein en hoeft de rest van de code niets te weten.
+    sourceSets {
+        main.java.srcDirs += stable ? 'src/stable/java' : 'src/beta/java'
+    }
 }
 
 repositories {
@@ -100,8 +107,11 @@ dependencies {
     // Play Integrity: aanmelden zonder toegangscode (IntegriteitPlugin.java)
     implementation "com.google.android.play:integrity:1.6.0"
     // Wake word op de telefoon (Wekwoord.java, proef): TensorFlow Lite (LiteRT)
-    // voor de kenmerkmodellen van openWakeWord
-    implementation "com.google.ai.edge.litert:litert:1.4.0"
+    // voor de kenmerkmodellen van openWakeWord. Alleen in de beta (±4 MB per
+    // telefoon); de stabiele krijgt src/stable/java/…/Wekwoord.java zonder model.
+    if (!stable) {
+        implementation "com.google.ai.edge.litert:litert:1.4.0"
+    }
     // org.json in gewone unittests (WekwoordClassifierTest); in Android zit hij er al in
     testImplementation "org.json:json:20240303"
     testImplementation "junit:junit:$junitVersion"

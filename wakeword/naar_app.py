@@ -1,6 +1,7 @@
 """Zet een getraind model klaar voor de proef in de Android-app.
 
-Schrijft naar android/app/src/main/assets/wekwoord/ van de app (niet in git):
+Schrijft naar android/app/src/debug/assets/wekwoord/ van de app (niet in git;
+alleen in debug-builds, dus nooit in een AAB voor Play):
 - melspectrogram.tflite en embedding_model.tflite (de vaste kenmerkmodellen
   van openWakeWord);
 - fluistervink.bin: de gewichten van onze classifier, zodat de app hem zonder
@@ -65,7 +66,7 @@ def main():
     a = p.parse_args()
 
     app = Path(a.app)
-    assets = app / "android/app/src/main/assets/wekwoord"
+    assets = app / "android/app/src/debug/assets/wekwoord"
     test_assets = app / "android/app/src/androidTest/assets/wekwoord"
     unit = app / "android/app/src/test/resources/wekwoord"
     for d in (assets, test_assets, unit):
