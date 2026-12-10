@@ -35,6 +35,9 @@ export const CHANGELOG: ChangelogEntry[] = [
   {
     date: '2026-12-10',
     topics: {
+      'Android-app': [
+        'Neem je met het scherm uit op terwijl een andere app de microfoon heeft, bijvoorbeeld als je gebeld wordt, dan trilt de telefoon drie keer kort en wordt er niets bewaard. Wat je vóór het gesprek zei, blijft gewoon staan. Dit werkt vanaf de volgende versie van de app.',
+      ],
       Export: [
         'Een waarneming met een soort die de app niet meer kent, wordt na het exporteren nog maar één keer genoemd.',
       ],
