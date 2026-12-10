@@ -615,7 +615,11 @@ public class WandelingService extends Service {
         }
         // Eigen naam per opname: de vorige kan op de worker nog afgemaakt worden
         // (finish), en die schreef anders in hetzelfde bestand
-        Opname next = new Opname(new File(directory(this), "opname-" + System.currentTimeMillis() + ".tmp"));
+        Opname next = new Opname(
+            new File(directory(this), "opname-" + System.currentTimeMillis() + ".tmp"),
+            this,
+            handler
+        );
         try {
             next.start();
         } catch (Exception e) {
@@ -658,11 +662,27 @@ public class WandelingService extends Service {
             info.put("start", startVia);
             info.put("stop", via);
             if (current.error() != null) info.put("fout", current.error());
+            // Hoe lang een andere app de microfoon had (stap 4: microfoon delen)
+            long stilMs = current.stilMs();
+            long nullenMs = current.nullenMs();
+            if (stilMs > 0) info.put("stilMs", stilMs);
+            if (nullenMs > 0) info.put("nullenMs", nullenMs);
             File file = current.file;
             // Een per ongeluk aangetikte knop, of niets opgenomen: weggooien, zoals de webknop
             if (durationMs < settings.minMs || file.length() == 0 || current.error() != null) {
                 //noinspection ResultOfMethodCallIgnored
                 file.delete();
+                handler.post(() -> log("weggegooid", info));
+                return;
+            }
+            // Een andere app (bellen, Merlin) had de microfoon: dan kregen wij
+            // stilte. Niet naar de spraakherkenning (die verzint bij stilte
+            // soms een soort), en laten voelen dat het mislukt is.
+            if (Opname.teWeinigGeluid(durationMs, current.peak(), stilMs, nullenMs, settings.minMs)) {
+                //noinspection ResultOfMethodCallIgnored
+                file.delete();
+                info.put("reden", "stil");
+                TrillenPlugin.tril(this, TRIL_MISLUKT);
                 handler.post(() -> log("weggegooid", info));
                 return;
             }

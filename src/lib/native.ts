@@ -441,6 +441,9 @@ export interface ScreenOffRecording {
   verstuurdAt?: number;
   /** Hardste sample (0–32767): 0 = Android gaf alleen stilte */
   piek?: number;
+  /** Hoe lang een andere app (bellen, Merlin) de microfoon had: Android meldde stil, of alleen nullen */
+  stilMs?: number;
+  nullenMs?: number;
   start?: string;
   stop?: string;
   /** Een stuk van een trektelling in de service (bestandsnaam eindigt op `_trektel`) */

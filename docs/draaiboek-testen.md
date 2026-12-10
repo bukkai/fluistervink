@@ -70,6 +70,15 @@ De twaalf zinnen (dezelfde als op 24 nov, zodat de rondes te vergelijken zijn):
 
 - [ ] Met oortjes in, midden in een opname laten bellen. Goed als: de opname tot dan toe staat erin en de knop hangt niet op "opnemen".
 
+**2.5 Microfoon delen met het scherm uit (debug-APK van 10 dec, stap 4 van `docs/roadmap-android.md`)**
+
+Met "Opnemen met het scherm uit" aan, scherm op slot.
+
+- [ ] Laten bellen, opnemen en tijdens het gesprek de volumeknop: drie korte trillen, er komt geen uitspraak bij. In Developer `screen_off_weggegooid` met `reden: "stil"`.
+- [ ] Een opname starten, een paar seconden inspreken, dan laten bellen: wat je zei, staat erin; in `screen_off_recording` staat `silencedMs`.
+- [ ] Merlin laten luisteren (Sound ID), dan met de volumeknop inspreken: drie korte trillen. Merlin weer dicht, opnieuw inspreken: gaat gewoon door.
+- [ ] In een trektelling met het scherm uit gebeld worden en Merlin openen: pauzeert met de lange tril en gaat vanzelf verder (`screen_off_trektel_microfoon`).
+
 **Thuis afmaken**
 
 - [ ] Sessie stoppen, onzekere één voor één nalopen, "Alles klopt".

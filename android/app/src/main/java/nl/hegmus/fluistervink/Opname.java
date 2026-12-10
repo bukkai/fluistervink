@@ -1,6 +1,7 @@
 package nl.hegmus.fluistervink;
 
 import android.annotation.SuppressLint;
+import android.content.Context;
 import android.media.AudioFormat;
 import android.media.AudioRecord;
 import android.media.MediaCodec;
@@ -8,6 +9,7 @@ import android.media.MediaCodecInfo;
 import android.media.MediaFormat;
 import android.media.MediaMuxer;
 import android.media.MediaRecorder;
+import android.os.Handler;
 import android.util.Log;
 import java.io.File;
 import java.io.IOException;
@@ -25,6 +27,12 @@ import java.nio.ByteOrder;
  * Instellingen zoals de webknop (recorder.svelte.ts): mono, 32 kbit/s, zonder
  * echo-onderdrukking (bron MIC, niet VOICE_COMMUNICATION, zodat Bluetooth niet
  * naar belmodus gaat). 16 kHz is genoeg voor spraak.
+ *
+ * Microfoon delen (stap 4): heeft een andere app de microfoon (bellen,
+ * Merlin), dan krijgen wij stilte. MicrofoonBezet telt hoe lang (Android 10+),
+ * en blokjes met alleen nullen tellen we zelf. Een opname met te weinig echt
+ * geluid gooit de service weg (`teWeinigGeluid`), zodat de spraakherkenning
+ * geen stilte krijgt (die verzint dan soms een soort).
  */
 final class Opname {
 
@@ -35,6 +43,7 @@ final class Opname {
     private static final long TIMEOUT_US = 10_000;
 
     final File file;
+    private final MicrofoonBezet bezet;
     /** Moment waarop de microfoon echt aan ging (ms sinds 1970) */
     long startedAt;
 
@@ -47,9 +56,14 @@ final class Opname {
     /** Hardste sample: 0 betekent dat Android de microfoon stil hield (achtergrond zonder toestemming) */
     private volatile int peak = 0;
     private volatile String error;
+    /** Bytes in blokjes met alleen nullen (Android gaf ons stilte) */
+    private volatile long nulBytes = 0;
+    /** Hoe lang Android ons stil zette, vastgelegd bij het stoppen */
+    private long stilMs = 0;
 
-    Opname(File file) {
+    Opname(File file, Context context, Handler handler) {
         this.file = file;
+        this.bezet = new MicrofoonBezet(context, handler);
     }
 
     /** Start de microfoon; gooit als dat niet lukt (geen toestemming, microfoon bezet). */
@@ -91,6 +105,7 @@ final class Opname {
             throw new IOException("microfoon ging niet aan (bezet?)");
         }
         startedAt = System.currentTimeMillis();
+        bezet.volg(record.getAudioSessionId(), null);
         thread = new Thread(this::loop, "Opname");
         thread.start();
     }
@@ -98,6 +113,8 @@ final class Opname {
     /** Stopt en wacht tot het bestand af is. Geeft de duur in ms (van de audio zelf). */
     long stop() {
         stopRequested = true;
+        stilMs = bezet.stilMs();
+        bezet.stop();
         try {
             if (thread != null) thread.join(5_000);
         } catch (InterruptedException e) {
@@ -117,6 +134,27 @@ final class Opname {
 
     String error() {
         return error;
+    }
+
+    /** Hoe lang Android ons stil zette (een andere app had de microfoon); na `stop`. */
+    long stilMs() {
+        return stilMs;
+    }
+
+    /** Hoe lang we alleen nullen kregen. */
+    long nullenMs() {
+        return (nulBytes * 1000) / (RATE * 2);
+    }
+
+    /**
+     * Te weinig echt geluid om door te sturen: alles nullen, of na aftrek van
+     * de tijd dat een andere app de microfoon had minder over dan het minimum
+     * (`minMs`, zoals een per ongeluk aangetikte knop).
+     */
+    static boolean teWeinigGeluid(long durationMs, int peak, long stilMs, long nullenMs, long minMs) {
+        if (peak == 0) return true;
+        long weg = Math.max(stilMs, nullenMs);
+        return durationMs - weg < minMs;
     }
 
     private void loop() {
@@ -170,15 +208,17 @@ final class Opname {
     private void measurePeak(ByteBuffer buffer, int size) {
         ByteBuffer samples = buffer.duplicate().order(ByteOrder.LITTLE_ENDIAN);
         samples.position(0);
-        int max = peak;
+        int max = 0;
         for (int i = 0; i + 1 < size; i += 2) {
             int value = Math.abs((int) samples.getShort(i));
             if (value > max) max = value;
         }
-        peak = max;
+        if (size > 0 && max == 0) nulBytes += size;
+        if (max > peak) peak = max;
     }
 
     private void release() {
+        bezet.stop();
         if (record != null) {
             try {
                 record.stop();

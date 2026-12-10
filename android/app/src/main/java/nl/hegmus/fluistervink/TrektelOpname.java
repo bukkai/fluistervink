@@ -3,17 +3,13 @@ package nl.hegmus.fluistervink;
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.media.AudioFormat;
-import android.media.AudioManager;
 import android.media.AudioRecord;
-import android.media.AudioRecordingConfiguration;
 import android.media.MediaRecorder;
-import android.os.Build;
 import android.os.Handler;
 import android.util.Log;
 import com.getcapacitor.JSObject;
 import java.io.File;
 import java.io.IOException;
-import java.util.List;
 import java.util.function.BooleanSupplier;
 
 /**
@@ -30,7 +26,7 @@ import java.util.function.BooleanSupplier;
  *
  * Microfoon delen (stap 4 van docs/roadmap-android.md): wil een andere app de
  * microfoon (bellen, Merlin), dan geeft Android die app het geluid en ons
- * stilte (vanaf Android 10). Dat zien we aan AudioRecordingCallback
+ * stilte (vanaf Android 10). Dat zien we aan MicrofoonBezet
  * (`isClientSilenced`, Android 10+) of aan een seconde lang alleen nullen.
  * Dan pauzeert de telling: het lopende stuk gaat weg, er komt geen nieuw tot
  * het geluid terug is.
@@ -66,9 +62,8 @@ final class TrektelOpname {
     private AudioRecord record;
     private Thread thread;
     private volatile boolean stoppen = false;
-    /** Android zegt dat wij stilte krijgen (AudioRecordingCallback) */
-    private volatile boolean stilGezet = false;
-    private AudioManager.AudioRecordingCallback callback;
+    /** Android zegt dat wij stilte krijgen (een andere app heeft de microfoon) */
+    private MicrofoonBezet bezet;
     long begonAt;
 
     TrektelOpname(
@@ -165,6 +160,7 @@ final class TrektelOpname {
 
                 // Een andere app (of een gesprek) heeft de microfoon?
                 nullenMs = Knipper.alleenNullen(frame, gelezen) ? nullenMs + FRAME_MS : 0;
+                boolean stilGezet = bezet != null && bezet.stil();
                 boolean stil = stilGezet || nullenMs >= NULLEN_MS;
                 if (stil && !gepauzeerd) {
                     gepauzeerd = true;
@@ -241,45 +237,19 @@ final class TrektelOpname {
         return offset;
     }
 
-    /**
-     * Android meldt elke verandering in wie er opneemt. Wij krijgen alleen
-     * onze eigen opnames te zien (en die van andere apps naamloos); voor ons
-     * telt `isClientSilenced`: dan heeft een andere app de microfoon.
-     */
+    /** Volgen of een andere app de microfoon wil; elke verandering in het log. */
     private void luisterNaarAndereApps() {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return;
-        AudioManager audio = context.getSystemService(AudioManager.class);
-        if (audio == null) return;
-        int sessie = record.getAudioSessionId();
-        callback = new AudioManager.AudioRecordingCallback() {
-            @Override
-            public void onRecordingConfigChanged(List<AudioRecordingConfiguration> configs) {
-                boolean stil = false;
-                boolean gevonden = false;
-                for (AudioRecordingConfiguration config : configs) {
-                    if (config.getClientAudioSessionId() == sessie) {
-                        gevonden = true;
-                        stil = config.isClientSilenced();
-                    }
-                }
-                if (gevonden && stil != stilGezet) {
-                    stilGezet = stil;
-                    JSObject data = new JSObject();
-                    data.put("stil", stil);
-                    data.put("opnames", configs.size());
-                    uit.log("trektel_microfoon", data);
-                }
-            }
-        };
-        audio.registerAudioRecordingCallback(callback, hoofd);
+        bezet = new MicrofoonBezet(context, hoofd);
+        bezet.volg(record.getAudioSessionId(), (stil, opnames) -> {
+            JSObject data = new JSObject();
+            data.put("stil", stil);
+            data.put("opnames", opnames);
+            uit.log("trektel_microfoon", data);
+        });
     }
 
     private void release() {
-        if (callback != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            AudioManager audio = context.getSystemService(AudioManager.class);
-            if (audio != null) audio.unregisterAudioRecordingCallback(callback);
-            callback = null;
-        }
+        if (bezet != null) bezet.stop();
         if (record != null) {
             try {
                 record.stop();
