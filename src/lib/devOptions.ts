@@ -25,6 +25,11 @@
  * - `webviewSlapen`: met het scherm uit de WebView níet in beeld houden
  *   (`keepWebviewVisible` in screenOff.svelte.ts), alleen om de accu te
  *   vergelijken; dan geen tril en geen verwerking tot het scherm aangaat
+ * - `wekwoord`: proef wake word (docs/roadmap-android.md, stap 5): met
+ *   "Opnemen met het scherm uit" luistert de service met het scherm uit naar
+ *   "Fluistervink" en logt alleen (WekwoordLuisteraar.java); een opname met
+ *   het scherm uit krijgt de hoogste score (`wakeScore`). Alleen in een
+ *   build met het model (debug-APK, wakeword/naar_app.py)
  */
 export type DevOption =
   | 'oortjesMicrofoon'
@@ -33,7 +38,8 @@ export type DevOption =
   | 'spanje'
   | 'tuintelling'
   | 'insecten'
-  | 'webviewSlapen';
+  | 'webviewSlapen'
+  | 'wekwoord';
 
 const PREFIX = 'fluistervink.dev.';
 
