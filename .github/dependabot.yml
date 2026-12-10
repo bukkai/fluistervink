@@ -55,3 +55,15 @@ updates:
       # API die eruit is). Pas samen met de Android-plugin 9 ophogen.
       - dependency-name: gradle-wrapper
         update-types: [version-update:semver-major]
+  # De trainingsscripts van het wake word (wakeword/, alleen lokaal op de Mac
+  # van de eigenaar, niet in de app). Bewust vastgezet: torch 2.2.2 is de
+  # laatste voor een Intel-Mac, en die wil numpy 1.x (wakeword/README.md).
+  # Geen updates, ook geen beveiligingsupdates: de scripts laden alleen eigen
+  # bestanden (PR #455 en #456 maakten installeren hier onmogelijk).
+  - package-ecosystem: pip
+    directory: /wakeword
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 0
+    ignore:
+      - dependency-name: '*'
