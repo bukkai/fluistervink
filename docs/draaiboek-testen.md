@@ -14,7 +14,7 @@ Op de beta, met de Android-app, tenzij er iets anders staat. Vink af wat werkt; 
 
 Helemaal gedaan op 25 nov; wat werkte is weggehaald. Uitslag van de knop op de oortjes (1.5 en 1.9) in `docs/vrijgave.md`, Knop op de oortjes.
 
-**1.10 Knop op de oortjes zonder spookdrukken (#461, debug-APK `fluistervink-0.8+149-oortjes-spookdruk.apk`)**
+**1.10 Knop op de oortjes zonder spookdrukken (#461, debug-APK `fluistervink-0.8+152-oortjes-spookdruk.apk`)**
 
 Met de XM5, ontwikkeloptie "Knop op de oortjes" en de keuze "Opnemen met het scherm uit" aan, geen muziek op de laptop of de telefoon.
 
