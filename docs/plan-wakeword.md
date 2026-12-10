@@ -57,11 +57,11 @@ Hoe het werkt (ontwikkeloptie `wekwoord`, alleen met "Opnemen met het scherm uit
 - **Bij een opname met het scherm uit** rekent de opname zelf mee (`Opname.java`), en de hoogste score komt in het log (`wakeScore` in `screen_off_recording`). Zo is per uitspraak die met "Fluistervink" begint te zien of hij hem had gehoord.
 - **Op de telefoon zelf** (`Wekwoord.java`): dezelfde stappen als openWakeWord in Python (melspectrogram en embedding met TensorFlow Lite, onze classifier in gewoon Java, `WekwoordClassifier.java`). Op de emulator nagerekend tegen Python: grootste verschil 0,000002 per score (`WekwoordTest.java`).
 - **Log:** `screen_off_wekwoord_melding` voor elk stuk boven 0,5 (hoogste score, `boven` = boven de drempel 0,9), `screen_off_wekwoord_stop` met luistertijd, meldingen, bijna, hoogste score en rekentijd per 80 ms (voor de accu), en `wekwoord_start`, `wekwoord_niet_gestart`, `wekwoord_geen_model`.
-- **Het model staat niet in git** (`.gitignore`): `wakeword/naar_app.py` zet het klaar in `android/app/src/main/assets/wekwoord/`, samen met een proefopname en scores voor de tests. Alleen een debug-APK die op deze Mac gebouwd is, heeft het; de beta en stabiel niet (daar doet de optie niets).
+- **Het model staat niet in git** (`.gitignore`): `wakeword/naar_app.py` zet het klaar in `android/app/src/debug/assets/wekwoord/`, samen met een proefopname en scores voor de tests. Die map komt alleen in een debug-build, dus nooit in een AAB voor Play, ook niet als die op deze Mac gebouwd wordt. Alleen een debug-APK van deze Mac heeft het model; in de beta en stabiel doet de optie niets.
 
-**Licentie, vóór iemand anders het krijgt.** openWakeWord zegt: de code is Apache-2.0, maar alle meegeleverde voorgetrainde modellen zijn CC BY-NC-SA 4.0 (niet commercieel). De embedding is volgens dezelfde tekst het model van Google (`speech_embedding`, Apache-2.0); het melspectrogram is een vaste berekening. Onze classifier is getraind met de 2000 uur kenmerken van openWakeWord (ACAV100M), waarvan de licentie niet duidelijk is. Daarom het model niet in de publieke repo en niet in Play tot dit uitgezocht is; eventueel opnieuw trainen zonder die 2000 uur, of met eigen opnames.
+**Licentie, vóór iemand anders het krijgt:** zie Licentie (uitgezocht 10 dec) hieronder. Tot die punten opgelost zijn: het model niet in de publieke repo en niet in Play.
 
-**Grootte:** TensorFlow Lite maakt de app op een telefoon ±4 MB groter (de beta en stabiele build ook, zonder model). Uitzoeken vóór een release of hij alleen in de beta-build kan.
+**Grootte:** TensorFlow Lite (±4 MB per telefoon) zit alleen in de beta-build (10 dec): `build.gradle` neemt hem alleen op zonder `FLUISTERVINK_KANAAL=stable`, en de stabiele krijgt een lege `Wekwoord.java` uit `src/stable/java` (de echte staat in `src/beta/java`). De stabiele app blijft dus even groot. Gaat het wake word ooit naar iedereen, dan die scheiding weer weghalen.
 
 Wat we na een paar wandelingen willen weten:
 
@@ -70,6 +70,37 @@ Wat we na een paar wandelingen willen weten:
 3. Accu en rekentijd (`rekenMsPerStap`; per 80 ms moet het ruim onder de 80 ms blijven).
 
 Daarna beslissen: verder trainen met de echte opnames, of een opname laten starten (eerst als ontwikkeloptie).
+
+## Licentie (uitgezocht 10 dec)
+
+Fluistervink wordt straks deels betaald (roadmap, punt 6), dus alles in het model moet commercieel gebruikt mogen worden. Per onderdeel:
+
+| Onderdeel | Waar vandaan | Licentie | Commercieel? |
+| --- | --- | --- | --- |
+| Code van openWakeWord (alleen in `wakeword/`, voor trainen) | GitHub `dscripka/openWakeWord` | Apache-2.0 | ja |
+| Melspectrogram (`melspectrogram.tflite`) | openWakeWord: een vaste berekening (torch), niet getraind | geen eigen licentie; valt onder "alle meegeleverde voorgetrainde modellen" = CC BY-NC-SA 4.0? | onduidelijk |
+| Embedding (`embedding_model.tflite`) | openWakeWord: met de hand nagebouwd model van Google (`speech_embedding`, volgens de README Apache-2.0) | zelfde vraag; issue #338 op GitHub vraagt het de maker, nog geen antwoord | onduidelijk |
+| 2000 uur kenmerken (ACAV100M) en meetset, gebruikt als negatieven | Hugging Face `davidscripka/openwakeword_features` | **CC BY-NC-SA 4.0** | **nee** |
+| ACAV100M zelf | YouTube-fragmenten, lijsten van ID's | geen licentie vermeld | onduidelijk |
+| Piper-stemmen (positieven en lijkende woorden) | `rhasspy/piper-voices`, Nederlands en Vlaams | mls: CC-BY 4.0 (OpenSLR 94); pim, ronnie, alex, nathalie, rdh, flemishguy: CC0 | ja (mls met naamsvermelding) |
+| Veldopnames van testers (negatieven) | eigen feedback | `#privacy` zegt "om de app te verbeteren", niet "om een model te trainen dat in de app komt" | zelf regelen |
+
+Wat dat betekent:
+
+1. **Onze classifier is getraind op kenmerken met een niet-commerciële licentie** (de 2000 uur, CC BY-NC-SA). Of een model dat met zulke data getraind is daar juridisch onder valt, is niet uitgemaakt; veilig is om ervan uit te gaan van wel. Dit model mag dus niet in een betaalde app, en niet in de publieke repo (ShareAlike zou de licentie van het model bepalen).
+2. **De twee kenmerkmodellen zijn onduidelijk**, ook volgens anderen die het vroegen (openWakeWord #338 en verwante issues, LiveKit #89). De maker heeft niet geantwoord.
+3. **De stemmen zijn in orde.** Bij een release een naamsvermelding voor de MLS-stem (OpenSLR 94) in de app of op `#privacy`.
+
+Een schone weg, in volgorde van werk:
+
+1. **Melspectrogram zelf maken:** het is een vaste berekening (STFT, mel-filters, log). Zelf exporteren uit torchaudio (BSD) met dezelfde instellingen, of in Java uitrekenen, en tegen het huidige model nameten (zoals `WekwoordTest`). Dan is het van ons.
+2. **Embedding van Google zelf:** het originele `speech_embedding`-model van Google (Kaggle, voorheen TF Hub) ophalen, de licentie daar lezen (de README van openWakeWord zegt Apache-2.0; de pagina liet zich niet automatisch lezen, dus in de browser nakijken) en zelf omzetten naar TFLite. Of de maker van openWakeWord om bevestiging vragen in #338.
+3. **Opnieuw trainen zonder de 2000 uur:** negatieven met een open licentie, bijvoorbeeld Mozilla Common Voice Nederlands (CC0), geluid en muziek met CC0 of CC-BY, plus eigen veldopnames. Poging 2 (zonder de 2000 uur) ging op gewone audio veel vaker vals af (9,4 per uur tegen 6,1), dus er is veel open data nodig; de kenmerken zelf uitrekenen kost tijd op deze Mac.
+4. **Opnames van testers en vrienden:** vóór een model met hun stem in de app komt, `#privacy` aanvullen ("ook om het wake word te trainen") en het vrienden vooraf vragen.
+
+Tot dan blijft het een proef van de eigenaar: het model alleen in een debug-APK (zie Proef in de app). Alternatieven als dit vastloopt: microWakeWord (Apache-2.0) nagaan, met dezelfde vragen over de trainingsdata.
+
+Bronnen: README en LICENSE van `github.com/dscripka/openWakeWord`; `huggingface.co/datasets/davidscripka/openwakeword_features` (licentieveld); `huggingface.co/davidscripka/openwakeword`; `acav100m.github.io`; issue #338 van openWakeWord; issue #89 van `livekit/livekit-wakeword`; de MODEL_CARD van elke stem in `huggingface.co/rhasspy/piper-voices`.
 
 ## Volgende stappen
 
