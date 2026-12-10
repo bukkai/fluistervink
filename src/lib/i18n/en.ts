@@ -220,6 +220,9 @@ export const en: Dictionary = {
   'prefs.gesprokenHint': 'Only through headphones, never through the speaker.',
   'prefs.schermAan': 'Keep the screen on during a session',
   'prefs.schermUit': 'Record with the screen off',
+  'prefs.oortjesKnop': 'Also the button on your earbuds',
+  'prefs.oortjesKnopMore':
+    'With the screen off, the button on your earbuds or headphones also starts and stops a recording, just like the volume button. This only works if the press reaches Fluistervink: a music or podcast app that is open takes the button, and some earbuds only work every other press. To get the button, the app plays a short silent sound; on headphones that are also connected to another device, that can briefly pause the music there. A press right after the screen goes off doesn’t count yet: wait a few seconds. The volume button always works.',
   'prefs.zeldzaamOnzeker': 'Mark rare species as uncertain',
   'prefs.zeldzaamOnzekerMore':
     'If the app picks a species that is rare or very rare on waarneming.nl, the observation is marked uncertain, so you see it at the top when you review at home. Usually it’s a mix-up with a common species.',

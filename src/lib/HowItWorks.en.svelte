@@ -62,9 +62,10 @@
         that off in Settings). Switch on "Keep the screen on" in Settings and the screen won’t turn
         off by itself during a session, so the volume button keeps working. Or switch on "Record
         with the screen off": then the volume button also works with the screen off and the phone in
-        your pocket, and a migration count keeps counting. With earbuds in, the app can also say
-        what it logged after the buzz (a trial, switch it on in Settings). Quick start: press and
-        hold the Fluistervink icon and choose "Start birding".
+        your pocket, and a migration count keeps counting. Below it you can also let the button on
+        your earbuds start and stop a recording (in the latest version of the app). With earbuds in,
+        the app can also say what it logged after the buzz (a trial, switch it on in Settings).
+        Quick start: press and hold the Fluistervink icon and choose "Start birding".
       </p>
     {/if}
   </div>

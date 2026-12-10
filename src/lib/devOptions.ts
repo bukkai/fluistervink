@@ -5,11 +5,6 @@
 
 /**
  * - `oortjesMicrofoon`: de microfoon van Bluetooth-oortjes (microphone.ts)
- * - `oortjesKnop`: met de keuze "Opnemen met het scherm uit" (`schermUit` in
- *   preferences.ts, tot v0.7 een ontwikkeloptie) ook de knop op de oortjes (claimt de
- *   mediaknop met een kort stil geluid; los sinds 24 nov, omdat dat bij een
- *   koptelefoon met twee apparaten muziek en de gesproken bevestiging leek
- *   weg te nemen)
  * - `english`: de app in het Engels, scherm én inspreken (docs/plan-engels.md,
  *   stap 3); aan- of uitzetten laadt de app opnieuw (i18n/index.ts)
  * - `spanje`: de soortenlijst van Spanje in plaats van die van Nederland
@@ -33,7 +28,6 @@
  */
 export type DevOption =
   | 'oortjesMicrofoon'
-  | 'oortjesKnop'
   | 'english'
   | 'spanje'
   | 'tuintelling'

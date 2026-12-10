@@ -534,6 +534,7 @@ export const SUMMARY_SETTINGS = [
   'gesproken',
   'schermAan',
   'schermUit',
+  'oortjesKnop',
   'trektelmodus',
 ] as const;
 
@@ -659,6 +660,7 @@ export const APP_ONLY_SETTINGS: readonly SummarySetting[] = [
   'volumeknop',
   'gesproken',
   'schermUit',
+  'oortjesKnop',
 ];
 
 export interface SettingShare {
