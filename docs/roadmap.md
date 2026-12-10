@@ -18,7 +18,7 @@ De vier sporen van 13 okt, met de stand op 12 nov:
 ## Komende stappen (9 dec)
 
 1. **Proeven op de telefoon:** alles wat nog moet in `docs/draaiboek-testen.md` (thuis, buiten en de telling deels gedaan op 22–24 nov).
-2. **De dagen na de lancering** (`docs/lancering.md`, punt 5 en 6): kosten en Statistieken volgen, testers bedanken en de gesloten tests uitfaseren, kwaliteitsronde, bekendheid in stappen (`docs/plan-marketing.md`).
+2. **De dagen na de lancering** (`docs/lancering.md`, punt 5 en 6): kosten en Statistieken volgen, testers bedanken en de gesloten tests uitfaseren, kwaliteitsronde. Bekendheid: onder de radar tot logo en redesign er zijn, geen grote push rond de tuintelling; de grote lancering in het voorjaar, eventueel samen met de iPhone-app (besloten 10 dec, `docs/plan-marketing.md`).
 3. **Daarna:** de microfoon delen en het wake word (geparkeerd sinds 19 nov, #290), eerst als proef die alleen logt.
 
 De stand per plan staat in `docs/README.md`.

@@ -28,8 +28,8 @@ Krap, want de telling valt vlak na de lancering in Play (`docs/lancering.md`, pr
 | --- | --- |
 | eind nov – half dec | uitzoeken (hieronder), besluit over de telmodus |
 | half dec – begin jan | bouwen achter een ontwikkeloptie, proeven bij het raam |
-| begin jan | voor iedereen; pagina en filmpje klaar; pers en clubs benaderen |
-| ~22 jan | berichten de deur uit; plafonds bij OpenAI, Anthropic en de proxy nagelopen |
+| begin jan | voor iedereen; pagina klaar; geen pers of clubs (10 dec, zie Promotie) |
+| ~22 jan | bericht op de Discord van Vogelspotcast en de eigen Instagram; plafonds bij OpenAI, Anthropic en de proxy nagelopen |
 | 29–31 jan | de telling; melding in de app op vrijdag |
 | feb | terugblik, cijfers, wat bleef hangen |
 
@@ -79,6 +79,8 @@ Liefst staat Fluistervink half januari openbaar in Play. Lukt dat niet, dan gaat
 15. **Privacy**: als er cijfers naar buiten gaan (Promotie, terugblik), alleen totalen van gedeelde sessies, en `#privacy` noemt dat.
 
 ## Promotie
+
+**Bijgesteld op 10 dec** (`docs/plan-marketing.md`, Besloten 10 dec): geen grote push rond de telling. De tuintelmodus gaat wel voor iedereen aan, maar bekendheid alleen via de Discord van Vogelspotcast en de eigen Instagram. Wat hieronder staat over kanalen en pers bewaren we voor de grote lancering (voorjaar) of de telling van 2028.
 
 ### Het verhaal
 

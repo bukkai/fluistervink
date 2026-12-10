@@ -1,6 +1,6 @@
 # Plan: Fluistervink bekend maken
 
-Voorstel van 22 nov 2026; titel, filmpje en december besloten op 22 nov, de kostengrens is een voorstel. Hoe Fluistervink gebruikers vindt zodra de app openbaar in Google Play staat (`docs/lancering.md`). De promotie rond de tuintelling staat apart in `docs/plan-tuintelling.md` (Promotie); dit plan is het kader eromheen: wanneer, voor wie, via welke kanalen en wat we meten.
+Voorstel van 22 nov 2026; titel, filmpje en december besloten op 22 nov, de kostengrens is een voorstel. **Bijgesteld op 10 dec:** geen grote push rond de tuintelling; onder de radar tot logo en redesign er zijn (zie Besloten, 10 dec). Hoe Fluistervink gebruikers vindt zodra de app openbaar in Google Play staat (`docs/lancering.md`). De promotie rond de tuintelling staat apart in `docs/plan-tuintelling.md` (Promotie); dit plan is het kader eromheen: wanneer, voor wie, via welke kanalen en wat we meten.
 
 ## Uitgangspunt: elke gebruiker kost geld
 
@@ -30,14 +30,14 @@ Recreatieve vogelaars in Nederland en België die waarneming.nl of waarnemingen.
 | --- | --- | --- |
 | begin dec | zachte lancering | openbaar in Play; testers om een recensie vragen; voorpagina met de Play-link (`docs/lancering.md`, punt 5); bericht in eigen kring, Discord van de testers, een paar vogelgroepen |
 | dec | meten | kosten per actieve gebruiker, terugkeer na een week; winkelpagina en filmpje afmaken |
-| jan | eerste grote push | nieuw logo en de Nationale Tuinvogeltelling (29–31 jan), zie `docs/plan-tuintelling.md` |
-| feb | terugblik | wat bleef hangen na de telling; besluit over de volgende stap en over de betaalde laag |
-| voorjaar | broedseizoen | vogelwerkgroepen en clubavonden: wandelen met de app |
+| dec–jan | onder de radar | alleen de Discord van Vogelspotcast en de eigen Instagram; de tuintelmodus gaat eind januari wel voor iedereen aan, maar zonder campagne |
+| feb | terugblik | wat de telling in kleine kring kostte en opleverde; stand van logo, redesign, betaalde laag en iOS |
+| voorjaar (mrt–apr) | grote lancering | als de voorwaarden uit Besloten (10 dec) gehaald zijn: logo en redesign, eventueel samen met de iPhone-app; de trek en het broedseizoen, vogelwerkgroepen en clubavonden |
 | okt | trek | EuroBirdwatch (begin okt) en de trektelmodus; goed moment voor de betaalde laag |
 
 ## Kanalen
 
-Op volgorde van wat ze waarschijnlijk opleveren tegen wat ze kosten.
+Op volgorde van wat ze waarschijnlijk opleveren tegen wat ze kosten. Tot de grote lancering alleen de Discord van Vogelspotcast en de eigen Instagram (10 dec); de rest is voor daarna.
 
 1. **Vogelbescherming:** de tuintelling, hun nieuwsbrief, sociale media en het blad *Vogels*. Uitkomst (25 nov, `docs/plan-tuintelling.md`, punt 4): dit jaar geen officiële samenwerking, niet aandringen; de lead merk & campagnes stuurt de app wel door aan collega's die hem misschien verspreiden. Komt er toch een repost, dan vooraf het dagbudget verhogen.
 2. **Vroege Vogels** (BNNVARA, radio en tv): precies de doelgroep, en een app waarin je vogels influistert is een verhaal voor de radio. Een kort bericht met het filmpje.
@@ -68,7 +68,7 @@ De teksten staan in `docs/play-store/README.md`; daar ook bijwerken als hier iet
 
 - Betaalde advertenties (zie Uitgangspunt).
 - Reclame buiten Nederland en België of in het Engels.
-- Een grote lancering in december: weinig vogelen, nog geen logo, en de tuintelling in januari is een betere aanleiding.
+- Een grote lancering in december of rond de tuintelling van januari: nog geen logo en redesign, geen betaalde laag, en Vogelbescherming werkt dit jaar niet mee (10 dec).
 - De naam of het logo van Vogelbescherming, waarneming.nl of Natuurpunt gebruiken zonder hun akkoord.
 
 ## Besloten (22 nov)
@@ -76,6 +76,17 @@ De teksten staan in `docs/play-store/README.md`; daar ook bijwerken als hier iet
 1. **Titel met zoekwoord:** "Fluistervink: vogels inspreken" (precies 30 tekens), in de Play Console sinds 25 nov, ook in `docs/play-store/README.md`.
 2. **Het filmpje** maakt en spreekt de eigenaar zelf in.
 3. **December alleen eigen kring** (testers, Discord, vrienden en vogelmaatjes); de eerste stap daarbuiten is de tuintelling in januari.
+
+## Besloten (10 dec)
+
+1. **Geen grote push rond de tuintelling.** Vogelbescherming werkt dit jaar niet mee en het nieuwe logo is er in januari waarschijnlijk nog niet. Een eerste indruk maak je maar één keer, en een piek in het telweekend zonder betaalde laag is een gok met de kosten. De tuintelmodus gaat eind januari wel voor iedereen aan (`docs/plan-tuintelling.md`, Naar iedereen): een echte telling in kleine kring is een goede proef voor kosten en herkenning bij beginners.
+2. **Tot de grote lancering onder de radar:** alleen de Discord van Vogelspotcast en de eigen Instagram. De app staat wel openbaar in Play.
+3. **De grote lancering hangt aan voorwaarden, niet aan een datum**, zodat hij niet steeds doorschuift:
+   - logo en redesign zijn klaar (native release `v1.0`, `docs/lancering.md`, Logo);
+   - de betaalde laag werkt (`docs/roadmap.md`, punt 6), of de kosten per actieve gebruiker zijn bekend en het budget kan een piek aan (Kostengrens per stap);
+   - over de iPhone-app is beslist: mee met de lancering, of bewust later (`docs/plan-ios.md`).
+
+   Richting: het voorjaar (maart, april), als de trek op gang komt; dat valt samen met de insecten (`docs/plan-insecten.md`).
 
 ## Kostengrens per stap
 
@@ -93,7 +104,7 @@ Voorstel van 22 nov, getallen nog te toetsen aan Developer na de proef (tot 1 de
 | $1–2 | volgende stap mag, betaalde laag krijgt voorrang |
 | boven $2 | eerst kosten omlaag (daglimieten, prompt kleiner, goedkoper model nagaan) of de betaalde laag, dan pas groeien |
 
-**Plus een absoluut budget** dat de eigenaar zelf betaalt tot de betaalde laag er is: voorstel **€50 per maand** in december en januari, met daarbovenop eenmalig **tot €200 voor het telweekend**. Wordt het maandbudget gehaald voordat de betaalde laag er is, dan geen nieuwe actie tot hij er is.
+**Plus een absoluut budget** dat de eigenaar zelf betaalt tot de betaalde laag er is: voorstel **€50 per maand** in december en januari, met daarbovenop eenmalig **tot €200 voor de grote lancering** (was: het telweekend; 10 dec). Wordt het maandbudget gehaald voordat de betaalde laag er is, dan geen nieuwe actie tot hij er is.
 
 **Op Developer** (sinds 23 nov): de kosten per actieve gebruiker tegen deze grenzen, de verwachting voor de maand tegen het budget, en hoe dicht installaties bij de daglimiet komen (`docs/proxy.md`, Statistieken).
 
