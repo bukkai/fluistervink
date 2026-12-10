@@ -22,7 +22,10 @@ import org.tensorflow.lite.Interpreter;
  *  2. embedding van de laatste 76 mel-stappen (TFLite, 96 getallen);
  *  3. onze classifier op de laatste 16 embeddings (WekwoordClassifier).
  *
- * De modellen staan in assets/wekwoord/ (wakeword/naar_app.py; niet in git).
+ * De modellen staan in assets/wekwoord/ van de debug-build (src/debug/assets,
+ * wakeword/naar_app.py; niet in git, nooit in een AAB voor Play).
+ * Alleen in de beta-build (build.gradle); de stabiele heeft een lege versie
+ * zonder TensorFlow Lite in src/stable/java.
  * Niet thread-safe: één thread tegelijk (WekwoordLuisteraar of Opname).
  */
 final class Wekwoord implements Closeable {
