@@ -29,6 +29,7 @@ Elk plan begint met datum en status. Een afgerond plan gaat naar `archief/`; de 
 | `plan-insecten.md` | insecten inspreken: vangnet per groep met opzoeken (nu), korte lijst opvallende soorten in de prompt (april); laag 1 gebouwd als ontwikkeloptie `insecten` (22 nov) |
 | `plan-robuustheid.md` | edge cases die een tester zou proberen; code klaar, nog een paar gevallen op de telefoon en in de testset |
 | `plan-engels.md` | de app in het Engels; stap 1–3 en de schermen van stap 5 gedaan (ontwikkeloptie "English"); volgende: Engelse testset, na de betaalde laag |
+| `plan-wakeword.md` | wake word "Fluistervink" met openWakeWord; eerste model ±73% herkend; proef in de app die alleen logt, alleen voor de eigenaar (10 dec); licentie van de kenmerken nog uitzoeken |
 
 **Voor later:**
 

@@ -16,3 +16,8 @@ testset/
 
 # Gebouwde APK om zelf te installeren
 apk/
+
+# Wake word: model en proefopnames komen uit wakeword/naar_app.py (licentie nog na te gaan, niet in de publieke repo)
+android/app/src/main/assets/wekwoord/
+android/app/src/androidTest/assets/wekwoord/
+android/app/src/test/resources/wekwoord/

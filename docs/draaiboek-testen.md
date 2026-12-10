@@ -85,6 +85,15 @@ Met "Opnemen met het scherm uit" aan, scherm op slot.
 - [ ] "Klaar voor waarneming.nl", de CSV maken; hij opent zonder melding in de controlestap van de bulkimport.
 - [ ] Delen, `npm run feedback -- pull`, `npm run testset` per sessie. Accu noteren.
 
+**2.6 Wake word, proef die alleen logt (debug-APK met model, ontwikkeloptie `wekwoord`; `docs/plan-wakeword.md`)**
+
+Met "Opnemen met het scherm uit" aan en de ontwikkeloptie aan, scherm op slot.
+
+- [ ] Een wandeling van een uur zonder iets bijzonders te doen. Thuis in Developer: `screen_off_wekwoord_stop` (luistertijd, meldingen, bijna, `rekenMsPerStap`) en de accu vergeleken met een wandeling zonder.
+- [ ] Af en toe met de volumeknop "Fluistervink, …" inspreken, gewoon, zacht, met wind: `wakeScore` in `screen_off_recording`.
+- [ ] Een paar keer "Fluistervink" zeggen zonder knop, en de tijd onthouden: staat er rond die tijd een `screen_off_wekwoord_melding`?
+- [ ] Vrienden met de gewone knop "Fluistervink, een merel" laten inspreken (andere stemmen); noteren wie wanneer.
+
 ## 3. Met een kind (begin december; #327)
 
 Voor de regel "Leuk met kinderen" op de tuintellingpagina. Liefst een jong en een ouder kind, elk een eigen sessie ("Kind 6 jaar", "Kind 10 jaar").

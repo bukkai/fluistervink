@@ -35,6 +35,7 @@ import androidx.core.app.ServiceCompat;
 import androidx.core.content.ContextCompat;
 import com.getcapacitor.JSObject;
 import java.io.File;
+import java.io.IOException;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.RejectedExecutionException;
@@ -115,6 +116,12 @@ public class WandelingService extends Service {
          * als vóór de splitsing (24 nov).
          */
         boolean oortjesKnop = true;
+        /**
+         * Proef wake word (ontwikkeloptie `wekwoord`): met het scherm uit
+         * luisteren naar "Fluistervink" en alleen loggen (WekwoordLuisteraar),
+         * en bij een opname met het scherm uit de hoogste score bewaren.
+         */
+        boolean wekwoord = false;
     }
 
     /** Waar opnames en meldingen heen gaan: SchermUitPlugin */
@@ -168,6 +175,10 @@ public class WandelingService extends Service {
     private volatile int trektelStukken = 0;
     private volatile int trektelStil = 0;
     private Integer accuBegin;
+    /** Proef wake word: het model (eenmaal geladen) en de luisteraar als die loopt */
+    private Wekwoord wekwoordModel;
+    private boolean wekwoordGeenModel = false;
+    private WekwoordLuisteraar wekwoordLuisteraar;
 
     @Override
     public void onCreate() {
@@ -209,9 +220,23 @@ public class WandelingService extends Service {
     public void onDestroy() {
         handler.removeCallbacks(stopAfterMax);
         stopTrektel("service_gestopt");
+        stopWekwoord();
         finish("service_gestopt");
         releaseScreenOff();
         worker.shutdown(); // maakt een opname die net stopte nog af
+        if (wekwoordModel != null) {
+            // Pas als de worker klaar is: een opname die nog afloopt, rekent er misschien mee
+            Wekwoord model = wekwoordModel;
+            wekwoordModel = null;
+            new Thread(() -> {
+                try {
+                    worker.awaitTermination(10, java.util.concurrent.TimeUnit.SECONDS);
+                } catch (InterruptedException ignored) {}
+                synchronized (model) {
+                    model.close();
+                }
+            }).start();
+        }
         // De instellingen horen bij deze sessie. Zonder dit nam de service van
         // een volgende sessie op met het oude sessie-id als de webcode `uit`
         // niet meer zei (app weggeveegd, ontwikkeloptie intussen uit).
@@ -284,6 +309,7 @@ public class WandelingService extends Service {
             Log.w(TAG, "type bijwerken mislukt", e);
         }
         updateScreenOff();
+        updateWekwoord();
     }
 
     /** Uitzetten: een lopende opname afmaken en doorgeven, volumeknop terug naar Android. */
@@ -305,6 +331,7 @@ public class WandelingService extends Service {
         public void onReceive(Context context, Intent intent) {
             screenOff = Intent.ACTION_SCREEN_OFF.equals(intent.getAction());
             updateMediaSession();
+            updateWekwoord();
             // Scherm uit: misschien is er intussen een podcast begonnen; de
             // knop op de oortjes weer naar ons. Niet na even kijken.
             if (screenOff && SystemClock.uptimeMillis() - claimedAt > CLAIM_AGAIN_MS) {
@@ -613,12 +640,16 @@ public class WandelingService extends Service {
             TrillenPlugin.tril(this, TRIL_MISLUKT);
             return;
         }
+        // De luisteraar van het wake word laat de microfoon en het model los;
+        // de opname rekent zelf de score uit
+        stopWekwoord();
         // Eigen naam per opname: de vorige kan op de worker nog afgemaakt worden
         // (finish), en die schreef anders in hetzelfde bestand
         Opname next = new Opname(
             new File(directory(this), "opname-" + System.currentTimeMillis() + ".tmp"),
             this,
-            handler
+            handler,
+            settings.wekwoord ? wekwoordModel() : null
         );
         try {
             next.start();
@@ -627,6 +658,7 @@ public class WandelingService extends Service {
             data.put("reden", e.getClass().getSimpleName() + ": " + e.getMessage());
             log("niet_gestart", data);
             TrillenPlugin.tril(this, TRIL_MISLUKT);
+            updateWekwoord();
             return;
         }
         opname = next;
@@ -653,6 +685,8 @@ public class WandelingService extends Service {
         // Het bestand afmaken kost even: niet op de hoofdthread
         opWorker(() -> {
             long durationMs = current.stop();
+            // Pas nu het model vrij is: weer luisteren naar het wake word
+            handler.post(this::updateWekwoord);
             JSObject info = new JSObject();
             info.put("startedAt", current.startedAt);
             info.put("durationMs", durationMs);
@@ -662,6 +696,7 @@ public class WandelingService extends Service {
             info.put("start", startVia);
             info.put("stop", via);
             if (current.error() != null) info.put("fout", current.error());
+            if (current.wekScore() >= 0) info.put("wekScore", Math.round(current.wekScore() * 1000) / 1000.0);
             // Hoe lang een andere app de microfoon had (stap 4: microfoon delen)
             long stilMs = current.stilMs();
             long nullenMs = current.nullenMs();
@@ -711,6 +746,7 @@ public class WandelingService extends Service {
         if (trektel != null) return "loopt al";
         if (opname != null) return "opname loopt";
         if (!microphoneReady()) return microphoneError != null ? microphoneError : "geen type microfoon";
+        stopWekwoord();
         TrektelOpname next = new TrektelOpname(
             this,
             directory(this),
@@ -723,6 +759,7 @@ public class WandelingService extends Service {
         try {
             next.start();
         } catch (Exception e) {
+            handler.post(this::updateWekwoord);
             return e.getClass().getSimpleName() + ": " + e.getMessage();
         }
         trektel = next;
@@ -749,8 +786,71 @@ public class WandelingService extends Service {
         handler.post(() -> {
             updateNotification(null);
             updateMediaSession();
+            updateWekwoord();
         });
         return data;
+    }
+
+    // --- Proef wake word (ontwikkeloptie `wekwoord`) ---
+
+    /**
+     * Luistert naar het wake word als dat nu kan: optie aan, scherm uit,
+     * type microfoon, en geen opname of trektelling (die hebben de microfoon
+     * en, bij een opname, het model). Anders stoppen. Op de hoofdthread.
+     */
+    synchronized void updateWekwoord() {
+        Config settings = config;
+        boolean moet =
+            settings != null &&
+            settings.wekwoord &&
+            screenOff &&
+            opname == null &&
+            trektel == null &&
+            !webRecording &&
+            microphoneReady();
+        if (!moet) {
+            stopWekwoord();
+            return;
+        }
+        if (wekwoordLuisteraar != null) return;
+        Wekwoord model = wekwoordModel();
+        if (model == null) return;
+        WekwoordLuisteraar next = new WekwoordLuisteraar(this, model, handler, (type, data) ->
+            handler.post(() -> log(type, data))
+        );
+        try {
+            next.start();
+        } catch (IOException e) {
+            JSObject data = new JSObject();
+            data.put("reden", e.getMessage());
+            log("wekwoord_niet_gestart", data);
+            return;
+        }
+        wekwoordLuisteraar = next;
+        log("wekwoord_start", new JSObject());
+    }
+
+    /** Stopt de luisteraar en wacht tot hij het model loslaat. */
+    synchronized void stopWekwoord() {
+        WekwoordLuisteraar current = wekwoordLuisteraar;
+        if (current == null) return;
+        wekwoordLuisteraar = null;
+        current.stop();
+    }
+
+    /** Het model, eenmaal geladen; null als het niet in deze build zit. */
+    private synchronized Wekwoord wekwoordModel() {
+        if (wekwoordModel == null && !wekwoordGeenModel) {
+            try {
+                wekwoordModel = Wekwoord.laad(this);
+            } catch (IOException e) {
+                wekwoordGeenModel = true;
+                JSObject data = new JSObject();
+                data.put("reden", e.getClass().getSimpleName() + ": " + e.getMessage());
+                log("wekwoord_geen_model", data);
+            }
+        }
+        return wekwoordModel;
     }
 
     private JSObject trektelStand(TrektelOpname current, String reden) {

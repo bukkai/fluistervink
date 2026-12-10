@@ -44,6 +44,15 @@ final class Opname {
 
     final File file;
     private final MicrofoonBezet bezet;
+    /**
+     * Proef wake word (ontwikkeloptie `wekwoord`): rekent mee op deze opname
+     * en onthoudt de hoogste score, zodat we zien of hij afgaat als je
+     * "Fluistervink, …" inspreekt. Null als de proef uit staat.
+     */
+    private final Wekwoord wekwoord;
+    private final short[] wekStap = new short[Wekwoord.STAP];
+    private int wekGevuld = 0;
+    private volatile float wekScore = -1;
     /** Moment waarop de microfoon echt aan ging (ms sinds 1970) */
     long startedAt;
 
@@ -61,9 +70,10 @@ final class Opname {
     /** Hoe lang Android ons stil zette, vastgelegd bij het stoppen */
     private long stilMs = 0;
 
-    Opname(File file, Context context, Handler handler) {
+    Opname(File file, Context context, Handler handler, Wekwoord wekwoord) {
         this.file = file;
         this.bezet = new MicrofoonBezet(context, handler);
+        this.wekwoord = wekwoord;
     }
 
     /** Start de microfoon; gooit als dat niet lukt (geen toestemming, microfoon bezet). */
@@ -106,6 +116,11 @@ final class Opname {
         }
         startedAt = System.currentTimeMillis();
         bezet.volg(record.getAudioSessionId(), null);
+        if (wekwoord != null) {
+            synchronized (wekwoord) {
+                wekwoord.reset();
+            }
+        }
         thread = new Thread(this::loop, "Opname");
         thread.start();
     }
@@ -134,6 +149,11 @@ final class Opname {
 
     String error() {
         return error;
+    }
+
+    /** Hoogste score van het wake word in deze opname; -1 als niet gemeten. */
+    float wekScore() {
+        return wekScore;
     }
 
     /** Hoe lang Android ons stil zette (een andere app had de microfoon); na `stop`. */
@@ -171,6 +191,7 @@ final class Opname {
                         int read = record.read(buffer, buffer.remaining());
                         int size = Math.max(read, 0);
                         measurePeak(buffer, size);
+                        if (!stopRequested) wekwoordMee(buffer, size);
                         long pts = (pcmBytes * 1_000_000L) / (RATE * 2);
                         pcmBytes += size;
                         boolean last = stopRequested || read < 0;
@@ -202,6 +223,30 @@ final class Opname {
         } catch (RuntimeException e) {
             Log.w(TAG, "opname mislukt", e);
             error = e.getClass().getSimpleName() + ": " + e.getMessage();
+        }
+    }
+
+    /** Proef wake word: de samples in stappen van 80 ms door het model. */
+    private void wekwoordMee(ByteBuffer buffer, int size) {
+        if (wekwoord == null || size <= 0) return;
+        ByteBuffer samples = buffer.duplicate().order(ByteOrder.LITTLE_ENDIAN);
+        samples.position(0);
+        try {
+            for (int i = 0; i + 1 < size; i += 2) {
+                wekStap[wekGevuld++] = samples.getShort(i);
+                if (wekGevuld == wekStap.length) {
+                    wekGevuld = 0;
+                    float score;
+                    synchronized (wekwoord) {
+                        score = wekwoord.verwerk(wekStap);
+                    }
+                    if (score > wekScore) wekScore = score;
+                }
+            }
+        } catch (RuntimeException e) {
+            // Het model mag de opname nooit breken
+            Log.w(TAG, "wekwoord in opname mislukt", e);
+            wekGevuld = 0;
         }
     }
 

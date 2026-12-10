@@ -444,6 +444,8 @@ export interface ScreenOffRecording {
   /** Hoe lang een andere app (bellen, Merlin) de microfoon had: Android meldde stil, of alleen nullen */
   stilMs?: number;
   nullenMs?: number;
+  /** Proef wake word: hoogste score in deze opname (0–1) */
+  wekScore?: number;
   start?: string;
   stop?: string;
   /** Een stuk van een trektelling in de service (bestandsnaam eindigt op `_trektel`) */
@@ -503,6 +505,8 @@ export interface ScreenOffOptions {
    * `oortjesKnop`). Een app-versie van vóór 24 nov kent dit niet en doet het altijd.
    */
   oortjesKnop?: boolean;
+  /** Proef wake word: met het scherm uit luisteren en loggen (ontwikkeloptie `wekwoord`) */
+  wekwoord?: boolean;
 }
 
 interface SchermUitPlugin {

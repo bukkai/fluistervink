@@ -99,6 +99,11 @@ dependencies {
     implementation project(':capacitor-android')
     // Play Integrity: aanmelden zonder toegangscode (IntegriteitPlugin.java)
     implementation "com.google.android.play:integrity:1.6.0"
+    // Wake word op de telefoon (Wekwoord.java, proef): TensorFlow Lite (LiteRT)
+    // voor de kenmerkmodellen van openWakeWord
+    implementation "com.google.ai.edge.litert:litert:1.4.0"
+    // org.json in gewone unittests (WekwoordClassifierTest); in Android zit hij er al in
+    testImplementation "org.json:json:20240303"
     testImplementation "junit:junit:$junitVersion"
     androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
     androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"

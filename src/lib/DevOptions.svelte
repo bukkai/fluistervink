@@ -59,6 +59,13 @@
       available: screenOffSupported,
     },
     {
+      option: 'wekwoord',
+      group: 'field',
+      label: 'Wake word "Fluistervink" (proef, alleen loggen)',
+      hint: 'Met "Opnemen met het scherm uit" aan luistert de app met het scherm uit naar "Fluistervink", op de telefoon zelf. Hij start nog niets en bewaart geen geluid: hij schrijft alleen in het log wanneer hij denkt het te horen, en bij een opname met de volumeknop hoe zeker hij was. Werkt alleen in een debug-APK met het model; kost accu (docs/roadmap-android.md, stap 5).',
+      available: screenOffSupported,
+    },
+    {
       option: 'webviewSlapen',
       group: 'field',
       label: 'Scherm uit: webcode laten slapen (accuproef)',

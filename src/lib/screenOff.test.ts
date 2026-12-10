@@ -102,13 +102,17 @@ describe('opnemen met het scherm uit', () => {
       trilStop: [200],
       zichtbaar: true,
       oortjesKnop: true,
+      wekwoord: true,
     });
   });
 
-  it('zet de knop op de oortjes alleen aan met zijn eigen ontwikkeloptie', () => {
+  it('zet de knop op de oortjes en het wake word alleen aan met hun eigen ontwikkeloptie', () => {
     devOptionOn.mockReturnValue(false);
     startScreenOff('s1', 180_000, onPress);
-    expect(native.listenScreenOff.mock.calls[0][0]).toMatchObject({ oortjesKnop: false });
+    expect(native.listenScreenOff.mock.calls[0][0]).toMatchObject({
+      oortjesKnop: false,
+      wekwoord: false,
+    });
   });
 
   it('houdt de WebView in beeld, behalve met de ontwikkeloptie webviewSlapen', () => {
@@ -152,11 +156,11 @@ describe('opnemen met het scherm uit', () => {
   it('logt hoe lang een andere app de microfoon had', async () => {
     startScreenOff('s1', 180_000, onPress);
     handlers.onStart(1000, 'volume_up');
-    handlers.onRecording(recording({ piek: 9000, stilMs: 1200, nullenMs: 1100 }));
+    handlers.onRecording(recording({ piek: 9000, stilMs: 1200, nullenMs: 1100, wekScore: 0.97 }));
     await settle();
     expect(submitRecording).toHaveBeenCalledTimes(1);
     const logged = logEvent.mock.calls.find(([type]) => type === 'screen_off_recording');
-    expect(logged?.[1]).toMatchObject({ silencedMs: 1200, zeroMs: 1100 });
+    expect(logged?.[1]).toMatchObject({ silencedMs: 1200, zeroMs: 1100, wakeScore: 0.97 });
   });
 
   it('haalt opnames op die binnenkwamen terwijl de app dicht was, zonder positie', async () => {

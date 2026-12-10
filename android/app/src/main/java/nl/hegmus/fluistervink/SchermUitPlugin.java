@@ -100,6 +100,7 @@ public class SchermUitPlugin extends Plugin implements WandelingService.Listener
         config.maxMs = getal(call, "maxMs", 180_000L);
         config.minMs = getal(call, "minMs", 500L);
         config.oortjesKnop = !Boolean.FALSE.equals(call.getBoolean("oortjesKnop", true));
+        config.wekwoord = Boolean.TRUE.equals(call.getBoolean("wekwoord", false));
         try {
             config.trilStart = pattern(call.getArray("trilStart"));
             config.trilStop = pattern(call.getArray("trilStop"));
@@ -269,7 +270,12 @@ public class SchermUitPlugin extends Plugin implements WandelingService.Listener
     @PluginMethod
     public void webOpname(PluginCall call) {
         WandelingService.webRecording = Boolean.TRUE.equals(call.getBoolean("bezig", false));
-        call.resolve();
+        // De luisteraar van het wake word wijkt voor een opname van de webcode
+        opHoofdthread(() -> {
+            WandelingService service = WandelingService.instance;
+            if (service != null) service.updateWekwoord();
+            call.resolve();
+        });
     }
 
     @PluginMethod

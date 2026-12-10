@@ -111,6 +111,8 @@ Zodra de microfoon lang open staat (trektelmodus nu al, het wake word straks), b
 
 Pas na stap 3 en 4: de app moet dan continu luisteren, met het scherm uit, en de microfoon kunnen delen.
 
+**Stand (10 dec): proef die alleen logt, alleen voor de eigenaar** (ontwikkeloptie `wekwoord`, `docs/plan-wakeword.md`, Proef in de app). Met het scherm uit luistert de service en logt hij elke melding; een opname met het scherm uit krijgt de hoogste score. Het model staat (nog) niet in git, dus alleen een debug-APK van de eigenaar heeft het.
+
 - **Herkenning op de telefoon zelf**, nooit continu audio naar een server. Pas na het wake word begint een gewone opname.
 - Twee kandidaten:
   - **Porcupine** (Picovoice): eigen woord in een paar minuten te maken, kan Nederlands, zuinig. Licentie nagaan: gratis voor persoonlijk gebruik, maar een app in de Play Store is mogelijk een betaalde licentie.

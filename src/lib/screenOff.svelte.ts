@@ -130,6 +130,8 @@ export async function receiveScreenOffRecording(
         // Microfoon gedeeld: zo lang had een andere app hem (alleen als > 0)
         silencedMs: recording.stilMs,
         zeroMs: recording.nullenMs,
+        // Proef wake word: hoe zeker het model was dat "Fluistervink" erin zat
+        wakeScore: recording.wekScore,
         start: recording.start,
         stop: recording.stop,
         // Trektelstuk: spraak en niveaus (zoals trektel_silence), en hoe lang het scherm uit was
@@ -255,6 +257,7 @@ export function startScreenOff(
       trilStop: vibrationPattern('screenOffStop'),
       zichtbaar,
       oortjesKnop: devOptionOn('oortjesKnop'),
+      wekwoord: devOptionOn('wekwoord'),
     },
     {
       onStart: (startedAt, via) => {
