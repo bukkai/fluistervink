@@ -146,6 +146,17 @@ describe('opnemen met het scherm uit', () => {
     expect(logged?.[1].transferMs).toBeGreaterThanOrEqual(50);
     expect(logged?.[1].bridgeMs).toBeGreaterThanOrEqual(10);
     expect(logged?.[1].pending).toBeUndefined();
+    expect(logged?.[1].silencedMs).toBeUndefined();
+  });
+
+  it('logt hoe lang een andere app de microfoon had', async () => {
+    startScreenOff('s1', 180_000, onPress);
+    handlers.onStart(1000, 'volume_up');
+    handlers.onRecording(recording({ piek: 9000, stilMs: 1200, nullenMs: 1100 }));
+    await settle();
+    expect(submitRecording).toHaveBeenCalledTimes(1);
+    const logged = logEvent.mock.calls.find(([type]) => type === 'screen_off_recording');
+    expect(logged?.[1]).toMatchObject({ silencedMs: 1200, zeroMs: 1100 });
   });
 
   it('haalt opnames op die binnenkwamen terwijl de app dicht was, zonder positie', async () => {

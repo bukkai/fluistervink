@@ -105,6 +105,8 @@ Zodra de microfoon lang open staat (trektelmodus nu al, het wake word straks), b
 
 **Stand (18 nov):** de trektelling in de service (stap 3) gebruikt hem: wil een andere app de microfoon, dan zet Android ons op stilte (`isClientSilenced`, Android 10+; als terugval een seconde lang alleen nullen). De telling pauzeert dan met de bestaande lange tril en gaat vanzelf verder als het geluid terug is, ook zonder terug te gaan naar Fluistervink. De microfoon zelf houdt de service vast: Android deelt hem vanaf versie 10, en zo hoeft hij niet vanaf de achtergrond opnieuw aan (dat staat Android niet toe). Log `screen_off_trektel_microfoon` (stil of niet, aantal opnames).
 
+**Stand (10 dec): ook de losse opname met het scherm uit.** Het herkennen staat nu in een eigen klasse (`MicrofoonBezet.java`), die de trektelling, de losse opname en straks het wake word delen; hij kijkt ook bij het begin of een andere app de microfoon al had. Een opname met de volumeknop (of de oortjes) met het scherm uit telt hoe lang Android ons stil zette en hoe lang er alleen nullen kwamen. Blijft er minder dan het minimum (0,5 s) echt geluid over, of was het helemaal stil, dan gooit de service hem weg met drie korte trillen (mislukt), in plaats van stilte naar de spraakherkenning te sturen, die er soms een soort bij verzint. Log `screen_off_weggegooid` met `reden: "stil"`; bij een opname die wel doorgaat `silencedMs` en `zeroMs` in `screen_off_recording`. Wat nog openstaat is de proef in het veld: gebeld worden en Merlin openen, tijdens een telling en tijdens een losse opname (`docs/draaiboek-testen.md`).
+
 ## Stap 5: het wake word "Fluistervink"
 
 Pas na stap 3 en 4: de app moet dan continu luisteren, met het scherm uit, en de microfoon kunnen delen.
@@ -135,7 +137,7 @@ Uit de voorstellen van 8 nov, nog open; kunnen tussen de stappen door, want ze v
 | 1 | Volumeknop en sluiterknopje als inspreekknop, snelkoppeling | ja, klein | nu, tijdens de gesloten test |
 | 2 | Gesproken bevestiging | ja, klein | na stap 1 |
 | 3 | Opnemen met het scherm uit, knop op de oortjes, microfoonkeuze | ja, groot | proef in de beta-build sinds 18 nov; scherm uit naar iedereen met v0.7 (keuze, standaard uit), knop op de oortjes nog een ontwikkeloptie |
-| 4 | Microfoon delen met Merlin | ja | in de trektelling met het scherm uit als proef sinds 18 nov |
+| 4 | Microfoon delen met Merlin | ja | in de trektelling met het scherm uit sinds 18 nov, in de losse opname met het scherm uit sinds 10 dec; nog een proef in het veld |
 | 5 | Wake word | ja, groot | na de lancering, eerst een proef |
 | – | iPhone-app | – | na de lancering, `docs/plan-ios.md` |
 

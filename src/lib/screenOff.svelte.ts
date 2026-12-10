@@ -127,6 +127,9 @@ export async function receiveScreenOffRecording(
         durationMs: recording.durationMs,
         bytes: audio.size,
         peak: recording.piek,
+        // Microfoon gedeeld: zo lang had een andere app hem (alleen als > 0)
+        silencedMs: recording.stilMs,
+        zeroMs: recording.nullenMs,
         start: recording.start,
         stop: recording.stop,
         // Trektelstuk: spraak en niveaus (zoals trektel_silence), en hoe lang het scherm uit was
