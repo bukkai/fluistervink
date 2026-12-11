@@ -2187,6 +2187,31 @@ describe('/api/summaries (anonieme cijfers per sessie)', () => {
     expect(rows[1].settings).toEqual(['ebird']);
   });
 
+  it('bewaart onderweg of op een plek, en weigert iets anders', async () => {
+    expect((await post({ ...summary, spread: 'onderweg' })).status).toBe(200);
+    expect((await post({ ...summary, spread: 'plek' })).status).toBe(200);
+    expect((await post(summary)).status).toBe(200);
+    for (const spread of ['ergens', '250 m', 250, null, ['plek']]) {
+      expect((await post({ ...summary, spread })).status).toBe(400);
+    }
+    const rows = await list();
+    expect(rows.map((r) => r.spread)).toEqual(['onderweg', 'plek', undefined]);
+    expect(rows[2]).not.toHaveProperty('spread');
+  });
+
+  it('voegt de kolom voor onderweg toe aan een tabel van vóór 11 dec', async () => {
+    const db = env.USAGE as ReturnType<typeof memoryD1>;
+    db.exec(`CREATE TABLE session_summaries (
+      week TEXT NOT NULL, cohort TEXT NOT NULL, platform TEXT NOT NULL,
+      minutes INTEGER NOT NULL, utterances INTEGER NOT NULL, observations INTEGER NOT NULL,
+      species INTEGER NOT NULL, uncertain INTEGER NOT NULL, not_understood INTEGER NOT NULL,
+      corrections INTEGER NOT NULL, failed INTEGER NOT NULL, reviewed INTEGER NOT NULL,
+      offline INTEGER NOT NULL, trektel INTEGER NOT NULL, tuintelling INTEGER NOT NULL,
+      exported TEXT NOT NULL, settings TEXT)`);
+    expect((await post({ ...summary, spread: 'plek' })).status).toBe(200);
+    expect((await list()).map((r) => r.spread)).toEqual(['plek']);
+  });
+
   it('neemt ook sessies uit de iOS-app aan', async () => {
     expect((await post({ ...summary, platform: 'ios' })).status).toBe(200);
     expect(await list()).toEqual([expect.objectContaining({ platform: 'ios' })]);

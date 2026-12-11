@@ -121,6 +121,8 @@ Uitgewerkt op 11 dec, nog niet gebouwd. Het doel is de twee getallen voor Inez (
 
 ### Deel B: hoe een sessie ging, per soort sessie
 
+**Gebouwd (11 dec).** Op Statistieken onder "Hoe sessies gaan"; telt vanaf de versie met dit veld.
+
 - **Eén nieuw veld** in de anonieme cijfers: `spread` met de waarde `onderweg`, `plek` of `onbekend`. De telefoon rekent het bij het versturen uit de plekken van de uitspraken van die sessie. Is de grootste afstand van de eerste goede plek tot een andere goede plek (nauwkeurigheid 50 m of beter) 250 m of meer, dan is het `onderweg`, anders `plek`. Zonder twee goede plekken is het `onbekend`.
   - Het hangt niet af van de afstand voor eBird, want die telt alleen als de gebruiker dat aanzet.
   - Een tuin, vogelhut of telpost blijft onder 250 m, een wandeling of fietstocht komt erboven.

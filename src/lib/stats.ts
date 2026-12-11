@@ -646,7 +646,16 @@ export interface SessionSummary {
    * vóór 5 dec 2026.
    */
   settings?: SummarySetting[];
+  /**
+   * Onderweg of op één plek, uit de plekken van de uitspraken (`spreadOf` in
+   * summaries.ts), zonder afstand of plek. Ontbreekt bij een app van vóór 11 dec 2026.
+   */
+  spread?: SessionSpread;
 }
+
+/** Onderweg, op één plek, of niet te zeggen (docs/doelgroep.md, Meten, deel B) */
+export type SessionSpread = 'onderweg' | 'plek' | 'onbekend';
+export const SESSION_SPREADS: readonly SessionSpread[] = ['onderweg', 'plek', 'onbekend'];
 
 /** Een samenvatting zoals de proxy hem teruggeeft (worker/summaries.ts) */
 export interface SummaryRow {
@@ -668,6 +677,8 @@ export interface SummaryRow {
   exported: string;
   /** Afwijkende keuzes; ontbreekt bij een app van vóór 5 dec 2026 */
   settings?: string[];
+  /** Onderweg of op een plek; ontbreekt bij een app van vóór 11 dec 2026 */
+  spread?: string;
 }
 
 export interface SessionStats {
@@ -730,6 +741,40 @@ export function perSessionWeek(rows: SummaryRow[]): SessionStats[] {
       .map(([week, list]) => sessionStats(week, list)),
     ...(rows.length ? [sessionStats('alle', rows)] : []),
   ];
+}
+
+/** Soort sessie: de tellingen eerst, dan onderweg of op een plek */
+export type SessionKind = 'onderweg' | 'plek' | 'trektel' | 'tuintelling' | 'onbekend';
+export const SESSION_KINDS: readonly SessionKind[] = [
+  'onderweg',
+  'plek',
+  'trektel',
+  'tuintelling',
+  'onbekend',
+];
+
+export function sessionKindOf(row: SummaryRow): SessionKind {
+  if (row.tuintelling) return 'tuintelling';
+  if (row.trektel) return 'trektel';
+  return row.spread === 'onderweg' || row.spread === 'plek' ? row.spread : 'onbekend';
+}
+
+/**
+ * De cijfers per soort sessie (docs/doelgroep.md, Meten, deel B), met het deel
+ * dat naar waarneming.nl ging. Alleen soorten met sessies, in vaste volgorde.
+ */
+export function perSessionKind(
+  rows: SummaryRow[],
+): { kind: SessionKind; stats: SessionStats; waarneming: number }[] {
+  return SESSION_KINDS.map((kind) => {
+    const list = rows.filter((r) => sessionKindOf(r) === kind);
+    const toWaarneming = list.filter((r) => r.exported === 'waarneming' || r.exported === 'both');
+    return {
+      kind,
+      stats: sessionStats('alle', list),
+      waarneming: list.length ? toWaarneming.length / list.length : 0,
+    };
+  }).filter((k) => k.stats.sessions > 0);
 }
 
 /** Keuzes die alleen de app heeft (volumeknop, oortjes, service), niet de browser */
