@@ -1,0 +1,49 @@
+# Plan: de spraakherkenning beter maken
+
+11 dec 2026. Status: voorstel; stap 1 (meten) gebouwd.
+
+De meeste fouten zitten in de spraakherkenning, niet in het model. Dit plan meet dat eerst en zet daarna de maatregelen op volgorde van wat ze kosten en waarschijnlijk opleveren. Doel: **vier keer minder gemiste soortnamen**, van ongeveer 12% naar 3%.
+
+## 1. Meten (gebouwd)
+
+De testset meet de spraakherkenning nu apart (`scripts/verstaan.ts`, kopje "Verstaan" in elke run): staat de soort die na het nalopen klopt, met zijn naam (of een bijnaam, meervoud of verkleinwoord) in het transcript? Een fout zonder die naam is een verstaanfout, een fout mét de naam een fout van het model.
+
+- `npm run testset -- <export> --model origineel`: de bewaarde antwoorden en transcripten scoren, zonder API.
+- `npm run testset -- <export> --verstaan`: alleen de spraakherkenning, zonder model. Met `--stt <model>` gaan de opnames opnieuw door de spraakherkenning (alleen die kosten).
+
+**Beginpunt (11 dec, `eigenaar.json`, 1143 uitspraken):** 1141 van de 1298 soortnamen verstaan (88%). Van de 125 fouten zijn er 72 (58%) niet verstaan, 14 (11%) wel verstaan maar toch fout (het model) en 39 zonder soortnaam (genegeerd, een aantal aanpassen). Het model vangt een deel van de verstaanfouten op (bekende verhaspelingen, "kei" voor kraai): 157 uitspraken met een gemiste naam, waarvan 72 fout.
+
+De maat is grof: zegt iemand zelf "duiven" en wordt het na het nalopen houtduif, dan telt dat ook als gemist. Vergelijk daarom altijd varianten op dezelfde export, niet losse getallen.
+
+Wat er nu misgaat, uit de lijst "Niet verstaan":
+
+- **Begin weg:** "Hoepje merel", "Had hetje" (mannetje), "Een kau".
+- **Lijkt op een andere naam:** "graspussen", "koudjes" (kauwtjes), "goudborstje" (roodborst), "hulpen" (huismussen), "Eén meer" (merel).
+- **Wind en de oortjesmicrofoon** (21 en 23 nov, 11 dec): Bluetooth neemt in belkwaliteit op; buiten haalde de telefoonmicrofoon 12 van de 12.
+- **Aan elkaar:** "Driemerels", "Eensprreeuw".
+
+## 2. Het geluid (eerst; goedkoop)
+
+- **a. Voorloop:** de microfoon een halve seconde laten meeluisteren vóór de druk op de knop, zodat het begin er altijd bij is. In de service (scherm uit) native; in de webview met een kleine buffer zolang een sessie loopt. Meten: minder "begin weg" in Niet verstaan.
+- **b. Telefoonmicrofoon als standaard buiten**, ook met oortjes: de oortjesmicrofoon alleen als iemand hem bewust kiest, met in de uitleg dat hij binnen en zonder wind het beste werkt.
+- **c. Lawaai herkennen** (idee eigenaar, 11 dec): het geluidsniveau van de opname meten; is het vooral ruis of wind, dan een eigen tril of zin ("te veel wind, nog eens?"). Voorkomt geen fout, maar je weet dat je moet herhalen.
+
+## 3. De prompt van de spraakherkenning (goedkoop, met de testset)
+
+Nu: voorbeeldzinnen, alle gewone soorten (zeldzaamheid 1–2) en de bijnamen. Te proberen, elk met `--verstaan --stt gpt-transcribe` naast elkaar:
+
+- **a. Seizoen en streek:** alleen de soorten die nu te verwachten zijn (een wekelijkse lijst, zoals gepland bij `plan-insecten.md`), zodat de lijst korter en gerichter is.
+- **b. De sessie vooraan:** de soorten die in deze sessie al zijn ingesproken eerst, plus de laatste paar transcripten als voorbeeld van hoe deze spreker praat.
+- **c. Voorbeeldzinnen met de lastige gevallen:** "roepje vink", "drie kauwtjes", "graspieper".
+
+## 4. Een andere spraakherkenning (kost tegoed; eerst vragen)
+
+Diensten met een echte lijst voorrangswoorden (Deepgram, ElevenLabs, Google) en modellen die het geluid zelf begrijpen (de opname rechtstreeks naar een model dat ook de acties geeft, zonder tekst ertussen). Vergelijken met `--verstaan` op dezelfde export. Een volledige ronde is ruim 1400 opnames, ongeveer 500 minuten: bij de prijzen van nu enkele dollars per dienst. Eerst een kleinere proef met `--max`. Een nieuwe dienst moet ook door de proxy (`worker/`), met plafonds, en in `#privacy`.
+
+## 5. Een tweede kans bij twijfel (later)
+
+Is het model onzeker tussen twee of drie soorten, dan dezelfde opname nog eens door de spraakherkenning met alleen die kandidaten als hint. Kost een tweede aanroep, alleen bij twijfel.
+
+## Volgorde
+
+1 (klaar) → 2a en 2b → 3a–c (een avond testset) → kijken hoe ver we zijn → 4 als het nog niet genoeg is → 5. Na elke stap het getal "Soortnaam verstaan" hier bijschrijven.
