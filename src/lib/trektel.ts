@@ -163,6 +163,25 @@ export function setTrektelEnabled(on: boolean): void {
   else localStorage.removeItem(SETTING_KEY);
 }
 
+// Ooit gestart: dan hoeft de uitleg onder de knop "Doorluisteren starten" niet meer
+const USED_KEY = 'fluistervink.trektelGebruikt';
+
+export function trektelUsedBefore(): boolean {
+  try {
+    return localStorage.getItem(USED_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+export function markTrektelUsed(): void {
+  try {
+    localStorage.setItem(USED_KEY, '1');
+  } catch {
+    // Zonder opslag blijft de uitleg gewoon staan
+  }
+}
+
 /**
  * Leidt deze link weg van het hoofdscherm? Daar loopt de trektelling; op elk
  * ander scherm stopt hij (ActiveSession ruimt de microfoon op). Alleen eigen

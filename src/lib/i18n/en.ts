@@ -293,10 +293,15 @@ export const en: Dictionary = {
 
   // Trektelmodus
   'trektel.label': 'Continuous listening',
+  'trektel.wayPress': 'Normally:',
+  'trektel.wayPressText': 'you press the button for each sighting and speak it.',
+  'trektel.wayListen': 'Continuous listening:',
+  'trektel.wayListenText':
+    'the microphone stays on and the app processes everything you say, without pressing. Handy when you count from one spot, such as migration counts, in a hide or by a lake. Uses more battery.',
   'trektel.hint':
-    'For counting from one spot, such as migration counts, in a hide or by a lake: the app keeps listening.',
+    'Turn this on and a "Start listening" button appears during a session. The normal button keeps working too.',
   'trektel.more1':
-    'During a session you get a "Start listening" button: the app then processes everything you say, without you having to press each time. Silence isn’t sent. In the Android app the volume button stops listening, just like the stop button (not with the screen off).',
+    'Silence isn’t sent. In the Android app the volume button stops listening, just like the stop button (not with the screen off).',
   'trektel.more2':
     'The screen stays on while the app keeps listening, which uses battery. If you switch to another app (such as Merlin) or the screen locks, it pauses: the microphone goes off (one long buzz) and back on when you return. After a quarter of an hour away it stops (two long buzzes), and after four hours it stops by itself.',
   'trektel.moreScreenOff':
@@ -311,6 +316,8 @@ export const en: Dictionary = {
   'session.gpsUnavailable': 'Location isn’t available on this device.',
   'session.micStarting': 'Turning on the microphone…',
   'session.trektelStart': 'Start listening',
+  'session.trektelStartHint':
+    'Continuous listening: the microphone stays on, so you don’t have to keep pressing. For counting from one spot; uses more battery.',
   'session.tuintelStart': 'Start counting',
   'session.tuintelResume': 'Listen again',
   'session.tuintelStartHint':

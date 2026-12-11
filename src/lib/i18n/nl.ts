@@ -287,10 +287,15 @@ export const nl = {
 
   // Doorluisteren, intern trektelmodus (TrektelSettings.svelte)
   'trektel.label': 'Doorluisteren',
+  'trektel.wayPress': 'Gewoon:',
+  'trektel.wayPressText': 'voor elke waarneming druk je op de knop en spreek je hem in.',
+  'trektel.wayListen': 'Doorluisteren:',
+  'trektel.wayListenText':
+    'de microfoon blijft aan en de app verwerkt alles wat je zegt, zonder drukken. Handig als je op één plek telt, zoals trektellen, in een vogelhut of bij een plas. Kost meer accu.',
   'trektel.hint':
-    'Voor tellen op één plek, zoals trektellen, in een vogelhut of bij een plas: de app luistert door.',
+    'Zet je dit aan, dan verschijnt tijdens een sessie de knop "Doorluisteren starten". De gewone knop blijft ook werken.',
   'trektel.more1':
-    'Tijdens een sessie verschijnt dan de knop "Doorluisteren starten": de app verwerkt daarna alles wat je zegt, zonder dat je steeds hoeft te drukken. Stilte wordt niet verstuurd. In de Android-app stopt de volumeknop het doorluisteren, net als de stopknop (met het scherm uit niet).',
+    'Stilte wordt niet verstuurd. In de Android-app stopt de volumeknop het doorluisteren, net als de stopknop (met het scherm uit niet).',
   'trektel.more2':
     'Het scherm blijft aan zolang de app doorluistert, dat kost accu. Ga je even naar een andere app (zoals Merlin) of gaat het scherm op slot, dan pauzeert hij: de microfoon gaat uit (één lange tril) en weer aan als je terugkomt. Na een kwartier weg stopt het doorluisteren (twee lange trillen), en na vier uur stopt het vanzelf.',
   'trektel.moreScreenOff':
@@ -305,6 +310,8 @@ export const nl = {
   'session.gpsUnavailable': 'Locatie niet beschikbaar op dit apparaat.',
   'session.micStarting': 'Microfoon aanzetten…',
   'session.trektelStart': 'Doorluisteren starten',
+  'session.trektelStartHint':
+    'Doorluisteren: de microfoon blijft aan, je hoeft niet steeds te drukken. Voor tellen op één plek; kost meer accu.',
   'session.tuintelStart': 'Begin met tellen',
   'session.tuintelResume': 'Verder luisteren',
   'session.tuintelStartHint':
