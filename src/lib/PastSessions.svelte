@@ -15,6 +15,7 @@
   import { exportContent, openActions } from './exportReminder';
   import { preferenceOn, preferenceSince } from './preferences';
   import { exportForWaarneming, readyForExport } from './waarnemingExport';
+  import { canChoosePlace } from './export';
   import WaarnemingSteps from './WaarnemingSteps.svelte';
 
   let { sessions }: { sessions: Session[] } = $props();
@@ -28,12 +29,14 @@
   /** Nagelopen sessies, samen in één bestand naar waarneming.nl */
   let ready = $derived(readyForExport(sessions));
   let exportResult = $state<string>();
+  /** "Op een andere plek opslaan" naast Exporteren (ontwikkeloptie `plekKiezen`) */
+  const choosePlace = canChoosePlace();
   /** Nog na te lopen: eerst "Alles klopt", dan pas exporteren */
   const exportable = liveQuery(exportContent);
   let toReview = $derived(openActions(sessions, $exportable)?.toReview ?? 0);
 
-  async function exportReady() {
-    exportResult = (await exportForWaarneming(ready)) ?? exportResult;
+  async function exportReady(choose = false) {
+    exportResult = (await exportForWaarneming(ready, choose)) ?? exportResult;
   }
 
   // Voor wie eBird gebruikt: dezelfde nagelopen sessies ook als checklists,
@@ -52,10 +55,10 @@
   let ebirdResult = $state<string>();
   let ebirdBusy = $state(false);
 
-  async function exportEbird() {
+  async function exportEbird(choose = false) {
     ebirdBusy = true;
     try {
-      ebirdResult = (await exportForEbird(ebirdPending)) ?? ebirdResult;
+      ebirdResult = (await exportForEbird(ebirdPending, choose)) ?? ebirdResult;
     } finally {
       ebirdBusy = false;
     }
@@ -180,9 +183,14 @@
           {#snippet step1()}
             {#if ready.length > 0}
               <p class="muted">{t('sessions.step1Hint')}</p>
-              <button class="btn block large" onclick={exportReady}>
+              <button class="btn block large" onclick={() => exportReady()}>
                 {t('sessions.exportWaarneming')}
               </button>
+              {#if choosePlace}
+                <button class="btn secondary block" onclick={() => exportReady(true)}>
+                  {t('export.otherPlace')}
+                </button>
+              {/if}
             {:else if !exportResult}
               <p class="muted">{t('sessions.step1Nothing')}</p>
             {/if}
@@ -242,10 +250,19 @@
           <button
             class="btn block large"
             disabled={ebirdBusy || ebirdOpen.length > 0}
-            onclick={exportEbird}
+            onclick={() => exportEbird()}
           >
             {t('sessions.exportEbird')}
           </button>
+          {#if choosePlace}
+            <button
+              class="btn secondary block"
+              disabled={ebirdBusy || ebirdOpen.length > 0}
+              onclick={() => exportEbird(true)}
+            >
+              {t('export.otherPlace')}
+            </button>
+          {/if}
         {/if}
         {#if ebirdResult}
           <p role="status">{ebirdResult}</p>

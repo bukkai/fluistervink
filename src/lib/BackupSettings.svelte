@@ -6,7 +6,7 @@
   // was. Zie backup.ts.
   import { onMount } from 'svelte';
   import { backupStatus, lastBackupAt, makeBackup, type BackupStatus } from './backup';
-  import { describeImport, importJson } from './export';
+  import { canChoosePlace, describeImport, importJson } from './export';
   import { nativeFileSaveSupported } from './native';
 
   let backedUpAt = $state(lastBackupAt());
@@ -30,7 +30,9 @@
         backedUpAt = lastBackupAt();
         message = saved.folder
           ? t('backup.savedIn', { folder: saved.folder })
-          : t('backup.downloaded');
+          : nativeFileSaveSupported
+            ? t('backup.saved')
+            : t('backup.downloaded');
         await refresh();
       }
     } catch (error) {
@@ -75,7 +77,13 @@
       <p class="hint">{t('backup.hint')}</p>
     {/snippet}
     <Explained {head}>
-      <p class="hint">{nativeFileSaveSupported ? t('backup.moreNative') : t('backup.more')}</p>
+      <p class="hint">
+        {canChoosePlace()
+          ? t('backup.moreChoose')
+          : nativeFileSaveSupported
+            ? t('backup.moreNative')
+            : t('backup.more')}
+      </p>
     </Explained>
     <p class="hint" class:warn={status && status.sinceBackup > 0 && status.sessions > 0}>
       {#if backedUpAt}

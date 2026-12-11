@@ -232,6 +232,8 @@ export const nl = {
     'Een back-up bewaart ze als bestand, zodat je ze kunt terugzetten op een nieuwe telefoon of als de app verwijderd was. Zet het bestand ergens anders neer (Drive, je computer) om echt veilig te zijn. Opnames gaan alleen mee van sessies die je nog niet hebt nagelopen.',
   'backup.moreNative':
     'Een back-up bewaart ze als bestand in Downloads, zodat je ze kunt terugzetten op een nieuwe telefoon of als de app verwijderd was. Zet het bestand ergens anders neer (Drive, je computer) om echt veilig te zijn. Opnames gaan alleen mee van sessies die je nog niet hebt nagelopen.',
+  'backup.moreChoose':
+    'Een back-up bewaart ze als bestand, op een plek die je kiest, zodat je ze kunt terugzetten op een nieuwe telefoon of als de app verwijderd was. Kies het liefst een plek buiten de telefoon (Drive) om echt veilig te zijn. Opnames gaan alleen mee van sessies die je nog niet hebt nagelopen.',
   'backup.last': 'Laatste back-up: {date}.',
   'backup.since': 'Sindsdien {sessions} erbij.',
   'backup.noneYetOf': 'Nog geen back-up gemaakt van je {sessions}.',
@@ -240,6 +242,7 @@ export const nl = {
   'backup.restore': 'Back-up terugzetten',
   'backup.restoreHint': 'Terugzetten voegt alleen sessies toe die hier nog niet staan.',
   'backup.savedIn': 'Opgeslagen in {folder}.',
+  'backup.saved': 'Back-up opgeslagen.',
   'backup.downloaded': 'Back-up gedownload.',
   'backup.failed': 'Back-up mislukt: {error}',
   'backup.restoreFailed': 'Terugzetten mislukt: {error}',
@@ -718,6 +721,7 @@ export const nl = {
   // Na een export (waarnemingExport.ts, ebirdExport.ts)
   'export.continue': 'Toch exporteren?',
   'export.saveFailed': 'Opslaan mislukt: {error}',
+  'export.otherPlace': 'Op een andere plek opslaan',
   'export.savedIn': 'Het bestand staat in {folder}.',
   'export.obscurityLater': {
     one: '1 waarneming moest verborgen of op 5 km vervaagd: de import van waarneming.nl kent alleen "afgeschermd". Zet hem daar na het importeren zelf goed.',

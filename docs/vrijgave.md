@@ -36,6 +36,14 @@ Gedaan op 9 dec (#433, de dag van de productierelease): #362 ("nieuw" in plaats 
 
 Elk met een eigen schakelaar. De volgorde na de lancering staat in `docs/roadmap.md`; per onderdeel wat er nog moet en hoe het gelanceerd wordt.
 
+### Zelf de plek kiezen (`plekKiezen`)
+
+Een back-up vraagt waar hij heen moet (Drive, een SD-kaart, een andere map); bij exporteren voor waarneming.nl en eBird komt "Op een andere plek opslaan" naast Exporteren, dat in Downloads blijft.
+
+- **Soort:** native (`kiezen` in `BestandPlugin.java`, gemeld als `plekKiezen`) en web. Een oudere app slaat alles op in Downloads, ook met de optie aan.
+- **Nog testen** (`draaiboek-testen.md`, 1.11): neemt waarneming.nl een xlsx aan die via het venster in Drive of Downloads is gezet? Daar ging het op 15 okt mis met een CSV (uitgegrijsd), en daarom ging de app toen zonder vraag naar Downloads. En of een back-up uit Drive terug te zetten is.
+- **Lanceren:** de back-up voor iedereen laten vragen, zonder keuze; de exportknop alleen als de test goed gaat. Dan ook `#privacy` (Privacy.svelte en Privacy.en.svelte noemen nu Downloads) en een regel in de changelog. Pas met een nieuwe app-versie.
+
 ### Knop op de oortjes (`oortjesKnop`, #372)
 
 Met "scherm uit" aan start en stopt ook de knop op de oortjes een opname. Daarvoor claimt de app de mediaknop met een kort stil geluid.

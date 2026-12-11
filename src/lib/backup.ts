@@ -61,7 +61,11 @@ export function needsAudio(u: Utterance, session: Session | undefined): boolean 
   return !!session && !session.readyAt && !session.exportedAt;
 }
 
-/** Bewaart alles als bestand (Downloads in de app, een download in de browser) */
+/**
+ * Bewaart alles als bestand (Downloads in de app, een download in de
+ * browser). Kan de gebruiker de plek kiezen (`canChoosePlace`), dan vraagt de
+ * app altijd waar: een back-up hoort liefst niet alleen op de telefoon.
+ */
 export async function makeBackup(): Promise<SaveResult> {
   const now = Date.now();
   const date = new Date(now).toISOString().slice(0, 10);
@@ -75,6 +79,7 @@ export async function makeBackup(): Promise<SaveResult> {
   const saved = await saveFile(
     await exportAllJson({ withAudio }),
     `fluistervink-back-up-${date}.json`,
+    { choose: true },
   );
   // Geannuleerd (Opslaan als-venster): geen back-up
   if (saved) {

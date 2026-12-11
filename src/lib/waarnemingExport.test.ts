@@ -318,6 +318,13 @@ describe('exportForWaarneming', () => {
     );
   });
 
+  it('op een andere plek: vraagt saveFile om te kiezen, zonder map in de melding', async () => {
+    await sessionWithObservation();
+    saveFile.mockResolvedValueOnce({});
+    expect(await exportForWaarneming([session], true)).toBe('1 waarneming geëxporteerd.');
+    expect(saveFile.mock.lastCall?.[2]).toEqual({ choose: true });
+  });
+
   it('meldt welke afgeschermde waarnemingen je op waarneming.nl nog strenger moet zetten', async () => {
     await db.sessions.add(session);
     await db.observations.bulkAdd([

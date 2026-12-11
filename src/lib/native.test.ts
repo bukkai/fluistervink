@@ -53,13 +53,30 @@ describe('saveFileNative', () => {
       naam: 'back-up.json',
       type: 'application/json',
       id: '00000000-0000-4000-8000-000000000001',
+      kiezen: false,
     });
   });
 
   it('een klein bestand (CSV) in één keer', async () => {
     await saveFileNative(new Blob(['a;b'], { type: 'text/csv;charset=utf-8' }), 'w.csv');
     expect(bestand.begin).not.toHaveBeenCalled();
-    expect(bestand.opslaan).toHaveBeenCalledWith({ naam: 'w.csv', type: 'text/csv', data: 'YTti' });
+    expect(bestand.opslaan).toHaveBeenCalledWith({
+      naam: 'w.csv',
+      type: 'text/csv',
+      data: 'YTti',
+      kiezen: false,
+    });
+  });
+
+  it('zelf de plek kiezen: het venster, en zonder map terug', async () => {
+    bestand.opslaan.mockResolvedValue({ opgeslagen: true });
+    const csv = new Blob(['a;b'], { type: 'text/csv;charset=utf-8' });
+    expect(await saveFileNative(csv, 'w.csv', true)).toEqual({ folder: undefined });
+    expect(bestand.opslaan).toHaveBeenCalledWith(expect.objectContaining({ kiezen: true }));
+    await saveFileNative(big, 'back-up.json', true);
+    expect(bestand.opslaan).toHaveBeenLastCalledWith(
+      expect.objectContaining({ id: '00000000-0000-4000-8000-000000000001', kiezen: true }),
+    );
   });
 
   it('een app van vóór v0.8 (geen begin): alles in één keer', async () => {

@@ -35,6 +35,12 @@ import java.util.UUID;
  * accepteert alleen het type "text/csv" (15 okt). Oudere Android-versies
  * houden het venster.
  *
+ * Met `kiezen` opent ook op nieuwere Android-versies het venster, zodat de
+ * gebruiker zelf de plek kiest (Drive, een SD-kaart, een andere map): voor
+ * de back-up altijd, voor een export op verzoek ("Op een andere plek
+ * opslaan"). Het type gaat mee met het venster; of waarneming.nl het
+ * bestand dan aanneemt, hangt af van de plek die de gebruiker kiest.
+ *
  * Grote bestanden (de back-up met opnames) in stukken: `begin`, dan `stuk`
  * per deel, dan `opslaan` met het id in plaats van data. Eén string van
  * honderden MB over de brug liet de app zonder geheugen vallen (ronde vóór
@@ -45,8 +51,9 @@ import java.util.UUID;
 public class BestandPlugin extends Plugin {
 
     /**
-     * naam, type (MIME) en data (base64). Geeft { opgeslagen, map }: map is
-     * "Downloads" als de app zelf de plek koos; opgeslagen false bij annuleren.
+     * naam, type (MIME) en data (base64), en kiezen (true: altijd het venster).
+     * Geeft { opgeslagen, map }: map is "Downloads" als de app zelf de plek
+     * koos; opgeslagen false bij annuleren.
      */
     @PluginMethod
     public void opslaan(PluginCall call) {
@@ -56,7 +63,8 @@ public class BestandPlugin extends Plugin {
             call.reject("Naam of data ontbreekt");
             return;
         }
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+        boolean kiezen = Boolean.TRUE.equals(call.getBoolean("kiezen", false));
+        if (!kiezen && Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             inDownloads(call, naam, type);
             return;
         }

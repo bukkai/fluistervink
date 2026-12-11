@@ -23,8 +23,10 @@ public class VersiePlugin extends Plugin {
     /**
      * - `oortjesNaClaim`: de knop op de oortjes negeert de spookdruk kort na
      *   het claimen (WandelingService.CLAIM_ECHO_MS, #461)
+     * - `plekKiezen`: BestandPlugin.opslaan opent met `kiezen` ook op
+     *   Android 10 en nieuwer het "Opslaan als"-venster
      */
-    static final String[] MOGELIJKHEDEN = { "oortjesNaClaim" };
+    static final String[] MOGELIJKHEDEN = { "oortjesNaClaim", "plekKiezen" };
 
     @PluginMethod
     public void info(PluginCall call) {

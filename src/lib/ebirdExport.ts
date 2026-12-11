@@ -283,8 +283,12 @@ export async function buildEbirdExport(sessions: Session[]): Promise<EbirdExport
 /**
  * Exporteren vanuit het scherm: problemen melden, waarschuwen, opslaan en
  * markeren. Geeft de uitkomst als tekst terug, of niets als de gebruiker annuleert.
+ * Met `choose` kiest de gebruiker de plek (`canChoosePlace` in export.ts).
  */
-export async function exportForEbird(sessions: Session[]): Promise<string | undefined> {
+export async function exportForEbird(
+  sessions: Session[],
+  choose = false,
+): Promise<string | undefined> {
   const result = await buildEbirdExport(sessions);
   if (result.problems.length) return [t('ebirdExport.notReady'), ...result.problems].join(' ');
   if (result.rows === 0) return t('ebirdExport.none');
@@ -300,7 +304,7 @@ export async function exportForEbird(sessions: Session[]): Promise<string | unde
 
   let saved;
   try {
-    saved = await saveFile(result.file, result.filename);
+    saved = await saveFile(result.file, result.filename, { choose });
     if (!saved) return;
   } catch (error) {
     logEvent('export_failed', { error: String(error), target: 'ebird' });
