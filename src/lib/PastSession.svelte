@@ -18,6 +18,7 @@
   import UncertainReview from './UncertainReview.svelte';
   import { trackReviewTime } from './reviewTime';
   import { approveSession, exportForWaarneming, markReady } from './waarnemingExport';
+  import { canChoosePlace } from './export';
   import WaarnemingSteps from './WaarnemingSteps.svelte';
 
   // Een afgelopen sessie nalopen en klaarzetten voor waarneming.nl (de
@@ -116,6 +117,8 @@
 
   /** Uitkomst van de laatste export, om onder de knop te tonen */
   let exportResult = $state<string>();
+  /** "Op een andere plek opslaan" naast Exporteren (ontwikkeloptie `plekKiezen`) */
+  const choosePlace = canChoosePlace();
 
   /** "Alles klopt": de rest geldt als nagelopen (de onzekere blijven onzeker), en de sessie staat klaar */
   async function ready() {
@@ -126,8 +129,8 @@
     answered = false;
   }
 
-  async function exportOnlyThis() {
-    exportResult = (await exportForWaarneming([session])) ?? exportResult;
+  async function exportOnlyThis(choose = false) {
+    exportResult = (await exportForWaarneming([session], choose)) ?? exportResult;
   }
 
   const dateFormat = new Intl.DateTimeFormat(LOCALE, { dateStyle: 'full' });
@@ -317,11 +320,20 @@
             <p class="muted">{t('past.step1Hint')}</p>
             <button
               class="btn secondary block large"
-              onclick={exportOnlyThis}
+              onclick={() => exportOnlyThis()}
               disabled={!!$unprocessed}
             >
               {t('sessions.exportWaarneming')}
             </button>
+            {#if choosePlace}
+              <button
+                class="btn secondary block"
+                onclick={() => exportOnlyThis(true)}
+                disabled={!!$unprocessed}
+              >
+                {t('export.otherPlace')}
+              </button>
+            {/if}
             {#if exportResult}
               <p role="status">{exportResult}</p>
             {/if}

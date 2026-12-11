@@ -36,6 +36,8 @@ describe('back-up', () => {
     expect(await makeBackup()).toEqual({ folder: 'Downloads' });
     expect(lastBackupAt()).toBeGreaterThan(0);
     expect(saveFile.mock.calls[1][1]).toMatch(/^fluistervink-back-up-\d{4}-\d{2}-\d{2}\.json$/);
+    // Kan de gebruiker de plek kiezen, dan vraagt een back-up altijd waar (saveFile beslist)
+    expect(saveFile.mock.calls[1][2]).toEqual({ choose: true });
   });
 
   it('telt de sessies sinds de laatste back-up, met een lopende erbij', async () => {

@@ -30,9 +30,18 @@ describe('nativeCan', () => {
     expect(native.earbudButtonSupported()).toBe(true);
   });
 
+  it('een app die de plek laat kiezen, meldt dat', async () => {
+    const native = await loadNative({
+      info: async () => ({ versie: '0.9', build: 3100, mogelijkheden: ['plekKiezen'] }),
+    });
+    expect(native.nativeCan('plekKiezen')).toBe(true);
+    expect(native.nativeCan('oortjesNaClaim')).toBe(false);
+  });
+
   it('v0.8 meldt niets: geen knop op de oortjes', async () => {
     const native = await loadNative({ info: async () => ({ versie: '0.8', build: 3000 }) });
     expect(native.nativeCan('oortjesNaClaim')).toBe(false);
+    expect(native.nativeCan('plekKiezen')).toBe(false);
     expect(native.earbudButtonSupported()).toBe(false);
   });
 

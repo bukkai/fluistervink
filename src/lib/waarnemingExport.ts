@@ -150,9 +150,13 @@ export function readyForExport(sessions: Session[]): Session[] {
  * Exporteren vanuit het scherm: waarschuwen, opslaan en markeren. Geeft de
  * uitkomst als tekst terug, of niets als de gebruiker annuleert. Alleen als
  * geëxporteerd markeren als het bestand er echt is (14 okt: de Android-app
- * markeerde zonder bestand).
+ * markeerde zonder bestand). Met `choose` kiest de gebruiker de plek
+ * (`canChoosePlace` in export.ts).
  */
-export async function exportForWaarneming(sessions: Session[]): Promise<string | undefined> {
+export async function exportForWaarneming(
+  sessions: Session[],
+  choose = false,
+): Promise<string | undefined> {
   const result = await buildExport(sessions, isNativeApp ? 'xlsx' : 'csv');
   if (result.exported.length === 0) return t('export.noneWithLocation');
   const uncertain = result.exported.filter((obs) => obs.uncertain).length;
@@ -166,7 +170,7 @@ export async function exportForWaarneming(sessions: Session[]): Promise<string |
 
   let saved;
   try {
-    saved = await saveFile(result.file, result.filename);
+    saved = await saveFile(result.file, result.filename, { choose });
     if (!saved) return;
   } catch (error) {
     logEvent('export_failed', { error: String(error) });

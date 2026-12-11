@@ -303,7 +303,9 @@ describe('exportForEbird', () => {
     saveFile.mockResolvedValue({});
     const message = await exportForEbird([session]);
     expect(message).toBe('1 soort geëxporteerd voor eBird.');
-    expect(saveFile).toHaveBeenCalledWith(expect.any(Blob), 'ebird-2026-11-12-0805.csv');
+    expect(saveFile).toHaveBeenCalledWith(expect.any(Blob), 'ebird-2026-11-12-0805.csv', {
+      choose: false,
+    });
     expect((await db.sessions.get(session.id))?.ebirdExportedAt).toBeTypeOf('number');
   });
 

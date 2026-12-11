@@ -180,6 +180,8 @@ interface BestandPlugin {
     type: string;
     data?: string;
     id?: string;
+    /** Altijd het "Opslaan als"-venster; een app zonder `plekKiezen` negeert het */
+    kiezen?: boolean;
   }): Promise<{ opgeslagen: boolean; map?: string }>;
   /** Sinds v0.8: een bestand in stukken (grote back-up) */
   begin(): Promise<{ id: string }>;
@@ -198,15 +200,25 @@ export type SaveResult = false | { folder?: string };
 /**
  * Een bestand opslaan in Downloads (BestandPlugin.java; op Android 9 en ouder
  * via het "Opslaan als"-venster): de WebView van de app doet niets met een
- * gewone download. Gooit bij een fout.
+ * gewone download. Met `choose` kiest de gebruiker zelf de plek in dat
+ * venster; vraag eerst `nativeCan('plekKiezen')`. Gooit bij een fout.
  */
-export async function saveFileNative(blob: Blob, filename: string): Promise<SaveResult> {
+export async function saveFileNative(
+  blob: Blob,
+  filename: string,
+  choose = false,
+): Promise<SaveResult> {
   // Zonder "; charset=…": het venster kiest de extensie op het kale type
   const type = blob.type.split(';')[0] || 'application/octet-stream';
   const id = blob.size > SAVE_CHUNK_BYTES ? await beginChunks() : undefined;
   if (!id) {
     const data = await toBase64(blob);
-    const { opgeslagen, map } = await Bestand.opslaan({ naam: filename, type, data });
+    const { opgeslagen, map } = await Bestand.opslaan({
+      naam: filename,
+      type,
+      data,
+      kiezen: choose,
+    });
     return opgeslagen && { folder: map };
   }
   try {
@@ -214,7 +226,7 @@ export async function saveFileNative(blob: Blob, filename: string): Promise<Save
       const data = await toBase64(blob.slice(start, start + SAVE_CHUNK_BYTES));
       await Bestand.stuk({ id, data });
     }
-    const { opgeslagen, map } = await Bestand.opslaan({ naam: filename, type, id });
+    const { opgeslagen, map } = await Bestand.opslaan({ naam: filename, type, id, kiezen: choose });
     return opgeslagen && { folder: map };
   } catch (error) {
     await Bestand.afbreken({ id }).catch(() => {});
@@ -260,8 +272,10 @@ const Versie = registerPlugin<VersiePlugin>('Versie');
  * code nodig heeft, toont Instellingen pas als de app hem meldt.
  * - `oortjesNaClaim`: de knop op de oortjes negeert de spookdruk van de
  *   koptelefoon kort na het claimen (sinds de app-versie na v0.8, #461)
+ * - `plekKiezen`: bij opslaan zelf de plek kiezen, ook op Android 10 en
+ *   nieuwer (BestandPlugin.java, `kiezen`; sinds de app-versie na v0.8)
  */
-export type NativeCapability = 'oortjesNaClaim';
+export type NativeCapability = 'oortjesNaClaim' | 'plekKiezen';
 
 let capabilities: readonly string[] = [];
 

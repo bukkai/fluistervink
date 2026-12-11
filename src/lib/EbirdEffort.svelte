@@ -8,6 +8,7 @@
   import ChecklistAnswers from './ChecklistAnswers.svelte';
   import { ebirdProtocol } from './effort';
   import { EBIRD_IMPORT_URL, exportForEbird, resolveChecklist, setChecklist } from './ebirdExport';
+  import { canChoosePlace } from './export';
 
   let { session }: { session: Session } = $props();
 
@@ -49,10 +50,13 @@
   let exportResult = $state<string>();
   let busy = $state(false);
 
-  async function exportThis() {
+  /** "Op een andere plek opslaan" naast Exporteren (ontwikkeloptie `plekKiezen`) */
+  const choosePlace = canChoosePlace();
+
+  async function exportThis(choose = false) {
     busy = true;
     try {
-      exportResult = (await exportForEbird([session])) ?? exportResult;
+      exportResult = (await exportForEbird([session], choose)) ?? exportResult;
     } finally {
       busy = false;
     }
@@ -142,10 +146,19 @@
     <button
       class="btn block"
       disabled={busy || checklist.complete === undefined}
-      onclick={exportThis}
+      onclick={() => exportThis()}
     >
       {t('sessions.exportEbird')}
     </button>
+    {#if choosePlace}
+      <button
+        class="btn secondary block"
+        disabled={busy || checklist.complete === undefined}
+        onclick={() => exportThis(true)}
+      >
+        {t('export.otherPlace')}
+      </button>
+    {/if}
     <p class="muted small">
       {#if checklist.complete === undefined}
         {t('ebird.answerFirst')}

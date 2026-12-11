@@ -19,7 +19,14 @@ import {
 import { getTester, type Area } from './api';
 import { APP_VERSION, CHANNEL, logEvent, type LogEvent } from './log';
 import { DIRECTIONS } from './spokenPlace';
-import { PLATFORM, nativeFileSaveSupported, saveFileNative, type SaveResult } from './native';
+import {
+  PLATFORM,
+  nativeCan,
+  nativeFileSaveSupported,
+  saveFileNative,
+  type SaveResult,
+} from './native';
+import { devOptionOn } from './devOptions';
 
 // Ruwe export van alle gegevens, als vangnet tijdens de ontwikkeling, en het
 // terugzetten ervan. Standaard zonder audio, alleen de grootte; met
@@ -131,13 +138,27 @@ class BlobWriter {
 }
 
 /**
- * Slaat een bestand op: in de browser als download, in de Android-app in
- * Downloads (daar doet een download niets). Geeft false als de gebruiker
- * annuleert. In de browser weten we niet of de download lukt; daar altijd
- * opgeslagen, zonder map.
+ * Kan de gebruiker zelf kiezen waar een bestand komt? Alleen in een
+ * Android-app die het kan, en voorlopig alleen met de ontwikkeloptie
+ * `plekKiezen`. In de browser beslist de browser zelf.
  */
-export async function saveFile(blob: Blob, filename: string): Promise<SaveResult> {
-  if (nativeFileSaveSupported) return saveFileNative(blob, filename);
+export function canChoosePlace(): boolean {
+  return nativeFileSaveSupported && nativeCan('plekKiezen') && devOptionOn('plekKiezen');
+}
+
+/**
+ * Slaat een bestand op: in de browser als download, in de Android-app in
+ * Downloads (daar doet een download niets), of met `choose` op een plek die
+ * de gebruiker kiest (alleen als `canChoosePlace()`). Geeft false als de
+ * gebruiker annuleert. In de browser weten we niet of de download lukt; daar
+ * altijd opgeslagen, zonder map.
+ */
+export async function saveFile(
+  blob: Blob,
+  filename: string,
+  { choose = false }: { choose?: boolean } = {},
+): Promise<SaveResult> {
+  if (nativeFileSaveSupported) return saveFileNative(blob, filename, choose && canChoosePlace());
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;

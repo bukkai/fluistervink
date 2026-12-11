@@ -238,6 +238,8 @@ export const en: Dictionary = {
     'A backup saves them as a file, so you can restore them on a new phone or after the app was removed. Put the file somewhere else (Drive, your computer) to be really safe. Recordings are only included for sessions you haven’t reviewed yet.',
   'backup.moreNative':
     'A backup saves them as a file in Downloads, so you can restore them on a new phone or after the app was removed. Put the file somewhere else (Drive, your computer) to be really safe. Recordings are only included for sessions you haven’t reviewed yet.',
+  'backup.moreChoose':
+    'A backup keeps them as a file, in a place you choose, so you can restore them on a new phone or if the app was removed. Preferably pick a place off the phone (Drive) to be really safe. Recordings are only included for sessions you have not reviewed yet.',
   'backup.last': 'Last backup: {date}.',
   'backup.since': '{sessions} added since.',
   'backup.noneYetOf': 'No backup of your {sessions} yet.',
@@ -246,6 +248,7 @@ export const en: Dictionary = {
   'backup.restore': 'Restore a backup',
   'backup.restoreHint': 'Restoring only adds sessions that aren’t here yet.',
   'backup.savedIn': 'Saved in {folder}.',
+  'backup.saved': 'Backup saved.',
   'backup.downloaded': 'Backup downloaded.',
   'backup.failed': 'Backup failed: {error}',
   'backup.restoreFailed': 'Restore failed: {error}',
@@ -725,6 +728,7 @@ export const en: Dictionary = {
   // Na een export
   'export.continue': 'Export anyway?',
   'export.saveFailed': 'Couldn’t save: {error}',
+  'export.otherPlace': 'Save somewhere else',
   'export.savedIn': 'The file is in {folder}.',
   'export.obscurityLater': {
     one: '1 observation was to be hidden or blurred to 5 km: the waarneming.nl import only knows "obscured". Set it there yourself after importing.',

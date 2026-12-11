@@ -23,6 +23,15 @@ Met de XM5, ontwikkeloptie "Knop op de oortjes" en de keuze "Opnemen met het sch
 - [ ] Scherm uit en meteen (binnen 6 s) op de oortjes drukken. Verwacht: telt niet (`na_claim`), geen tril. De volumeknop doet het dan wel. Hinderlijk in het veld? Dan het venster korter maken.
 - [ ] Met een trektelling hoort de knop niets te doen (daar zat hij al niet in); alleen nagaan dat er geen opname tussendoor start.
 
+**1.11 Zelf de plek kiezen (debug-APK met `plekKiezen`)**
+
+Ontwikkeloptie "Zelf kiezen waar een bestand komt" aan (Instellingen, Nalopen en export).
+
+- [ ] Back-up maken. Goed als: het "Opslaan als"-venster opent; Drive kiezen, opslaan, en de melding "Back-up opgeslagen.". Annuleren: geen melding en de datum van de laatste back-up verandert niet.
+- [ ] Die back-up uit Drive terugzetten (Back-up terugzetten). Goed als: "0 sessies toegevoegd", want ze staan er al.
+- [ ] Een sessie exporteren met "Op een andere plek opslaan", eerst naar Drive, dan naar een map naar keuze. Op waarneming.nl importeren vanuit die plek. Goed als: het bestand is niet uitgegrijsd in het uploadveld.
+- [ ] Gewoon Exporteren: komt zonder vraag in Downloads, met "Het bestand staat in Downloads.".
+
 ## 2. Buiten: een wandeling of fietsrit
 
 Een gewone sessie, ontwikkelopties zoals je ze normaal hebt. De zinnen tussen echte waarnemingen door.
