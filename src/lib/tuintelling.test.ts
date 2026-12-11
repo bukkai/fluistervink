@@ -233,9 +233,11 @@ describe('rond het telweekend', () => {
 
   beforeEach(() => localStorage.clear());
 
-  it('is nog niet voor iedereen: dat is de lancering (stap 5)', () => {
-    expect(TUINTEL_FOR_EVERYONE).toBe(false);
-    expect(tuintelAvailable(vrijdag, false)).toBe(false);
+  it('is voor iedereen, maar pas een week voor het telweekend', () => {
+    expect(TUINTEL_FOR_EVERYONE).toBe(true);
+    expect(tuintelAvailable(vrijdag, false)).toBe(true);
+    expect(tuintelAvailable(at(0, 21, 23), false)).toBe(false);
+    expect(tuintelAvailable(maandag, false)).toBe(false);
   });
 
   it('kan met de ontwikkeloptie altijd', () => {
