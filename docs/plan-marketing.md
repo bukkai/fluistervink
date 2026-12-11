@@ -24,6 +24,15 @@ Recreatieve vogelaars in Nederland en België die waarneming.nl of waarnemingen.
 - **De easter eggs** (#tocheenbuizerd, lifer; `src/lib/eastereggs.svelte.ts`) zijn grappen onder vogelaars en worden gedeeld. Laten ontdekken, niet aankondigen.
 - **Eerlijk over de grenzen:** Android-app, op de iPhone als webapp in Safari (zonder trillen); geen account nodig.
 
+## Instagram-filmpjes (ideeën, 11 dec)
+
+Liever knullig en laagdrempelig dan gelikt. Nog niet uitgewerkt tot een draaiboek.
+
+1. **Infomercial-parodie.** Overdreven klunzig, zwart-wit en versneld: iemand met dikke handschoenen en twee verrekijkers probeert een waarneming in te voeren, de telefoon glipt weg, de vogel is weg ("Er moet toch een betere manier zijn?!"). Dan in kleur, gewoon tempo: de eigenaar spreekt een paar soorten achter elkaar in (drie overvliegende x, een zingende y, roepje z), met bij elke zin een tril, en als laatste de lijst met waarnemingen. In het klunsdeel geen herkenbare app van een ander (dus niet die van waarneming.nl), maar een nepformulier of een opschrijfboekje.
+2. **Steeds verder onthullen.** Eén shot dat steeds verder uitzoomt: "Met Fluistervink voer je vogels in met handschoenen aan. Met een verrekijker in je ene hand. En een telescoop in je andere. Op de fiets. Met een bivakmuts op. En clownsschoenen aan." Afsluiter: de clown zegt in volle ernst "roepje vink", de telefoon trilt, de waarneming verschijnt. Meer escalaties: hond aan de lijn, thermosfles in de mond, regen.
+
+Voor allebei: staand en 15–30 seconden lang, met grote ondertitels (de meeste mensen kijken zonder geluid), en een haakje in de eerste twee seconden. De demo echt opnemen en het echte resultaat laten zien, met soorten die in het seizoen kloppen (in de winter bijvoorbeeld goudhaan, winterkoning, koperwiek).
+
 ## Fasen
 
 | Wanneer | Fase | Wat |
