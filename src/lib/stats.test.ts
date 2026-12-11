@@ -10,6 +10,7 @@ import {
   limitPeaks,
   monthForecast,
   perDay,
+  perSessionKind,
   perSessionWeek,
   perWeek,
   settingShares,
@@ -392,6 +393,28 @@ describe('perSessionWeek', () => {
     });
     expect(result[2].exported).toBeCloseTo(2 / 3);
     expect(result[2].android).toBeCloseTo(2 / 3);
+  });
+
+  it('perSessionKind: tellingen eerst, dan onderweg of op een plek, met het deel naar waarneming.nl', () => {
+    const result = perSessionKind([
+      summary('2026-11-23', { spread: 'onderweg' }),
+      summary('2026-11-23', { spread: 'onderweg', exported: 'ebird' }),
+      summary('2026-11-23', { spread: 'plek', exported: 'both' }),
+      // Een trektelling op één plek telt als Doorluisteren
+      summary('2026-11-23', { spread: 'plek', trektel: true }),
+      summary('2026-11-23', { tuintelling: true, trektel: true }),
+      // Oudere app, of een waarde die het scherm niet kent
+      summary('2026-11-23'),
+      summary('2026-11-23', { spread: 'ergens' }),
+    ]);
+    expect(result.map((k) => [k.kind, k.stats.sessions, k.waarneming])).toEqual([
+      ['onderweg', 2, 0.5],
+      ['plek', 1, 1],
+      ['trektel', 1, 1],
+      ['tuintelling', 1, 1],
+      ['onbekend', 2, 1],
+    ]);
+    expect(perSessionKind([])).toEqual([]);
   });
 
   it('settingShares: per keuze het deel van de sessies die keuzes meestuurden', () => {

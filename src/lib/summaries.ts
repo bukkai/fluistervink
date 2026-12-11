@@ -13,9 +13,10 @@
 
 import { ApiError, sendSummary } from './api';
 import { changedSettings } from './changedSettings';
-import { db } from './db';
+import { db, type Position } from './db';
+import { distanceMeters } from './geo';
 import { isAndroidApp, isIosApp } from './native';
-import { SUMMARY_SETTINGS, type SessionSummary } from './stats';
+import { SUMMARY_SETTINGS, type SessionSpread, type SessionSummary } from './stats';
 
 const ENABLED_KEY = 'fluistervink.anonStats';
 const SENT_KEY = 'fluistervink.anonStatsSent';
@@ -62,6 +63,23 @@ function since(): number {
   return now;
 }
 
+/** Onnauwkeuriger dan dit telt niet mee voor onderweg of op een plek */
+const SPREAD_ACCURACY_M = 50;
+/** Vanaf zoveel meter van de eerste plek is een sessie onderweg; een tuin of vogelhut blijft eronder */
+export const SPREAD_ONDERWEG_M = 250;
+
+/**
+ * Onderweg of op één plek (docs/doelgroep.md, Meten, deel B): hoe ver de
+ * plekken van de uitspraken van de eerste goede plek af liggen. Alleen de
+ * uitkomst gaat mee, geen afstand of plek.
+ */
+export function spreadOf(positions: (Position | undefined)[]): SessionSpread {
+  const good = positions.filter((p): p is Position => !!p && p.accuracy <= SPREAD_ACCURACY_M);
+  if (good.length < 2) return 'onbekend';
+  const [first, ...rest] = good;
+  return rest.some((p) => distanceMeters(first, p) >= SPREAD_ONDERWEG_M) ? 'onderweg' : 'plek';
+}
+
 /** De cijfers van één gestopte sessie, of `undefined` als die er niet (meer) is. */
 export async function summarize(sessionId: string): Promise<SessionSummary | undefined> {
   const session = await db.sessions.get(sessionId);
@@ -101,6 +119,10 @@ export async function summarize(sessionId: string): Promise<SessionSummary | und
     tuintelling: !!session.tuintelling,
     exported,
     platform: isAndroidApp ? 'android' : isIosApp ? 'ios' : 'web',
+    // Op volgorde van inspreken, zodat de eerste plek de eerste uitspraak is
+    spread: spreadOf(
+      [...spoken].sort((a, b) => a.recordedAt - b.recordedAt).map((u) => u.position),
+    ),
     // De stand bij het stoppen; een sessie die stopte vóór 5 dec heeft die
     // niet, dan de stand van nu. Alleen namen die de proxy kent (een
     // teruggezette back-up van een nieuwere versie kan er meer hebben).

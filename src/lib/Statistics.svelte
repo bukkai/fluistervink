@@ -9,6 +9,7 @@
     MIN_GROUP,
     addDays,
     perDay,
+    perSessionKind,
     perSessionWeek,
     perWeek,
     RETENTION_WEEKS,
@@ -16,6 +17,7 @@
     STAY_DAYS,
     weekOf,
     type ActivityRow,
+    type SessionKind,
     type SummaryRow,
     type SummarySetting,
   } from './stats';
@@ -59,6 +61,15 @@
     .catch(() => (summaries = undefined));
   let sessionRows = $derived(withTestPhase ? (summaries ?? []) : withoutTestPhase(summaries ?? []));
   let sessionWeeks = $derived(perSessionWeek(sessionRows));
+  /** Per soort sessie (docs/doelgroep.md, Meten, deel B) */
+  let sessionKinds = $derived(perSessionKind(sessionRows));
+  const SESSION_KIND_LABELS: Record<SessionKind, string> = {
+    onderweg: 'Onderweg',
+    plek: 'Op één plek',
+    trektel: 'Doorluisteren',
+    tuintelling: 'Tuintelling',
+    onbekend: 'Onbekend',
+  };
   /** Welke keuzes anders stonden dan standaard (changedSettings.ts) */
   let settings = $derived(settingShares(sessionRows));
   /** "Ik gebruik eBird: aan", "Ook andere dieren inspreken: uit": wat afwijken betekent */
@@ -408,11 +419,36 @@
             {/each}
           </tbody>
         </table>
+        <table style:margin-top="1rem">
+          <thead>
+            <tr>
+              <th scope="col">Soort sessie</th>
+              <th scope="col">Sessies</th>
+              <th scope="col">Min</th>
+              <th scope="col">Nagel.</th>
+              <th scope="col">Naar wnl</th>
+            </tr>
+          </thead>
+          <tbody>
+            {#each sessionKinds as k (k.kind)}
+              <tr>
+                <th scope="row">{SESSION_KIND_LABELS[k.kind]}</th>
+                <td>{k.stats.sessions}</td>
+                <td>{k.stats.minutes}</td>
+                <td>{pct(k.stats.reviewed, k.stats.sessions)}</td>
+                <td>{pct(k.waarneming, k.stats.sessions)}</td>
+              </tr>
+            {/each}
+          </tbody>
+        </table>
         <p class="muted hint">
           Van wie anonieme cijfers deelt, zonder te zien van wie. Een sessie komt binnen als hij
           geëxporteerd is, of een week na het stoppen; de week is die van binnenkomst. Niet
           begrepen, verbeterd en mislukt: van de uitspraken. Onzeker en nagelopen: van de
-          waarnemingen. De rest: van de sessies. Een percentage pas bij {MIN_GROUP} sessies.
+          waarnemingen. De rest: van de sessies. Een percentage pas bij {MIN_GROUP} sessies. Soort sessie:
+          Doorluisteren en Tuintelling eerst; verder onderweg als een uitspraak minstens 250 m van de
+          eerste lag, anders op één plek (docs/doelgroep.md). Onbekend: zonder twee goede plekken, of
+          van een app van vóór 11 december. Naar wnl: geëxporteerd naar waarneming.nl.
         </p>
       </div>
     </section>

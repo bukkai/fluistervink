@@ -4,7 +4,14 @@ import { STORINGEN } from '../test-helpers';
 import { PREFERENCES } from './preferences';
 import { startSession, stopSession } from './sessions';
 import { SUMMARY_SETTINGS } from './stats';
-import { dueSessions, sendSummaries, setAnonStatsEnabled, summarize, WAIT_MS } from './summaries';
+import {
+  dueSessions,
+  sendSummaries,
+  setAnonStatsEnabled,
+  spreadOf,
+  summarize,
+  WAIT_MS,
+} from './summaries';
 
 // Anonieme cijfers per sessie (stap 3 van "Statistieken en Developer
 // uitbreiden"): alleen getallen, pas na export of een week, nooit dubbel.
@@ -73,6 +80,8 @@ describe('summarize', () => {
       exported: 'waarneming',
       platform: 'web',
       settings: [],
+      // Geen plekken bij de uitspraken
+      spread: 'onbekend',
     });
   });
 
@@ -113,6 +122,41 @@ describe('summarize', () => {
   });
 });
 
+// Onderweg of op één plek (docs/doelgroep.md, Meten, deel B)
+describe('spreadOf', () => {
+  // 0,001 graad noorderbreedte is ongeveer 111 m
+  const at = (dLat: number, accuracy = 10) => ({
+    lat: 52 + dLat,
+    lon: 5,
+    accuracy,
+    fixedAt: 0,
+  });
+
+  it('onderweg vanaf 250 m van de eerste plek, anders op één plek', () => {
+    expect(spreadOf([at(0), at(0.001), at(0.003)])).toBe('onderweg');
+    expect(spreadOf([at(0), at(0.001), at(0.002)])).toBe('plek');
+  });
+
+  it('onbekend zonder twee goede plekken; onnauwkeurige tellen niet mee', () => {
+    expect(spreadOf([])).toBe('onbekend');
+    expect(spreadOf([at(0), undefined])).toBe('onbekend');
+    // Een sprong van een slechte GPS-meting maakt het niet onderweg
+    expect(spreadOf([at(0), at(0.01, 200), at(0.0005)])).toBe('plek');
+    expect(spreadOf([at(0.01, 200), at(0)])).toBe('onbekend');
+  });
+
+  it('summarize neemt de uitspraken op volgorde, zonder plek mee te sturen', async () => {
+    await session('s1', DAY);
+    await db.utterances.bulkAdd([
+      { id: 'u2', sessionId: 's1', recordedAt: 2, status: 'done', position: at(0.003) },
+      { id: 'u1', sessionId: 's1', recordedAt: 1, status: 'done', position: at(0) },
+    ] as never);
+    const summary = await summarize('s1');
+    expect(summary?.spread).toBe('onderweg');
+    expect(JSON.stringify(summary)).not.toContain('52');
+  });
+});
+
 describe('dueSessions', () => {
   it('na export meteen, anders pas na een week, en niet van vóór de functie', async () => {
     await session('geexporteerd', DAY, { ebirdExportedAt: NOW });
@@ -147,6 +191,7 @@ describe('sendSummaries', () => {
         'reviewed',
         'settings',
         'species',
+        'spread',
         'trektel',
         'tuintelling',
         'uncertain',
