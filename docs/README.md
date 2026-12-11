@@ -35,6 +35,7 @@ Elk plan begint met datum en status. Een afgerond plan gaat naar `archief/`; de 
 
 | Plan | Status |
 | --- | --- |
+| `plan-bmp.md` | Fluistervink bij een broedvogelkartering (BMP) van Sovon: broedcodes, plek van de vogel, aanleveren bij Sovon; verkenning 11 dec, eerst vragen aan Sovon en een ontwikkeloptie vóór het broedseizoen |
 | `plan-andere-landen.md` | soortenlijsten van andere landen en namen in andere talen; uitgewerkt 20 nov, eerst West-Europa; proef Spanje gedaan |
 | `plan-jaarrond-tuintelling.md` | de tuintelmodus ook voor de Jaarrond Tuintelling van Sovon (vrije duur, overvliegers mee); voorstel 22 nov, na de tuintelling van januari |
 | `plan-ios.md` | iPhone-app; voorstel, fase 0–1 (eigen iPhone, gratis) mag al, de rest na de lancering |
