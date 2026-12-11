@@ -28,7 +28,10 @@ export async function refreshMicrophones(): Promise<void> {
 }
 
 /** Na het aanzetten van de microfoon: welke het werd, in de status en het log. */
-export function noteMicrophone(stream: MediaStream, mode: 'opname' | 'trektel'): void {
+export function noteMicrophone(
+  stream: MediaStream,
+  mode: 'opname' | 'trektel' | 'vooropname',
+): void {
   // Alleen voor de status en het log: mag de opname nooit tegenhouden
   let track: MediaStreamTrack | undefined;
   try {

@@ -1,6 +1,6 @@
 # Plan: de spraakherkenning beter maken
 
-11 dec 2026. Status: voorstel; stap 1 (meten) gebouwd.
+11 dec 2026. Status: stap 1 (meten) gebouwd; stap 2a (vooropname) als ontwikkeloptie in #483.
 
 De meeste fouten zitten in de spraakherkenning, niet in het model. Dit plan meet dat eerst en zet daarna de maatregelen op volgorde van wat ze kosten en waarschijnlijk opleveren. Doel: **vier keer minder gemiste soortnamen**, van ongeveer 12% naar 3%.
 
@@ -24,7 +24,7 @@ Wat er nu misgaat, uit de lijst "Niet verstaan":
 
 ## 2. Het geluid (eerst; goedkoop)
 
-- **a. Voorloop:** de microfoon een halve seconde laten meeluisteren vóór de druk op de knop, zodat het begin er altijd bij is. In de service (scherm uit) native; in de webview met een kleine buffer zolang een sessie loopt. Meten: minder "begin weg" in Niet verstaan.
+- **a. Voorloop** (#483, ontwikkeloptie `vooropname`, alleen in de app zelf met het scherm aan; de service volgt later): de microfoon een halve seconde laten meeluisteren vóór de druk op de knop, zodat het begin er altijd bij is. In de service (scherm uit) native; in de webview met een kleine buffer zolang een sessie loopt. Meten: minder "begin weg" in Niet verstaan.
 - **b. Telefoonmicrofoon als standaard buiten**, ook met oortjes: de oortjesmicrofoon alleen als iemand hem bewust kiest, met in de uitleg dat hij binnen en zonder wind het beste werkt.
 - **c. Lawaai herkennen** (idee eigenaar, 11 dec): het geluidsniveau van de opname meten; is het vooral ruis of wind, dan een eigen tril of zin ("te veel wind, nog eens?"). Voorkomt geen fout, maar je weet dat je moet herhalen.
 

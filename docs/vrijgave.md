@@ -36,6 +36,15 @@ Gedaan op 9 dec (#433, de dag van de productierelease): #362 ("nieuw" in plaats 
 
 Elk met een eigen schakelaar. De volgorde na de lancering staat in `docs/roadmap.md`; per onderdeel wat er nog moet en hoe het gelanceerd wordt.
 
+### Halve seconde vooropname (`vooropname`)
+
+Elke opname begint een halve seconde vóór de druk op de knop, zodat het eerste woord er altijd bij is: de microfoon openen kost na een druk 0,2 s (mediaan) tot 0,7 s (1 op 10), met de oortjes soms seconden (log tot 11 dec). Plan: `docs/plan-spraakherkenning.md`, stap 2a.
+
+- **Soort:** alleen web (`preRoll.ts`): zolang het sessiescherm in beeld is, blijft de microfoon aan en loopt het geluid via een vertraging van een halve seconde naar het spoor waar de opname op neemt. Niet op de achtergrond, niet tijdens een trektelling, niet in de service met het scherm uit (die neemt op zoals altijd; dat is native werk voor later).
+- **Prijs:** het microfoonicoon van Android staat er de hele sessie; Merlin krijgt de microfoon wel, wij dan stilte. Het geluid blijft een halve seconde in het geheugen en gaat nergens heen zonder opname.
+- **Nagaan:** in Developer `preroll_warm` (met `state: "running"`; `suspended` = de browser hield hem tegen) en bij elke uitspraak `preRollMs`. Met de testset (Verstaan) vergelijken: minder "begin weg" in Niet verstaan. En of een podcast via Bluetooth blijft spelen met de microfoon steeds aan.
+- **Lanceren:** als het helpt, een keuze voor iedereen of gewoon aan; dan `#privacy` (de microfoon staat aan zolang de sessie open is) en een regel in de changelog.
+
 ### Zelf de plek kiezen (`plekKiezen`)
 
 Een back-up vraagt waar hij heen moet (Drive, een SD-kaart, een andere map); bij exporteren voor waarneming.nl en eBird komt "Op een andere plek opslaan" naast Exporteren, dat in Downloads blijft.

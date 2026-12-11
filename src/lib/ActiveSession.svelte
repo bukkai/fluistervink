@@ -34,6 +34,8 @@
   import { startTuintelCount, tuintelPhase } from './tuintelling';
   import { startTrektel, stopTrektel, trektel, trektelSupported } from './trektelRecorder.svelte';
   import { microphoneLine, refreshMicrophones } from './microphoneStatus.svelte';
+  import { devOptionOn } from './devOptions';
+  import { coolDown, warmUp } from './preRoll';
 
   let {
     session,
@@ -201,6 +203,32 @@
         : t('session.talk'),
   );
 
+  // Vooropname (ontwikkeloptie, preRoll.ts): de microfoon aan houden zolang
+  // dit scherm in beeld is, zodat een opname een halve seconde eerder begint.
+  // Niet op de achtergrond (dan neemt de service op, of Merlin wil hem) en
+  // niet tijdens een trektelling (die heeft de microfoon al); een opname die
+  // met het scherm op slot doorloopt, houdt hem tot hij klaar is.
+  const preRollOn = devOptionOn('vooropname');
+  let visible = $state(!document.hidden);
+  $effect(() => {
+    if (!preRollOn) return;
+    const update = () => (visible = !document.hidden);
+    document.addEventListener('visibilitychange', update);
+    return () => document.removeEventListener('visibilitychange', update);
+  });
+  $effect(() => {
+    if (!preRollOn) return;
+    const wanted =
+      (visible || recorder.status === 'recording') &&
+      trektel.status === 'idle' &&
+      screenOff.startedAt === undefined;
+    if (wanted) void warmUp();
+    else coolDown();
+  });
+  $effect(() => () => {
+    if (preRollOn) coolDown();
+  });
+
   // Tikken of vasthouden, bestand tegen haperend contact (handschoenen)
   const talk = createTalkButton({
     status: () => talkStatus,
@@ -209,7 +237,7 @@
       lookup = currentPosition();
       // Lukte de service bij de start nog niet (geen locatietoestemming), dan nu
       syncSessionService(session.id);
-      if (!(await startRecording({ measureHidden: screenOff.ready }))) {
+      if (!(await startRecording({ measureHidden: screenOff.ready, preRoll: preRollOn }))) {
         // Niet stil mislukken: wie niet naar het scherm kijkt, denkt anders dat hij opneemt
         if (recorder.failed) vibrate('failed');
         return false;
