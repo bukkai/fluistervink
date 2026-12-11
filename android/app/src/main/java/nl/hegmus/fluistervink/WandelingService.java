@@ -101,6 +101,9 @@ public class WandelingService extends Service {
      */
     private static final long CLAIM_ECHO_MS = 6_000;
 
+    /** Lengte van het stille stuk dat tijdens een opname rondgaat (recordingSilence) */
+    private static final int LOOP_SILENCE_MS = 1_000;
+
     /** Zoals "failed" in src/lib/feedback.ts: drie korte */
     private static final long[] TRIL_MISLUKT = { 0, 120, 150, 120, 150, 120 };
 
@@ -176,6 +179,10 @@ public class WandelingService extends Service {
     private long lastMediaKeyAt = 0;
     /** Wanneer we de mediaknop het laatst probeerden te krijgen (uptime), 0 = nooit */
     private long claimedAt = 0;
+    /** Stilte die speelt zolang een opname loopt (recordingSilence), anders null */
+    private AudioTrack recordingSilence;
+    /** Wanneer die stilte het laatst stopte (uptime), 0 = nooit */
+    private long silenceEndedAt = 0;
     private Opname opname;
     private String opnameVia;
     /** Loopt er een trektelling in de service (alleen met `config`) */
@@ -231,6 +238,7 @@ public class WandelingService extends Service {
         stopTrektel("service_gestopt");
         stopWekwoord();
         finish("service_gestopt");
+        stopRecordingSilence();
         releaseScreenOff();
         worker.shutdown(); // maakt een opname die net stopte nog af
         if (wekwoordModel != null) {
@@ -522,6 +530,13 @@ public class WandelingService extends Service {
             log("mediaknop", data);
             return;
         }
+        // Zo ook een pauzetoets kort na het einde van de stilte van een opname.
+        // De volgende echte druk is dan "afspelen", en die telt wel.
+        if (knop && isSilenceEcho(key, at, silenceEndedAt)) {
+            data.put("actie", "na_stilte");
+            log("mediaknop", data);
+            return;
+        }
         boolean twice = lastMediaKeyAt > 0 && at - lastMediaKeyAt < MEDIA_DOUBLE_MS;
         lastMediaKeyAt = at;
         // Knop uit: de koptelefoon stuurt soms zelf pauze als de bron wisselt
@@ -537,6 +552,16 @@ public class WandelingService extends Service {
      */
     static boolean isClaimEcho(long at, long claimedAt) {
         return claimedAt > 0 && at >= claimedAt && at - claimedAt < CLAIM_ECHO_MS;
+    }
+
+    /**
+     * Of een pauzetoets kort na het einde van de stilte van een opname kwam:
+     * dan meldt de koptelefoon misschien dat einde terug, net als na het
+     * claimen. Afspelen telt wel: dat is de druk voor een nieuwe opname.
+     */
+    static boolean isSilenceEcho(String key, long at, long silenceEndedAt) {
+        boolean pause = "KEYCODE_MEDIA_PAUSE".equals(key) || "transport_pause".equals(key);
+        return pause && isClaimEcho(at, silenceEndedAt);
     }
 
     /** Wat we bij elke mediatoets loggen: welke, en sinds wanneer we de knop hebben */
@@ -623,6 +648,72 @@ public class WandelingService extends Service {
         log("knop_claim", data);
     }
 
+    /**
+     * Stilte zolang een opname loopt (de service of de webcode), alleen met
+     * de knop op de oortjes. Oortjes die zelf om en om "afspelen" en
+     * "pauzeren" sturen (Sony XM5), kwamen maar half door: Android gooit
+     * "pauzeren" weg als er niets speelt, en dat was juist de druk om te
+     * stoppen (11 dec). Met stilte tijdens de opname past het steeds: niets
+     * speelt, dus "afspelen" komt door en start; de stilte speelt, dus
+     * "pauzeren" komt door en stopt. Op 18 nov liep de stilte de hele tijd
+     * door; dan viel juist "afspelen" weg (docs/roadmap-android.md).
+     */
+    void updateRecordingSilence() {
+        boolean wanted =
+            config != null && config.oortjesKnop && trektel == null && (opname != null || webRecording);
+        if (wanted && recordingSilence == null) startRecordingSilence();
+        else if (!wanted && recordingSilence != null) stopRecordingSilence();
+    }
+
+    private void startRecordingSilence() {
+        JSObject data = new JSObject();
+        try {
+            int rate = 16_000;
+            int samples = (rate * LOOP_SILENCE_MS) / 1000;
+            AudioTrack track = new AudioTrack.Builder()
+                .setAudioAttributes(
+                    new AudioAttributes.Builder()
+                        .setUsage(AudioAttributes.USAGE_MEDIA)
+                        .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+                        .build()
+                )
+                .setAudioFormat(
+                    new AudioFormat.Builder()
+                        .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
+                        .setSampleRate(rate)
+                        .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
+                        .build()
+                )
+                .setTransferMode(AudioTrack.MODE_STATIC)
+                .setBufferSizeInBytes(samples * 2)
+                .build();
+            track.write(new short[samples], 0, samples);
+            // Eindeloos rond, tot de opname stopt
+            track.setLoopPoints(0, samples, -1);
+            track.play();
+            recordingSilence = track;
+            data.put("ok", true);
+        } catch (RuntimeException e) {
+            data.put("ok", false);
+            data.put("fout", e.getClass().getSimpleName() + ": " + e.getMessage());
+        }
+        log("stilte_aan", data);
+    }
+
+    private void stopRecordingSilence() {
+        AudioTrack track = recordingSilence;
+        if (track == null) return;
+        recordingSilence = null;
+        silenceEndedAt = SystemClock.uptimeMillis();
+        try {
+            track.stop();
+        } catch (IllegalStateException ignored) {
+            // Al gestopt
+        }
+        track.release();
+        log("stilte_uit", null);
+    }
+
     /** Een druk op de volumeknop of de oortjes (mediasessie of MainActivity): starten of stoppen */
     void press(String via) {
         long now = System.currentTimeMillis();
@@ -691,6 +782,7 @@ public class WandelingService extends Service {
         handler.postDelayed(recordingTooLong, settings.maxMs);
         updateNotification("Opname loopt · volumeknop of oortjes stopt");
         updateMediaSession();
+        updateRecordingSilence();
         if (listener != null) listener.gestart(next.startedAt, via);
     }
 
@@ -705,6 +797,7 @@ public class WandelingService extends Service {
         TrillenPlugin.tril(this, settings.trilStop);
         updateNotification(null);
         updateMediaSession();
+        updateRecordingSilence();
         String startVia = opnameVia;
         // Het bestand afmaken kost even: niet op de hoofdthread
         opWorker(() -> {

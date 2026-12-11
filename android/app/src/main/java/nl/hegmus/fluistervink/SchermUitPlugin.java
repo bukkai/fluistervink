@@ -273,7 +273,10 @@ public class SchermUitPlugin extends Plugin implements WandelingService.Listener
         // De luisteraar van het wake word wijkt voor een opname van de webcode
         opHoofdthread(() -> {
             WandelingService service = WandelingService.instance;
-            if (service != null) service.updateWekwoord();
+            if (service != null) {
+                service.updateWekwoord();
+                service.updateRecordingSilence();
+            }
             call.resolve();
         });
     }

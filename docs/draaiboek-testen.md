@@ -14,10 +14,15 @@ Op de beta, met de Android-app, tenzij er iets anders staat. Vink af wat werkt; 
 
 Helemaal gedaan op 25 nov; wat werkte is weggehaald. Uitslag van de knop op de oortjes (1.5 en 1.9) in `docs/vrijgave.md`, Knop op de oortjes.
 
-**1.10 Knop op de oortjes zonder spookdrukken (#461, debug-APK `fluistervink-0.8+152-oortjes-spookdruk.apk`)**
+**1.10 Knop op de oortjes: één druk om te stoppen (debug-APK `fluistervink-0.8+…-oortjes-stilte.apk`)**
 
-Met de XM5, ontwikkeloptie "Knop op de oortjes" en de keuze "Opnemen met het scherm uit" aan, geen muziek op de laptop of de telefoon.
+Met de XM5, de keuzes "Opnemen met het scherm uit" en "Ook de knop op de oortjes" aan, geen muziek op de laptop of de telefoon. Op 11 dec moest je om en om twee keer drukken om te stoppen; deze APK speelt stilte tijdens een opname, zodat de stopdruk doorkomt.
 
+- [ ] Vijf keer achter elkaar: één druk, inspreken, één druk. Goed als: elke keer start- en stoptril, vijf waarnemingen; in het log per opname `screen_off_stilte_aan`, een `KEYCODE_MEDIA_PLAY` om te starten en een `KEYCODE_MEDIA_PAUSE` om te stoppen.
+- [ ] Na het stoppen 10 s niets doen. Goed als: geen nieuwe opname vanzelf; een eventuele pauzetoets staat als `actie: "na_stilte"` in het log.
+- [ ] Meteen na een opname (binnen een paar seconden) weer drukken. Goed als: de nieuwe opname start (afspelen telt wel).
+- [ ] Muziek op de laptop aan: valt die stil tijdens een opname? Noteren; hoort in de uitleg bij de keuze als het zo is.
+- [ ] Met de knop in de app opnemen, scherm op slot, stoppen met de oortjes. Goed als: hij stopt met één druk.
 - [ ] Sessie starten, scherm uit, 10 s niets doen. Goed als: geen opname en geen tril; in Developer → log `screen_off_mediaknop` met `actie: "na_claim"` (rond 3–5 s na `screen_off_knop_claim`).
 - [ ] Scherm aan en weer uit (na meer dan 15 s, anders claimt de app niet opnieuw), 10 s wachten, dan één druk op de oortjes, inspreken, weer een druk. Goed als: start- en stoptril, de waarneming staat erin, in het log `actie: "druk"`.
 - [ ] Scherm uit en meteen (binnen 6 s) op de oortjes drukken. Verwacht: telt niet (`na_claim`), geen tril. De volumeknop doet het dan wel. Hinderlijk in het veld? Dan het venster korter maken.
