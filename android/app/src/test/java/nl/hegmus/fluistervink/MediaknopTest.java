@@ -34,4 +34,20 @@ public class MediaknopTest {
         // Ingedrukt vóór het claimen (downTime), pas daarna afgeleverd
         assertFalse(WandelingService.isClaimEcho(CLAIM - 10, CLAIM));
     }
+
+    @Test
+    public void eenPauzetoetsVlakNaDeStilteVanEenOpnameTeltNiet() {
+        long einde = 200_000;
+        assertTrue(WandelingService.isSilenceEcho("KEYCODE_MEDIA_PAUSE", einde + 4000, einde));
+        assertTrue(WandelingService.isSilenceEcho("transport_pause", einde + 500, einde));
+    }
+
+    @Test
+    public void afspelenNaDeStilteTeltWel() {
+        // De druk voor een nieuwe opname: die moet doorkomen, ook meteen
+        long einde = 200_000;
+        assertFalse(WandelingService.isSilenceEcho("KEYCODE_MEDIA_PLAY", einde + 1000, einde));
+        assertFalse(WandelingService.isSilenceEcho("KEYCODE_MEDIA_PAUSE", einde + 6000, einde));
+        assertFalse(WandelingService.isSilenceEcho("KEYCODE_MEDIA_PAUSE", 5000, 0));
+    }
 }
