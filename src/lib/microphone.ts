@@ -11,18 +11,25 @@
 // microfoon van de oortjes, voor wie de telefoon in de zak heeft. In de
 // Android-app ziet de WebView die pas met de toestemming "Apparaten in de
 // buurt" (MicrofoonPlugin.java).
+//
+// Buiten verstaat de telefoonmicrofoon beter: Bluetooth neemt op in
+// belkwaliteit en vangt wind (11 dec, docs/plan-spraakherkenning.md, stap 2b).
+// Zonder de optie houdt `openMicrophone` het daarom op de telefoon, ook als de
+// browser zelf de oortjes koos.
 
 import { devOptionOn } from './devOptions';
 import { logEvent } from './log';
 
-/** Namen van microfoons die via Bluetooth of een headset lopen. */
-const EXTERNAL = /bluetooth|headset|hands-?free|\bbt\b|car|auto/i;
-
 /**
  * Microfoons van oortjes of een headset. Niet "Headset earpiece": zo noemt
- * Android het oorstukje van de telefoon zelf.
+ * Android het oorstukje van de telefoon zelf. Op een iPhone heet de microfoon
+ * naar het apparaat ("HEMA TWS EARPHONES", 26 nov).
  */
-const HEADSET = /bluetooth|wired headset|usb|hands-?free|\bbt\b|airpods|buds/i;
+const HEADSET =
+  /bluetooth|wired headset|usb|hands-?free|\bbt\b|airpods|buds|ear ?phones?|headphones?|\btws\b|koptelefoon|oortjes/i;
+
+/** Namen van microfoons die via Bluetooth, een headset of de auto lopen. */
+const EXTERNAL = new RegExp(`${HEADSET.source}|headset|car|auto`, 'i');
 
 export type MicKind = 'telefoon' | 'oortjes';
 
@@ -91,12 +98,56 @@ export const RETRY_AFTER_MS = 500;
 
 /**
  * Zet de microfoon aan, met zo nodig één tweede poging. Elke mislukte poging
- * komt in het log (`mic_error`); gooit de fout van de laatste.
+ * komt in het log (`mic_error`); gooit de fout van de laatste. Zonder de
+ * ontwikkeloptie `oortjesMicrofoon` altijd de telefoon, als die er is.
  */
 export async function openMicrophone(): Promise<MediaStream> {
+  const constraints = await microphoneConstraints();
+  const stream = await open(constraints);
+  if (devOptionOn('oortjesMicrofoon')) return stream;
+  return toPhoneMicrophone(stream, constraints);
+}
+
+/**
+ * Koos de browser toch de oortjes (bij de eerste opname kent hij nog geen
+ * namen, en een iPhone volgt `ideal` niet altijd), dan opnieuw met de
+ * telefoonmicrofoon, nu verplicht. Lukt dat niet, dan toch de oortjes: liever
+ * een opname dan geen.
+ */
+async function toPhoneMicrophone(
+  stream: MediaStream,
+  constraints: MediaTrackConstraints,
+): Promise<MediaStream> {
+  const [track] = stream.getAudioTracks?.() ?? [];
+  if (micKind(track?.label) !== 'oortjes') return stream;
+  let phone: string | undefined;
+  try {
+    phone = pickMicrophone(await navigator.mediaDevices.enumerateDevices());
+  } catch {
+    // Geen lijst: dan houden we wat we hebben
+  }
+  if (!phone) {
+    logEvent('mic_oortjes_gebleven', { label: track.label });
+    return stream;
+  }
+  stream.getTracks().forEach((t) => t.stop());
+  try {
+    const phoneStream = await navigator.mediaDevices.getUserMedia({
+      audio: { ...constraints, deviceId: { exact: phone } },
+    });
+    logEvent('mic_telefoon_gekozen', { van: track.label });
+    return phoneStream;
+  } catch (error) {
+    logEvent('mic_telefoon_mislukt', { van: track.label, name: (error as Error)?.name });
+    return open(constraints);
+  }
+}
+
+/** `getUserMedia` met zo nodig één tweede poging */
+async function open(constraints: MediaTrackConstraints): Promise<MediaStream> {
   for (let attempt = 1; ; attempt++) {
     try {
-      return await navigator.mediaDevices.getUserMedia({ audio: await microphoneConstraints() });
+      return await navigator.mediaDevices.getUserMedia({ audio: constraints });
     } catch (error) {
       const { name, message } = error as Error;
       const retry = attempt === 1 && RETRY_ERRORS.includes(name);

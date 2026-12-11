@@ -1,5 +1,9 @@
-import { describe, expect, it } from 'vitest';
-import { headsetInList, micKind, pickMicrophone } from './microphone';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { setDevOption } from './devOptions';
+import { logEvent } from './log';
+import { headsetInList, micKind, openMicrophone, pickMicrophone } from './microphone';
+
+vi.mock('./log', () => ({ logEvent: vi.fn() }));
 
 const device = (deviceId: string, label: string, kind = 'audioinput') =>
   ({ deviceId, label, kind, groupId: '' }) as MediaDeviceInfo;
@@ -49,11 +53,85 @@ describe('microfoon van de oortjes (proef)', () => {
     expect(micKind('Bluetooth headset')).toBe('oortjes');
     expect(micKind('Wired headset')).toBe('oortjes');
     expect(micKind('Default - WH-1000XM5 (Bluetooth)')).toBe('oortjes');
+    expect(micKind('HEMA TWS EARPHONES')).toBe('oortjes');
+    expect(micKind('Galaxy Buds2 Pro')).toBe('oortjes');
     expect(micKind('')).toBeUndefined();
   });
 
   it('weet of er oortjes in de lijst staan', () => {
     expect(headsetInList(devices)).toBe(true);
     expect(headsetInList(devices.slice(0, 3))).toBe(false);
+  });
+});
+
+describe('buiten de telefoonmicrofoon (plan-spraakherkenning, stap 2b)', () => {
+  const stream = (label: string) => {
+    const track = { label, stop: vi.fn() };
+    return { track, getTracks: () => [track], getAudioTracks: () => [track] };
+  };
+  let getUserMedia: ReturnType<typeof vi.fn>;
+  let devices: MediaDeviceInfo[];
+
+  beforeEach(() => {
+    devices = [device('bt', 'HEMA TWS EARPHONES'), device('phone', 'iPhone-microfoon')];
+    getUserMedia = vi.fn();
+    Object.defineProperty(navigator, 'mediaDevices', {
+      configurable: true,
+      value: { getUserMedia, enumerateDevices: async () => devices },
+    });
+  });
+
+  afterEach(() => {
+    setDevOption('oortjesMicrofoon', false);
+    vi.mocked(logEvent).mockClear();
+  });
+
+  it('koos de browser de oortjes, dan opnieuw met de telefoon', async () => {
+    // De eerste keer kent de browser nog geen namen en kiest hij zelf
+    const names = devices;
+    devices = [device('a', ''), device('b', '')];
+    const earbuds = stream('HEMA TWS EARPHONES');
+    getUserMedia.mockImplementationOnce(async () => {
+      devices = names;
+      return earbuds;
+    });
+    getUserMedia.mockResolvedValueOnce(stream('iPhone-microfoon'));
+    const result = (await openMicrophone()) as unknown as ReturnType<typeof stream>;
+    expect(result.track.label).toBe('iPhone-microfoon');
+    expect(earbuds.track.stop).toHaveBeenCalled();
+    expect(getUserMedia.mock.calls[1][0].audio.deviceId).toEqual({ exact: 'phone' });
+    expect(logEvent).toHaveBeenCalledWith('mic_telefoon_gekozen', { van: 'HEMA TWS EARPHONES' });
+  });
+
+  it('meteen de telefoon: niets opnieuw', async () => {
+    getUserMedia.mockResolvedValueOnce(stream('iPhone-microfoon'));
+    await openMicrophone();
+    expect(getUserMedia).toHaveBeenCalledTimes(1);
+  });
+
+  it('met de ontwikkeloptie blijven de oortjes', async () => {
+    setDevOption('oortjesMicrofoon', true);
+    getUserMedia.mockResolvedValueOnce(stream('HEMA TWS EARPHONES'));
+    const result = (await openMicrophone()) as unknown as ReturnType<typeof stream>;
+    expect(result.track.label).toBe('HEMA TWS EARPHONES');
+    expect(getUserMedia).toHaveBeenCalledTimes(1);
+  });
+
+  it('geen telefoonmicrofoon in de lijst: de oortjes houden', async () => {
+    devices = [device('bt', 'Bluetooth headset')];
+    getUserMedia.mockResolvedValueOnce(stream('Bluetooth headset'));
+    const result = (await openMicrophone()) as unknown as ReturnType<typeof stream>;
+    expect(result.track.label).toBe('Bluetooth headset');
+    expect(logEvent).toHaveBeenCalledWith('mic_oortjes_gebleven', { label: 'Bluetooth headset' });
+  });
+
+  it('lukt de telefoon niet, dan toch de oortjes', async () => {
+    getUserMedia
+      .mockResolvedValueOnce(stream('HEMA TWS EARPHONES'))
+      .mockRejectedValueOnce(new DOMException('niet gevonden', 'OverconstrainedError'))
+      .mockResolvedValueOnce(stream('HEMA TWS EARPHONES'));
+    const result = (await openMicrophone()) as unknown as ReturnType<typeof stream>;
+    expect(result.track.label).toBe('HEMA TWS EARPHONES');
+    expect(getUserMedia).toHaveBeenCalledTimes(3);
   });
 });
