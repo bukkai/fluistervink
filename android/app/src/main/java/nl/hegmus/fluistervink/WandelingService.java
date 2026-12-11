@@ -183,6 +183,10 @@ public class WandelingService extends Service {
     private AudioTrack recordingSilence;
     /** Wanneer die stilte het laatst stopte (uptime), 0 = nooit */
     private long silenceEndedAt = 0;
+    /** De mediatoets die nu een opname start of stopt (mediaPress → press), anders null */
+    private String pressKey;
+    /** De lopende opname begon met "pauzeren": dan geen stilte (isQuietRecording) */
+    private boolean recordingQuiet = false;
     private Opname opname;
     private String opnameVia;
     /** Loopt er een trektelling in de service (alleen met `config`) */
@@ -551,7 +555,14 @@ public class WandelingService extends Service {
         // (Sony XM5, 24 nov); dat mag geen opname starten
         data.put("actie", !knop ? "knop_uit" : twice ? "dubbel" : "druk");
         log("mediaknop", data);
-        if (knop && !twice) press("oortjes");
+        if (knop && !twice) {
+            pressKey = key;
+            try {
+                press("oortjes");
+            } finally {
+                pressKey = null;
+            }
+        }
     }
 
     /**
@@ -568,8 +579,23 @@ public class WandelingService extends Service {
      * claimen. Afspelen telt wel: dat is de druk voor een nieuwe opname.
      */
     static boolean isSilenceEcho(String key, long at, long silenceEndedAt) {
-        boolean pause = "KEYCODE_MEDIA_PAUSE".equals(key) || "transport_pause".equals(key);
-        return pause && isClaimEcho(at, silenceEndedAt);
+        return isPauseKey(key) && isClaimEcho(at, silenceEndedAt);
+    }
+
+    static boolean isPauseKey(String key) {
+        return "KEYCODE_MEDIA_PAUSE".equals(key) || "transport_pause".equals(key);
+    }
+
+    /**
+     * Of een opname zonder stilte moet. Oortjes die om en om "afspelen" en
+     * "pauzeren" sturen (Sony XM5), sturen na "pauzeren" altijd "afspelen", en
+     * dat gooit Android weg zolang er iets speelt. Begon de opname met
+     * "pauzeren" (de koptelefoon dacht dat er iets speelde, bv. vlak na het
+     * claimen), dan dus geen stilte, zodat de stopdruk doorkomt (11 dec). Een
+     * opname met de volumeknop of de knop in de app houdt de stilte.
+     */
+    static boolean isQuietRecording(String via, String key) {
+        return "oortjes".equals(via) && isPauseKey(key);
     }
 
     /** Wat we bij elke mediatoets loggen: welke, en sinds wanneer we de knop hebben */
@@ -665,10 +691,11 @@ public class WandelingService extends Service {
      * speelt, dus "afspelen" komt door en start; de stilte speelt, dus
      * "pauzeren" komt door en stopt. Op 18 nov liep de stilte de hele tijd
      * door; dan viel juist "afspelen" weg (docs/roadmap-android.md).
+     * Begon de opname met "pauzeren", dan juist niet (isQuietRecording).
      */
     void updateRecordingSilence() {
-        boolean wanted =
-            config != null && config.oortjesKnop && trektel == null && (opname != null || webRecording);
+        boolean recording = opname != null ? !recordingQuiet : webRecording;
+        boolean wanted = config != null && config.oortjesKnop && trektel == null && recording;
         if (wanted && recordingSilence == null) startRecordingSilence();
         else if (!wanted && recordingSilence != null) stopRecordingSilence();
     }
@@ -786,6 +813,12 @@ public class WandelingService extends Service {
         }
         opname = next;
         opnameVia = via;
+        recordingQuiet = isQuietRecording(via, pressKey);
+        if (recordingQuiet) {
+            JSObject quiet = new JSObject();
+            quiet.put("toets", pressKey);
+            log("stilte_overgeslagen", quiet);
+        }
         TrillenPlugin.tril(this, settings.trilStart);
         handler.postDelayed(recordingTooLong, settings.maxMs);
         updateNotification("Opname loopt · volumeknop of oortjes stopt");
