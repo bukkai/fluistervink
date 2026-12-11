@@ -33,14 +33,6 @@ export interface ChangelogEntry {
 // staat in git (vóór de PR "Lanceringsdag").
 export const CHANGELOG: ChangelogEntry[] = [
   {
-    date: '2026-12-12',
-    topics: {
-      'Over de app': [
-        'De anonieme cijfers per sessie zeggen nu ook of je onderweg was of op één plek bleef, niet hoe ver of waar. Uitzetten kan bij Instellingen.',
-      ],
-    },
-  },
-  {
     date: '2026-12-11',
     topics: {
       Doorluisteren: [
@@ -50,6 +42,9 @@ export const CHANGELOG: ChangelogEntry[] = [
       ],
       Nalopen: [
         'In de lijst met sessies zie je meteen welke een tuintelling was en in welke je doorluisterde.',
+      ],
+      'Over de app': [
+        'De anonieme cijfers per sessie zeggen nu ook of je onderweg was of op één plek bleef, niet hoe ver of waar. Uitzetten kan bij Instellingen.',
       ],
     },
   },
