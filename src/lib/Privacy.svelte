@@ -72,9 +72,9 @@
       </dd>
     </dl>
     <p>
-      Bij een trektelling of tuintelling blijft de microfoon aan tot je stopt, en knipt de app de
-      opname in stukken van ongeveer een minuut. Stukken zonder spraak gooit de app meteen weg; de
-      rest gaat zoals elke uitspraak naar OpenAI en Anthropic, ook als iemand anders in de buurt
+      Met Doorluisteren of bij een tuintelling blijft de microfoon aan tot je stopt, en knipt de app
+      de opname in stukken van ongeveer een minuut. Stukken zonder spraak gooit de app meteen weg;
+      de rest gaat zoals elke uitspraak naar OpenAI en Anthropic, ook als iemand anders in de buurt
       praat.
     </p>
   </div>
@@ -181,7 +181,7 @@
         Los van het delen stuurt de app na een sessie een handvol getallen: hoe lang hij duurde (op
         5 minuten), hoeveel uitspraken, waarnemingen en verschillende soorten, hoeveel daarvan
         onzeker, niet begrepen, met de stem verbeterd of mislukt waren, of er op bereik gewacht is,
-        of het een trektelling of tuintelling was, of je hebt nagelopen en geëxporteerd, en of het
+        of je doorluisterde of een tuintelling deed, of je hebt nagelopen en geëxporteerd, en of het
         de Android-app, een iPhone of de browser was, en welke keuzes bij Instellingen je anders
         hebt gezet (alleen welke, zoals "Ik gebruik eBird"). Dat gebeurt als je de sessie
         exporteert, of een week na het stoppen. Niet waar, op welke dag, welke soorten of wat je
@@ -243,7 +243,7 @@
 </section>
 
 <p class="sources">
-  Bijgewerkt op 9 december 2026. Bronnen, nagekeken op 25 november 2026:
+  Bijgewerkt op 11 december 2026. Bronnen, nagekeken op 25 november 2026:
   <a href="https://developers.openai.com/api/docs/guides/your-data" target="_blank" rel="noopener">
     OpenAI
   </a>,
