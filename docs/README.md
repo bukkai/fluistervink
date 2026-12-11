@@ -9,6 +9,7 @@ Wat waar staat. Ontwerp en werkafspraken staan in `CLAUDE.md` in de hoofdmap, de
 ## Richting
 
 - `roadmap.md`: waar de app naartoe gaat, met de stand per plan.
+- `doelgroep.md`: persona's, op wie we ons richten (de wekelijkse wandelvogelaar) en hoe we dat volgen.
 - `ideeen.md`: ideeën die nog geen plan zijn (eerst overleggen).
 - `lancering.md`: de weg naar openbaar in Google Play (v1.0), met afvinklijst.
 - `draaiboek-uitbrengen.md`: elke release naar stable afvinken: changelog inkorten, tag en Play (releasenaam, release notes NL en EN), `npm run release`, daarna.

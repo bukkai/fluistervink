@@ -99,6 +99,31 @@ Aan de helpdesk (`helpdesk@sovon.nl`) of de landelijke BMP-coördinator. De eige
 5. Hoe precies moet een stip zijn voor Autocluster? Wat is een acceptabele afwijking?
 6. Hoe staan ze tegenover een tweede app naast Avimap? Is er een API in de maak, of is er een kanaal voor makers van apps?
 
+### Concept-mail (11 dec, nog niet verstuurd)
+
+De eigenaar stuurt hem zelf, als het zover is; het plot nog invullen.
+
+> **Aan:** helpdesk@sovon.nl
+> **Onderwerp:** BMP-waarnemingen inspreken en aanleveren: vragen over import
+>
+> Beste helpdesk,
+>
+> Ik tel als vrijwilliger een BMP-plot ([naam en nummer]). Daarnaast maak ik Fluistervink, een gratis Android-app waarmee je vogelwaarnemingen inspreekt in plaats van typt: "zingende winterkoning" of "pimpelmees met voer" wordt een waarneming met soort, gedrag, tijd en plek. Tot nu toe voor waarneming.nl ([fluistervink.nl](https://fluistervink.nl)).
+>
+> Ik zou de app graag geschikt maken voor de BMP, als aanvulling op Avimap, niet als vervanging: een bezoek inspreken met de verrekijker in de hand, en het daarna aanleveren bij Sovon zodat het gewoon door Autocluster gaat. Voordat ik daar tijd in steek, een paar vragen:
+>
+> 1. Kan het portal de waarnemingen van een bezoek uit een bestand inlezen (bijvoorbeeld CSV, GeoJSON of GPX)? Zo niet, is dat iets wat jullie zouden willen, en in welk formaat?
+> 2. Welke soortcode gebruiken jullie (Euring, een eigen code), of kunnen jullie de soort-ID's van waarneming.nl aan?
+> 3. De gedragscodes van waarneming.nl lijken één op één op jullie broedcodes te passen ("baltsend / zingend" voor code 2, "paar in broedbiotoop" voor 3, "transport voedsel of ontlasting" voor 14, enz.). Klopt dat, en gebruiken jullie die vertaling zelf ook voor losse meldingen via waarneming.nl?
+> 4. Is de gelopen route nodig om een bezoek goed te keuren, of zijn begin- en eindtijd genoeg?
+> 5. Hoe precies moet de plek van een waarneming zijn voor Autocluster? Is er een afwijking die jullie nog acceptabel vinden?
+> 6. Staan jullie open voor een tweede app naast Avimap? Is er een API in de maak, of iemand bij wie makers van apps terechtkunnen?
+>
+> Als het helpt, laat ik graag zien hoe het werkt. En als het antwoord is dat dit nu niet past, hoor ik dat ook graag.
+>
+> Met vriendelijke groet,
+> Stephan Muller
+
 ## Stappen
 
 1. **Vragen aan Sovon** (hierboven). Kost niets en bepaalt of B kan.

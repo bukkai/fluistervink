@@ -13,7 +13,7 @@ Elke uitspraak gaat naar OpenAI en Anthropic, en er is nog geen betaalde laag (`
 
 ## Doelgroep
 
-Recreatieve vogelaars in Nederland en België die waarneming.nl of waarnemingen.be gebruiken of willen gebruiken, en die tijdens het vogelen niet willen typen. Daarnaast, rond de tuintelling, tuintellers die geen vogelaar zijn: een instap die later kan uitgroeien tot wandelen met de app.
+Recreatieve vogelaars in Nederland en België die waarneming.nl of waarnemingen.be gebruiken of willen gebruiken, en die tijdens het vogelen niet willen typen. Daarnaast, rond de tuintelling, tuintellers die geen vogelaar zijn: een instap die later kan uitgroeien tot wandelen met de app. Persona's en de focus staan in `docs/doelgroep.md`.
 
 ## Het verhaal
 
