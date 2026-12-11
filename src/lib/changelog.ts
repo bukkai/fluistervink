@@ -48,7 +48,11 @@ export const CHANGELOG: ChangelogEntry[] = [
         'In de lijst met sessies zie je meteen welke een tuintelling was en in welke je doorluisterde.',
       ],
       Export: [
+        'In de Android-app kun je een export ook op een plek naar keuze zetten, zoals Google Drive: met "Op een andere plek opslaan" onder Exporteren. Exporteren zelf blijft Downloads. Dit werkt vanaf de volgende versie van de app.',
         'Onder een sessie staat "Alleen deze sessie exporteren" nu ingeklapt. De gewone weg is de sessie klaarzetten en bij Sessies alles in één keer exporteren.',
+      ],
+      'Back-up': [
+        'In de Android-app vraagt een back-up nu waar hij heen moet, zodat je hem meteen buiten de telefoon kunt zetten, bijvoorbeeld in Google Drive. Dit werkt vanaf de volgende versie van de app.',
       ],
       'Android-app': [
         'Bij het opstarten blijft het logo staan tot de app geladen is, in plaats van een zwart scherm. Dit werkt vanaf de volgende versie van de app.',

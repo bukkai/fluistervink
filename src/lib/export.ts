@@ -26,7 +26,6 @@ import {
   saveFileNative,
   type SaveResult,
 } from './native';
-import { devOptionOn } from './devOptions';
 
 // Ruwe export van alle gegevens, als vangnet tijdens de ontwikkeling, en het
 // terugzetten ervan. Standaard zonder audio, alleen de grootte; met
@@ -139,11 +138,11 @@ class BlobWriter {
 
 /**
  * Kan de gebruiker zelf kiezen waar een bestand komt? Alleen in een
- * Android-app die het kan, en voorlopig alleen met de ontwikkeloptie
- * `plekKiezen`. In de browser beslist de browser zelf.
+ * Android-app die het kan (`plekKiezen`, de app-versie na v0.8); een oudere
+ * app slaat alles op in Downloads. In de browser beslist de browser zelf.
  */
 export function canChoosePlace(): boolean {
-  return nativeFileSaveSupported && nativeCan('plekKiezen') && devOptionOn('plekKiezen');
+  return nativeFileSaveSupported && nativeCan('plekKiezen');
 }
 
 /**
