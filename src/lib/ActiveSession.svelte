@@ -30,7 +30,7 @@
   } from './trektelPosition';
   import { syncSessionService } from './sessionService';
   import { createTalkButton } from './talkButton';
-  import { trektelEnabled } from './trektel';
+  import { trektelEnabled, volumeKeyAction } from './trektel';
   import { startTuintelCount, tuintelPhase } from './tuintelling';
   import { startTrektel, stopTrektel, trektel, trektelSupported } from './trektelRecorder.svelte';
   import { microphoneLine, refreshMicrophones } from './microphoneStatus.svelte';
@@ -228,22 +228,25 @@
     log: (type, data) => logEvent(type, data, { sessionId: session.id }),
   });
 
-  // Volumeknop als inspreekknop (Android-app, instelling): elke druk is een
-  // tik op de knop. Niet tijdens een trektelling: die heeft een eigen knop.
-  // Bij een tuintelling begint hij het tellen, pauzeert hij het en gaat hij
-  // verder, net als de knop op het scherm (tuintelling 22 nov).
+  // Volumeknop als inspreekknop (Android-app, instelling): elke druk doet wat
+  // de grote knop onderaan doet (`volumeKeyAction` in trektel.ts). Gewoon een
+  // tik op de knop; tijdens een trektelling stoppen (sinds 11 dec, daarvoor
+  // niets); bij een tuintelling beginnen, verder luisteren en stoppen
+  // (tuintelling 22 nov). Met het scherm uit vangt de service hem, en die doet
+  // tijdens een telling niets (WandelingService.press).
   const volumeKeyOn = volumeKeySupported && preferenceOn('volumeknop');
   $effect(() => {
-    if (!volumeKeyOn || (trektel.status !== 'idle' && !tuinTrektel)) return;
+    if (!volumeKeyOn) return;
     return listenVolumeKey((key) => {
+      const action = volumeKeyAction(trektel.status, tuinTrektel);
       logEvent(
         'talk_volume_key',
-        { key, status: recorder.status, tuintel: tuinTrektel ? trektel.status : undefined },
+        { key, status: recorder.status, trektel: trektel.status, action },
         { sessionId: session.id },
       );
-      if (!tuinTrektel) talk.tap();
-      else if (trektel.status === 'idle') void beginTuintel();
-      else if (trektel.status === 'running' || trektel.status === 'paused') endTrektel();
+      if (action === 'talk') talk.tap();
+      else if (action === 'startTuintel') void beginTuintel();
+      else if (action === 'stopTrektel') endTrektel();
     });
   });
 

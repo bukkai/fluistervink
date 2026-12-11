@@ -175,6 +175,28 @@ export function leavesSessionScreen(href: string | null): boolean {
 
 export const LEAVE_TREKTEL_TEXT = t('trektel.leave');
 
+/** Wat een druk op de volumeknop doet in het sessiescherm (`volumeKeyAction`) */
+export type VolumeKeyAction = 'talk' | 'startTuintel' | 'stopTrektel' | 'none';
+
+/**
+ * De volumeknop doet wat de grote knop in de duimzone op dat moment doet, ook
+ * tijdens een telling (11 dec; daarvoor deed hij tijdens een trektelling
+ * niets, en bij een tuintelling wel iets):
+ * - gewoon: opname starten of stoppen;
+ * - tijdens een trektelling: de telling stoppen, net als "Stop trektelling";
+ * - bij een tuintelling: beginnen of verder luisteren, en weer stoppen.
+ * Terwijl de microfoon nog aangaat (`starting`) niets: anders stopt een
+ * tweede druk de telling voordat hij begon.
+ */
+export function volumeKeyAction(
+  status: 'idle' | 'starting' | 'running' | 'paused',
+  tuintelCounting: boolean,
+): VolumeKeyAction {
+  if (status === 'starting') return 'none';
+  if (status !== 'idle') return 'stopTrektel';
+  return tuintelCounting ? 'startTuintel' : 'talk';
+}
+
 /**
  * Trektelstukken die samen op verwerking wachten, bv. na het ontgrendelen in
  * de proef met het scherm uit: de webcode lag stil, de service nam door, en nu
