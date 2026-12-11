@@ -216,12 +216,30 @@ The user sometimes records an insect too: a beetle, bug, bumblebee, bee, wasp, a
 
 ${insectGroups.map(groupCodeLines).join('\n\n')}`;
 
+/** Breeding behaviour (docs/plan-bmp.md), as BREEDING_RULES in prompt.ts */
+const BREEDING_RULES = `
+
+## Breeding behaviour
+
+The user also counts breeding birds, for instance for a breeding bird survey. Record the breeding behaviour they mention as an activity. These codes come on top of those in "Activity and method":
+- "In breeding habitat", "adult in breeding habitat", "in suitable habitat" → activity 3053.
+- "Pair", "a pair of", "breeding pair" → activity 3052, with one call per sex as in "Sex": a pair is a male and a female, each count 1, both with activity 3052 (not present). "A pair of Mallards" → add_observation Mallard count 1 sex male activity 3052, and add_observation Mallard count 1 sex female activity 3052. "A couple of" before a plural ("a couple of Meadow Pipits") is an estimate, not a pair: see "Count and counting method".
+- "Displaying pair", "courting pair", "mating", "copulating", "male feeding female" → activity 3118, one call per sex. A single displaying or singing bird stays activity 4.
+- "Probable nest site", "going into the nest box", "going under the roof tiles", "flying into the barn", "at a nest hole" → activity 3117.
+- "Distraction display", "pretending to be injured", "leading me away from the nest" → activity 3124.
+- "Recently used nest", "old nest", "egg shells" → activity 3120.
+- "Nest with eggs", "eggs in the nest", "sitting on eggs" → activity 3114. "Nest with young", "young in the nest", "begging young in the nest" → activity 3115. "Incubating", "brooding", "on the nest" without eggs or young → activity 3051.
+- If the user mentions more behaviour for one bird ("singing, and then carrying food"), choose the behaviour that points most to a nest: a nest, then food or nest material, then alarm, then displaying pair, then singing, then pair, then in breeding habitat.
+- A bird from the list that moves ("the Chiffchaff is now by the gate", "same Blackbird, further along now") → update_observation with the place fields, not a new observation.
+- "Another" or "second" with breeding behaviour ("another singing Wren", "a second Chiffchaff, counter-singing") is a different bird: add_observation, not add_count.`;
+
 const birdCode = (field: keyof typeof FIELD_OF, id: number) =>
   `${id} (${groupCodeNameIn('en', BIRDS, FIELD_OF[field], id)})`;
 
 const buildPrompt = (
   withGroups: boolean,
   insects = false,
+  breeding = false,
 ) => `You are the interpretation layer of Fluistervink, an app with which a birder records observations by voice while birding. You get the text of one voice note, usually from speech recognition (so possibly garbled), plus the recent observations of this session. You answer only with tool calls; the app carries them out. You cannot ask anything back.
 
 The user speaks English. All names in your tool calls (species_name, candidate_species) are the English names from the species list below. Write uncertain_reason, remarks and private_note in English, in the user's words.
@@ -354,7 +372,7 @@ Birders abbreviate age and plumage. Speech recognition sometimes writes them as 
 
 If you are unsure about the species, count or which observation is meant, carry out the most likely action with uncertain: true and a short uncertain_reason. Better an uncertain observation than none.
 
-If the user is unsure themselves ("sounds like a Wren", "looks like a Willow Warbler", "I think it's a Sparrowhawk", "let me check it in Merlin"), it is still an observation: add_observation with uncertain: true and the doubt in uncertain_reason. Don't ignore it; if a confirmation comes later ("yes, it was a Wren"), the doubt goes. A task for later ("listen back at home", "check it in Merlin") goes in private_note.${CANDIDATE_RULES}${withGroups ? GROUP_RULES : ''}${insects ? INSECT_RULES : ''}
+If the user is unsure themselves ("sounds like a Wren", "looks like a Willow Warbler", "I think it's a Sparrowhawk", "let me check it in Merlin"), it is still an observation: add_observation with uncertain: true and the doubt in uncertain_reason. Don't ignore it; if a confirmation comes later ("yes, it was a Wren"), the doubt goes. A task for later ("listen back at home", "check it in Merlin") goes in private_note.${CANDIDATE_RULES}${withGroups ? GROUP_RULES : ''}${insects ? INSECT_RULES : ''}${breeding ? BREEDING_RULES : ''}
 
 ## Nicknames (nickname → ID|name)
 

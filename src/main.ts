@@ -5,11 +5,15 @@ import { logEvent, startLogging } from './lib/log';
 import './lib/update';
 import { language } from './lib/i18n';
 import { insectsWanted, loadInsects, syncInsects } from './lib/insects';
+import { devOptionOn } from './lib/devOptions';
+import { setBreedingEnabled } from './lib/vocab';
 
 // Taal van de pagina (index.html zegt nl), voor schermlezers en afbreken
 document.documentElement.lang = language;
 
 startLogging();
+// Broedcodes (ontwikkeloptie, docs/plan-bmp.md) vóór de eerste uitspraak
+setBreedingEnabled(devOptionOn('broedcodes'));
 // De app-code laadde eerst niet en public/herstel.js heeft de cache gewist:
 // loggen, en de vlag weg zodat het een volgende keer weer kan
 try {

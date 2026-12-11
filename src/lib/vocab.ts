@@ -535,6 +535,32 @@ export const activities = pick(allActivities, FIELD_ACTIVITIES);
 export const methods = pick(allMethods, FIELD_METHODS);
 export const lifeStages = pick(allLifeStages, FIELD_LIFE_STAGES);
 
+// Broedcodes van Sovon (docs/plan-bmp.md): het gedrag van waarneming.nl dat bij
+// de broedcodes hoort en nog niet in FIELD_ACTIVITIES staat. Alleen met de
+// ontwikkeloptie `broedcodes` in de prompt en bovenaan in het formulier, want
+// meer opties geven bij gewoon vogelen meer kans op een verkeerde keuze. Zonder
+// 28 (nestindicerend gedrag): die heet in het Engels "territorial".
+// adult in broedbiotoop, paar in broedbiotoop, baltsend paar, waarschijnlijke
+// nestplaats, afleidingsgedrag, recent gebruikt nest, nest met eieren, nest met jongen
+const BREEDING_ACTIVITIES = [3053, 3052, 3118, 3117, 3124, 3120, 3114, 3115];
+export const breedingActivities = pick(allActivities, BREEDING_ACTIVITIES);
+
+let breedingOn = false;
+
+/** Gaan de broedcodes naar het model en in het formulier? */
+export function breedingEnabled(): boolean {
+  return breedingOn;
+}
+
+export function setBreedingEnabled(on: boolean): void {
+  breedingOn = on;
+}
+
+/** Gedrag van vogels in de prompt: met de broedcodes als die aan staan */
+export function birdActivities(): Code[] {
+  return breedingOn ? [...activities, ...breedingActivities] : activities;
+}
+
 /**
  * Telmethode staat niet in de attributenlijst; codes en namen uit
  * /api/v1/lookups/ van waarneming.nl (nagekeken 6 nov).
@@ -613,7 +639,10 @@ const GROUPS: Record<GroupId, Group> = {
       allActivities,
       allMethods,
       allLifeStages,
-      activities,
+      // Met of zonder de broedcodes (ontwikkeloptie), dus bij elke keer lezen
+      get activities() {
+        return birdActivities();
+      },
       methods,
       lifeStages,
       defaultActivity: DEFAULT_ACTIVITY,

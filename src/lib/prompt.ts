@@ -8,6 +8,8 @@ import {
   aliasesOf,
   heardNames,
   BIRDS,
+  birdActivities,
+  breedingEnabled,
   countingMethods,
   groups,
   insectGroups,
@@ -209,8 +211,14 @@ const addRequired = [
   'embargo_until',
 ];
 
-const buildTools = (withGroups: boolean, insects = false): Anthropic.Tool[] => {
-  const fields = withGroups ? fieldPropertiesWithGroups(insects) : fieldProperties;
+const buildTools = (withGroups: boolean, insects = false, breeding = false): Anthropic.Tool[] => {
+  // Met de soortgroepen komen de broedcodes via de codes van de vogels mee;
+  // zonder vervangen ze alleen de lijst van gedrag, op dezelfde plek
+  const fields = withGroups
+    ? fieldPropertiesWithGroups(insects)
+    : breeding
+      ? { ...fieldProperties, activity_id: { type: 'integer', enum: enumOf(birdActivities()) } }
+      : fieldProperties;
   const properties = requiredFirst(
     { ...fields, ...candidateProperty, ...shieldProperties },
     addRequired,
@@ -365,6 +373,26 @@ De gebruiker spreekt soms ook een insect in: een kever, wants, hommel, bij, wesp
 
 ${insectGroups.map(groupCodeLines).join('\n\n')}`;
 
+/**
+ * Broedgedrag (docs/plan-bmp.md): de broedcodes van Sovon als gedrag van
+ * waarneming.nl, alleen met de ontwikkeloptie `broedcodes`. Ook in promptEn.ts.
+ */
+const BREEDING_RULES = `
+
+## Broedgedrag
+
+De gebruiker telt ook broedvogels, bijvoorbeeld voor een broedvogelkartering. Leg het broedgedrag dat hij noemt vast als activiteit. Deze codes komen bij die van "Activiteit en methode":
+- "In broedbiotoop", "adult in broedbiotoop", "in geschikt biotoop" → activiteit 3053.
+- "Paar", "paartje", "broedpaar" → activiteit 3052, met een aanroep per geslacht zoals bij "Geslacht": een paartje is een man en een vrouw, elk count 1, allebei met activiteit 3052 (niet ter plaatse). "Paartje wilde eenden" → add_observation Wilde Eend count 1 sex male activiteit 3052, en add_observation Wilde Eend count 1 sex female activiteit 3052. "Een paar" voor een meervoud ("een paar graspiepers") is een schatting, geen paartje: zie "Aantal en telmethode".
+- "Baltsend paar", "baltsen samen", "paring", "copulatie", "man voert vrouw" → activiteit 3118, een aanroep per geslacht. Eén baltsende of zingende vogel blijft activiteit 4.
+- "Waarschijnlijke nestplaats", "vliegt de nestkast in", "kruipt onder de dakpan", "vliegt de schuur in", "bij een nestholte" → activiteit 3117.
+- "Afleidingsgedrag", "doet alsof hij gewond is", "lokt me weg van het nest" → activiteit 3124.
+- "Recent gebruikt nest", "oud nest", "eierschalen" → activiteit 3120.
+- "Nest met eieren", "eieren in het nest", "broedt op eieren" → activiteit 3114. "Nest met jongen", "jongen in het nest", "bedelende jongen in het nest" → activiteit 3115. "Broedend", "zit te broeden", "op het nest" zonder eieren of jongen → activiteit 3051.
+- Noemt de gebruiker voor één vogel meer gedrag ("zingend, en daarna met voer"), kies dan het gedrag dat het meest op een nest wijst: een nest, dan voer of nestmateriaal, dan alarm, dan baltsend paar, dan zingend, dan paar, dan in broedbiotoop.
+- Een vogel uit de lijst die zich verplaatst ("de tjiftjaf zit nu bij het hek", "dezelfde merel, nu verderop") → update_observation met de plekvelden, geen nieuwe waarneming.
+- "Nog een" of "tweede" met broedgedrag ("nog een zingende winterkoning", "een tweede tjiftjaf, tegenzingend") is een andere vogel: add_observation, geen add_count.`;
+
 const speciesLines = (list: typeof species) =>
   list.map((s) => `${s.id}|${s.name}|${s.scientific}`).join('\n');
 
@@ -374,6 +402,7 @@ const aliasLines = (list: typeof aliases) =>
 const buildPrompt = (
   withGroups: boolean,
   insects = false,
+  breeding = false,
 ) => `Je bent de interpretatielaag van Fluistervink, een app waarmee een vogelaar tijdens het vogelen waarnemingen inspreekt. Je krijgt de tekst van één uitspraak, meestal uit spraakherkenning (dus met mogelijke verhaspelingen), plus de recente waarnemingen van deze sessie. Je antwoordt uitsluitend met tool calls; de app voert ze uit. Je kunt niets terugvragen.
 
 ## Wat je doet
@@ -485,7 +514,7 @@ Latere correcties gaan per geslacht: "nog een paartje erbij" of "nog een man en 
 - Let ook op bijvoeglijke vormen: "zes overvliegende houtduiven" = activiteit 6, "een zingende merel" = activiteit 4.
 
 Codes:
-- Activiteit: ${codeList(activities)}
+- Activiteit: ${codeList(birdActivities())}
 - Methode: ${codeList(methods)}
 - Kleed/leeftijd: ${codeList(lifeStages)}
 - Telmethode: ${codeList(countingMethods)}
@@ -506,7 +535,7 @@ Vogelaars korten leeftijd en kleed af. Spraakherkenning schrijft ze soms als cij
 
 Twijfel je over soort, aantal of welke waarneming bedoeld wordt, voer dan de meest waarschijnlijke actie uit met uncertain: true en een korte uncertain_reason. Liever een onzekere waarneming dan geen.
 
-Twijfelt de gebruiker zelf ("klinkt als een winterkoning", "lijkt op een fitis", "volgens mij een sperwer", "ik check het even in Merlin"), dan is het tóch een waarneming: add_observation met uncertain: true en de twijfel in uncertain_reason. Niet negeren; komt er later een bevestiging ("ja, het was een winterkoning"), dan gaat de twijfel eraf. Een opdracht voor later ("thuis nog terugluisteren", "even in Merlin checken") gaat in private_note.${CANDIDATE_RULES}${withGroups ? GROUP_RULES : ''}${insects ? INSECT_RULES : ''}
+Twijfelt de gebruiker zelf ("klinkt als een winterkoning", "lijkt op een fitis", "volgens mij een sperwer", "ik check het even in Merlin"), dan is het tóch een waarneming: add_observation met uncertain: true en de twijfel in uncertain_reason. Niet negeren; komt er later een bevestiging ("ja, het was een winterkoning"), dan gaat de twijfel eraf. Een opdracht voor later ("thuis nog terugluisteren", "even in Merlin checken") gaat in private_note.${CANDIDATE_RULES}${withGroups ? GROUP_RULES : ''}${insects ? INSECT_RULES : ''}${breeding ? BREEDING_RULES : ''}
 
 ## Bijnamen (bijnaam → ID|naam)
 
@@ -542,14 +571,16 @@ const variants = new Map<string, Variant>();
 export function variant(withGroups: boolean, language: Language = 'nl'): Variant {
   // Insecten alleen met de andere soortgroepen (ontwikkeloptie, insects.ts)
   const insects = withGroups && insectsEnabled();
-  const key = `${language}:${withGroups}:${insects}`;
+  // Broedcodes (ontwikkeloptie, docs/plan-bmp.md)
+  const breeding = breedingEnabled();
+  const key = `${language}:${withGroups}:${insects}:${breeding}`;
   let found = variants.get(key);
   if (!found) {
-    const dutchTools = buildTools(withGroups, insects);
+    const dutchTools = buildTools(withGroups, insects, breeding);
     const system =
       language === 'en'
-        ? buildEnglishPrompt(withGroups, insects)
-        : buildPrompt(withGroups, insects);
+        ? buildEnglishPrompt(withGroups, insects, breeding)
+        : buildPrompt(withGroups, insects, breeding);
     const tools = language === 'en' ? englishTools(dutchTools, withGroups, insects) : dutchTools;
     const version = crypto.subtle
       .digest('SHA-256', new TextEncoder().encode(system + JSON.stringify(tools)))

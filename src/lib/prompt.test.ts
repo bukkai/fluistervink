@@ -1,7 +1,7 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import { MAX_OPTIONAL_PARAMETERS, promptVersionFor, toolsFor, variant } from './prompt';
 import { englishAliases } from './promptEn';
-import { species } from './vocab';
+import { setBreedingEnabled, species } from './vocab';
 
 describe('tools', () => {
   it('update_observation heeft alleen ref verplicht; afschermen heeft een eigen tool', () => {
@@ -100,5 +100,64 @@ describe('Engelse prompt (ontwikkeloptie English)', () => {
     expect(names('Winterkoning')).toContain('Wren');
     // "Gull" kan van alles zijn
     expect(names('Stormmeeuw')).not.toContain('Gull');
+  });
+});
+
+// Broedcodes van Sovon als gedrag (ontwikkeloptie, docs/plan-bmp.md)
+describe('broedcodes', () => {
+  afterEach(() => setBreedingEnabled(false));
+
+  const activityEnum = (withGroups: boolean, language: 'nl' | 'en' = 'nl') => {
+    const add = toolsFor(withGroups, language).find((t) => t.name === 'add_observation')!;
+    const props = add.input_schema.properties as Record<string, { enum?: number[] }>;
+    return props.activity_id.enum!;
+  };
+
+  it('laat prompt en tools zonder de optie ongemoeid', async () => {
+    const before = await promptVersionFor(false);
+    setBreedingEnabled(true);
+    await promptVersionFor(false);
+    setBreedingEnabled(false);
+    expect(await promptVersionFor(false)).toBe(before);
+    expect(variant(false).system).not.toContain('## Broedgedrag');
+    // 3052 = paar in broedbiotoop
+    expect(activityEnum(false)).not.toContain(3052);
+  });
+
+  it.each([
+    [false, 'nl'],
+    [true, 'nl'],
+    [false, 'en'],
+    [true, 'en'],
+  ] as const)('geeft met de optie alle broedcodes (soortgroepen: %s, %s)', async (g, language) => {
+    const without = await promptVersionFor(g, language);
+    setBreedingEnabled(true);
+    expect(await promptVersionFor(g, language)).not.toBe(without);
+    for (const id of [3053, 3052, 3118, 3117, 3124, 3120, 3114, 3115]) {
+      expect(activityEnum(g, language)).toContain(id);
+    }
+    // De gewone codes blijven, zonder dubbele
+    const codes = activityEnum(g, language);
+    expect(codes).toContain(4);
+    expect(new Set(codes).size).toBe(codes.length);
+    expect(variant(g, language).system).toContain(
+      language === 'en' ? '## Breeding behaviour' : '## Broedgedrag',
+    );
+    expect(variant(g, language).system).toMatch(/3115 \(?[a-z]/);
+  });
+
+  it('blijft onder de grens en houdt de verplichte velden vooraan', () => {
+    setBreedingEnabled(true);
+    for (const g of [false, true]) {
+      let optional = 0;
+      for (const tool of toolsFor(g)) {
+        const schema = tool.input_schema as { properties?: object; required?: string[] };
+        const keys = Object.keys(schema.properties ?? {});
+        const required = schema.required ?? [];
+        expect(keys.slice(0, required.length), tool.name).toEqual(required);
+        optional += keys.length - required.length;
+      }
+      expect(optional).toBeLessThanOrEqual(MAX_OPTIONAL_PARAMETERS);
+    }
   });
 });

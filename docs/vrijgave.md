@@ -76,6 +76,14 @@ Ook kevers, wantsen, hommels, bijen, wespen, nachtvlinders, sprinkhanen en zweef
 - **Nog testen:** de testset met `--insecten` op echte opnames.
 - **Lanceren:** de optie als keuze bij Instellingen, onder "Ook andere dieren", standaard uit.
 
+### Broedcodes (`broedcodes`)
+
+Alle broedcodes van Sovon als gedrag, voor een broedvogelkartering (`docs/plan-bmp.md`).
+
+- **Soort:** web, verandert de prompt (alleen met de optie).
+- **Nog testen:** echte opnames van een BMP-bezoek in het broedseizoen 2027; "extra waarneming" ontbreekt nog.
+- **Lanceren:** pas als de route naar Sovon duidelijk is (`docs/plan-bmp.md`, Routes); misschien eerder als keuze voor wie losse broedmeldingen op waarneming.nl doet (route D).
+
 ### English (`english`)
 
 Schermen en inspreken in het Engels (`docs/plan-engels.md`).

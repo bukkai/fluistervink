@@ -19,7 +19,7 @@ import {
   type Direction,
 } from './spokenPlace';
 import {
-  activities,
+  birdActivities,
   activityName,
   BIRDS,
   codesFor,
@@ -707,7 +707,7 @@ function toAction(
     !validCode(countingMethods, fields.countingMethodId) ||
     !(withGroups
       ? fitCodes(block.name, fields, codesSpeciesId, warnings)
-      : validCode(activities, fields.activityId) &&
+      : validCode(birdActivities(), fields.activityId) &&
         validCode(methods, fields.methodId) &&
         validCode(lifeStages, fields.lifeStageId))
   ) {
