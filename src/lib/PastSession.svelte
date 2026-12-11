@@ -310,12 +310,11 @@
           {ebird ? t('past.readyHintEbird') : t('past.readyHint')}
         </p>
       {/if}
-      <!-- Of meteen, alleen deze sessie: dezelfde twee stappen als bij Vorige sessies -->
-      <div class="only-this">
-        <WaarnemingSteps
-          title={ebird ? t('past.exportOnlyThisEbird') : t('past.exportOnlyThis')}
-          done={!!exportResult && !!session.exportedAt}
-        >
+      <!-- Of meteen, alleen deze sessie: dezelfde twee stappen als bij Vorige
+           sessies. Ingeklapt: de gewone weg is klaarzetten en samen exporteren. -->
+      <details class="only-this">
+        <summary>{ebird ? t('past.exportOnlyThisEbird') : t('past.exportOnlyThis')}</summary>
+        <WaarnemingSteps done={!!exportResult && !!session.exportedAt}>
           {#snippet step1()}
             <p class="muted">{t('past.step1Hint')}</p>
             <button
@@ -339,7 +338,7 @@
             {/if}
           {/snippet}
         </WaarnemingSteps>
-      </div>
+      </details>
     </div>
   </section>
 
@@ -511,8 +510,18 @@
 
   .only-this {
     margin-top: 1.25rem;
-    padding-top: 1rem;
     border-top: 1px solid var(--border);
+  }
+
+  /* Groot genoeg om met een duim te raken */
+  .only-this summary {
+    padding: 0.75rem 0;
+    color: var(--muted);
+    cursor: pointer;
+  }
+
+  .only-this[open] summary {
+    margin-bottom: 0.5rem;
   }
 
   .more-export p {
