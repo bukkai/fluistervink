@@ -16,8 +16,8 @@
     settingShares,
     STAY_DAYS,
     weekOf,
-    type ActivityRow,
     type SessionKind,
+    type ActivityRow,
     type SummaryRow,
     type SummarySetting,
   } from './stats';
