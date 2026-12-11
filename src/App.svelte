@@ -337,10 +337,14 @@
     location.hash = `sessie/${id}`;
   }
 
-  /** Na het stoppen meteen naar het nalopen van de sessie */
-  async function stop() {
+  /**
+   * Na het stoppen meteen naar het nalopen van de sessie. `confirmed`: de
+   * gebruiker zei het al ("Ook de sessie stoppen?" na een trektelling).
+   */
+  async function stop(confirmed = false) {
     // Na een tuintelling nog iets ingesproken: "Klaar" zonder vraag, terug naar het resultaat
-    if (!active || (tuintelPhaseNow !== 'after' && !confirm(t('app.confirmStop')))) return;
+    if (!active || (!confirmed && tuintelPhaseNow !== 'after' && !confirm(t('app.confirmStop'))))
+      return;
     const id = active.id;
     await stopSession(id);
     justStopped = id;
@@ -450,7 +454,7 @@
           {/if}
         </p>
       </div>
-      <button class="stop" onclick={stop}>
+      <button class="stop" onclick={() => stop()}>
         {tuintelPhaseNow === 'after' ? t('app.tuintelDone') : t('app.stop')}
       </button>
     </section>
@@ -461,7 +465,7 @@
         onstop={stopForgotten}
       />
     {/if}
-    <ActiveSession session={active} />
+    <ActiveSession session={active} onstop={() => stop(true)} />
   {:else if showWelcome}
     <Welcome
       askShare={askShare && !installProblem}

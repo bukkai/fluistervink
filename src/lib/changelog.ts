@@ -37,6 +37,7 @@ export const CHANGELOG: ChangelogEntry[] = [
     topics: {
       Trektelling: [
         'Met de volumeknop als inspreekknop stopt een druk op de volumeknop nu ook een trektelling, net als de stopknop op het scherm.',
+        'Na "Stop trektelling" vraagt de app of je ook de sessie wilt stoppen, zodat hij niet per ongeluk blijft doorlopen.',
       ],
       Nalopen: [
         'In de lijst met sessies zie je meteen welke een tuintelling was en in welke je een trektelling deed.',
