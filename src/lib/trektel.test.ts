@@ -8,6 +8,7 @@ import {
   setTrektelEnabled,
   trektelBacklog,
   trektelEnabled,
+  volumeKeyAction,
   type Cut,
 } from './trektel';
 
@@ -167,5 +168,26 @@ describe('trektelBacklog', () => {
   it('niets als er ook een ingesproken uitspraak wacht', () => {
     const knop = { status: 'pending' as const, recordedAt: now - 5 * min };
     expect(trektelBacklog([stuk(8), stuk(4), knop], now)).toBeUndefined();
+  });
+});
+
+describe('volumeKeyAction: de volumeknop doet wat de grote knop doet', () => {
+  it('gewoon: opname starten of stoppen', () => {
+    expect(volumeKeyAction('idle', false)).toBe('talk');
+  });
+
+  it('tijdens een trektelling: stoppen, ook als hij gepauzeerd is', () => {
+    expect(volumeKeyAction('running', false)).toBe('stopTrektel');
+    expect(volumeKeyAction('paused', false)).toBe('stopTrektel');
+  });
+
+  it('bij een tuintelling: beginnen of verder luisteren, en weer stoppen', () => {
+    expect(volumeKeyAction('idle', true)).toBe('startTuintel');
+    expect(volumeKeyAction('running', true)).toBe('stopTrektel');
+  });
+
+  it('niets terwijl de microfoon nog aangaat: een tweede druk stopt de telling niet vóór hij begon', () => {
+    expect(volumeKeyAction('starting', false)).toBe('none');
+    expect(volumeKeyAction('starting', true)).toBe('none');
   });
 });

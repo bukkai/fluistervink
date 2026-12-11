@@ -33,6 +33,14 @@ export interface ChangelogEntry {
 // staat in git (vóór de PR "Lanceringsdag").
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: '2026-12-11',
+    topics: {
+      Trektelling: [
+        'Met de volumeknop als inspreekknop stopt een druk op de volumeknop nu ook een trektelling, net als de stopknop op het scherm.',
+      ],
+    },
+  },
+  {
     date: '2026-12-10',
     topics: {
       'Android-app': [
