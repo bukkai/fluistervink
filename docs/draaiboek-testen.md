@@ -20,25 +20,14 @@ Een gewone sessie, ontwikkelopties zoals je ze normaal hebt. De zinnen tussen ec
 
 **2.1 Het model sinds de release van 24 nov (#342–#356, was draaiboek release S)**
 
-In deze volgorde:
+Gelopen op 11 dec (Hatertse Hei): punt 4–10 goed. Punt 2 is niet te beoordelen: "een merel" werd in de wind "Eén meer." verstaan en bij de twee merels opgeteld (een verstaanfout); punt 3 is niet gezegd. Dus nog, met de telefoonmicrofoon:
 
 1. "Twee merels" → 2 Merels.
-2. Even later: "een merel" → een **nieuwe** waarneming, niet genegeerd (#342).
+2. Even later: "een merel" → een **nieuwe** waarneming, niet genegeerd en niet opgeteld (#342).
 3. "Nog een merel" → telt op bij de vorige (aantal 2).
-4. "Drie grasmussen", even later "een graszanger" → een nieuwe graszanger; de grasmussen blijven (#346).
-5. "Feedback, die merel was eigenlijk een zanglijster" → alleen feedback; de merel blijft (#346).
-6. "Een kauw. Die hadden we al." → geen tweede kauw (#356).
-7. "Een appelvink, was een lifer" → één appelvink, geen lijster (#351).
-8. "Spreeuwen, niet geteld" → aantal "gezien niet geteld".
-9. "Roepje vink", dan "nee, keep in plaats van vink" → de vink wordt een keep.
-10. "Die laatste weg" → de laatste verdwijnt.
 
 - [ ] Elke uitspraak gaf de verwachte tril, ook met het scherm uit.
 - [ ] Geen dubbele of verdwenen waarnemingen na ontgrendelen.
-
-**2.2 Selfie-stick-knopje en de gesproken bevestiging (#361)**
-
-- [ ] Een paar uitspraken met het knopje, gesproken bevestiging aan. Thuis in Developer → log de regels `speak`: `gesproken: true` zonder dat je iets hoorde = geluid onderweg kwijt; `geen oortjes` = de koptelefoon even niet gezien.
 
 **2.3 Oortjesmicrofoon, telefoon in de zak (#267; ronde 2 opnieuw)**
 
