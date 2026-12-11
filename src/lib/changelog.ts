@@ -43,6 +43,9 @@ export const CHANGELOG: ChangelogEntry[] = [
       Nalopen: [
         'In de lijst met sessies zie je meteen welke een tuintelling was en in welke je doorluisterde.',
       ],
+      'Android-app': [
+        'Bij het opstarten blijft het logo staan tot de app geladen is, in plaats van een zwart scherm. Dit werkt vanaf de volgende versie van de app.',
+      ],
       'Over de app': [
         'De anonieme cijfers per sessie zeggen nu ook of je onderweg was of op één plek bleef, niet hoe ver of waar. Uitzetten kan bij Instellingen.',
       ],
