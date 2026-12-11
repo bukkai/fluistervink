@@ -459,12 +459,12 @@ public class WandelingService extends Service {
                 // toets maar meteen afspelen of pauzeren
                 @Override
                 public void onPlay() {
-                    mediaPress("transport_play", SystemClock.uptimeMillis());
+                    mediaPress("transport_play", SystemClock.uptimeMillis(), -1);
                 }
 
                 @Override
                 public void onPause() {
-                    mediaPress("transport_pause", SystemClock.uptimeMillis());
+                    mediaPress("transport_pause", SystemClock.uptimeMillis(), -1);
                 }
             },
             handler
@@ -517,12 +517,20 @@ public class WandelingService extends Service {
             }
             return;
         }
-        mediaPress(key, event.getDownTime());
+        // Het moment van binnenkomen, niet getDownTime(): een druk van
+        // Bluetooth-oortjes kwam zonder tijdstip (0), waardoor het filter op
+        // spookdrukken en dubbele drukken nooit aansloeg (11 dec)
+        mediaPress(key, SystemClock.uptimeMillis(), event.getDownTime());
     }
 
-    private void mediaPress(String key, long at) {
+    /**
+     * Een druk die start of stopt. `at` in uptime, bij binnenkomst; `downTime`
+     * is wat de toets zelf meldde (alleen voor het log, -1 = geen toets).
+     */
+    private void mediaPress(String key, long at, long downTime) {
         boolean knop = config != null && config.oortjesKnop;
         JSObject data = mediaLog(key);
+        if (downTime >= 0) data.put("downTime", downTime);
         // Het einde van onze eigen stilte, teruggemeld door de koptelefoon.
         // Telt ook niet als eerste druk van een dubbele.
         if (knop && isClaimEcho(at, claimedAt)) {
