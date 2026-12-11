@@ -5,6 +5,7 @@ import {
   AUTO_STOP_AFTER_MS,
   checkStaleSession,
   countPerSession,
+  sessionKind,
   formatDuration,
   isFiledAway,
   notForExport,
@@ -97,7 +98,37 @@ describe('countPerSession', () => {
       observations: 0,
       devNotes: 0,
       unprocessed: 2,
+      trektel: 0,
     });
+  });
+
+  it('telt de stukken uit de trektelmodus', async () => {
+    await db.utterances.bulkAdd([
+      { id: 'a', sessionId: 'telling', recordedAt: now, status: 'done', trektel: true },
+      { id: 'b', sessionId: 'telling', recordedAt: now, status: 'done', trektel: true },
+      { id: 'c', sessionId: 'telling', recordedAt: now, status: 'done' },
+      { id: 'd', sessionId: 'telling', recordedAt: now, status: 'done', kind: 'dev_note' },
+    ]);
+    expect((await countPerSession()).get('telling')).toMatchObject({
+      utterances: 4,
+      devNotes: 1,
+      trektel: 2,
+    });
+  });
+});
+
+describe('sessionKind', () => {
+  it('tuintelling gaat voor, ook al telt hij in de trektelstand', () => {
+    expect(sessionKind({ tuintelling: true }, { trektel: 12 })).toBe('tuintel');
+  });
+
+  it('een sessie met een of meer trektelstukken', () => {
+    expect(sessionKind({}, { trektel: 1 })).toBe('trektel');
+  });
+
+  it('gewoon, of de tellingen zijn nog niet geladen', () => {
+    expect(sessionKind({}, { trektel: 0 })).toBeUndefined();
+    expect(sessionKind({}, undefined)).toBeUndefined();
   });
 });
 
