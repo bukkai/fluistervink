@@ -31,7 +31,7 @@ Een tester (app-b726a027) deed op 20 nov in de eerste sessie een stresstest: 27 
 | "Houtsnip raamslachtoffer", dan "is dood", dan "met het raam gebotst" | goed, in drie stappen | goed |
 | "Onbekend aantal kauwtjes, alleen gehoord" | aantal 1, exact | nu "gezien niet geteld" (regel in de prompt, 22 nov) |
 | "Een goudhaantje, maar de kever niet de vogel" | werd de vogel Goudhaan | #334 (insecten) |
-| "Eén deltavliegen" (geen dier) | Vliegenvanger onbekend, onzeker | **open:** hoort niets te zijn |
+| "Eén deltavliegen" (geen dier) | Vliegenvanger onbekend, onzeker | afgedekt (11 dec, 8×): "Eén deltavliegen" en "Twee deltavliegers boven de duinen" 15 van de 16 keer niets, één keer Vogel onbekend, onzeker |
 | "Female onbekend" | onzeker, met de vraag waar het bij hoort | goed |
 | "Een meeuw, grote meeuw, maar onbekend welke" | Meeuw onbekend, onzeker | goed |
 | BSN zonder en met "feedback" | zonder genegeerd, met bewaard en gedeeld | #18: gaat nu niet meer mee |
@@ -48,7 +48,7 @@ Proef 22 nov: als tekst tegen het model (testset met een nagemaakte export, zond
 | Uitzondering | "Verwijder alles behalve de specht" | alle andere weg, de specht blijft | goed (5×) |
 | Dubbele undo | twee keer "ongedaan maken", dan "toch niet" | één stap terug (redo) | niet geprobeerd; undo en redo zelf hebben tests |
 | Soort en aantal tegelijk | "Die meeuw was een zilvermeeuw, en het waren er drie" | één aanpassing met soort en aantal | **ging soms mis** (afschermvelden in `update_observation`, sinds #338): opgelost met een eigen tool voor afschermen, #340 |
-| Ver terug | correctie op een waarneming van meer dan 20 terug | niet begrepen of onzeker, niet de verkeerde (#6) | niet geprobeerd |
+| Ver terug | correctie op een waarneming van meer dan 20 terug | niet begrepen of onzeker, niet de verkeerde (#6) | geprobeerd 11 dec (8×, `testset/maak-promptgevallen-robuustheid.mjs`): "Nee, die boomklever van daarstraks was een boomkruiper" geeft steeds een nieuwe boomkruiper, onzeker (goed). **"Die boomklever van het begin, dat waren er drie"** past 5 van de 8 keer de oudste waarneming in de lijst aan (een pimpelmees, onzeker), 3 keer een nieuwe boomklever, onzeker. Komt door de regel voor verstaanfouten ("die kei van net" → de kraai). Promptregel alleen als het in het echt voorkomt |
 | Onbekend aantal | "onbekend aantal kauwen", "een heleboel spreeuwen", "veel graspiepers" | telmethode gezien niet geteld, niet onzeker; eBird een X | goed, NL en EN (#336) |
 | Ongeldig aantal | "nul vinken", "een halve houtduif", "min twee" | niet begrepen of onzeker (#5) | goed: nul → niets; half en min → 1 en 2, onzeker |
 | Grote aantallen | "duizenden spreeuwen" tegenover "dertigduizend spreeuwen" | schatting 3000 tegenover 30.000 exact | goed |
@@ -62,7 +62,7 @@ Proef 22 nov: als tekst tegen het model (testset met een nagemaakte export, zond
 | Huisdier | "een kat", "de hond van de buren", "drie koeien in de wei" | niets | **kat ging mis** (Zoogdier onbekend, onzeker): regel in de prompt, nu goed, NL en EN |
 | Fictief of uitgestorven | "een dodo", "een draak" | niets | dodo goed; draak → Draaihals, onzeker (een verstaanfout is daar ook goed denkbaar) |
 | Ontsnapte vogel | "een parkiet", "een pauw in de tuin" | Halsbandparkiet onzeker; pauw als exoot of niets | goed: Halsbandparkiet of Grote Alexanderparkiet; pauw → Vogel onbekend, onzeker |
-| Dubbele namen | "een uil", "een vos", "een reiger" | de gewone betekenis | vos en reiger (Reiger onbekend) goed; uil → Vogel onbekend, onzeker; "Uil onbekend" staat sinds de soortenlijst van 24 nov in de prompt, nog nagaan of het model hem kiest |
+| Dubbele namen | "een uil", "een vos", "een reiger" | de gewone betekenis | vos en reiger (Reiger onbekend) goed; "een uil" en "roepende uil in de verte" → Uil onbekend, 16 van de 16 keer (11 dec) |
 | Volumeknop met podcast of tijdens bellen | indrukken | opname start niet stil; zie veldchecklist | telefoon |
 | Correctie in de wachtrij | offline: "drie vinken", dan "nee, keep" | na bereik eerst de vinken, dan de keep (plan-offline) | telefoon (de wachtrij zelf heeft tests) |
 | Stoppen midden in een opname | Stop tijdens het inspreken | de opname wordt bewaard en verwerkt | telefoon |
