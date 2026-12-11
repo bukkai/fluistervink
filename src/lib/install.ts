@@ -15,6 +15,12 @@ const TOKEN_KEY = 'fluistervink.installToken';
 const TURNSTILE_SCRIPT = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
 /** Zolang wacht de app op Turnstile; een vraag aan de gebruiker telt mee. */
 const TURNSTILE_TIMEOUT_MS = 60_000;
+/**
+ * Zolang wacht de app op Google (Play Integrity); daarna meteen Turnstile.
+ * Normaal duurt het een paar seconden, maar Google antwoordt soms niet, en
+ * zonder grens bleef "Probeer het eens" minutenlang hangen (11 dec).
+ */
+const INTEGRITY_TIMEOUT_MS = 15_000;
 
 export function getInstallToken(): string {
   return localStorage.getItem(TOKEN_KEY) ?? '';
@@ -92,8 +98,13 @@ async function registerOnce(): Promise<{ token: string; tester: string }> {
   const id = installId();
 
   if (isAndroidApp) {
-    const integrity = await playIntegrityToken(await integrityNonce(id), config.playProjectNumber);
-    if (integrity) {
+    const integrity = await withinTime(
+      playIntegrityToken(await integrityNonce(id), config.playProjectNumber),
+      INTEGRITY_TIMEOUT_MS,
+    );
+    if (integrity === TOO_SLOW) {
+      logEvent('install_failed', { via: 'play', error: 'te traag' });
+    } else if (integrity) {
       try {
         return await stored(await call('POST', { id, integrity }));
       } catch (error) {
@@ -110,6 +121,17 @@ async function registerOnce(): Promise<{ token: string; tester: string }> {
   }
   const turnstile = await turnstileToken(config.turnstileSiteKey);
   return stored(await call('POST', { id, turnstile }));
+}
+
+const TOO_SLOW = Symbol('te traag');
+
+/** De uitkomst, of TOO_SLOW als die er na `ms` nog niet is */
+function withinTime<T>(promise: Promise<T>, ms: number): Promise<T | typeof TOO_SLOW> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const slow = new Promise<typeof TOO_SLOW>((resolve) => {
+    timer = setTimeout(() => resolve(TOO_SLOW), ms);
+  });
+  return Promise.race([promise, slow]).finally(() => clearTimeout(timer));
 }
 
 function stored(result: unknown): { token: string; tester: string } {

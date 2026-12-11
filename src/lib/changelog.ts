@@ -35,6 +35,9 @@ export const CHANGELOG: ChangelogEntry[] = [
   {
     date: '2026-12-11',
     topics: {
+      Inspreken: [
+        '"Probeer het eens" in het welkom blijft niet meer hangen als het lang duurt: na anderhalve minuut zie je dat je het nog eens kunt proberen.',
+      ],
       Doorluisteren: [
         'De trektelmodus heet nu Doorluisteren: hij is voor elke telling op één plek, ook in een vogelhut of bij een plas. Je vindt hem nog steeds bij Instellingen, onder Tellen.',
         'Met de volumeknop als inspreekknop stopt een druk op de volumeknop nu ook het doorluisteren, net als de stopknop op het scherm.',
