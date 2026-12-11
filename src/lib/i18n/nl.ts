@@ -281,17 +281,18 @@ export const nl = {
       '{n} ervan zijn al gedeeld met de ontwikkelaar; daar blijft dat staan. Wil je dat ook weg, vraag het dan als feedback.',
   },
 
-  // Trektelmodus (TrektelSettings.svelte)
-  'trektel.label': 'Trektelmodus',
-  'trektel.hint': 'Voor tellen op één plek: de app luistert door.',
+  // Doorluisteren, intern trektelmodus (TrektelSettings.svelte)
+  'trektel.label': 'Doorluisteren',
+  'trektel.hint':
+    'Voor tellen op één plek, zoals trektellen, in een vogelhut of bij een plas: de app luistert door.',
   'trektel.more1':
-    'Tijdens een sessie verschijnt dan de knop "Trektelling starten": de app verwerkt daarna alles wat je zegt, zonder dat je steeds hoeft te drukken. Stilte wordt niet verstuurd. In de Android-app stopt de volumeknop de telling, net als de stopknop (met het scherm uit niet).',
+    'Tijdens een sessie verschijnt dan de knop "Doorluisteren starten": de app verwerkt daarna alles wat je zegt, zonder dat je steeds hoeft te drukken. Stilte wordt niet verstuurd. In de Android-app stopt de volumeknop het doorluisteren, net als de stopknop (met het scherm uit niet).',
   'trektel.more2':
-    'Het scherm blijft aan zolang de telling loopt, dat kost accu. Ga je even naar een andere app (zoals Merlin) of gaat het scherm op slot, dan pauzeert de telling: de microfoon gaat uit (één lange tril) en weer aan als je terugkomt. Na een kwartier weg stopt de telling (twee lange trillen), en na vier uur stopt hij vanzelf.',
+    'Het scherm blijft aan zolang de app doorluistert, dat kost accu. Ga je even naar een andere app (zoals Merlin) of gaat het scherm op slot, dan pauzeert hij: de microfoon gaat uit (één lange tril) en weer aan als je terugkomt. Na een kwartier weg stopt het doorluisteren (twee lange trillen), en na vier uur stopt het vanzelf.',
   'trektel.moreScreenOff':
-    'Staat "Opnemen met het scherm uit" aan (bij Bediening in het veld), dan telt de trektelling ook door met het scherm op slot; alleen een andere app die de microfoon gebruikt, pauzeert hem dan.',
+    'Staat "Opnemen met het scherm uit" aan (bij Bediening in het veld), dan luistert de app ook door met het scherm op slot; alleen een andere app die de microfoon gebruikt, pauzeert hem dan.',
   'trektel.more3':
-    'Per dag verwerkt de app hooguit 5 uur spraak. Daarboven stopt de telling; wat je daarna nog inspreekt, blijft bewaard en kun je de volgende dag met "Opnieuw" laten verwerken.',
+    'Per dag verwerkt de app hooguit 5 uur spraak. Daarboven stopt het doorluisteren; wat je daarna nog inspreekt, blijft bewaard en kun je de volgende dag met "Opnieuw" laten verwerken.',
   // Sessiescherm (ActiveSession.svelte)
   'session.gpsAccuracy': 'Locatie ±{m} m',
   'session.gpsSlow': 'Nog geen locatie, inspreken kan gewoon',
@@ -299,7 +300,7 @@ export const nl = {
   'session.gpsDenied': 'Geen toegang tot locatie. Sta dit toe in de browserinstellingen.',
   'session.gpsUnavailable': 'Locatie niet beschikbaar op dit apparaat.',
   'session.micStarting': 'Microfoon aanzetten…',
-  'session.trektelStart': 'Trektelling starten',
+  'session.trektelStart': 'Doorluisteren starten',
   'session.tuintelStart': 'Begin met tellen',
   'session.tuintelResume': 'Verder luisteren',
   'session.tuintelStartHint':
@@ -310,8 +311,8 @@ export const nl = {
   'session.submit': 'Verwerk',
   'session.talk': 'Inspreken',
   'session.talkStop': 'Stop · {s} s',
-  'session.trektelStop': 'Stop trektelling · {clock}',
-  'session.trektelAskStop': 'Trektelling gestopt. Ook de sessie stoppen?',
+  'session.trektelStop': 'Stop met luisteren · {clock}',
+  'session.trektelAskStop': 'Gestopt met luisteren. Ook de sessie stoppen?',
   'session.trektelAskStopYes': 'Sessie stoppen',
   'session.trektelAskStopNo': 'Verder vogelen',
   'session.trektelPaused': 'Gepauzeerd',
@@ -325,11 +326,11 @@ export const nl = {
   'session.limitAudio': 'vandaag is er al 5 uur ingesproken, het maximum per dag',
   'session.limitModel': 'vandaag zijn er al heel veel uitspraken verwerkt, het maximum per dag',
   'session.trektelStoppedLimit':
-    'Trektelling gestopt: {why}. De stukken blijven bewaard; tik morgen op Opnieuw om ze te laten verwerken.',
+    'Gestopt met doorluisteren: {why}. De stukken blijven bewaard; tik morgen op Opnieuw om ze te laten verwerken.',
   'session.saveFailedFull':
     'De telefoon is vol: de laatste opname kon niet bewaard worden. Maak ruimte vrij (bijvoorbeeld foto’s of oude opnames wissen) en probeer het opnieuw.',
   'session.saveFailed': 'De laatste opname kon niet bewaard worden. Probeer het opnieuw.',
-  'session.trektelStoppedSave': 'Trektelling gestopt. {why}',
+  'session.trektelStoppedSave': 'Gestopt met doorluisteren. {why}',
 
   // Microfoon (microphoneStatus.svelte.ts)
   'mic.headset': 'Luistert met je oortjes',
@@ -362,7 +363,7 @@ export const nl = {
     other: '{n} uitspraken in de wachtrij (zie Uitspraken)',
   },
   'log.trektelBacklog':
-    'Je trektelling liep door: alles uit de afgelopen {minutes} minuten is binnen en wordt nu verwerkt.',
+    'De app luisterde door: alles uit de afgelopen {minutes} minuten is binnen en wordt nu verwerkt.',
   'log.observations': 'Waarnemingen',
   'log.speciesCount': { one: '1 soort', other: '{n} soorten' },
   'log.observationCount': { one: '1 waarneming', other: '{n} waarnemingen' },
@@ -482,7 +483,7 @@ export const nl = {
     other: '{n} uitspraken zijn nog niet verwerkt (bv. geen bereik) en gaan verloren.',
   },
   'sessions.kindTuintel': 'Tuintelling',
-  'sessions.kindTrektel': 'Met trektelling',
+  'sessions.kindTrektel': 'Met doorluisteren',
   'sessions.utterances': { one: '1 uitspraak', other: '{n} uitspraken' },
   'sessions.devNotes': { one: '1 feedbackbericht', other: '{n} feedbackberichten' },
   'sessions.unprocessed': '{n} niet verwerkt',
@@ -854,11 +855,11 @@ export const nl = {
   'player.play': 'Opname afspelen',
 
   // Trektelling (trektel.ts, trektelRecorder.svelte.ts)
-  'trektel.leave': 'Op een ander scherm stopt de trektelling. Toch weggaan?',
+  'trektel.leave': 'Op een ander scherm stopt het doorluisteren. Toch weggaan?',
   'trektel.micNotBack':
-    'Trektelling gestopt: de microfoon ging niet meer aan. Start de telling opnieuw; wat al ingesproken was, is bewaard.',
+    'Gestopt met doorluisteren: de microfoon ging niet meer aan. Start opnieuw; wat al ingesproken was, is bewaard.',
   'trektel.micLost':
-    'Trektelling gestopt: de microfoon viel weg. Start de telling opnieuw; wat al ingesproken was, is bewaard.',
+    'Gestopt met doorluisteren: de microfoon viel weg. Start opnieuw; wat al ingesproken was, is bewaard.',
   'trektel.micFailed': 'De microfoon gaat niet aan.',
 
   // Waarom de app een waarneming onzeker maakt (applyActions.ts, interpret.ts, spokenPlace.ts)

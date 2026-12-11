@@ -127,8 +127,8 @@ Verkeerd verstaan of nog een paar gezien? Zeg het gewoon: "nee, keep in plaats v
 ZONDER NAAR HET SCHERM TE KIJKEN
 Een korte tril betekent opgeslagen, twee trillen dat de app je niet begreep, en een ander patroon dat het opgeslagen is maar met twijfel. Tijdens een sessie werkt de app door met het scherm uit; de tril komt ook met je telefoon op zak. De volumeknop is de inspreekknop. Zet je bij Instellingen "Opnemen met het scherm uit" aan, dan start en stop je een opname met de volumeknop terwijl de telefoon in je zak zit.
 
-TREKTELLEN
-Tel je op één plek, met de telefoon naast je? Start dan een trektelling: de app luistert door en verwerkt alles wat je zegt, zonder dat je steeds op de knop hoeft te drukken.
+DOORLUISTEREN
+Tel je op één plek, met de telefoon naast je, zoals bij het trektellen of in een vogelhut? Zet dan bij Instellingen Doorluisteren aan: de app luistert door en verwerkt alles wat je zegt, zonder dat je steeds op de knop hoeft te drukken.
 
 GEEN BEREIK? GEWOON DOOR
 De app bewaart wat je zegt op je telefoon en verwerkt het zodra er weer verbinding is.

@@ -10,7 +10,7 @@
 /** Onderwerpen, in de volgorde waarin ze op de pagina staan */
 export const TOPICS = [
   'Inspreken',
-  'Trektelling',
+  'Doorluisteren',
   'Nalopen',
   'Export',
   'Back-up',
@@ -35,12 +35,13 @@ export const CHANGELOG: ChangelogEntry[] = [
   {
     date: '2026-12-11',
     topics: {
-      Trektelling: [
-        'Met de volumeknop als inspreekknop stopt een druk op de volumeknop nu ook een trektelling, net als de stopknop op het scherm.',
-        'Na "Stop trektelling" vraagt de app of je ook de sessie wilt stoppen, zodat hij niet per ongeluk blijft doorlopen.',
+      Doorluisteren: [
+        'De trektelmodus heet nu Doorluisteren: hij is voor elke telling op één plek, ook in een vogelhut of bij een plas. Je vindt hem nog steeds bij Instellingen, onder Tellen.',
+        'Met de volumeknop als inspreekknop stopt een druk op de volumeknop nu ook het doorluisteren, net als de stopknop op het scherm.',
+        'Na "Stop met luisteren" vraagt de app of je ook de sessie wilt stoppen, zodat hij niet per ongeluk blijft doorlopen.',
       ],
       Nalopen: [
-        'In de lijst met sessies zie je meteen welke een tuintelling was en in welke je een trektelling deed.',
+        'In de lijst met sessies zie je meteen welke een tuintelling was en in welke je doorluisterde.',
       ],
     },
   },

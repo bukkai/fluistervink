@@ -288,16 +288,17 @@ export const en: Dictionary = {
   },
 
   // Trektelmodus
-  'trektel.label': 'Migration count mode',
-  'trektel.hint': 'For counting from one spot: the app keeps listening.',
+  'trektel.label': 'Continuous listening',
+  'trektel.hint':
+    'For counting from one spot, such as migration counts, in a hide or by a lake: the app keeps listening.',
   'trektel.more1':
-    'During a session you get a "Start migration count" button: the app then processes everything you say, without you having to press each time. Silence isn’t sent. In the Android app the volume button stops the count, just like the stop button (not with the screen off).',
+    'During a session you get a "Start listening" button: the app then processes everything you say, without you having to press each time. Silence isn’t sent. In the Android app the volume button stops listening, just like the stop button (not with the screen off).',
   'trektel.more2':
-    'The screen stays on while the count runs, which uses battery. If you switch to another app (such as Merlin) or the screen locks, the count pauses: the microphone goes off (one long buzz) and back on when you return. After a quarter of an hour away the count stops (two long buzzes), and after four hours it stops by itself.',
+    'The screen stays on while the app keeps listening, which uses battery. If you switch to another app (such as Merlin) or the screen locks, it pauses: the microphone goes off (one long buzz) and back on when you return. After a quarter of an hour away it stops (two long buzzes), and after four hours it stops by itself.',
   'trektel.moreScreenOff':
-    'With "Record with the screen off" on (under Controls in the field), the count also carries on with the screen locked; only another app using the microphone pauses it then.',
+    'With "Record with the screen off" on (under Controls in the field), the app also keeps listening with the screen locked; only another app using the microphone pauses it then.',
   'trektel.more3':
-    'The app processes at most 5 hours of speech a day. Beyond that the count stops; anything you say after that is kept, and you can have it processed the next day with "Retry".',
+    'The app processes at most 5 hours of speech a day. Beyond that it stops listening; anything you say after that is kept, and you can have it processed the next day with "Retry".',
   // Sessiescherm
   'session.gpsAccuracy': 'Location ±{m} m',
   'session.gpsSlow': 'No location yet, you can still speak',
@@ -305,7 +306,7 @@ export const en: Dictionary = {
   'session.gpsDenied': 'No access to location. Allow it in the browser settings.',
   'session.gpsUnavailable': 'Location isn’t available on this device.',
   'session.micStarting': 'Turning on the microphone…',
-  'session.trektelStart': 'Start migration count',
+  'session.trektelStart': 'Start listening',
   'session.tuintelStart': 'Start counting',
   'session.tuintelResume': 'Listen again',
   'session.tuintelStartHint':
@@ -316,8 +317,8 @@ export const en: Dictionary = {
   'session.submit': 'Process',
   'session.talk': 'Speak',
   'session.talkStop': 'Stop · {s} s',
-  'session.trektelStop': 'Stop count · {clock}',
-  'session.trektelAskStop': 'Migration count stopped. Stop the session too?',
+  'session.trektelStop': 'Stop listening · {clock}',
+  'session.trektelAskStop': 'Stopped listening. Stop the session too?',
   'session.trektelAskStopYes': 'Stop session',
   'session.trektelAskStopNo': 'Keep birding',
   'session.trektelPaused': 'Paused',
@@ -332,11 +333,11 @@ export const en: Dictionary = {
   'session.limitModel':
     'a great many voice notes have already been processed today, the daily maximum',
   'session.trektelStoppedLimit':
-    'Migration count stopped: {why}. The chunks are kept; tap Retry tomorrow to have them processed.',
+    'Stopped listening: {why}. The chunks are kept; tap Retry tomorrow to have them processed.',
   'session.saveFailedFull':
     'Your phone is full: the last recording couldn’t be saved. Free up some space (delete photos or old recordings, for example) and try again.',
   'session.saveFailed': 'The last recording couldn’t be saved. Please try again.',
-  'session.trektelStoppedSave': 'Migration count stopped. {why}',
+  'session.trektelStoppedSave': 'Stopped listening. {why}',
 
   // Microfoon
   'mic.headset': 'Listening through your earbuds',
@@ -369,7 +370,7 @@ export const en: Dictionary = {
     other: '{n} voice notes in the queue (see Voice notes)',
   },
   'log.trektelBacklog':
-    'Your migration count kept going: everything from the last {minutes} minutes is in and is now being processed.',
+    'The app kept listening: everything from the last {minutes} minutes is in and is now being processed.',
   'log.observations': 'Observations',
   'log.speciesCount': { one: '1 species', other: '{n} species' },
   'log.observationCount': { one: '1 observation', other: '{n} observations' },
@@ -489,7 +490,7 @@ export const en: Dictionary = {
     other: '{n} voice notes haven’t been processed yet (no signal, for example) and will be lost.',
   },
   'sessions.kindTuintel': 'Garden count',
-  'sessions.kindTrektel': 'With migration count',
+  'sessions.kindTrektel': 'With continuous listening',
   'sessions.utterances': { one: '1 voice note', other: '{n} voice notes' },
   'sessions.devNotes': { one: '1 feedback message', other: '{n} feedback messages' },
   'sessions.unprocessed': '{n} not processed',
@@ -857,11 +858,11 @@ export const en: Dictionary = {
   'player.play': 'Play recording',
 
   // Trektelling
-  'trektel.leave': 'The migration count stops on another screen. Leave anyway?',
+  'trektel.leave': 'Listening stops on another screen. Leave anyway?',
   'trektel.micNotBack':
-    'Migration count stopped: the microphone wouldn’t come back on. Start the count again; what you already said has been kept.',
+    'Stopped listening: the microphone wouldn’t come back on. Start again; what you already said has been kept.',
   'trektel.micLost':
-    'Migration count stopped: the microphone dropped out. Start the count again; what you already said has been kept.',
+    'Stopped listening: the microphone dropped out. Start again; what you already said has been kept.',
   'trektel.micFailed': 'The microphone won’t come on.',
 
   // Waarom de app een waarneming onzeker maakt
