@@ -217,7 +217,7 @@ export const nl = {
   'prefs.schermUit': 'Opnemen met het scherm uit',
   'prefs.oortjesKnop': 'Ook de knop op de oortjes',
   'prefs.oortjesKnopMore':
-    'Met het scherm uit start en stopt ook de knop op je oortjes of koptelefoon een opname, net als de volumeknop. Dat lukt alleen als de druk bij Fluistervink aankomt: staat er een muziek- of podcastapp open, dan pakt die de knop, en sommige oortjes werken maar om en om. Om de knop te krijgen speelt de app een kort stil geluid; bij een koptelefoon die ook met een ander apparaat verbonden is, kan dat de muziek daar even stilzetten. Druk je vlak nadat het scherm uitging, dan telt dat nog niet: wacht een paar tellen. De volumeknop werkt altijd.',
+    'Met het scherm uit start en stopt ook de knop op je oortjes of koptelefoon een opname, net als de volumeknop. Dat werkt het beste als ze alleen met je telefoon verbonden zijn. Staat er een muziek- of podcastapp open, dan pakt die de knop. Om de knop te krijgen speelt de app een kort stil geluid; is je koptelefoon ook met een ander apparaat verbonden, dan kan de muziek daar even stoppen en doet de knop soms iets anders dan je verwacht. Werkt een druk vlak nadat het scherm uitging niet, druk dan nog een keer. De volumeknop werkt altijd.',
   'prefs.zeldzaamOnzeker': 'Zeldzame soort wordt onzeker',
   'prefs.zeldzaamOnzekerMore':
     'Kiest de app een soort die bij waarneming.nl zeldzaam of zeer zeldzaam is, dan wordt de waarneming onzeker, zodat je hem thuis bovenaan ziet. Meestal is het een verwisseling met een gewone soort.',
