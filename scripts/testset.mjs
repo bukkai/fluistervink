@@ -29,6 +29,9 @@
 //                     "Spanje", docs/plan-andere-landen.md); standaard nl.
 //                     Uitspraken met een ander land in de export slaat hij
 //                     over: hun label hoort bij een andere lijst
+//   --verstaan        alleen de spraakherkenning meten, zonder het model: met
+//                     --stt opgeslagen zonder API, met een ander --stt-model
+//                     alleen de kosten van de spraak (docs/plan-spraakherkenning.md)
 //   --laadtest        alleen de code van de app laden en stoppen (zonder
 //                     export of sleutels; draait in CI, zie check.yml)
 //
@@ -54,6 +57,9 @@
 //   die destijds werd aangepast, met de waarden zoals ze nu zijn.
 // - ongedaan maken en dev notes die het model herkende: zoals destijds.
 // - genegeerde uitspraken: er hoort niets uit te komen (een dev note mag).
+// Elke run meet ook de spraakherkenning apart (Verstaan, scripts/verstaan.ts):
+// staat de soort die klopt met zijn naam in het transcript? Een fout zonder
+// die naam is een verstaanfout, een fout mét de naam een fout van het model.
 // Overgeslagen: dev notes met "dev note" ervoor (gaan niet naar het model),
 // teruggedraaide en mislukte uitspraken.
 
@@ -77,6 +83,7 @@ const { values: opts, positionals } = parseArgs({
     stil: { type: 'boolean', default: false },
     'context-nieuw': { type: 'boolean', default: false },
     laadtest: { type: 'boolean', default: false },
+    verstaan: { type: 'boolean', default: false },
     soortgroepen: { type: 'boolean', default: true },
     insecten: { type: 'boolean', default: false },
     broedcodes: { type: 'boolean', default: false },
@@ -124,7 +131,8 @@ const SNAKE = {
 // ---------------------------------------------------------------------------
 // Code van de app laden, en een proxy starten
 
-const replay = !opts.laadtest && (opts.model !== 'origineel' || opts.stt !== 'opgeslagen');
+const replay =
+  !opts.laadtest && ((opts.model !== 'origineel' && !opts.verstaan) || opts.stt !== 'opgeslagen');
 
 let proxy;
 if (replay) {
@@ -180,6 +188,7 @@ const { MODEL, CONTEXT_SIZE, countKind, interpret, parseResponse } =
 const { promptVersionFor } = await loader.ssrLoadModule('/src/lib/prompt.ts');
 const { transcribe } = await loader.ssrLoadModule('/src/lib/transcribe.ts');
 const { devNoteText } = await loader.ssrLoadModule('/src/lib/devNotePrefix.ts');
+const { mentions } = await loader.ssrLoadModule('/scripts/verstaan.ts');
 const vocab = await loader.ssrLoadModule('/src/lib/vocab.ts');
 // Insecten (ontwikkeloptie): de lijst laden en aanzetten, zoals insects.ts in de app
 if (opts.insecten && opts.soortgroepen) {
@@ -203,7 +212,11 @@ if (opts.laadtest) {
   process.exit(0);
 }
 
-const model = opts.model === 'origineel' ? 'origineel' : (opts.model ?? MODEL);
+const model = opts.verstaan
+  ? 'geen'
+  : opts.model === 'origineel'
+    ? 'origineel'
+    : (opts.model ?? MODEL);
 
 // ---------------------------------------------------------------------------
 // Testset opbouwen uit de export
@@ -375,6 +388,38 @@ function kindOf(expected) {
   return 'niets (genegeerd)';
 }
 
+/**
+ * Soorten die in de uitspraak genoemd moeten zijn: de nieuwe waarnemingen en
+ * een correctie naar een andere soort ("nee, keep"). Een aantal aanpassen
+ * ("dat waren er drie") noemt geen soort.
+ */
+function saidSpecies(expected) {
+  return [
+    ...expected.adds.map((a) => a.speciesId),
+    ...expected.updates
+      .filter((u) => u.values.speciesId !== undefined && u.values.speciesId !== u.before.speciesId)
+      .map((u) => u.values.speciesId),
+  ];
+}
+
+const nicknames = new Map();
+for (const a of [...vocab.aliases, ...vocab.groups.flatMap((g) => vocab.aliasesOf(g.id))])
+  nicknames.set(a.soort, [...(nicknames.get(a.soort) ?? []), ...a.bijnamen]);
+
+/** Namen waarmee de soort verstaan is: Nederlands, bijnamen, Engels */
+function namesOf(id) {
+  const s = vocab.getSpecies(id);
+  if (!s) return [];
+  // Engels ook zonder voorvoegsel: "robin" voor European Robin
+  const english = vocab.englishNamesOf(s).flatMap((n) => [n, n.split(' ').at(-1)]);
+  return [s.name, ...(nicknames.get(s.id) ?? []), ...english];
+}
+
+/** Per genoemde soort: staat hij in het transcript? */
+function heardIn(transcript, expected) {
+  return saidSpecies(expected).map((id) => ({ id, heard: mentions(transcript, namesOf(id)) }));
+}
+
 // ---------------------------------------------------------------------------
 // Uitvoeren
 
@@ -402,6 +447,7 @@ async function run(item) {
       return { ...result, actions: [{ type: 'dev_note' }] };
     if (!text) return { ...result, actions: [] };
   }
+  if (opts.verstaan) return { ...result, actions: [] };
   if (model === 'origineel') {
     return { ...result, ...parseResponse(u.llmOutput, context, opts.soortgroepen, language) };
   }
@@ -602,6 +648,8 @@ const outputs = await pool(items, Number(opts.parallel), run);
 const results = items.map((item, i) => {
   const got = outputs[i];
   const base = { id: item.u.id, kind: kindOf(item.expected), original: item.u.transcript, ...got };
+  base.heard = heardIn(got.transcript ?? item.u.transcript, item.expected);
+  if (opts.verstaan && !got.error) return base;
   if (got.error)
     return {
       ...base,
@@ -643,48 +691,77 @@ console.log(
   }\n`,
 );
 
-const ok = results.filter((r) => r.ok).length;
-line('Helemaal goed', ok, results.length);
-for (const kind of [...new Set(results.map((r) => r.kind))].sort()) {
-  const of = results.filter((r) => r.kind === kind);
-  line(`  ${kind}`, of.filter((r) => r.ok).length, of.length);
-}
-const sp = results.reduce(
-  (s, r) => ({ e: s.e + r.species.expected, f: s.f + r.species.found, x: s.x + r.species.extra }),
-  { e: 0, f: 0, x: 0 },
-);
-console.log('');
-line('Soorten gevonden', sp.f, sp.e);
-console.log(`  ${'Soorten extra'.padEnd(30)} ${String(sp.x).padStart(3)}`);
-console.log(
-  `  ${'Soort-ID hersteld via naam'.padEnd(30)} ${String(results.reduce((s, r) => s + (r.warnings?.length ?? 0), 0)).padStart(3)}`,
-);
-console.log(
-  `  ${'Onzeker gemarkeerd'.padEnd(30)} ${String(results.reduce((s, r) => s + (r.uncertain ?? 0), 0)).padStart(3)}`,
-);
-console.log('\nVelden bij de goede soort:');
-for (const f of FIELDS.slice(1)) {
-  const stats = results.flatMap((r) => r.fieldStats).filter(([name]) => name === f);
-  line(`  ${label(f)}`, stats.filter(([, good]) => good).length, stats.length);
-}
-if (replay) {
-  console.log(
-    `\nTijd: model ${median(results.map((r) => r.llmMs))} (mediaan)` +
-      (opts.stt !== 'opgeslagen' ? `, spraak ${median(results.map((r) => r.sttMs))}` : ''),
+if (!opts.verstaan) {
+  const ok = results.filter((r) => r.ok).length;
+  line('Helemaal goed', ok, results.length);
+  for (const kind of [...new Set(results.map((r) => r.kind))].sort()) {
+    const of = results.filter((r) => r.kind === kind);
+    line(`  ${kind}`, of.filter((r) => r.ok).length, of.length);
+  }
+  const sp = results.reduce(
+    (s, r) => ({ e: s.e + r.species.expected, f: s.f + r.species.found, x: s.x + r.species.extra }),
+    { e: 0, f: 0, x: 0 },
   );
+  console.log('');
+  line('Soorten gevonden', sp.f, sp.e);
+  console.log(`  ${'Soorten extra'.padEnd(30)} ${String(sp.x).padStart(3)}`);
+  console.log(
+    `  ${'Soort-ID hersteld via naam'.padEnd(30)} ${String(results.reduce((s, r) => s + (r.warnings?.length ?? 0), 0)).padStart(3)}`,
+  );
+  console.log(
+    `  ${'Onzeker gemarkeerd'.padEnd(30)} ${String(results.reduce((s, r) => s + (r.uncertain ?? 0), 0)).padStart(3)}`,
+  );
+  console.log('\nVelden bij de goede soort:');
+  for (const f of FIELDS.slice(1)) {
+    const stats = results.flatMap((r) => r.fieldStats).filter(([name]) => name === f);
+    line(`  ${label(f)}`, stats.filter(([, good]) => good).length, stats.length);
+  }
+  if (replay) {
+    console.log(
+      `\nTijd: model ${median(results.map((r) => r.llmMs))} (mediaan)` +
+        (opts.stt !== 'opgeslagen' ? `, spraak ${median(results.map((r) => r.sttMs))}` : ''),
+    );
+  }
+
+  if (!opts.stil) {
+    const fixed = results.filter((r) => r.warnings?.length);
+    if (fixed.length) console.log(`\nHersteld door de app (${fixed.length}):`);
+    for (const r of fixed)
+      console.log(`  "${r.transcript}"\n${r.warnings.map((w) => `    - ${w}`).join('\n')}`);
+    const wrong = results.filter((r) => !r.ok);
+    if (wrong.length) console.log(`\nFout (${wrong.length}):`);
+    for (const r of wrong) {
+      const changed = r.transcript !== r.original ? `\n    (destijds: "${r.original}")` : '';
+      console.log(`\n  "${r.transcript}"  [${r.id.slice(0, 8)}, ${r.kind}]${changed}`);
+      for (const d of r.diffs) console.log(`    - ${d}`);
+    }
+  }
 }
 
-if (!opts.stil) {
-  const fixed = results.filter((r) => r.warnings?.length);
-  if (fixed.length) console.log(`\nHersteld door de app (${fixed.length}):`);
-  for (const r of fixed)
-    console.log(`  "${r.transcript}"\n${r.warnings.map((w) => `    - ${w}`).join('\n')}`);
+// Verstaan: de spraakherkenning apart (scripts/verstaan.ts)
+const said = results.flatMap((r) => r.heard ?? []);
+const notHeard = results.filter((r) => r.heard?.some((h) => !h.heard));
+console.log('\nVerstaan (soortnaam in het transcript):');
+line('  Soortnaam verstaan', said.filter((h) => h.heard).length, said.length);
+line(
+  '  Uitspraak met gemiste naam',
+  notHeard.length,
+  results.filter((r) => r.heard?.length).length,
+);
+if (!opts.verstaan) {
   const wrong = results.filter((r) => !r.ok);
-  if (wrong.length) console.log(`\nFout (${wrong.length}):`);
-  for (const r of wrong) {
-    const changed = r.transcript !== r.original ? `\n    (destijds: "${r.original}")` : '';
-    console.log(`\n  "${r.transcript}"  [${r.id.slice(0, 8)}, ${r.kind}]${changed}`);
-    for (const d of r.diffs) console.log(`    - ${d}`);
+  const sttWrong = wrong.filter((r) => r.heard?.some((h) => !h.heard)).length;
+  const modelWrong = wrong.filter((r) => r.heard?.length && r.heard.every((h) => h.heard)).length;
+  console.log(`  Van de ${wrong.length} fouten:`);
+  line('    naam niet verstaan', sttWrong, wrong.length);
+  line('    naam verstaan, toch fout', modelWrong, wrong.length);
+  line('    zonder soortnaam', wrong.length - sttWrong - modelWrong, wrong.length);
+}
+if (!opts.stil && notHeard.length) {
+  console.log(`\nNiet verstaan (${notHeard.length}):`);
+  for (const r of notHeard) {
+    const missed = r.heard.filter((h) => !h.heard).map((h) => speciesName(h.id));
+    console.log(`  "${r.transcript}"  [${r.id.slice(0, 8)}] → ${missed.join(', ')}`);
   }
 }
 

@@ -16,6 +16,11 @@ export default defineConfig({
     // happy-dom niet steeds opnieuw opzetten scheelt ruim de helft (13 → 5 s)
     pool: 'vmThreads',
     setupFiles: ['src/test-setup.ts'],
-    include: ['src/**/*.test.ts', 'worker/**/*.test.ts', 'build/**/*.test.ts'],
+    include: [
+      'src/**/*.test.ts',
+      'worker/**/*.test.ts',
+      'build/**/*.test.ts',
+      'scripts/**/*.test.ts',
+    ],
   },
 });

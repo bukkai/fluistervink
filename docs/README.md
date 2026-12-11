@@ -28,6 +28,7 @@ Elk plan begint met datum en status. Een afgerond plan gaat naar `archief/`; de 
 | `plan-trektelmodus.md` | trektelmodus; gebouwd, proef met tester Maarten; met het scherm uit sinds v0.7 voor iedereen (keuze bij Instellingen) |
 | `plan-tuintelling.md` | Nationale Tuinvogeltelling (29–31 jan 2027): kern gebouwd als ontwikkeloptie (21 nov); in januari voor iedereen, zonder officiële samenwerking met Vogelbescherming (besloten 24 nov) |
 | `plan-insecten.md` | insecten inspreken: vangnet per groep met opzoeken (nu), korte lijst opvallende soorten in de prompt (april); laag 1 gebouwd als ontwikkeloptie `insecten` (22 nov) |
+| `plan-spraakherkenning.md` | de spraakherkenning beter maken (doel: vier keer minder gemiste soortnamen); stap 1, de maat Verstaan in de testset, gebouwd (11 dec), beginpunt 88% |
 | `plan-robuustheid.md` | edge cases die een tester zou proberen; code klaar, nog een paar gevallen op de telefoon en in de testset |
 | `plan-engels.md` | de app in het Engels; stap 1–3 en de schermen van stap 5 gedaan (ontwikkeloptie "English"); volgende: Engelse testset, na de betaalde laag |
 | `plan-wakeword.md` | wake word "Fluistervink" met openWakeWord; eerste model ±73% herkend; proef in de app die alleen logt, alleen voor de eigenaar (10 dec); licentie van de kenmerken nog uitzoeken |
