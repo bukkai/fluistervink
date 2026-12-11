@@ -30,7 +30,7 @@
   } from './trektelPosition';
   import { syncSessionService } from './sessionService';
   import { createTalkButton } from './talkButton';
-  import { trektelEnabled, volumeKeyAction } from './trektel';
+  import { markTrektelUsed, trektelEnabled, trektelUsedBefore, volumeKeyAction } from './trektel';
   import { startTuintelCount, tuintelPhase } from './tuintelling';
   import { startTrektel, stopTrektel, trektel, trektelSupported } from './trektelRecorder.svelte';
   import { microphoneLine, refreshMicrophones } from './microphoneStatus.svelte';
@@ -356,6 +356,7 @@
   // Trektelmodus (docs/plan-trektelmodus.md): alleen als hij bij Instellingen
   // aanstaat. Niet bij een tuintelling: die heeft zijn eigen knop onderaan.
   let trektelOn = $derived(trektelEnabled() && trektelSupported() && !session.tuintelling);
+  let trektelUsed = $state(trektelUsedBefore());
 
   // Tuintelling (tuintelling.ts): tellen gaat in de trektelstand, met één
   // knop "Begin met tellen" in de duimzone; daar begint het half uur. Zonder
@@ -397,7 +398,11 @@
       // (anders de gewone trektelling, `trektel_native_failed` in het log)
       { native: screenOffEnabled() },
     );
-    if (started) vibrate('recording');
+    if (started) {
+      vibrate('recording');
+      markTrektelUsed();
+      trektelUsed = true;
+    }
   }
 
   // Plafond per dag bereikt (5 uur spraak of 500 keer het model, proxy): de trektelling stoppen in
@@ -529,6 +534,10 @@
     </button>
   {/if}
 </div>
+<!-- Wat de knop doet, tot je hem één keer gebruikt hebt -->
+{#if trektelOn && trektel.startedAt === undefined && !trektelUsed}
+  <p class="hint trektel-hint">{t('session.trektelStartHint')}</p>
+{/if}
 
 <form onsubmit={submit}>
   <input
@@ -894,6 +903,10 @@
     content: '';
     position: absolute;
     inset: -0.6rem -0.25rem;
+  }
+
+  .trektel-hint {
+    margin: -0.25rem 0 0.5rem;
   }
 
   .trektel-start:disabled {

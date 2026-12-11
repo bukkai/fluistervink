@@ -21,6 +21,11 @@
           <input type="checkbox" bind:checked={enabled} onchange={toggle} />
           {t('trektel.label')}
         </label>
+        <!-- Naast elkaar, zodat het verschil met de gewone manier meteen te zien is -->
+        <ul class="ways hint">
+          <li><strong>{t('trektel.wayPress')}</strong> {t('trektel.wayPressText')}</li>
+          <li><strong>{t('trektel.wayListen')}</strong> {t('trektel.wayListenText')}</li>
+        </ul>
         <p class="hint">{t('trektel.hint')}</p>
       </div>
     {/snippet}
@@ -39,6 +44,12 @@
 <style>
   .item {
     display: grid;
+    gap: 0.35rem;
+  }
+
+  .ways {
+    display: grid;
     gap: 0.25rem;
+    padding-left: 1.1rem;
   }
 </style>

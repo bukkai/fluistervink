@@ -42,6 +42,7 @@ export const CHANGELOG: ChangelogEntry[] = [
         'De trektelmodus heet nu Doorluisteren: hij is voor elke telling op één plek, ook in een vogelhut of bij een plas. Je vindt hem nog steeds bij Instellingen, onder Tellen.',
         'Met de volumeknop als inspreekknop stopt een druk op de volumeknop nu ook het doorluisteren, net als de stopknop op het scherm.',
         'Na "Stop met luisteren" vraagt de app of je ook de sessie wilt stoppen, zodat hij niet per ongeluk blijft doorlopen.',
+        'Bij Instellingen staat nu naast elkaar wat het verschil is tussen gewoon inspreken en Doorluisteren, en onder de knop "Doorluisteren starten" staat in één zin wat hij doet (tot je hem een keer gebruikt hebt).',
       ],
       Nalopen: [
         'In de lijst met sessies zie je meteen welke een tuintelling was en in welke je doorluisterde.',
