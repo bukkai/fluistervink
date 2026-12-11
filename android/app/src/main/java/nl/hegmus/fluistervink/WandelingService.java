@@ -93,11 +93,13 @@ public class WandelingService extends Service {
     private static final long CLAIM_AGAIN_MS = 15_000;
 
     /**
-     * Mediatoetsen binnen deze tijd na het claimen tellen niet (alleen loggen).
-     * Een koptelefoon (Sony XM5) meldt het einde van onze stilte terug als
-     * pauzetoets: in de logs van 18 nov–4 dec telkens 3,2–4,7 s na het
-     * claimen, ook met Speak-to-Chat uit. Een echte druk zo snel na het
-     * claimen (scherm net uit) gaat dan verloren; de volumeknop werkt wel.
+     * De eerste mediatoets binnen deze tijd na het claimen telt niet (alleen
+     * loggen). Een koptelefoon (Sony XM5) meldt het einde van onze stilte
+     * terug: in de logs van 18 nov–11 dec 0,1–4,7 s na het claimen, ook met
+     * Speak-to-Chat uit, en nooit meer dan één keer. Is de eerste toets een
+     * echte druk, dan gaat die ene verloren; de volumeknop werkt wel. Eerst
+     * telde elke toets in deze tijd niet, en dan moest je soms drie tot zes
+     * keer drukken (11 dec).
      */
     private static final long CLAIM_ECHO_MS = 6_000;
 
@@ -179,14 +181,14 @@ public class WandelingService extends Service {
     private long lastMediaKeyAt = 0;
     /** Wanneer we de mediaknop het laatst probeerden te krijgen (uptime), 0 = nooit */
     private long claimedAt = 0;
+    /** Mediatoetsen sinds het laatste claimen (isClaimEcho) */
+    private int keysSinceClaim = 0;
     /** Stilte die speelt zolang een opname loopt (recordingSilence), anders null */
     private AudioTrack recordingSilence;
-    /** Wanneer die stilte het laatst stopte (uptime), 0 = nooit */
-    private long silenceEndedAt = 0;
-    /** De mediatoets die nu een opname start of stopt (mediaPress → press), anders null */
-    private String pressKey;
-    /** De lopende opname begon met "pauzeren": dan geen stilte (isQuietRecording) */
-    private boolean recordingQuiet = false;
+    /** De laatste mediatoets van de oortjes, ook een die niet telde; null = nog geen */
+    private String lastHeadsetKey;
+    /** De lopende opname kreeg geen stilte (wantsSilence), al gelogd */
+    private boolean silenceSkipped = false;
     private Opname opname;
     private String opnameVia;
     /** Loopt er een trektelling in de service (alleen met `config`) */
@@ -535,17 +537,13 @@ public class WandelingService extends Service {
         boolean knop = config != null && config.oortjesKnop;
         JSObject data = mediaLog(key);
         if (downTime >= 0) data.put("downTime", downTime);
+        // Ook een toets die niet telt, zet de oortjes om (wantsSilence)
+        lastHeadsetKey = key;
+        int sinceClaim = keysSinceClaim++;
         // Het einde van onze eigen stilte, teruggemeld door de koptelefoon.
         // Telt ook niet als eerste druk van een dubbele.
-        if (knop && isClaimEcho(at, claimedAt)) {
+        if (knop && isClaimEcho(at, claimedAt, sinceClaim)) {
             data.put("actie", "na_claim");
-            log("mediaknop", data);
-            return;
-        }
-        // Zo ook een pauzetoets kort na het einde van de stilte van een opname.
-        // De volgende echte druk is dan "afspelen", en die telt wel.
-        if (knop && isSilenceEcho(key, at, silenceEndedAt)) {
-            data.put("actie", "na_stilte");
             log("mediaknop", data);
             return;
         }
@@ -556,30 +554,17 @@ public class WandelingService extends Service {
         data.put("actie", !knop ? "knop_uit" : twice ? "dubbel" : "druk");
         log("mediaknop", data);
         if (knop && !twice) {
-            pressKey = key;
-            try {
-                press("oortjes");
-            } finally {
-                pressKey = null;
-            }
+            press("oortjes");
         }
     }
 
     /**
-     * Of een toets kort na het claimen kwam. Beide in uptime (KeyEvent en
-     * SystemClock.uptimeMillis); `claimedAt` 0 = nooit geclaimd.
+     * Of een toets de eerste kort na het claimen is. Beide tijden in uptime
+     * (SystemClock.uptimeMillis); `claimedAt` 0 = nooit geclaimd;
+     * `keysSinceClaim` = hoeveel toetsen er al eerder kwamen sinds het claimen.
      */
-    static boolean isClaimEcho(long at, long claimedAt) {
-        return claimedAt > 0 && at >= claimedAt && at - claimedAt < CLAIM_ECHO_MS;
-    }
-
-    /**
-     * Of een pauzetoets kort na het einde van de stilte van een opname kwam:
-     * dan meldt de koptelefoon misschien dat einde terug, net als na het
-     * claimen. Afspelen telt wel: dat is de druk voor een nieuwe opname.
-     */
-    static boolean isSilenceEcho(String key, long at, long silenceEndedAt) {
-        return isPauseKey(key) && isClaimEcho(at, silenceEndedAt);
+    static boolean isClaimEcho(long at, long claimedAt, int keysSinceClaim) {
+        return keysSinceClaim == 0 && claimedAt > 0 && at >= claimedAt && at - claimedAt < CLAIM_ECHO_MS;
     }
 
     static boolean isPauseKey(String key) {
@@ -587,15 +572,16 @@ public class WandelingService extends Service {
     }
 
     /**
-     * Of een opname zonder stilte moet. Oortjes die om en om "afspelen" en
-     * "pauzeren" sturen (Sony XM5), sturen na "pauzeren" altijd "afspelen", en
-     * dat gooit Android weg zolang er iets speelt. Begon de opname met
-     * "pauzeren" (de koptelefoon dacht dat er iets speelde, bv. vlak na het
-     * claimen), dan dus geen stilte, zodat de stopdruk doorkomt (11 dec). Een
-     * opname met de volumeknop of de knop in de app houdt de stilte.
+     * Of een opname stilte moet krijgen, naar de laatste toets van de oortjes.
+     * Oortjes die om en om "afspelen" en "pauzeren" sturen (Sony XM5), sturen
+     * na "pauzeren" altijd "afspelen", en dat gooit Android weg zolang er iets
+     * speelt. Was de laatste toets "pauzeren", dan dus geen stilte, zodat de
+     * stopdruk doorkomt. Dat geldt ook voor een opname met de volumeknop of de
+     * knop in de app: eerst kreeg die altijd stilte, en dan moest je op de
+     * oortjes twee keer drukken om te stoppen (11 dec).
      */
-    static boolean isQuietRecording(String via, String key) {
-        return "oortjes".equals(via) && isPauseKey(key);
+    static boolean wantsSilence(String lastHeadsetKey) {
+        return !isPauseKey(lastHeadsetKey);
     }
 
     /** Wat we bij elke mediatoets loggen: welke, en sinds wanneer we de knop hebben */
@@ -627,6 +613,7 @@ public class WandelingService extends Service {
     private void claimMediaButton(String why) {
         if (config == null || mediaSession == null || !config.oortjesKnop) return;
         claimedAt = SystemClock.uptimeMillis();
+        keysSinceClaim = 0;
         JSObject data = new JSObject();
         data.put("waarom", why);
         data.put("audiofocus", false);
@@ -691,11 +678,19 @@ public class WandelingService extends Service {
      * speelt, dus "afspelen" komt door en start; de stilte speelt, dus
      * "pauzeren" komt door en stopt. Op 18 nov liep de stilte de hele tijd
      * door; dan viel juist "afspelen" weg (docs/roadmap-android.md).
-     * Begon de opname met "pauzeren", dan juist niet (isQuietRecording).
+     * Was de laatste toets van de oortjes "pauzeren", dan juist niet
+     * (wantsSilence).
      */
     void updateRecordingSilence() {
-        boolean recording = opname != null ? !recordingQuiet : webRecording;
-        boolean wanted = config != null && config.oortjesKnop && trektel == null && recording;
+        boolean recording = opname != null || webRecording;
+        boolean active = config != null && config.oortjesKnop && trektel == null && recording;
+        boolean wanted = active && wantsSilence(lastHeadsetKey);
+        if (active && !wanted && !silenceSkipped) {
+            JSObject quiet = new JSObject();
+            quiet.put("toets", lastHeadsetKey);
+            log("stilte_overgeslagen", quiet);
+        }
+        silenceSkipped = active && !wanted;
         if (wanted && recordingSilence == null) startRecordingSilence();
         else if (!wanted && recordingSilence != null) stopRecordingSilence();
     }
@@ -739,7 +734,6 @@ public class WandelingService extends Service {
         AudioTrack track = recordingSilence;
         if (track == null) return;
         recordingSilence = null;
-        silenceEndedAt = SystemClock.uptimeMillis();
         try {
             track.stop();
         } catch (IllegalStateException ignored) {
@@ -813,12 +807,6 @@ public class WandelingService extends Service {
         }
         opname = next;
         opnameVia = via;
-        recordingQuiet = isQuietRecording(via, pressKey);
-        if (recordingQuiet) {
-            JSObject quiet = new JSObject();
-            quiet.put("toets", pressKey);
-            log("stilte_overgeslagen", quiet);
-        }
         TrillenPlugin.tril(this, settings.trilStart);
         handler.postDelayed(recordingTooLong, settings.maxMs);
         updateNotification("Opname loopt · volumeknop of oortjes stopt");

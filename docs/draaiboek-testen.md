@@ -14,18 +14,16 @@ Op de beta, met de Android-app, tenzij er iets anders staat. Vink af wat werkt; 
 
 Helemaal gedaan op 25 nov; wat werkte is weggehaald. Uitslag van de knop op de oortjes (1.5 en 1.9) in `docs/vrijgave.md`, Knop op de oortjes.
 
-**1.10 Knop op de oortjes: één druk om te stoppen (debug-APK `fluistervink-0.8+211-oortjes-stilte-na-druk.apk`)**
+**1.10 Knop op de oortjes: één druk om te starten en te stoppen (debug-APK `fluistervink-0.8+215-oortjes-wisselstand.apk`)**
 
-Met de XM5, de keuzes "Opnemen met het scherm uit" en "Ook de knop op de oortjes" aan, geen muziek op de laptop of de telefoon. Op 11 dec moest je om en om twee keer drukken om te stoppen; deze APK speelt stilte tijdens een opname, zodat de stopdruk doorkomt.
+Met de XM5, de keuzes "Opnemen met het scherm uit" en "Ook de knop op de oortjes" aan, geen muziek op de laptop of de telefoon. Op 11 dec (vierde ronde) moest je vlak na het claimen soms drie tot zes keer drukken, en twee keer om te stoppen als je met de volumeknop was begonnen.
 
-- [ ] Scherm uit, ruim 6 s wachten, dan een opname met de oortjes. Begint hij met "pauzeren" (`KEYCODE_MEDIA_PAUSE`), dan hoort `screen_off_stilte_overgeslagen` erbij te staan, en hoort één druk hem te stoppen (dan `KEYCODE_MEDIA_PLAY`). Daarna de volgende opname: kost het starten een extra druk?
-- [ ] Vijf keer achter elkaar: één druk, inspreken, één druk. Goed als: elke keer start- en stoptril, vijf waarnemingen; in het log per opname `screen_off_stilte_aan`, een `KEYCODE_MEDIA_PLAY` om te starten en een `KEYCODE_MEDIA_PAUSE` om te stoppen.
-- [ ] Na het stoppen 10 s niets doen. Goed als: geen nieuwe opname vanzelf; een eventuele pauzetoets staat als `actie: "na_stilte"` in het log.
-- [ ] Meteen na een opname (binnen een paar seconden) weer drukken. Goed als: de nieuwe opname start (afspelen telt wel).
-- [ ] Muziek op de laptop aan: valt die stil tijdens een opname? Noteren; hoort in de uitleg bij de keuze als het zo is.
-- [ ] Met de knop in de app opnemen, scherm op slot, stoppen met de oortjes. Goed als: hij stopt met één druk.
-- [ ] Sessie starten, scherm uit, 10 s niets doen. Goed als: geen opname en geen tril; in Developer → log `screen_off_mediaknop` met `actie: "na_claim"` (rond 3–5 s na `screen_off_knop_claim`).
-- [ ] Scherm aan en weer uit (na meer dan 15 s, anders claimt de app niet opnieuw), 10 s wachten, dan één druk op de oortjes, inspreken, weer een druk. Goed als: start- en stoptril, de waarneming staat erin, in het log `actie: "druk"`.
+- [ ] Sessie starten en meteen (binnen 6 s) met de oortjes een opname starten. Goed als: hooguit één druk extra; in het log hooguit één `actie: "na_claim"` per `screen_off_knop_claim`.
+- [ ] Scherm uit en meteen een opname met de oortjes. Zelfde als hierboven.
+- [ ] Vijf keer achter elkaar: één druk, inspreken, één druk. Goed als: elke keer start- en stoptril, vijf waarnemingen.
+- [ ] Starten met de volumeknop, stoppen met de oortjes, een paar keer, en ook andersom. Goed als: elke keer één druk; bij een opname zonder stilte `screen_off_stilte_overgeslagen` in het log.
+- [ ] Na het stoppen 10 s niets doen. Goed als: geen nieuwe opname vanzelf.
+- [ ] Sessie starten, scherm uit, 10 s niets doen. Goed als: geen opname en geen tril.
 - [ ] Scherm uit en meteen (binnen 6 s) op de oortjes drukken. Verwacht: telt niet (`na_claim`), geen tril. De volumeknop doet het dan wel. Hinderlijk in het veld? Dan het venster korter maken.
 - [ ] Met een trektelling hoort de knop niets te doen (daar zat hij al niet in); alleen nagaan dat er geen opname tussendoor start.
 
