@@ -49,9 +49,9 @@ Elke opname begint een halve seconde vóór de druk op de knop, zodat het eerste
 
 Een back-up vraagt waar hij heen moet (Drive, een SD-kaart, een andere map); bij exporteren voor waarneming.nl en eBird komt "Op een andere plek opslaan" naast Exporteren, dat in Downloads blijft.
 
-- **Soort:** native (`kiezen` in `BestandPlugin.java`, gemeld als `plekKiezen`) en web. Een oudere app slaat alles op in Downloads, ook met de optie aan.
-- **Getest 11 dec** (debug-APK `…+220`, draaiboek 1.11): het werkte. Back-up via het venster naar Drive en terugzetten; een export naar Drive en naar een map naar keuze; gewoon Exporteren komt in Downloads. Op 15 okt ging het nog mis met een CSV in Drive (uitgegrijsd bij waarneming.nl); daarom ging de app toen zonder vraag naar Downloads.
-- **Lanceren:** de back-up voor iedereen laten vragen, zonder keuze; de exportknop ook (de test ging goed). Dan ook `#privacy` (Privacy.svelte en Privacy.en.svelte noemen nu Downloads) en een regel in de changelog. Pas met een nieuwe app-versie.
+- **Soort:** native (`kiezen` in `BestandPlugin.java`, gemeld als `plekKiezen`) en web. Een oudere app slaat alles op in Downloads.
+- **Getest 11 dec** (debug-APK `…+220`, draaiboek 1.11): het werkte. Back-up via het venster naar Drive en terugzetten; een export naar Drive en naar een map naar keuze; gewoon Exporteren komt in Downloads.
+- **Gelanceerd in de webcode (11 dec):** geen ontwikkeloptie meer; zichtbaar in elke app die `plekKiezen` meldt, dus in Play vanaf de volgende app-versie (`v0.9` of `v1.0`). `#privacy` en changelog bijgewerkt.
 
 ### Knop op de oortjes (`oortjesKnop`, #372)
 

@@ -82,13 +82,6 @@
       hint: 'Alleen om te meten wat het kost dat de app met het scherm uit wakker blijft. Aan: de webcode bevriest weer na een minuut met het scherm uit, er is geen tril na een opname of een stuk van de trektelling, en alles wordt pas verwerkt als het scherm aangaat. Opnemen gaat gewoon door. Na de meting weer uitzetten (docs/draaiboek-testen.md, 3.2).',
       available: screenOffSupported,
     },
-    {
-      option: 'plekKiezen',
-      group: 'review',
-      label: 'Zelf kiezen waar een bestand komt',
-      hint: 'Een back-up vraagt elke keer waar hij heen moet (Drive, een SD-kaart, een andere map), in plaats van altijd in Downloads. Bij exporteren voor waarneming.nl en eBird komt er een knop "Op een andere plek opslaan" bij; Exporteren blijft Downloads. Werkt pas in de app-versie na v0.8; in een oudere app gaat alles nog naar Downloads.',
-      available: nativeFileSaveSupported,
-    },
   ];
 
   const shown = items.filter((item) => item.available !== false);

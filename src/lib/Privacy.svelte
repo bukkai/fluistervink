@@ -151,8 +151,10 @@
         Opnames, tekst, tijdstip en locatie van elke uitspraak, je waarnemingen, de duur en afstand
         van een sessie en een logboek van wat de app deed staan in de opslag van de app (of de
         browser) op je telefoon, tot je ze verwijdert. Een back-up bij
-        <a href="{app}#instellingen">Instellingen</a> is een bestand op je telefoon (in de Android-app
-        in Downloads) dat nergens heen gaat, tenzij je het zelf ergens neerzet.
+        <a href="{app}#instellingen">Instellingen</a> is een bestand dat alleen gaat waar jij het neerzet.
+        In de Android-app kies je zelf de plek, bijvoorbeeld een map op je telefoon of Google Drive (in
+        een oudere versie van de app komt hij altijd in Downloads). Bij exporteren voor waarneming.nl
+        of eBird kan dat ook, met "Op een andere plek opslaan".
       </p>
       <p>
         In de Android-app staat tijdens een sessie een melding van Fluistervink, zodat de app met

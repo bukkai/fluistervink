@@ -144,8 +144,10 @@
         Recordings, text, time and location of each voice note, your observations, the duration and
         distance of a session and a log of what the app did are kept in the storage of the app (or
         the browser) on your phone, until you delete them. A backup under
-        <a href="{app}#instellingen">Settings</a> is a file on your phone (in the Android app in Downloads)
-        that goes nowhere, unless you put it somewhere yourself.
+        <a href="{app}#instellingen">Settings</a> is a file that only goes where you put it. In the Android
+        app you choose the place yourself, for example a folder on your phone or Google Drive (an older
+        version of the app always puts it in Downloads). When exporting for waarneming.nl or eBird you
+        can do the same, with "Save somewhere else".
       </p>
       <p>
         In the Android app, Fluistervink shows a notification during a session, so the app keeps
