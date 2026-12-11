@@ -478,6 +478,8 @@ export const nl = {
     one: '1 uitspraak is nog niet verwerkt (bv. geen bereik) en gaat verloren.',
     other: '{n} uitspraken zijn nog niet verwerkt (bv. geen bereik) en gaan verloren.',
   },
+  'sessions.kindTuintel': 'Tuintelling',
+  'sessions.kindTrektel': 'Met trektelling',
   'sessions.utterances': { one: '1 uitspraak', other: '{n} uitspraken' },
   'sessions.devNotes': { one: '1 feedbackbericht', other: '{n} feedbackberichten' },
   'sessions.unprocessed': '{n} niet verwerkt',

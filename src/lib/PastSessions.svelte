@@ -9,6 +9,7 @@
     formatDuration,
     isFiledAway,
     notForExport,
+    sessionKind,
   } from './sessions';
   import { EBIRD_IMPORT_URL, exportForEbird, pendingForEbird, setChecklist } from './ebirdExport';
   import { exportContent, openActions } from './exportReminder';
@@ -127,10 +128,14 @@
     stopSelecting();
   }
 
-  /** "1 u 5 min · 12 uitspraken · 15 waarnemingen" */
+  const KIND_LABELS = { tuintel: 'sessions.kindTuintel', trektel: 'sessions.kindTrektel' } as const;
+
+  /** "Met trektelling · 1 u 5 min · 12 uitspraken · 15 waarnemingen" */
   function summary(session: Session): string {
     const c = $counts?.get(session.id);
+    const kind = sessionKind(session, c);
     return [
+      kind && t(KIND_LABELS[kind]),
       formatDuration((session.endedAt ?? session.startedAt) - session.startedAt),
       c && t('sessions.utterances', { n: c.utterances }),
       c && t('log.observationCount', { n: c.observations }),
