@@ -96,16 +96,52 @@ Tjeerd krijgt een eigen spoor, omdat het broedseizoen een harde deadline is en d
 4. **Een brug van Joyce naar Inez:** na de tuintelling een uitnodiging in de app om hem ook eens mee te nemen op een wandeling. Alleen als januari goed gaat.
 5. **De bijvangst in het verhaal:** toegankelijkheid als onderwerp voor Vroege Vogels en de regionale pers (`docs/plan-marketing.md`, Kanalen).
 
-## Meten (voorstel)
+## Meten
 
-Uit de cijfers is nu niet af te lezen wie Inez is en wie Kas. Er is een voorstel, nog niet besloten en nog niet gebouwd:
+Uitgewerkt op 11 dec, nog niet gebouwd. Het doel is de twee getallen voor Inez (Hoe we dat volgen, punt 2) apart te zien van de anderen.
 
-- De telefoon rekent bij het stoppen één grof kenmerk per sessie uit: **onderweg** (meer dan een paar honderd meter afgelegd), **vaste plek** (Doorluisteren of nauwelijks verplaatst) of **tuintelling**. Dat gaat zonder plek, route of afstand mee in de anonieme cijfers.
-- Statistieken toont dan per kenmerk het deel van de sessies en van de gebruikers die terugkomen. Alleen totalen, zoals nu, en percentages pas vanaf 5 mensen.
-- Het is een nieuw gegeven dat de telefoon verlaat, dus `#privacy` en `Privacy.en.svelte` moeten in dezelfde PR mee.
+### Wat er al is, en wat niet kan
+
+- **Verbruik per installatie** (`worker/usage.ts`, D1): per dag, installatie en sessie, met het soort uitspraak (`kind`: knop, trektel, tuintelling, proberen). Statistieken rekent hiermee al uit of mensen blijven: per week van het eerste gebruik, welk deel na 1, 2, 4 en 8 weken nog actief was (`cohorts` in `src/lib/stats.ts`). Het soort uitspraak telt daarin nog niet mee.
+- **Anonieme cijfers per sessie** (`src/lib/summaries.ts`, `worker/summaries.ts`): duur, aantallen, nagelopen, geëxporteerd, trektel, tuintelling, afwijkende keuzes, platform, de week en de week van de installatie (`cohort`). Bewust **zonder installatie**.
+- **Dus:** of een *persoon* terugkomt, zit alleen in het verbruik. Hoe een *sessie* ging, zit alleen in de anonieme cijfers. Die twee koppelen we niet, want dan zijn de anonieme cijfers niet meer anoniem. Het voorstel gebruikt ze daarom elk voor hun eigen vraag.
+
+### Deel A: terugkomen per soort gebruiker, zonder nieuwe gegevens
+
+- **Per installatie** een soort, uit het verbruik in de eerste vier weken na het eerste gebruik:
+  - **tuinteller:** alleen uitspraken uit de tuintelling;
+  - **trekteller:** minstens de helft van de uitspraken uit Doorluisteren;
+  - **met de knop:** de rest. Dat zijn Inez, Anne en Tjeerd, die je hier niet van elkaar kunt onderscheiden, maar Inez is verreweg de grootste groep.
+- **Statistieken** toont de bestaande tabel "blijven ze?" per soort: na 1, 2, 4 en 8 weken nog actief. Het getal voor Inez is "met de knop, na 8 weken".
+- **Code:** `activitySince` in `worker/usage.ts` telt per dag en installatie ook de uitspraken per `kind`. Daarna `cohorts` met een groep erbij in `src/lib/stats.ts`, en de tabel in `src/lib/Statistics.svelte`.
+- **Privacy:** er gaat niets nieuws van de telefoon af. Het verbruik per installatie bestaat al en wordt na 13 maanden ingekort (`pruneUsage`). Wel nagaan of de tekst op `#privacy` "statistieken" al dekt.
+- **Grens:** percentages pas vanaf 5 mensen per groep, zoals nu. Voor de trektellers en tuintellers duurt dat waarschijnlijk tot het voorjaar.
+
+### Deel B: hoe een sessie ging, per soort sessie
+
+- **Eén nieuw veld** in de anonieme cijfers: `spread` met de waarde `onderweg`, `plek` of `onbekend`. De telefoon rekent het bij het versturen uit de plekken van de uitspraken van die sessie. Is de grootste afstand van de eerste goede plek tot een andere goede plek (nauwkeurigheid 50 m of beter) 250 m of meer, dan is het `onderweg`, anders `plek`. Zonder twee goede plekken is het `onbekend`.
+  - Het hangt niet af van de afstand voor eBird, want die telt alleen als de gebruiker dat aanzet.
+  - Een tuin, vogelhut of telpost blijft onder 250 m, een wandeling of fietstocht komt erboven.
+  - Er gaat alleen de categorie mee: geen afstand, plek of route.
+- **Statistieken**, kaart "Hoe sessies gaan": per soort sessie (onderweg, op een plek, trektelling, tuintelling) het aandeel van de sessies, de mediane duur, de uitspraken, wat niet begrepen werd, wat nagelopen is en wat naar waarneming.nl ging. Het getal voor Inez is "onderweg, naar waarneming.nl".
+- **Code:**
+  - `summarize` in `src/lib/summaries.ts`, met `SessionSummary` in `src/lib/stats.ts`;
+  - `checkSummary` in `worker/summaries.ts`, die alleen deze drie waarden doorlaat, plus een kolom `spread TEXT` met `ALTER TABLE` zoals bij `settings` (NULL = een oudere app);
+  - `perSessionWeek` of een nieuwe functie ernaast in `src/lib/stats.ts`;
+  - de kaart in `Statistics.svelte`.
+- **Privacy:** een nieuw gegeven dat de telefoon verlaat. Dus in dezelfde PR een zin op `Privacy.svelte` en `Privacy.en.svelte`, bij de anonieme cijfers ("of je onderweg was of op één plek, zonder de plek zelf").
+- **Tests:** `summarize` met plekken (onderweg, plek, te onnauwkeurig, geen plekken), `checkSummary` die een andere waarde weigert, en de verdeling in `stats.ts`.
+
+### Volgorde en wat het kost
+
+1. **Deel A eerst.** Het vraagt geen nieuwe gegevens en de cijfers gaan terug tot de lancering. Eén PR, alleen voor het scherm van de eigenaar.
+2. **Dan deel B.** Een tweede PR, met de privacypagina's. Telt alleen sessies die stoppen nadat de nieuwe versie op de telefoon staat.
+3. **Het kost niets aan API-tegoed.** Alleen rekenwerk op de proxy en de telefoon.
+
+**Wat het niet kan:** Inez en Anne zijn in deel A allebei "met de knop". In deel B zijn hun sessies allebei "onderweg". Een fietser is niet van een wandelaar te onderscheiden zonder snelheid, en die laten we bewust weg. Voor de focus is dat genoeg: de vraag is of de mensen die onderweg met de knop vogelen blijven en exporteren.
 
 ## Open
 
-- Het voorstel bij Meten: bouwen of niet.
+- Meten: deel A en B bouwen (uitgewerkt 11 dec).
 - De uitkomst van de gesprekken (punt 3 bij Hoe we dat volgen).
 - De doelgroep in `CLAUDE.md` aanpassen voor de BMP: pas als die ontwikkeloptie begint (`docs/plan-bmp.md`, Open beslissingen).
