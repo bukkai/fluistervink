@@ -12,20 +12,7 @@ Op de beta, met de Android-app, tenzij er iets anders staat. Vink af wat werkt; 
 
 ## 1. Thuis aan tafel
 
-Helemaal gedaan op 25 nov; wat werkte is weggehaald. Uitslag van de knop op de oortjes (1.5 en 1.9) in `docs/vrijgave.md`, Knop op de oortjes.
-
-**1.10 Knop op de oortjes: één druk om te starten en te stoppen (debug-APK `fluistervink-0.8+220-oortjes-wisselstand.apk`)**
-
-Met de XM5, de keuzes "Opnemen met het scherm uit" en "Ook de knop op de oortjes" aan, geen muziek op de laptop of de telefoon. Op 11 dec (vierde ronde) moest je vlak na het claimen soms drie tot zes keer drukken, en twee keer om te stoppen als je met de volumeknop was begonnen.
-
-- [ ] Sessie starten en meteen (binnen 6 s) met de oortjes een opname starten. Goed als: hooguit één druk extra; in het log hooguit één `actie: "na_claim"` per `screen_off_knop_claim`.
-- [ ] Scherm uit en meteen een opname met de oortjes. Zelfde als hierboven.
-- [ ] Vijf keer achter elkaar: één druk, inspreken, één druk. Goed als: elke keer start- en stoptril, vijf waarnemingen.
-- [ ] Starten met de volumeknop, stoppen met de oortjes, een paar keer, en ook andersom. Goed als: elke keer één druk; bij een opname zonder stilte `screen_off_stilte_overgeslagen` in het log.
-- [ ] Na het stoppen 10 s niets doen. Goed als: geen nieuwe opname vanzelf.
-- [ ] Sessie starten, scherm uit, 10 s niets doen. Goed als: geen opname en geen tril.
-- [ ] Scherm uit en meteen (binnen 6 s) op de oortjes drukken. Verwacht: telt niet (`na_claim`), geen tril. De volumeknop doet het dan wel. Hinderlijk in het veld? Dan het venster korter maken.
-- [ ] Met een trektelling hoort de knop niets te doen (daar zat hij al niet in); alleen nagaan dat er geen opname tussendoor start.
+Helemaal gedaan op 25 nov; wat werkte is weggehaald. Uitslag van de knop op de oortjes (1.5, 1.9 en 1.10, afgerond 11 dec) in `docs/vrijgave.md`, Knop op de oortjes.
 
 **1.11 Zelf de plek kiezen (debug-APK met `plekKiezen`)**
 
