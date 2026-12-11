@@ -148,6 +148,7 @@ export const nl = {
   'tryout.messageLimit':
     'Voor vandaag is het maximum aantal uitspraken bereikt. Morgen kan het weer.',
   'tryout.failed': 'Dat lukte even niet. Probeer het nog eens.',
+  'tryout.slow': 'Dat duurde te lang. Probeer het nog eens.',
   'tryout.offline': 'Je hebt nu geen verbinding. Probeer het als je weer online bent.',
 
   // Wat is er nieuw? (Changelog.svelte)

@@ -154,6 +154,7 @@ export const en: Dictionary = {
   'tryout.audioLimit': 'The daily limit for speech has been reached. Try again tomorrow.',
   'tryout.messageLimit': 'The daily limit for voice notes has been reached. Try again tomorrow.',
   'tryout.failed': 'That didn’t work just now. Please try again.',
+  'tryout.slow': 'That took too long. Please try again.',
   'tryout.offline': 'You have no connection right now. Try again when you’re back online.',
 
   // Wat is er nieuw? (Changelog.svelte)

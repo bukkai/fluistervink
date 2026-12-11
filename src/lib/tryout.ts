@@ -42,28 +42,54 @@ export function describeAdd(action: Extract<Action, { type: 'add' }>): TryLine {
   };
 }
 
+/**
+ * Zolang wacht "Probeer het eens" in totaal. Normaal een paar seconden; de
+ * eerste keer meldt de app zich ook aan, en een vakje van Turnstile mag de
+ * gebruiker nog aanvinken. Daarna liever "probeer het nog eens" dan een knop
+ * die minutenlang op "Even luisteren…" blijft staan (11 dec).
+ */
+export const TRY_TIMEOUT_MS = 90_000;
+
+/** Probeer het eens duurde te lang */
+export class TryTimeoutError extends Error {
+  constructor() {
+    super('te traag');
+  }
+}
+
 /** Spraakherkenning en model, in de taal van de app, zonder iets op te slaan. */
 export async function tryUtterance(audio: Blob, groups: boolean): Promise<TryResult> {
   const startedAt = Date.now();
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const tooSlow = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new TryTimeoutError()), TRY_TIMEOUT_MS);
+  });
   try {
-    const { text: transcript } = await transcribe(audio, { groups, language, kind: 'proberen' });
-    let lines: TryLine[] = [];
-    if (transcript) {
-      // Geen eerdere waarnemingen: verwijzingen ("nog drie") kunnen hier niet
-      const { actions } = await interpret(transcript, [], {
-        groups,
-        language,
-        kind: 'proberen',
-      });
-      lines = actions.flatMap((action) => (action.type === 'add' ? [describeAdd(action)] : []));
-    }
-    logEvent('tryout', { ms: Date.now() - startedAt, observations: lines.length });
-    return { transcript, lines };
+    // Wat na de grens nog binnenkomt, wordt genegeerd; er wordt toch niets bewaard
+    return await Promise.race([recognize(audio, groups, startedAt), tooSlow]);
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     logEvent('tryout_failed', { ms: Date.now() - startedAt, error: message });
     throw error;
+  } finally {
+    clearTimeout(timer);
   }
+}
+
+async function recognize(audio: Blob, groups: boolean, startedAt: number): Promise<TryResult> {
+  const { text: transcript } = await transcribe(audio, { groups, language, kind: 'proberen' });
+  let lines: TryLine[] = [];
+  if (transcript) {
+    // Geen eerdere waarnemingen: verwijzingen ("nog drie") kunnen hier niet
+    const { actions } = await interpret(transcript, [], {
+      groups,
+      language,
+      kind: 'proberen',
+    });
+    lines = actions.flatMap((action) => (action.type === 'add' ? [describeAdd(action)] : []));
+  }
+  logEvent('tryout', { ms: Date.now() - startedAt, observations: lines.length });
+  return { transcript, lines };
 }
 
 /** Foutmelding in gewone taal */
@@ -74,5 +100,7 @@ export function tryErrorText(error: unknown): string {
   if (error instanceof ApiError && error.code === 'message_limit') {
     return t('tryout.messageLimit');
   }
-  return navigator.onLine ? t('tryout.failed') : t('tryout.offline');
+  if (!navigator.onLine) return t('tryout.offline');
+  if (error instanceof TryTimeoutError) return t('tryout.slow');
+  return t('tryout.failed');
 }

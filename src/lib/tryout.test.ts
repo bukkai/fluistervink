@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { HOUTDUIF, REE, toolResponse, VINK } from '../test-helpers';
 import { ApiError, createMessage, transcribe } from './api';
-import { tryErrorText, tryUtterance } from './tryout';
+import { TRY_TIMEOUT_MS, TryTimeoutError, tryErrorText, tryUtterance } from './tryout';
 
 // "Probeer het eens": dezelfde spraakherkenning en hetzelfde model als in een
 // sessie, met de uitkomst in gewone woorden, en zonder iets op te slaan.
@@ -92,7 +92,27 @@ describe('tryUtterance', () => {
   });
 });
 
+describe('te traag', () => {
+  it('geeft het na de grens op, ook als de spraakherkenning nooit antwoordt', async () => {
+    vi.useFakeTimers();
+    try {
+      vi.mocked(transcribe).mockReturnValue(new Promise(() => {}));
+      const attempt = tryUtterance(audio, false);
+      const outcome = expect(attempt).rejects.toBeInstanceOf(TryTimeoutError);
+      await vi.advanceTimersByTimeAsync(TRY_TIMEOUT_MS);
+      await outcome;
+      expect(createMessage).not.toHaveBeenCalled();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+});
+
 describe('tryErrorText', () => {
+  it('zegt dat het te lang duurde', () => {
+    expect(tryErrorText(new TryTimeoutError())).toMatch(/te lang/);
+  });
+
   it('legt het plafond per dag uit', () => {
     expect(tryErrorText(new ApiError('te veel', 429, 'audio_limit'))).toMatch(/maximum/);
     expect(tryErrorText(new ApiError('te veel', 429, 'message_limit'))).toMatch(/uitspraken/);
