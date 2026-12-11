@@ -23,6 +23,8 @@
 //                     voor model en spraakherkenning
 //   --insecten        ook insecten (ontwikkeloptie "Insecten",
 //                     docs/plan-insecten.md); alleen met de soortgroepen
+//   --broedcodes      alle broedcodes als gedrag (ontwikkeloptie "Broedcodes",
+//                     docs/plan-bmp.md)
 //   --land <code>     soortenlijst van een ander land ("es": ontwikkeloptie
 //                     "Spanje", docs/plan-andere-landen.md); standaard nl.
 //                     Uitspraken met een ander land in de export slaat hij
@@ -77,6 +79,7 @@ const { values: opts, positionals } = parseArgs({
     laadtest: { type: 'boolean', default: false },
     soortgroepen: { type: 'boolean', default: true },
     insecten: { type: 'boolean', default: false },
+    broedcodes: { type: 'boolean', default: false },
     land: { type: 'string', default: 'nl' },
   },
   allowNegative: true,
@@ -183,6 +186,8 @@ if (opts.insecten && opts.soortgroepen) {
   vocab.registerInsects(JSON.parse(readFileSync(join(ROOT, 'data/soorten-insecten.json'), 'utf8')));
   vocab.setInsectsEnabled(true);
 }
+// Broedcodes (ontwikkeloptie), zoals main.ts in de app
+if (opts.broedcodes) vocab.setBreedingEnabled(true);
 const { DEFAULT_COUNTING_METHOD } = vocab;
 // Ter plaatse en gezien hebben per soortgroep een eigen ID; elk geldt als standaard
 const DEFAULTS = {

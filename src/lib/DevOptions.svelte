@@ -5,6 +5,7 @@
   // ze stond. Teksten alleen in het Nederlands: alleen de eigenaar ziet ze.
   import { devOptionOn, setDevOption, type DevOption } from './devOptions';
   import { syncInsects } from './insects';
+  import { setBreedingEnabled } from './vocab';
   import { requestBluetoothMicrophone, screenOffSupported } from './native';
   import type { SettingsGroup } from './preferences';
 
@@ -38,6 +39,12 @@
       group: 'understanding',
       label: 'Insecten',
       hint: 'Met "Ook andere dieren inspreken" aan ook insecten: kevers, wantsen, hommels, bijen, wespen, mieren, nachtvlinders, sprinkhanen en zweefvliegen. "Een hommel" wordt Hommel onbekend; een soortnaam ("een aardhommel", "goudhaantje, de kever") zoekt de app op, altijd onzeker. Zonder "kever" of "insect" blijft een vogelnaam een vogel (docs/plan-insecten.md).',
+    },
+    {
+      option: 'broedcodes',
+      group: 'understanding',
+      label: 'Broedcodes (BMP)',
+      hint: 'Alle broedcodes van Sovon als gedrag, voor een broedvogelkartering: "paartje", "baltsend paar", "vliegt de nestkast in", "afleidingsgedrag", "nest met eieren" of "nest met jongen" naast zingend, alarm, voer en nestbouw. Ook bovenaan bij gedrag als je een waarneming aanpast. Een verplaatste vogel ("de tjiftjaf zit nu bij het hek") wordt een andere plek, geen nieuwe waarneming (docs/plan-bmp.md).',
     },
     {
       option: 'tuintelling',
@@ -90,6 +97,7 @@
       void requestBluetoothMicrophone();
     }
     if (item.option === 'insecten') void syncInsects();
+    if (item.option === 'broedcodes') setBreedingEnabled(checked[item.option]);
     // De taal en het land staan vast zolang de app draait (i18n/index.ts, region.ts)
     if (item.option === 'english' || item.option === 'spanje') location.reload();
   }

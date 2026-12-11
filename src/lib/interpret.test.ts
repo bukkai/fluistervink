@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
 import {
   ATALANTA,
   BOOMKLEVER,
@@ -11,6 +11,7 @@ import {
   toolResponse,
 } from '../test-helpers';
 import { countKind, describeContext, userMessage, parseResponse } from './interpret';
+import { setBreedingEnabled } from './vocab';
 
 // parseResponse is de poortwachter tussen model en database: wat hier
 // doorkomt, voert de app uit. Het model mag geen soorten verzinnen en niet
@@ -582,5 +583,24 @@ describe('andere soortgroepen', () => {
   it('beschrijft de context met de codes van de groep', () => {
     const text = describeContext([observation({ speciesId: REE, activityId: 16, methodId: 592 })]);
     expect(text).toContain('Ree, foeragerend, prenten');
+  });
+});
+
+// Broedcodes van Sovon als gedrag (ontwikkeloptie, docs/plan-bmp.md)
+describe('broedcodes', () => {
+  afterEach(() => setBreedingEnabled(false));
+
+  // 3052 = paar in broedbiotoop, 3115 = bezet nest met jongen
+  const response = toolResponse(
+    ['add_observation', { species_name: 'Vink', species_id: VINK, count: 1, activity_id: 3052 }],
+    ['add_observation', { species_name: 'Vink', species_id: VINK, count: 1, activity_id: 3115 }],
+  );
+
+  it.each([false, true])('accepteert ze alleen met de ontwikkeloptie (soortgroepen: %s)', (g) => {
+    expect(parseResponse(response, [], g).actions).toHaveLength(0);
+    setBreedingEnabled(true);
+    const { actions, rejected } = parseResponse(response, [], g);
+    expect(rejected).toEqual([]);
+    expect(actions.map((a) => a.type === 'add' && a.fields.activityId)).toEqual([3052, 3115]);
   });
 });

@@ -17,6 +17,9 @@
  * - `insecten`: met "Ook andere dieren inspreken" ook insecten (kevers,
  *   wantsen, hommels, bijen, wespen, nachtvlinders, sprinkhanen, zweefvliegen;
  *   insects.ts, docs/plan-insecten.md, laag 1)
+ * - `broedcodes`: alle broedcodes van Sovon als gedrag ("paartje", "nest met
+ *   jongen", "afleidingsgedrag"), in de prompt en bovenaan in het formulier
+ *   (vocab.ts, `setBreedingEnabled`; docs/plan-bmp.md, stap 2)
  * - `webviewSlapen`: met het scherm uit de WebView níet in beeld houden
  *   (`keepWebviewVisible` in screenOff.svelte.ts), alleen om de accu te
  *   vergelijken; dan geen tril en geen verwerking tot het scherm aangaat
@@ -32,6 +35,7 @@ export type DevOption =
   | 'spanje'
   | 'tuintelling'
   | 'insecten'
+  | 'broedcodes'
   | 'webviewSlapen'
   | 'wekwoord';
 
