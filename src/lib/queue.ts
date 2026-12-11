@@ -71,6 +71,7 @@ export async function submitRecording(
       recordedAt: recording.startedAt,
       audio,
       audioDurationMs: recording.durationMs,
+      ...(recording.preRollMs && { preRollMs: recording.preRollMs }),
       ...(options.trektel && { trektel: true }),
     },
     lookup,
@@ -114,7 +115,13 @@ function saveFailed(error: unknown, sessionId: string, trektel?: boolean): void 
 async function submit(
   fields: Pick<
     Utterance,
-    'sessionId' | 'recordedAt' | 'transcript' | 'audio' | 'audioDurationMs' | 'trektel'
+    | 'sessionId'
+    | 'recordedAt'
+    | 'transcript'
+    | 'audio'
+    | 'audioDurationMs'
+    | 'preRollMs'
+    | 'trektel'
   >,
   lookup: Promise<PositionLookup>,
 ): Promise<boolean> {

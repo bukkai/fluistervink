@@ -31,6 +31,10 @@
  * - `plekKiezen`: bij een back-up kiest de gebruiker zelf de plek, bij een
  *   export kan het met "Op een andere plek opslaan" (`canChoosePlace` in
  *   export.ts). Alleen in een Android-app die `plekKiezen` meldt
+ * - `vooropname`: zolang het sessiescherm open is, blijft de microfoon aan
+ *   en begint elke opname een halve seconde vóór de druk op de knop
+ *   (preRoll.ts; docs/plan-spraakherkenning.md, stap 2a). Alleen in de app
+ *   zelf, niet in de service met het scherm uit
  */
 export type DevOption =
   | 'oortjesMicrofoon'
@@ -41,7 +45,8 @@ export type DevOption =
   | 'broedcodes'
   | 'webviewSlapen'
   | 'wekwoord'
-  | 'plekKiezen';
+  | 'plekKiezen'
+  | 'vooropname';
 
 const PREFIX = 'fluistervink.dev.';
 

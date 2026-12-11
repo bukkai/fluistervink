@@ -153,6 +153,11 @@ export interface Utterance {
    */
   audio?: StoredAudio | Blob;
   audioDurationMs?: number;
+  /**
+   * Zoveel van de opname is van vóór de druk op de knop (vooropname,
+   * preRoll.ts); `recordedAt` is dan zoveel eerder. Leeg zonder vooropname.
+   */
+  preRollMs?: number;
   /** Moment waarop de gebruiker de opname wiste (`deleteRecordings`); de rest blijft */
   audioDeletedAt?: number;
   /** Bij een opname leeg tot de spraakherkenning klaar is */
