@@ -33,6 +33,14 @@ export interface ChangelogEntry {
 // staat in git (vóór de PR "Lanceringsdag").
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: '2026-12-11',
+    topics: {
+      Nalopen: [
+        'In de lijst met sessies zie je meteen welke een tuintelling was en in welke je een trektelling deed.',
+      ],
+    },
+  },
+  {
     date: '2026-12-10',
     topics: {
       'Android-app': [

@@ -485,6 +485,8 @@ export const en: Dictionary = {
     one: '1 voice note hasn’t been processed yet (no signal, for example) and will be lost.',
     other: '{n} voice notes haven’t been processed yet (no signal, for example) and will be lost.',
   },
+  'sessions.kindTuintel': 'Garden count',
+  'sessions.kindTrektel': 'With migration count',
   'sessions.utterances': { one: '1 voice note', other: '{n} voice notes' },
   'sessions.devNotes': { one: '1 feedback message', other: '{n} feedback messages' },
   'sessions.unprocessed': '{n} not processed',

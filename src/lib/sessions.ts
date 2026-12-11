@@ -161,6 +161,8 @@ export interface SessionCounts {
    * is niet leeg.
    */
   unprocessed: number;
+  /** Stukken uit de trektelmodus: de lijst noemt de sessie "met trektelling" */
+  trektel: number;
 }
 
 /** Aantal uitspraken, waarnemingen en dev notes per sessie, voor het overzicht */
@@ -168,21 +170,41 @@ export async function countPerSession(): Promise<Map<string, SessionCounts>> {
   const counts = new Map<string, SessionCounts>();
   const get = (id: string) => {
     if (!counts.has(id))
-      counts.set(id, { utterances: 0, observations: 0, devNotes: 0, unprocessed: 0 });
+      counts.set(id, { utterances: 0, observations: 0, devNotes: 0, unprocessed: 0, trektel: 0 });
     return counts.get(id)!;
   };
   // Alleen de index lezen, niet de uitspraken zelf (die bevatten de audio)
   for (const id of await db.utterances.orderBy('sessionId').keys()) get(id as string).utterances++;
   for (const id of await db.observations.orderBy('sessionId').keys())
     get(id as string).observations++;
-  // `kind` heeft geen index; de audio wordt pas gelezen als iemand hem afspeelt
-  await db.utterances.filter((u) => u.kind === 'dev_note').each((u) => get(u.sessionId).devNotes++);
+  // `kind` en `trektel` hebben geen index: één keer langs alle uitspraken
+  // (de audio wordt pas gelezen als iemand hem afspeelt)
+  await db.utterances
+    .filter((u) => u.kind === 'dev_note' || u.trektel === true)
+    .each((u) => {
+      if (u.kind === 'dev_note') get(u.sessionId).devNotes++;
+      if (u.trektel) get(u.sessionId).trektel++;
+    });
   // Via de index op status; normaal zijn dit er geen of een paar
   await db.utterances
     .where('status')
     .anyOf('failed', 'pending', 'processing')
     .each((u) => get(u.sessionId).unprocessed++);
   return counts;
+}
+
+/**
+ * Wat voor telling het was, voor de lijst met sessies: een tuintelling, een
+ * sessie met (ook) een trektelling, of gewoon (undefined). Een tuintelling
+ * telt in de trektelstand, maar heet gewoon tuintelling.
+ */
+export function sessionKind(
+  session: Pick<Session, 'tuintelling'>,
+  counts: Pick<SessionCounts, 'trektel'> | undefined,
+): 'tuintel' | 'trektel' | undefined {
+  if (session.tuintelling) return 'tuintel';
+  if (counts && counts.trektel > 0) return 'trektel';
+  return undefined;
 }
 
 /** "1 u 5 min" of "12 min" */
