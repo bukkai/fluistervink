@@ -259,7 +259,9 @@ export async function usageSince(db: D1Database, from: string): Promise<UsageRow
 
 /**
  * Wie op welke dag de app gebruikte (scherm Statistieken, src/lib/stats.ts), samengevat uit de usage-tabel: geen
- * nieuw gegeven, alleen anders geteld. Verzoeken zonder sessie (de testset)
+ * nieuw gegeven, alleen anders geteld. Met de uitspraken uit Doorluisteren en
+ * de tuintelling apart, voor "Blijven ze?" per soort gebruiker
+ * (docs/doelgroep.md, Meten, deel A; vóór 23 nov is er geen soort: knop). Verzoeken zonder sessie (de testset)
  * tellen niet mee, anders lijkt de eigenaar elke testsetdag actief.
  */
 export async function activitySince(db: D1Database, from: string): Promise<ActivityRow[]> {
@@ -268,7 +270,11 @@ export async function activitySince(db: D1Database, from: string): Promise<Activ
     .prepare(
       `SELECT day, tester, COUNT(DISTINCT session) AS sessions,
          SUM(CASE WHEN model LIKE '%transcribe%' OR model = 'whisper-1'
-           THEN requests ELSE 0 END) AS utterances
+           THEN requests ELSE 0 END) AS utterances,
+         SUM(CASE WHEN (model LIKE '%transcribe%' OR model = 'whisper-1') AND kind = 'trektel'
+           THEN requests ELSE 0 END) AS trektel,
+         SUM(CASE WHEN (model LIKE '%transcribe%' OR model = 'whisper-1') AND kind = 'tuintelling'
+           THEN requests ELSE 0 END) AS tuintelling
        FROM usage_all WHERE day >= ? AND session != ''
        GROUP BY day, tester ORDER BY day, tester`,
     )

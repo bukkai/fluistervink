@@ -108,6 +108,8 @@ Uitgewerkt op 11 dec, nog niet gebouwd. Het doel is de twee getallen voor Inez (
 
 ### Deel A: terugkomen per soort gebruiker, zonder nieuwe gegevens
 
+**Gebouwd (11 dec).** Op Statistieken onder "Blijven ze?".
+
 - **Per installatie** een soort, uit het verbruik in de eerste vier weken na het eerste gebruik:
   - **tuinteller:** alleen uitspraken uit de tuintelling;
   - **trekteller:** minstens de helft van de uitspraken uit Doorluisteren;
