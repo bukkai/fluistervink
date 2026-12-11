@@ -46,6 +46,9 @@ export const CHANGELOG: ChangelogEntry[] = [
       Nalopen: [
         'In de lijst met sessies zie je meteen welke een tuintelling was en in welke je doorluisterde.',
       ],
+      Export: [
+        'Onder een sessie staat "Alleen deze sessie exporteren" nu ingeklapt. De gewone weg is de sessie klaarzetten en bij Sessies alles in één keer exporteren.',
+      ],
       'Android-app': [
         'Bij het opstarten blijft het logo staan tot de app geladen is, in plaats van een zwart scherm. Dit werkt vanaf de volgende versie van de app.',
       ],
