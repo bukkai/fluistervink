@@ -35,7 +35,14 @@
   import { startTrektel, stopTrektel, trektel, trektelSupported } from './trektelRecorder.svelte';
   import { microphoneLine, refreshMicrophones } from './microphoneStatus.svelte';
 
-  let { session }: { session: Session } = $props();
+  let {
+    session,
+    onstop,
+  }: {
+    session: Session;
+    /** De sessie stoppen zonder nog eens te vragen (na "Ook de sessie stoppen?") */
+    onstop?: () => void;
+  } = $props();
 
   let text = $state('');
   /**
@@ -428,7 +435,18 @@
   function endTrektel() {
     stopTrektel();
     vibrate('recorded');
+    // Na een trektelling is de sessie vaak ook klaar, maar hij loopt nog:
+    // vragen, anders blijft hij open tot de app hem als vergeten opvangt
+    // (UX-ronde 11 dec). Niet bij een tuintelling: het half uur loopt door.
+    if (!session.tuintelling) askStopSession = true;
   }
+
+  /** "Trektelling gestopt. Ook de sessie stoppen?" boven de knop */
+  let askStopSession = $state(false);
+  // Weg zodra je weer iets inspreekt of opnieuw gaat tellen
+  $effect(() => {
+    if (talkStatus === 'recording' || trektel.status !== 'idle') askStopSession = false;
+  });
 
   // Lopende tijd van de trektelling (minuten en seconden)
   let trektelElapsed = $state(0);
@@ -607,6 +625,17 @@
   {:else}
     {#if trektelOn && trektel.error}
       <p class="mic denied">{trektel.error}</p>
+    {/if}
+    {#if askStopSession && onstop}
+      <div class="ask-stop card" role="status">
+        <strong>{t('session.trektelAskStop')}</strong>
+        <div class="buttons">
+          <button class="btn" onclick={onstop}>{t('session.trektelAskStopYes')}</button>
+          <button class="btn secondary" onclick={() => (askStopSession = false)}>
+            {t('session.trektelAskStopNo')}
+          </button>
+        </div>
+      </div>
     {/if}
     <button
       class="talk"
@@ -806,6 +835,21 @@
 
   .talk:disabled {
     opacity: 0.5;
+  }
+
+  /* Na "Stop trektelling": ook de sessie stoppen? Boven de knop, in de duimzone */
+  .ask-stop {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0 0 0.75rem;
+    padding: 0.75rem 1rem;
+    text-align: center;
+  }
+
+  .ask-stop .buttons {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
   }
 
   .mic {

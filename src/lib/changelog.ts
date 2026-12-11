@@ -33,6 +33,14 @@ export interface ChangelogEntry {
 // staat in git (vóór de PR "Lanceringsdag").
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: '2026-12-11',
+    topics: {
+      Trektelling: [
+        'Na "Stop trektelling" vraagt de app of je ook de sessie wilt stoppen, zodat hij niet per ongeluk blijft doorlopen.',
+      ],
+    },
+  },
+  {
     date: '2026-12-10',
     topics: {
       'Android-app': [
