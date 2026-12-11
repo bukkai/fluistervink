@@ -14,7 +14,7 @@ Op de beta, met de Android-app, tenzij er iets anders staat. Vink af wat werkt; 
 
 Helemaal gedaan op 25 nov; wat werkte is weggehaald. Uitslag van de knop op de oortjes (1.5 en 1.9) in `docs/vrijgave.md`, Knop op de oortjes.
 
-**1.10 Knop op de oortjes: één druk om te stoppen (debug-APK `fluistervink-0.8+…-oortjes-stilte-na-druk.apk`)**
+**1.10 Knop op de oortjes: één druk om te stoppen (debug-APK `fluistervink-0.8+211-oortjes-stilte-na-druk.apk`)**
 
 Met de XM5, de keuzes "Opnemen met het scherm uit" en "Ook de knop op de oortjes" aan, geen muziek op de laptop of de telefoon. Op 11 dec moest je om en om twee keer drukken om te stoppen; deze APK speelt stilte tijdens een opname, zodat de stopdruk doorkomt.
 
