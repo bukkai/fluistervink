@@ -291,7 +291,7 @@ export const en: Dictionary = {
   'trektel.label': 'Migration count mode',
   'trektel.hint': 'For counting from one spot: the app keeps listening.',
   'trektel.more1':
-    'During a session you get a "Start migration count" button: the app then processes everything you say, without you having to press each time. Silence isn’t sent.',
+    'During a session you get a "Start migration count" button: the app then processes everything you say, without you having to press each time. Silence isn’t sent. In the Android app the volume button stops the count, just like the stop button (not with the screen off).',
   'trektel.more2':
     'The screen stays on while the count runs, which uses battery. If you switch to another app (such as Merlin) or the screen locks, the count pauses: the microphone goes off (one long buzz) and back on when you return. After a quarter of an hour away the count stops (two long buzzes), and after four hours it stops by itself.',
   'trektel.moreScreenOff':

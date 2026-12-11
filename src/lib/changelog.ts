@@ -35,6 +35,9 @@ export const CHANGELOG: ChangelogEntry[] = [
   {
     date: '2026-12-11',
     topics: {
+      Trektelling: [
+        'Met de volumeknop als inspreekknop stopt een druk op de volumeknop nu ook een trektelling, net als de stopknop op het scherm.',
+      ],
       Nalopen: [
         'In de lijst met sessies zie je meteen welke een tuintelling was en in welke je een trektelling deed.',
       ],
