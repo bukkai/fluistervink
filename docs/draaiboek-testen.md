@@ -14,7 +14,7 @@ Op de beta, met de Android-app, tenzij er iets anders staat. Vink af wat werkt; 
 
 Helemaal gedaan op 25 nov; wat werkte is weggehaald. Uitslag van de knop op de oortjes (1.5 en 1.9) in `docs/vrijgave.md`, Knop op de oortjes.
 
-**1.10 Knop op de oortjes: één druk om te starten en te stoppen (debug-APK `fluistervink-0.8+215-oortjes-wisselstand.apk`)**
+**1.10 Knop op de oortjes: één druk om te starten en te stoppen (debug-APK `fluistervink-0.8+220-oortjes-wisselstand.apk`)**
 
 Met de XM5, de keuzes "Opnemen met het scherm uit" en "Ook de knop op de oortjes" aan, geen muziek op de laptop of de telefoon. Op 11 dec (vierde ronde) moest je vlak na het claimen soms drie tot zes keer drukken, en twee keer om te stoppen als je met de volumeknop was begonnen.
 
