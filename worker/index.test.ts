@@ -1712,9 +1712,32 @@ describe('/api/stats (gebruik per dag)', () => {
           tester: ANNA,
           sessions: 2,
           utterances: 3,
+          trektel: 0,
+          tuintelling: 0,
         },
       ],
     });
+  });
+
+  it('telt de uitspraken uit Doorluisteren en de tuintelling apart', async () => {
+    upstream.mockImplementation(async () =>
+      Response.json({ text: 'vink', usage: { type: 'duration', seconds: 2 } }),
+    );
+    const send = (kind?: string) => {
+      const body = new FormData();
+      body.set('audio', new File([new Uint8Array(100)], 'opname.webm', { type: 'audio/webm' }));
+      body.set('model', 'gpt-transcribe');
+      return call('/api/transcribe', {
+        method: 'POST',
+        headers: { 'X-Session': 'sessie-1', ...(kind ? { 'X-Kind': kind } : {}) },
+        body,
+      });
+    };
+    for (const kind of ['trektel', 'trektel', 'tuintelling', 'knop', undefined]) await send(kind);
+
+    const response = await call('/api/stats?from=2000-01-01', { code: OWNER_CODE });
+    const { rows } = (await response.json()) as { rows: Record<string, unknown>[] };
+    expect(rows).toEqual([expect.objectContaining({ utterances: 5, trektel: 2, tuintelling: 1 })]);
   });
 
   it('is alleen voor de eigenaar, met een geldige datum', async () => {

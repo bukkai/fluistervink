@@ -3,6 +3,8 @@ import type { UsageRow } from './costs';
 import {
   addDays,
   cohorts,
+  retentionByKind,
+  userKinds,
   costPerKind,
   costPerUserWeek,
   costSplit,
@@ -416,5 +418,56 @@ describe('perSessionWeek', () => {
 
   it('settingShares: zonder keuzes geen sessies en geen deling door nul', () => {
     expect(settingShares([summary('2026-11-30')]).every((s) => !s.sessions && !s.share)).toBe(true);
+  });
+});
+
+// Soort gebruiker (docs/doelgroep.md, Meten, deel A)
+describe('userKinds en retentionByKind', () => {
+  const kind = (day: string, tester: string, utterances: number, extra: Partial<ActivityRow>) => ({
+    ...row(day, tester, 1, utterances),
+    ...extra,
+  });
+
+  it('kiest de soort uit de eerste vier weken', () => {
+    const kinds = userKinds([
+      row('2026-09-28', 'anna', 1, 10),
+      kind('2026-09-28', 'bert', 4, { trektel: 2 }),
+      kind('2026-09-29', 'cor', 6, { tuintelling: 6 }),
+      kind('2026-09-28', 'dirk', 6, { tuintelling: 5 }),
+      // Pas na vier weken veel Doorluisteren: blijft met de knop
+      row('2026-09-28', 'eva', 1, 5),
+      kind('2026-11-02', 'eva', 50, { trektel: 50 }),
+      // Zonder uitspraken (alleen proberen of het model): met de knop
+      row('2026-09-28', 'fien', 1, 0),
+    ]);
+    expect(Object.fromEntries(kinds)).toEqual({
+      anna: 'knop',
+      bert: 'trektel',
+      cor: 'tuintelling',
+      dirk: 'knop',
+      eva: 'knop',
+      fien: 'knop',
+    });
+  });
+
+  it('rekent "Blijven ze?" per soort, met alle groepen samen', () => {
+    const result = retentionByKind(
+      [
+        row('2026-09-28', 'anna'),
+        row('2026-10-05', 'anna'),
+        row('2026-09-29', 'bert'),
+        kind('2026-09-28', 'cor', 5, { tuintelling: 5 }),
+      ],
+      now,
+    );
+    expect(result.map((k) => [k.kind, k.size])).toEqual([
+      ['knop', 2],
+      ['trektel', 0],
+      ['tuintelling', 1],
+    ]);
+    // Na één week: anna wel, bert niet
+    expect(result[0].retained[0]).toEqual({ size: 2, share: 0.5 });
+    expect(result[1].retained[0]).toEqual({ size: 0, share: undefined });
+    expect(result[2].retained[0]).toEqual({ size: 1, share: 0 });
   });
 });

@@ -16,6 +16,10 @@ export interface ActivityRow {
   sessions: number;
   /** Verzoeken aan de spraakherkenning: één per uitspraak */
   utterances: number;
+  /** Waarvan uit Doorluisteren (trektelmodus) */
+  trektel?: number;
+  /** Waarvan uit de tuintelling */
+  tuintelling?: number;
 }
 
 export interface DayStats {
@@ -233,6 +237,79 @@ export function cohorts(rows: ActivityRow[], now = new Date()): Cohort[] {
         return testers.filter((t) => seen?.has(t)).length / testers.length;
       }),
     }));
+}
+
+/**
+ * Alle groepen samen, per week na het begin: telt alleen groepen waarvoor die
+ * week al om is. Zo is er al een cijfer voordat één week groot genoeg is.
+ */
+export function retentionTotal(groups: Cohort[]): { size: number; share?: number }[] {
+  return RETENTION_WEEKS.map((_, i) => {
+    const done = groups.filter((c) => c.retained[i] !== undefined);
+    const size = done.reduce((sum, c) => sum + c.size, 0);
+    const kept = done.reduce((sum, c) => sum + c.retained[i]! * c.size, 0);
+    return { size, share: size ? kept / size : undefined };
+  });
+}
+
+/** Soort gebruiker (docs/doelgroep.md, Meten, deel A) */
+export type UserKind = 'knop' | 'trektel' | 'tuintelling';
+export const USER_KINDS: UserKind[] = ['knop', 'trektel', 'tuintelling'];
+
+/** Zo lang na het eerste gebruik telt mee voor de soort gebruiker */
+const KIND_DAYS = 28;
+
+/**
+ * Soort gebruiker per installatie, uit de uitspraken in de eerste vier weken:
+ * alleen tuintelling → tuintelling; minstens de helft uit Doorluisteren →
+ * trektel; anders met de knop. `rows` vanaf het begin, net als bij `cohorts`.
+ */
+export function userKinds(rows: ActivityRow[]): Map<string, UserKind> {
+  const first = new Map<string, string>();
+  for (const row of rows) {
+    const day = first.get(row.tester);
+    if (!day || row.day < day) first.set(row.tester, row.day);
+  }
+  const totals = new Map<string, { all: number; trektel: number; tuintelling: number }>();
+  for (const row of rows) {
+    if (row.day >= addDays(first.get(row.tester)!, KIND_DAYS)) continue;
+    const total = totals.get(row.tester) ?? { all: 0, trektel: 0, tuintelling: 0 };
+    total.all += row.utterances;
+    total.trektel += row.trektel ?? 0;
+    total.tuintelling += row.tuintelling ?? 0;
+    totals.set(row.tester, total);
+  }
+  const kinds = new Map<string, UserKind>();
+  for (const [tester, t] of totals) {
+    kinds.set(
+      tester,
+      t.all > 0 && t.tuintelling === t.all
+        ? 'tuintelling'
+        : t.all > 0 && t.trektel * 2 >= t.all
+          ? 'trektel'
+          : 'knop',
+    );
+  }
+  return kinds;
+}
+
+/** "Blijven ze?" per soort gebruiker: alle groepen van eerste gebruik samen */
+export function retentionByKind(
+  rows: ActivityRow[],
+  now = new Date(),
+): { kind: UserKind; size: number; retained: { size: number; share?: number }[] }[] {
+  const kinds = userKinds(rows);
+  return USER_KINDS.map((kind) => {
+    const groups = cohorts(
+      rows.filter((r) => kinds.get(r.tester) === kind),
+      now,
+    );
+    return {
+      kind,
+      size: groups.reduce((sum, c) => sum + c.size, 0),
+      retained: retentionTotal(groups),
+    };
+  });
 }
 
 /** Van installeren tot vaste gebruiker */

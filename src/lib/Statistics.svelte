@@ -5,6 +5,8 @@
   import { listActivity, listSummaries, listTesters, type Tester } from './api';
   import {
     cohorts,
+    retentionByKind,
+    retentionTotal,
     funnel,
     MIN_GROUP,
     addDays,
@@ -16,6 +18,7 @@
     STAY_DAYS,
     weekOf,
     type ActivityRow,
+    type UserKind,
     type SummaryRow,
     type SummarySetting,
   } from './stats';
@@ -94,14 +97,14 @@
    * Alle groepen samen, per week na het begin: telt alleen groepen waarvoor die
    * week al om is. Zo is er al een cijfer voordat één week groot genoeg is.
    */
-  let cohortTotal = $derived(
-    RETENTION_WEEKS.map((_, i) => {
-      const done = cohorts(newUsers).filter((c) => c.retained[i] !== undefined);
-      const size = done.reduce((sum, c) => sum + c.size, 0);
-      const kept = done.reduce((sum, c) => sum + c.retained[i]! * c.size, 0);
-      return { size, share: size ? kept / size : undefined };
-    }),
-  );
+  let cohortTotal = $derived(retentionTotal(cohorts(newUsers)));
+  /** Per soort gebruiker (docs/doelgroep.md, Meten, deel A) */
+  let byKind = $derived(retentionByKind(newUsers));
+  const KIND_LABELS: Record<UserKind, string> = {
+    knop: 'Met de knop',
+    trektel: 'Doorluisteren',
+    tuintelling: 'Tuintelling',
+  };
   let steps = $derived(
     installs
       ? funnel(
@@ -323,10 +326,38 @@
           </tr>
         </tbody>
       </table>
+      <table class="by-kind">
+        <thead>
+          <tr>
+            <th scope="col">Soort gebruiker</th>
+            <th scope="col">Aantal</th>
+            {#each RETENTION_WEEKS as offset (offset)}
+              <th scope="col">{offset} wk</th>
+            {/each}
+          </tr>
+        </thead>
+        <tbody>
+          {#each byKind as k (k.kind)}
+            <tr>
+              <th scope="row">{KIND_LABELS[k.kind]}</th>
+              <td>{k.size}</td>
+              {#each k.retained as total, i (i)}
+                <td>
+                  {total.share === undefined || total.size < MIN_GROUP
+                    ? '–'
+                    : `${Math.round(total.share * 100)}%`}
+                </td>
+              {/each}
+            </tr>
+          {/each}
+        </tbody>
+      </table>
       <p class="muted hint">
         Welk deel in precies die week na de eerste week nog iets insprak. Een percentage alleen bij
         minstens {MIN_GROUP} mensen, en alleen voor weken die om zijn. Alle: de groepen samen waarvoor
-        die week al om is.{LAUNCH_DAY && !withTestPhase
+        die week al om is. Soort gebruiker: uit de eerste vier weken; alleen tuintelling, minstens de
+        helft met Doorluisteren, of anders met de knop (docs/doelgroep.md).{LAUNCH_DAY &&
+        !withTestPhase
           ? ' Alleen wie na de productierelease begon.'
           : ''}
       </p>
@@ -793,6 +824,10 @@
     border-collapse: collapse;
     font-size: 0.9rem;
     font-variant-numeric: tabular-nums;
+  }
+
+  .by-kind {
+    margin-top: 1rem;
   }
 
   th,
