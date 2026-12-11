@@ -25,7 +25,7 @@ Wat er nu misgaat, uit de lijst "Niet verstaan":
 ## 2. Het geluid (eerst; goedkoop)
 
 - **a. Voorloop:** de microfoon een halve seconde laten meeluisteren vóór de druk op de knop, zodat het begin er altijd bij is. In de service (scherm uit) native; in de webview met een kleine buffer zolang een sessie loopt. Meten: minder "begin weg" in Niet verstaan.
-- **b. Telefoonmicrofoon als standaard buiten**, ook met oortjes: de oortjesmicrofoon alleen als iemand hem bewust kiest, met in de uitleg dat hij binnen en zonder wind het beste werkt.
+- **b. Telefoonmicrofoon als standaard buiten** (gebouwd 11 dec; de app nam ondanks de standaard soms toch de oortjes: "HEMA TWS EARPHONES" werd niet herkend, en bij de eerste opname kiest de browser zelf), ook met oortjes: de oortjesmicrofoon alleen als iemand hem bewust kiest, met in de uitleg dat hij binnen en zonder wind het beste werkt.
 - **c. Lawaai herkennen** (idee eigenaar, 11 dec): het geluidsniveau van de opname meten; is het vooral ruis of wind, dan een eigen tril of zin ("te veel wind, nog eens?"). Voorkomt geen fout, maar je weet dat je moet herhalen.
 
 ## 3. De prompt van de spraakherkenning (goedkoop, met de testset)

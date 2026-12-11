@@ -60,7 +60,7 @@
       option: 'oortjesMicrofoon',
       group: 'field',
       label: 'Microfoon van de oortjes',
-      hint: 'Met oortjes of een headset neemt de app op met hun microfoon in plaats van die van de telefoon, voor als de telefoon in je zak zit. In de Android-app vraagt hij daarvoor "Apparaten in de buurt". Bluetooth klinkt slechter en een podcast kan even pauzeren; de testset moet laten zien wat het kost.',
+      hint: 'Met oortjes of een headset neemt de app op met hun microfoon in plaats van die van de telefoon, voor als de telefoon in je zak zit. In de Android-app vraagt hij daarvoor "Apparaten in de buurt". Bluetooth klinkt slechter, vangt wind en een podcast kan even pauzeren: buiten verstaat de telefoonmicrofoon beter (11 dec). Zonder deze optie neemt de app altijd op met de telefoon, ook als je oortjes in hebt.',
     },
     {
       option: 'wekwoord',
