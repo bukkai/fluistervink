@@ -63,6 +63,12 @@
       hint: 'Met oortjes of een headset neemt de app op met hun microfoon in plaats van die van de telefoon, voor als de telefoon in je zak zit. In de Android-app vraagt hij daarvoor "Apparaten in de buurt". Bluetooth klinkt slechter, vangt wind en een podcast kan even pauzeren: buiten verstaat de telefoonmicrofoon beter (11 dec). Zonder deze optie neemt de app altijd op met de telefoon, ook als je oortjes in hebt.',
     },
     {
+      option: 'vooropname',
+      group: 'field',
+      label: 'Halve seconde vooropname',
+      hint: 'Elke opname begint een halve seconde vóór de druk op de knop, zodat het eerste woord er altijd bij is ("roepje vink" werd "hoepje"). Daarvoor blijft de microfoon aan zolang de sessie open staat; er gaat niets weg zolang je niet opneemt. Alleen met het scherm aan: met het scherm uit neemt de service op zoals altijd. Merlin krijgt de microfoon wel; wij krijgen dan stilte (docs/plan-spraakherkenning.md, stap 2a).',
+    },
+    {
       option: 'wekwoord',
       group: 'field',
       label: 'Wake word "Fluistervink" (proef, alleen loggen)',

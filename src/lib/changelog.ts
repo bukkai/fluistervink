@@ -39,6 +39,7 @@ export const CHANGELOG: ChangelogEntry[] = [
         '"Probeer het eens" in het welkom blijft niet meer hangen als het lang duurt: na anderhalve minuut zie je dat je het nog eens kunt proberen.',
       ],
       Doorluisteren: [
+        'Tel mee met de Nationale Tuinvogeltelling (29, 30 en 31 januari): van 22 januari tot en met 31 januari staat op het startscherm een knop Tuintelling. Je zegt een half uur lang wat je ziet, en daarna staat per soort het hoogste aantal klaar om over te nemen op mijntuinvogeltelling.nl.',
         'De trektelmodus heet nu Doorluisteren: hij is voor elke telling op één plek, ook in een vogelhut of bij een plas. Je vindt hem nog steeds bij Instellingen, onder Tellen.',
         'Met de volumeknop als inspreekknop stopt een druk op de volumeknop nu ook het doorluisteren, net als de stopknop op het scherm.',
         'Na "Stop met luisteren" vraagt de app of je ook de sessie wilt stoppen, zodat hij niet per ongeluk blijft doorlopen.',

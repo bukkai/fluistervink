@@ -16,12 +16,12 @@ export const TUINTEL_MS = 30 * 60_000;
 export const TUINTEL_WARN_MS = 5 * 60_000;
 
 /**
- * Voor iedereen, rond het telweekend? Tot stap 5 van het plan (begin januari)
- * alleen de eigenaar, met de ontwikkeloptie. Op `true` zetten is de lancering:
- * dan verschijnt de knop vanzelf een week voor het telweekend en verdwijnt hij
- * na zondag (webcode, geen nieuwe app-versie nodig).
+ * Voor iedereen, rond het telweekend? Sinds 11 dec (stap 5 van het plan): de
+ * knop verschijnt vanzelf een week voor het telweekend en verdwijnt na zondag
+ * (webcode, geen nieuwe app-versie nodig). Met de ontwikkeloptie kan het
+ * altijd. Terugdraaien: weer op `false`.
  */
-export const TUINTEL_FOR_EVERYONE = false;
+export const TUINTEL_FOR_EVERYONE = true;
 
 /**
  * Het telweekend van 2027: vrijdag 29 t/m zondag 31 januari, in de tijd van de

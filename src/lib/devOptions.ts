@@ -28,6 +28,10 @@
  *   "Fluistervink" en logt alleen (WekwoordLuisteraar.java); een opname met
  *   het scherm uit krijgt de hoogste score (`wakeScore`). Alleen in een
  *   build met het model (debug-APK, wakeword/naar_app.py)
+ * - `vooropname`: zolang het sessiescherm open is, blijft de microfoon aan
+ *   en begint elke opname een halve seconde vóór de druk op de knop
+ *   (preRoll.ts; docs/plan-spraakherkenning.md, stap 2a). Alleen in de app
+ *   zelf, niet in de service met het scherm uit
  */
 export type DevOption =
   | 'oortjesMicrofoon'
@@ -37,7 +41,8 @@ export type DevOption =
   | 'insecten'
   | 'broedcodes'
   | 'webviewSlapen'
-  | 'wekwoord';
+  | 'wekwoord'
+  | 'vooropname';
 
 const PREFIX = 'fluistervink.dev.';
 
