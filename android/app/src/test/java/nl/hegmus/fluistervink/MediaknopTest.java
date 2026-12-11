@@ -50,4 +50,19 @@ public class MediaknopTest {
         assertFalse(WandelingService.isSilenceEcho("KEYCODE_MEDIA_PAUSE", einde + 6000, einde));
         assertFalse(WandelingService.isSilenceEcho("KEYCODE_MEDIA_PAUSE", 5000, 0));
     }
+
+    @Test
+    public void eenOpnameDieMetPauzerenBeginKrijgtGeenStilte() {
+        // Dan stuurt de XM5 daarna "afspelen", en dat komt alleen door als er niets speelt
+        assertTrue(WandelingService.isQuietRecording("oortjes", "KEYCODE_MEDIA_PAUSE"));
+        assertTrue(WandelingService.isQuietRecording("oortjes", "transport_pause"));
+    }
+
+    @Test
+    public void andereOpnamesHoudenDeStilte() {
+        assertFalse(WandelingService.isQuietRecording("oortjes", "KEYCODE_MEDIA_PLAY"));
+        assertFalse(WandelingService.isQuietRecording("oortjes", "KEYCODE_HEADSETHOOK"));
+        assertFalse(WandelingService.isQuietRecording("volume_down", null));
+        assertFalse(WandelingService.isQuietRecording("oortjes", null));
+    }
 }
