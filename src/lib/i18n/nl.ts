@@ -285,7 +285,7 @@ export const nl = {
   'trektel.label': 'Trektelmodus',
   'trektel.hint': 'Voor tellen op één plek: de app luistert door.',
   'trektel.more1':
-    'Tijdens een sessie verschijnt dan de knop "Trektelling starten": de app verwerkt daarna alles wat je zegt, zonder dat je steeds hoeft te drukken. Stilte wordt niet verstuurd.',
+    'Tijdens een sessie verschijnt dan de knop "Trektelling starten": de app verwerkt daarna alles wat je zegt, zonder dat je steeds hoeft te drukken. Stilte wordt niet verstuurd. In de Android-app stopt de volumeknop de telling, net als de stopknop (met het scherm uit niet).',
   'trektel.more2':
     'Het scherm blijft aan zolang de telling loopt, dat kost accu. Ga je even naar een andere app (zoals Merlin) of gaat het scherm op slot, dan pauzeert de telling: de microfoon gaat uit (één lange tril) en weer aan als je terugkomt. Na een kwartier weg stopt de telling (twee lange trillen), en na vier uur stopt hij vanzelf.',
   'trektel.moreScreenOff':
