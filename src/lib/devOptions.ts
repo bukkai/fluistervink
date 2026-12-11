@@ -28,9 +28,6 @@
  *   "Fluistervink" en logt alleen (WekwoordLuisteraar.java); een opname met
  *   het scherm uit krijgt de hoogste score (`wakeScore`). Alleen in een
  *   build met het model (debug-APK, wakeword/naar_app.py)
- * - `plekKiezen`: bij een back-up kiest de gebruiker zelf de plek, bij een
- *   export kan het met "Op een andere plek opslaan" (`canChoosePlace` in
- *   export.ts). Alleen in een Android-app die `plekKiezen` meldt
  */
 export type DevOption =
   | 'oortjesMicrofoon'
@@ -40,8 +37,7 @@ export type DevOption =
   | 'insecten'
   | 'broedcodes'
   | 'webviewSlapen'
-  | 'wekwoord'
-  | 'plekKiezen';
+  | 'wekwoord';
 
 const PREFIX = 'fluistervink.dev.';
 

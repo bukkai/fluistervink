@@ -117,7 +117,7 @@
 
   /** Uitkomst van de laatste export, om onder de knop te tonen */
   let exportResult = $state<string>();
-  /** "Op een andere plek opslaan" naast Exporteren (ontwikkeloptie `plekKiezen`) */
+  /** "Op een andere plek opslaan" naast Exporteren (`canChoosePlace`) */
   const choosePlace = canChoosePlace();
 
   /** "Alles klopt": de rest geldt als nagelopen (de onzekere blijven onzeker), en de sessie staat klaar */

@@ -50,7 +50,7 @@
   let exportResult = $state<string>();
   let busy = $state(false);
 
-  /** "Op een andere plek opslaan" naast Exporteren (ontwikkeloptie `plekKiezen`) */
+  /** "Op een andere plek opslaan" naast Exporteren (`canChoosePlace`) */
   const choosePlace = canChoosePlace();
 
   async function exportThis(choose = false) {

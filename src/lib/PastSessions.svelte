@@ -29,7 +29,7 @@
   /** Nagelopen sessies, samen in één bestand naar waarneming.nl */
   let ready = $derived(readyForExport(sessions));
   let exportResult = $state<string>();
-  /** "Op een andere plek opslaan" naast Exporteren (ontwikkeloptie `plekKiezen`) */
+  /** "Op een andere plek opslaan" naast Exporteren (`canChoosePlace`) */
   const choosePlace = canChoosePlace();
   /** Nog na te lopen: eerst "Alles klopt", dan pas exporteren */
   const exportable = liveQuery(exportContent);
