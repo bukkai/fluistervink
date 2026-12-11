@@ -1,6 +1,6 @@
 # Plan: de spraakherkenning beter maken
 
-11 dec 2026. Status: stap 1 (meten) gebouwd; stap 2a (vooropname) als ontwikkeloptie in #483; stap 2b (telefoonmicrofoon) in #485.
+11 dec 2026. Status: stap 1 (meten) gebouwd; stap 2a (vooropname) als ontwikkeloptie in #483; stap 2b (telefoonmicrofoon) in #485; stap 2c geparkeerd.
 
 De meeste fouten zitten in de spraakherkenning, niet in het model. Dit plan meet dat eerst en zet daarna de maatregelen op volgorde van wat ze kosten en waarschijnlijk opleveren. Doel: **vier keer minder gemiste soortnamen**, van ongeveer 12% naar 3%.
 
@@ -26,7 +26,7 @@ Wat er nu misgaat, uit de lijst "Niet verstaan":
 
 - **a. Voorloop** (#483, ontwikkeloptie `vooropname`, alleen in de app zelf met het scherm aan; de service volgt later): de microfoon een halve seconde laten meeluisteren vóór de druk op de knop, zodat het begin er altijd bij is. In de service (scherm uit) native; in de webview met een kleine buffer zolang een sessie loopt. Meten: minder "begin weg" in Niet verstaan.
 - **b. Telefoonmicrofoon als standaard buiten** (#485, gebouwd 11 dec; de app nam ondanks de standaard soms toch de oortjes: "HEMA TWS EARPHONES" werd niet herkend, en bij de eerste opname kiest de browser zelf), ook met oortjes: de oortjesmicrofoon alleen als iemand hem bewust kiest, met in de uitleg dat hij binnen en zonder wind het beste werkt.
-- **c. Lawaai herkennen** (idee eigenaar, 11 dec): het geluidsniveau van de opname meten; is het vooral ruis of wind, dan een eigen tril of zin ("te veel wind, nog eens?"). Voorkomt geen fout, maar je weet dat je moet herhalen.
+- **c. Lawaai herkennen** (idee eigenaar, 11 dec): **geparkeerd (11 dec).** Gemeten op 1118 opnames (achtergrondniveau, hoeveel de stem erboven uitkomt, laag gebrom in de stille stukken): geen verband met gemiste soortnamen, in elke groep 10–25% gemist. De opnames die in de wind misgingen (oortjes, 11 dec en 23 nov) zijn in het geluid juist stil: de koptelefoon onderdrukt het geruis zelf en zet de pauzes op nul, dus de app ziet de wind niet, alleen de verminkte woorden. De oorzaak verdwijnt met 2b. Alleen weer oppakken met een ander signaal (zekerheid van de spraakherkenning, als een model die weer geeft).
 
 ## 3. De prompt van de spraakherkenning (goedkoop, met de testset)
 
@@ -46,4 +46,4 @@ Is het model onzeker tussen twee of drie soorten, dan dezelfde opname nog eens d
 
 ## Volgorde
 
-1 (klaar) → 2a en 2b → 3a–c (een avond testset) → kijken hoe ver we zijn → 4 als het nog niet genoeg is → 5. Na elke stap het getal "Soortnaam verstaan" hier bijschrijven.
+1 (klaar) → 2a en 2b (klaar; 2c geparkeerd) → 3a–c (een avond testset) → kijken hoe ver we zijn → 4 als het nog niet genoeg is → 5. Na elke stap het getal "Soortnaam verstaan" hier bijschrijven.
