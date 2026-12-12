@@ -2201,3 +2201,129 @@ describe('andere soortgroepen', () => {
     expect(after).toMatchObject({ activityId: 2029, methodId: 123 });
   });
 });
+
+describe('tweede kans bij twijfel (ontwikkeloptie tweedeKans)', () => {
+  const KOOLMEES = 140;
+  const PIMPELMEES = 161;
+  const audio = new Blob(['opus'], { type: 'audio/webm' });
+  /** Wat elk verzoek naar /api/transcribe teruggeeft, in volgorde */
+  let answers: (() => Response | Promise<Response>)[];
+  let prompts: string[];
+  let vibrations: number[][];
+
+  beforeEach(() => {
+    localStorage.setItem('fluistervink.installToken', 'i1.token-van-anna');
+    localStorage.setItem('fluistervink.dev.tweedeKans', '1');
+    vibrations = [];
+    prompts = [];
+    vi.stubGlobal('navigator', {
+      ...navigator,
+      onLine: true,
+      locks: undefined,
+      vibrate: (pattern: number[]) => (vibrations.push(pattern), true),
+    });
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (_url: string, init?: RequestInit) => {
+        prompts.push(String((init?.body as FormData).get('prompt')));
+        return answers.shift()!();
+      }),
+    );
+    model.respond = () =>
+      toolResponse([
+        'add_observation',
+        {
+          species_id: KOOLMEES,
+          count: 1,
+          uncertain: true,
+          uncertain_reason: 'Gezegd: "piepomees"',
+          candidate_species: ['Pimpelmees', 'Koolmees'],
+        },
+      ]);
+  });
+
+  afterEach(() => {
+    localStorage.removeItem('fluistervink.dev.tweedeKans');
+    stopWaiting();
+    vi.unstubAllGlobals();
+  });
+
+  async function record(): Promise<string> {
+    const id = crypto.randomUUID();
+    clock += 60_000;
+    await db.utterances.add({
+      id,
+      sessionId: SESSION,
+      recordedAt: clock,
+      audio: await storeAudio(audio),
+      audioDurationMs: 2_000,
+      status: 'pending',
+    });
+    await processQueue();
+    return id;
+  }
+
+  it('kiest de soort die het tweede transcript noemt, zonder twijfel', async () => {
+    answers = [
+      () => Response.json({ text: 'Eén piepomees.' }),
+      () => Response.json({ text: 'Eén pimpelmees.' }),
+    ];
+    const id = await record();
+    expect(prompts[1]).toBe('Vogelwaarnemingen. Vogelnamen: Pimpelmees, Koolmees.');
+    const [obs] = await listObservations(SESSION);
+    expect(obs).toMatchObject({ speciesId: PIMPELMEES, uncertain: false });
+    expect(obs.candidates).toBeUndefined();
+    const u = await db.utterances.get(id);
+    expect(u?.transcript).toBe('Eén piepomees.');
+    expect(u?.metrics?.secondChance).toMatchObject({
+      transcript: 'Eén pimpelmees.',
+      chosen: [PIMPELMEES],
+    });
+    // Opgeslagen, niet onzeker: één korte tril
+    expect(vibrations).toEqual([[120]]);
+  });
+
+  it('noemt het tweede transcript beide of geen, dan blijft de twijfel', async () => {
+    for (const text of ['Pimpelmees, koolmees.', 'Eén piepomees.']) {
+      answers = [() => Response.json({ text: 'Eén piepomees.' }), () => Response.json({ text })];
+      await record();
+    }
+    const all = await listObservations(SESSION);
+    expect(all).toHaveLength(2);
+    for (const obs of all) {
+      expect(obs).toMatchObject({
+        speciesId: KOOLMEES,
+        uncertain: true,
+        candidates: [PIMPELMEES, KOOLMEES],
+      });
+    }
+  });
+
+  it('zonder de ontwikkeloptie geen tweede verzoek', async () => {
+    localStorage.removeItem('fluistervink.dev.tweedeKans');
+    answers = [() => Response.json({ text: 'Eén piepomees.' })];
+    await record();
+    expect(prompts).toHaveLength(1);
+    expect((await listObservations(SESSION))[0]).toMatchObject({ uncertain: true });
+  });
+
+  it('zonder twijfel tussen soorten geen tweede verzoek', async () => {
+    model.respond = () => toolResponse(['add_observation', { species_id: KOOLMEES, count: 1 }]);
+    answers = [() => Response.json({ text: 'Eén koolmees.' })];
+    await record();
+    expect(prompts).toHaveLength(1);
+  });
+
+  it.each(Object.entries(STORINGEN))(
+    'storing "%s" bij de tweede kans: de waarneming blijft, onzeker',
+    async (_naam, { fetch: failing }) => {
+      const broken = failing();
+      answers = [() => Response.json({ text: 'Eén piepomees.' }), () => broken('', {})];
+      const id = await record();
+      expect(await db.utterances.get(id)).toMatchObject({ status: 'done' });
+      const [obs] = await listObservations(SESSION);
+      expect(obs).toMatchObject({ speciesId: KOOLMEES, uncertain: true });
+      expect((await db.utterances.get(id))?.metrics?.secondChance).toBeUndefined();
+    },
+  );
+});

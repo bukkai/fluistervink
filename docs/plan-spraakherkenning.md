@@ -1,6 +1,6 @@
 # Plan: de spraakherkenning beter maken
 
-11 dec 2026. Status: stap 1 (meten) gebouwd; stap 2a (vooropname) als ontwikkeloptie in #483; stap 2b (telefoonmicrofoon) in #485; stap 2c geparkeerd; stap 3b geen effect; stap 4: Mistral als ontwikkeloptie `mistral`.
+11 dec 2026. Status: stap 1 (meten) gebouwd; stap 2a (vooropname) als ontwikkeloptie in #483; stap 2b (telefoonmicrofoon) in #485; stap 2c geparkeerd; stap 3b geen effect; stap 4: Mistral als ontwikkeloptie `mistral`; stap 5 (tweede kans) als ontwikkeloptie `tweedeKans`.
 
 De meeste fouten zitten in de spraakherkenning, niet in het model. Dit plan meet dat eerst en zet daarna de maatregelen op volgorde van wat ze kosten en waarschijnlijk opleveren. Doel: **vier keer minder gemiste soortnamen**, van ongeveer 12% naar 3%.
 
@@ -85,9 +85,15 @@ De lijst maakt bij Mistral het verschil; een lange lijst trekt naar verkeerde na
 
 **Wat de proxy per dienst vraagt** (`worker/index.ts`, `/api/transcribe`): een eigen geheim (`ELEVENLABS_API_KEY` enz.), de modelnaam in `TRANSCRIBE_MODELS` met het juiste verzoek per aanbieder (ElevenLabs en Mistral multipart zoals OpenAI, Deepgram de audio als body met de keyterms in de URL), afrekenen per seconde (`PER_SECOND_MODELS`, `src/lib/costs.ts`), de plafonds per installatie zoals nu, en een melding bij een geweigerde sleutel (`worker/alert.ts`). In de app: `transcribe.ts` stuurt bij die modellen de woordenlijst mee in plaats van (of naast) de prompt. En `#privacy` (NL en EN) plus de Gegevensveiligheid in Play: de opnames gaan dan naar een andere aanbieder.
 
-## 5. Een tweede kans bij twijfel (later)
+## 5. Een tweede kans bij twijfel
 
 Is het model onzeker tussen twee of drie soorten, dan dezelfde opname nog eens door de spraakherkenning met alleen die kandidaten als hint. Kost een tweede aanroep, alleen bij twijfel.
+
+**Gemeten 12 dec.** Hoe vaak: in de export van de eigenaar gaf het model bij 15 van de 1239 uitspraken kandidaten (bij 177 zette het `uncertain`); van de 157 uitspraken met een gemiste soortnaam hadden er 11 kandidaten. Dit vangt dus een klein deel. Proef (`testset/proef-tweede-kans.mjs`, buiten git; 13 uitspraken met audio, enkele centen): met alleen de kandidaten als hint koos `gpt-transcribe` er 5 goed ("piepomees" → pimpelmees, "ruizer" → buizerd, "roodhansen" → rotganzen, "zwarte zilverreiger" → grote zilverreiger) en geen fout; 8 bleven open, waaronder echte twijfel ("fitis of tjiftjaf", "two pigeons"). Mistral koos één keer fout ("graspmus" → Huismus), dus `gpt-transcribe`.
+
+Afgevallen: bij elke `uncertain` (zonder kandidaten) een tweede transcript door Mistral aan het model geven. Op de 25 onzekere uitspraken van de proefset van 170: 15 goed met één transcript, 13 met twee.
+
+Gebouwd als ontwikkeloptie `tweedeKans` (`secondChance.ts`).
 
 ## Volgorde
 
