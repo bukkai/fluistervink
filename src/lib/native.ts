@@ -191,7 +191,10 @@ interface BestandPlugin {
 
 const Bestand = registerPlugin<BestandPlugin>('Bestand');
 
-/** Slaat deze app bestanden zelf op (BestandPlugin.java)? Op iOS nog niet (plan-ios.md, fase 3) */
+/**
+ * Slaat deze app bestanden zelf op? Android: in Downloads (BestandPlugin.java);
+ * iOS: via het deelmenu, waar de gebruiker zelf kiest (BestandPlugin.swift)
+ */
 export const nativeFileSaveSupported = isNativeApp && Capacitor.isPluginAvailable('Bestand');
 
 /** Uitkomst van opslaan: false als de gebruiker annuleerde, anders waar het staat */
@@ -201,7 +204,9 @@ export type SaveResult = false | { folder?: string };
  * Een bestand opslaan in Downloads (BestandPlugin.java; op Android 9 en ouder
  * via het "Opslaan als"-venster): de WebView van de app doet niets met een
  * gewone download. Met `choose` kiest de gebruiker zelf de plek in dat
- * venster; vraag eerst `nativeCan('plekKiezen')`. Gooit bij een fout.
+ * venster; vraag eerst `nativeCan('plekKiezen')`. Op iOS opent het deelmenu
+ * (BestandPlugin.swift): `folder` is daar leeg, en false betekent dat het menu
+ * gesloten werd. Gooit bij een fout.
  */
 export async function saveFileNative(
   blob: Blob,

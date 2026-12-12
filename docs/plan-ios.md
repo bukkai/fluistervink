@@ -48,7 +48,7 @@ Eerste PR, nog zonder iOS: **Android en iOS uit elkaar houden in de webcode.** O
 - `summaries.ts`: `platform: isNativeApp ? 'android' : 'web'` wordt `ios` op een iPhone (ook in de proxy en Statistieken toelaten).
 - `welcome.ts` (`permissionSettingsPath`), `Welcome.svelte`, `HowItWorks.svelte` en `.en.svelte`: uitleg over toestemmingen en de Android-app; op iOS de weg naar Instellingen → Fluistervink.
 - `Home.svelte` (`askMove`): de vraag om naar de stabiele app over te stappen gaat over Play.
-- `waarnemingExport.ts` kiest xlsx voor de app; nagaan of dat op iOS ook moet (fase 3).
+- `waarnemingExport.ts` kiest xlsx voor de app, ook op iOS.
 - `install.ts` vraagt in de app eerst Play Integrity; op iOS meteen Turnstile.
 - `db.ts`: de opmerking bij `platform` noemt alleen `web` en `android-app`.
 
@@ -73,7 +73,7 @@ Op Android houdt een foreground service met een melding de app in leven. iOS hee
 
 ### Fase 3: de rest van `native.ts`
 
-- **Bestand opslaan** (`saveFileNative`, nu `BestandPlugin.java`): op iOS het deelmenu, waarmee je het bestand naar Bestanden, Mail of AirDrop stuurt. Nagaan of het uploadveld van waarneming.nl op een iPhone een CSV accepteert; anders ook daar xlsx (`src/lib/xlsx.ts`).
+- **Bestand opslaan** (`saveFileNative`): gedaan (12 dec), `BestandPlugin.swift` opent het deelmenu, waarmee je het bestand naar Bestanden, Mail of AirDrop stuurt; het menu sluiten telt als annuleren. De app exporteert voor waarneming.nl als xlsx, net als op Android.
 - **Scherm aan in de trektelmodus**: de Wake Lock van de browser (`trektelRecorder.svelte.ts`) werkt in Safari sinds iOS 16.4, maar in een WKWebView is dat niet zeker. Anders een kleine plugin die `isIdleTimerDisabled` zet.
 - Naar de achtergrond stopt de trektelling, net als op Android: dat blijft zo.
 
