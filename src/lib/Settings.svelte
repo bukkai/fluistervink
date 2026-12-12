@@ -2,7 +2,7 @@
   import { t } from './i18n';
   import { ApiError, getAccessCode, getTester, OWNER, ping, setAccessCode } from './api';
   import { APP_VERSION, CHANNEL } from './log';
-  import { nativeAppVersion } from './native';
+  import { isIosApp, nativeAppVersion } from './native';
   import { checkForUpdate, type UpdateCheck } from './update';
   import BackupSettings from './BackupSettings.svelte';
   import RecordingSettings from './RecordingSettings.svelte';
@@ -86,8 +86,9 @@
     {t('settings.version', { version: APP_VERSION })}
   </button>{#if updateCheck}<br /><span class="update-check" role="status">
       {t(`settings.update.${updateCheck}`)}
-    </span>{/if}{#if appVersion}<br />{t('settings.androidApp', { version: appVersion })}{/if}<br
-  /><a class="link" href="#nieuw">
+    </span>{/if}{#if appVersion}<br />{t(isIosApp ? 'settings.iosApp' : 'settings.androidApp', {
+      version: appVersion,
+    })}{/if}<br /><a class="link" href="#nieuw">
     {t('update.whatsNew')}
   </a>
 </p>

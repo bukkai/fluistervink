@@ -189,6 +189,7 @@ export const en: Dictionary = {
   'settings.title': 'Settings',
   'settings.version': 'version {version}',
   'settings.androidApp': 'Android app {version}',
+  'settings.iosApp': 'iPhone app {version}',
   'settings.checkUpdate': 'Check for a new version',
   'settings.update.checking': 'Checking for a new version…',
   'settings.update.latest': 'You have the latest version.',
