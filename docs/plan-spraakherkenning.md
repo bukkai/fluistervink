@@ -53,6 +53,17 @@ Afgevallen: Google Chirp 3 (Nederlands en voorrang wel, maar een Google Cloud-pr
 
 **Voorstel voor een proef:** ElevenLabs (de hele lijst past), Deepgram (eigen Nederlands model) en Mistral (Europees), naast `gpt-transcribe`, op de proefset van 139 opnames (`testset/proef-stt-sessie.json`, 41 minuten): samen ruwweg $0,50. Zonder de proxy om te bouwen: een los script (`testset/`, buiten git) dat de opnames rechtstreeks naar de dienst stuurt met een sleutel uit `.dev.vars`, en scoort met `scripts/verstaan.ts`. Daarvoor maakt de eigenaar zelf een account met een sleutel bij elke dienst. Pas met een duidelijke winnaar de proxy uitbreiden.
 
+**Proef 12 dec** (139 opnames, alle opnames met de huidige prompt en eerdere waarnemingen in de sessie; script `testset/proef-diensten.mjs`, buiten git; samen ± $0,50). Soortnaam verstaan:
+
+| Dienst | Verstaan | Waar `gpt-transcribe` miste (40) | Waar `gpt-transcribe` goed zat (147) |
+| --- | --- | --- | --- |
+| `gpt-transcribe` (opnieuw) | 150 / 187 (80%) | 7 | 143 |
+| ElevenLabs Scribe v3, hele lijst als `keyterms` | 141 / 187 (75%) | 22 | 119 |
+| Deepgram Nova-3 `nl`, 100 `keyterm` (de vaakst waargenomen vogels) | 123 / 186 (66%) | 13 | 110 |
+| Mistral Voxtral | niet gedraaid: op het account staat nog geen betaalmethode | | |
+
+Geen van beide is beter. ElevenLabs haalt veel van wat `gpt-transcribe` mist ("grasmussen", "spreeuwen", "grote bonte specht"), maar verhaspelt gewone namen die `gpt-transcribe` wel goed heeft ("windkoning", "buitend" voor buizerd, "Kate" voor keep, "gram schouders" voor kramsvogels), ondanks de woordenlijst. Deepgram schrijft getallen als cijfers en verstaat minder. **Samen** zou `gpt-transcribe` of ElevenLabs 166 van de 187 halen (89%): een bovengrens, als het model uit twee transcripten steeds het goede kiest. Mogelijke volgende stap: beide transcripten naar het model (tegelijk opvragen, dus niet trager; ± $0,004 per minuut meer), eerst met de testset nagaan of het model de goede kiest. Mistral alleen nog als het account een betaalmethode heeft.
+
 **Wat de proxy per dienst vraagt** (`worker/index.ts`, `/api/transcribe`): een eigen geheim (`ELEVENLABS_API_KEY` enz.), de modelnaam in `TRANSCRIBE_MODELS` met het juiste verzoek per aanbieder (ElevenLabs en Mistral multipart zoals OpenAI, Deepgram de audio als body met de keyterms in de URL), afrekenen per seconde (`PER_SECOND_MODELS`, `src/lib/costs.ts`), de plafonds per installatie zoals nu, en een melding bij een geweigerde sleutel (`worker/alert.ts`). In de app: `transcribe.ts` stuurt bij die modellen de woordenlijst mee in plaats van (of naast) de prompt. En `#privacy` (NL en EN) plus de Gegevensveiligheid in Play: de opnames gaan dan naar een andere aanbieder.
 
 ## 5. Een tweede kans bij twijfel (later)
