@@ -576,6 +576,7 @@ export const en: Dictionary = {
     'Then your garden birds also count towards the distribution maps, all year round. You don’t have to.',
   'past.tuintelExportOpen': 'Show me how',
   'past.readyTitle': 'Finished reviewing?',
+  'past.toReadyLabel': 'Go to Finished reviewing, at the bottom',
   'past.exportedOn': 'Exported on {date} at {time}.',
   'past.isReady': 'This session is ready. Export all ready sessions in one go under Sessions.',
   'past.toSessions': 'Go to Sessions',

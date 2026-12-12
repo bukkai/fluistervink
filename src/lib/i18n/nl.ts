@@ -568,6 +568,7 @@ export const nl = {
     'Dan tellen je tuinvogels ook mee in de verspreidingskaarten, het hele jaar door. Het hoeft niet.',
   'past.tuintelExportOpen': 'Laat zien hoe',
   'past.readyTitle': 'Klaar met nalopen?',
+  'past.toReadyLabel': 'Naar Klaar met nalopen, onderaan',
   'past.exportedOn': 'Geëxporteerd op {date} om {time}.',
   'past.isReady':
     'Deze sessie staat klaar. Exporteer alle klaarstaande sessies in één keer bij Sessies.',
