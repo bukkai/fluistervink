@@ -18,7 +18,7 @@ Helemaal gedaan op 25 nov; wat werkte is weggehaald. Ook 1.10 (knop op de oortje
 
 Een gewone sessie, ontwikkelopties zoals je ze normaal hebt. De zinnen tussen echte waarnemingen door.
 
-Gedaan op 12 dec (Hatertse Vennen) en weggehaald: 2.1 (de merels: "twee merels", daarna "een merel" als nieuwe waarneming, "nog een merel" telt op) en 2.3 (de twaalf zinnen met de oortjesmicrofoon, telefoon in de zak, scherm aan: 12/12, net als met de telefoonmicrofoon op 24 nov, alles via "Bluetooth headset" en geen `screen_off_recording`). De oortjesmicrofoon verstaat de vaste zinnen dus niet slechter (`docs/vrijgave.md`); of hij ook in de service moet, is nog een open vraag (`NOTES.md`, Microfoon van de oortjes).
+Gedaan op 12 dec (Hatertse Vennen) en weggehaald: Thuis afmaken (nalopen, "Alles klopt", de CSV opent zonder melding in de bulkimport, delen en de testset), 2.1 (de merels: "twee merels", daarna "een merel" als nieuwe waarneming, "nog een merel" telt op) en 2.3 (de twaalf zinnen met de oortjesmicrofoon, telefoon in de zak, scherm aan: 12/12, net als met de telefoonmicrofoon op 24 nov, alles via "Bluetooth headset" en geen `screen_off_recording`). De oortjesmicrofoon verstaat de vaste zinnen dus niet slechter (`docs/vrijgave.md`); of hij ook in de service moet, is nog een open vraag (`NOTES.md`, Microfoon van de oortjes).
 
 **2.4 Gebeld worden in een gewone opname (robuustheid #12)**
 
@@ -31,12 +31,6 @@ Met "Opnemen met het scherm uit" aan, scherm op slot. Merlin bij een losse opnam
 - [ ] Laten bellen, opnemen en tijdens het gesprek de volumeknop: drie korte trillen, er komt geen uitspraak bij. In Developer `screen_off_weggegooid` met `reden: "stil"`.
 - [ ] Een opname starten, een paar seconden inspreken, dan laten bellen: wat je zei, staat erin; in `screen_off_recording` staat `silencedMs`.
 - [ ] In een trektelling met het scherm uit gebeld worden en Merlin openen: pauzeert met de lange tril en gaat vanzelf verder (`screen_off_trektel_microfoon`).
-
-**Thuis afmaken**
-
-- [ ] Sessie stoppen, onzekere één voor één nalopen, "Alles klopt".
-- [ ] "Klaar voor waarneming.nl", de CSV maken; hij opent zonder melding in de controlestap van de bulkimport.
-- [ ] Delen, `npm run feedback -- pull`, `npm run testset` per sessie. Accu noteren.
 
 **2.6 Wake word, proef die alleen logt (debug-APK met model, ontwikkeloptie `wekwoord`; `docs/plan-wakeword.md`)**
 
