@@ -55,6 +55,8 @@ const PRICES: Record<string, Price> = {
   'gpt-4o-mini-transcribe': { input: 1.25, output: 5 },
   'gpt-transcribe': { input: 0, output: 0, perMinute: 0.0045 },
   'whisper-1': { input: 0, output: 0, perMinute: 0.006 },
+  // Mistral, nagekeken op 12 dec bij https://mistral.ai/pricing
+  'voxtral-mini-transcribe-3-0': { input: 0, output: 0, perMinute: 0.0035 },
 };
 
 /** Kosten van een regel in dollars, of undefined als het model niet in de prijstabel staat. */
