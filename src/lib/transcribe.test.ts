@@ -1,6 +1,16 @@
-import { beforeAll, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { transcribe as transcribeAudio, type TranscribeOptions } from './api';
-import { stripPromptEcho, transcribe, transcribePromptVersionFor } from './transcribe';
+import { setDevOption } from './devOptions';
+import { species } from './vocab';
+import {
+  MISTRAL_BIAS_SIZE,
+  MISTRAL_MODEL,
+  mistralBias,
+  stripPromptEcho,
+  transcribe,
+  transcribeModel,
+  transcribePromptVersionFor,
+} from './transcribe';
 
 // Wat de app naar de spraakherkenning stuurt (via de proxy), zonder echte
 // aanroep: het verzoek zelf wordt nagebootst.
@@ -43,6 +53,59 @@ describe('transcribe', () => {
       transcribePromptVersionFor(true, 'en'),
     ]);
     expect(new Set(versions).size).toBe(4);
+  });
+});
+
+describe('Mistral (ontwikkeloptie mistral)', () => {
+  afterEach(() => setDevOption('mistral', false));
+
+  it('kiest Mistral alleen met de ontwikkeloptie', () => {
+    expect(transcribeModel()).toBe('gpt-transcribe');
+    setDevOption('mistral', true);
+    expect(transcribeModel()).toBe(MISTRAL_MODEL);
+  });
+
+  it('stuurt de eigen top 100 als woordenlijst in plaats van de prompt', async () => {
+    setDevOption('mistral', true);
+    // Koolmees (vaak), ijsvogel (één keer); de rest aangevuld met de gewoonste
+    await transcribe(audio, {
+      speciesCounts: new Map([
+        [37, 1],
+        [140, 9],
+      ]),
+    });
+    const { model, prompt, bias } = sent();
+    expect(model).toBe(MISTRAL_MODEL);
+    expect(prompt).toBeUndefined();
+    // Met maar twee eigen soorten aangevuld met de gewone, tot 118
+    expect(bias).toHaveLength(118);
+    expect(new Set(bias).size).toBe(118);
+    expect(bias!.slice(0, 2)).toEqual(['Koolmees', 'IJsvogel']);
+  });
+
+  it('zonder eigen waarnemingen de gewoonste vogels; in het Engels Engelse namen', () => {
+    const common = mistralBias(new Map(), 'nl');
+    expect(common).toHaveLength(118);
+    expect(common).toContain('Vink');
+    expect(common).not.toContain('tova');
+    expect(mistralBias(new Map(), 'en')).toContain('Eurasian Chaffinch');
+  });
+
+  it('met veel eigen soorten precies de eigen top 100', () => {
+    const counts = new Map<number, number>();
+    // 150 soorten met een eigen telling: alleen de 100 vaakste
+    const ids = species.filter((s) => s.type === 'S' && s.rarity <= 2).slice(0, 150);
+    ids.forEach((s, i) => counts.set(s.id, 1000 - i));
+    const bias = mistralBias(counts, 'nl');
+    expect(bias).toHaveLength(MISTRAL_BIAS_SIZE);
+    expect(bias[0]).toBe(ids[0].name);
+    expect(bias).not.toContain(ids[120].name);
+  });
+
+  it('heeft een eigen promptversie', async () => {
+    expect(await transcribePromptVersionFor(false, 'nl', MISTRAL_MODEL)).not.toBe(
+      await transcribePromptVersionFor(false, 'nl'),
+    );
   });
 });
 

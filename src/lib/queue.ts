@@ -28,7 +28,12 @@ import { region } from './region';
 import { promptVersionFor } from './prompt';
 import type { Recording } from './recorder.svelte';
 import { confirmAloud, confirmCatchUp } from './spoken';
-import { TRANSCRIBE_MODEL, transcribe, transcribePromptVersionFor } from './transcribe';
+import {
+  MISTRAL_MODEL,
+  transcribe,
+  transcribeModel,
+  transcribePromptVersionFor,
+} from './transcribe';
 import { needsSecondChance, secondChance } from './secondChance';
 import { attachPosition } from './utterancePosition';
 import { checkZeemeeuw } from './zeemeeuw.svelte';
@@ -761,6 +766,18 @@ export function usageKind(utterance: Utterance, session: Session | undefined): U
   return utterance.trektel ? 'trektel' : 'knop';
 }
 
+/** Hoe vaak elke soort is waargenomen, voor de woordenlijst van Mistral; 10 minuten bewaard */
+let countsCache: { at: number; counts: Map<number, number> } | undefined;
+const COUNTS_MAX_AGE_MS = 10 * 60 * 1000;
+
+async function speciesCounts(): Promise<Map<number, number>> {
+  if (countsCache && Date.now() - countsCache.at < COUNTS_MAX_AGE_MS) return countsCache.counts;
+  const counts = new Map<number, number>();
+  await db.observations.each((o) => counts.set(o.speciesId, (counts.get(o.speciesId) ?? 0) + 1));
+  countsCache = { at: Date.now(), counts };
+  return counts;
+}
+
 /**
  * Zet de opname om in tekst en slaat het transcript op. Undefined als de
  * poging intussen niet meer geldt (`isCurrentAttempt`): dan niets opslaan,
@@ -773,7 +790,10 @@ async function transcribeUtterance(
   const groups = preferenceOn('soortgroepen');
   const language = utterance.language ?? 'nl';
   const session = await db.sessions.get(utterance.sessionId);
+  const model = transcribeModel();
   const { text, confidence, timing, promptEcho } = await transcribe(audioBlob(utterance.audio!), {
+    model,
+    ...(model === MISTRAL_MODEL ? { speciesCounts: await speciesCounts() } : {}),
     sessionId: utterance.sessionId,
     groups,
     language,
@@ -782,8 +802,8 @@ async function transcribeUtterance(
   const changes = {
     transcript: text,
     transcription: {
-      model: TRANSCRIBE_MODEL,
-      promptVersion: await transcribePromptVersionFor(groups, language),
+      model,
+      promptVersion: await transcribePromptVersionFor(groups, language, model),
       ...timing,
       confidence,
       ...(promptEcho ? { promptEcho } : {}),

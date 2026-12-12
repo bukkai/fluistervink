@@ -228,6 +228,8 @@ export interface TranscribeOptions {
   model?: string;
   /** Tekst die de herkenning stuurt, bv. een lijst soortnamen */
   prompt?: string;
+  /** Woorden met voorrang (Mistral, `context_bias`), in plaats van de prompt */
+  bias?: string[];
   /** Sessie waar de uitspraak bij hoort, voor het verbruik (zie usageHeaders) */
   sessionId?: string;
   /** Taal van de uitspraak; de proxy laat alleen 'nl' en 'en' door */
@@ -265,7 +267,7 @@ function usageHeaders({ sessionId, kind, language }: UsageTag): Record<string, s
 
 export async function transcribe(
   audio: Blob,
-  { model, prompt, sessionId, language, kind }: TranscribeOptions = {},
+  { model, prompt, bias, sessionId, language, kind }: TranscribeOptions = {},
 ): Promise<{ data: { text: string; model: string; confidence?: number }; timing: Timing }> {
   const form = new FormData();
   // OpenAI herkent het formaat aan de extensie: "audio/webm;codecs=opus" → .webm
@@ -273,6 +275,7 @@ export async function transcribe(
   form.set('audio', audio, `opname.${extension}`);
   if (model) form.set('model', model);
   if (prompt) form.set('prompt', prompt);
+  for (const term of bias ?? []) form.append('context_bias', term);
   // Alleen Engels meesturen: zonder taal kiest de proxy Nederlands, zoals altijd
   if (language && language !== 'nl') form.set('language', language);
   return timedRequest(

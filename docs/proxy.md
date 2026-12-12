@@ -32,7 +32,7 @@ Sinds 25 nov, vóór de productierelease. Als de proxy iets tegenhoudt voor iede
 - `budget`: het dagbudget is op, uitspraken wachten tot morgen;
 - `install_limit`: de grens voor nieuwe installaties per uur of per dag;
 - `share_limit`: de grens voor delen van alle installaties samen (die van één installatie alleen in het log);
-- `openai_sleutel`, `anthropic_sleutel`: de aanbieder weigert onze sleutel (401, 403) of het tegoed is op (OpenAI `insufficient_quota`, Anthropic "credit balance"). Gewone drukte (429, 529) niet.
+- `openai_sleutel`, `anthropic_sleutel`, `mistral_sleutel`: de aanbieder weigert onze sleutel (401, 403) of het tegoed is op (OpenAI `insufficient_quota`, Anthropic "credit balance", Mistral 402). Gewone drukte (429, 529) niet.
 
 Eén bericht per dag per soort, over beide omgevingen samen (KV-sleutel `alert/<dag>/<soort>` in `TESTERS`, twee dagen bewaard); de omgeving staat in het bericht. Alleen de soort en getallen, nooit een installatie, plek of tekst van een gebruiker. Een webhook die niet antwoordt (3 s) of faalt, laat het verzoek niet mislukken. Zonder `ALERT_WEBHOOK` alleen `console.error` in Workers Logs. De noodrem geeft geen bericht: die zet de eigenaar zelf.
 

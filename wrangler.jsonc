@@ -92,7 +92,8 @@
       { "name": "AI_LIMIT", "namespace_id": "1001", "simple": { "limit": 60, "period": 60 } },
     ],
   },
-  // Geheimen (ACCESS_CODE, OPENAI_API_KEY, ANTHROPIC_API_KEY, en optioneel de
+  // Geheimen (ACCESS_CODE, OPENAI_API_KEY, ANTHROPIC_API_KEY, optioneel MISTRAL_API_KEY
+  // (ontwikkeloptie `mistral`), en optioneel de
   // beheersleutels OPENAI_ADMIN_KEY en ANTHROPIC_ADMIN_KEY voor de echte
   // rekening op Developer; INSTALL_SECRET, TURNSTILE_SECRET en
   // PLAY_SERVICE_ACCOUNT voor aanmelden zonder code): lokaal in .dev.vars, in productie via

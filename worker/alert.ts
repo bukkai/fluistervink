@@ -22,7 +22,8 @@ export type AlertKind =
   | 'install_limit'
   | 'share_limit'
   | 'openai_sleutel'
-  | 'anthropic_sleutel';
+  | 'anthropic_sleutel'
+  | 'mistral_sleutel';
 
 /** Hoe lang de KV-sleutel blijft: tot ruim na het eind van de dag */
 const KEEP_SECONDS = 2 * 24 * 60 * 60;
