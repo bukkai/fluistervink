@@ -33,6 +33,14 @@ export interface ChangelogEntry {
 // staat in git (vóór de PR "Lanceringsdag").
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: '2026-12-12',
+    topics: {
+      Nalopen: [
+        'Bij het nalopen van een sessie staat onderaan in beeld een knop "Klaar met nalopen?". Die brengt je naar "Alles klopt", dat onder de lijst staat en makkelijk over het hoofd werd gezien.',
+      ],
+    },
+  },
+  {
     date: '2026-12-11',
     topics: {
       Inspreken: [

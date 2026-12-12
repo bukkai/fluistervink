@@ -154,6 +154,30 @@
   );
   let exportCollapsed = $derived(notForExport(session) && !ebird && !opened && $everExported === 0);
 
+  // Zwevende knop onderaan, in de duimzone: "Alles klopt" staat onder de kaart
+  // en de hele lijst, en wie niet doorscrolt, ziet hem niet. Een tik scrolt
+  // ernaartoe (niet meteen klaarzetten: daar staat ook de waarschuwing over
+  // onzekere waarnemingen). Weg zodra de kaart in beeld is of erboven ligt.
+  let exportCard = $state<HTMLElement>();
+  /** `undefined` tot de eerste meting: geen knop die even opflitst bij een korte sessie */
+  let cardReached = $state<boolean>();
+  $effect(() => {
+    if (!exportCard || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(([entry]) => {
+      cardReached = entry.isIntersecting || entry.boundingClientRect.top < 0;
+    });
+    observer.observe(exportCard);
+    return () => observer.disconnect();
+  });
+  let showToReady = $derived(
+    reviewing && !$unprocessed && !!$observations?.length && cardReached === false,
+  );
+
+  function toReady() {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    exportCard?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  }
+
   function openExport() {
     opened = true;
     try {
@@ -267,7 +291,7 @@
     </div>
   </section>
 {:else}
-  <section class="card export">
+  <section class="card export" bind:this={exportCard}>
     <div class="card-head">
       <h2>{t('past.readyTitle')}</h2>
       {#if session.exportedAt}
@@ -345,6 +369,24 @@
   {#if ebird}
     <EbirdEffort {session} />
   {/if}
+{/if}
+
+{#if showToReady}
+  <div class="to-ready">
+    <button class="btn" onclick={toReady} aria-label={t('past.toReadyLabel')}>
+      {t('past.readyTitle')}
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+        <path
+          d="M12 5v14M6 13l6 6 6-6"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </button>
+  </div>
 {/if}
 
 <!-- Knoppen in plaats van linkjes: ook met dikke vingers of handschoenen te raken -->
@@ -525,6 +567,27 @@
 
   .footer {
     margin: 1.5rem 0 1rem;
+  }
+
+  /* Zwevend onderaan, midden boven de inhoud (zelfde breedte als de app) */
+  .to-ready {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: calc(1rem + env(safe-area-inset-bottom));
+    display: flex;
+    justify-content: center;
+    padding: 0 1rem;
+    pointer-events: none;
+    z-index: 4;
+  }
+
+  .to-ready .btn {
+    min-height: 3rem;
+    padding: 0.75rem 1.25rem;
+    border-radius: 999px;
+    box-shadow: 0 0.35rem 1rem rgb(0 0 0 / 0.25);
+    pointer-events: auto;
   }
 
   .danger-text {
