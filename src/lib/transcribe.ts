@@ -1,4 +1,5 @@
 import { transcribe as transcribeAudio, type Timing, type UsageKind } from './api';
+import { devOptionOn } from './devOptions';
 import { translate, type Language } from './i18n';
 import {
   aliases,
@@ -22,6 +23,19 @@ import {
  * `keywords` (nieuw bij dit model) maakten geen verschil.
  */
 export const TRANSCRIBE_MODEL = 'gpt-transcribe';
+
+/**
+ * Mistral (ontwikkeloptie `mistral`, docs/plan-spraakherkenning.md, stap 4):
+ * op 170 opnames van 12 dec 83% van de soortnamen verstaan tegen 81%,
+ * goedkoper ($0,0035 tegen $0,0045 per minuut) en een Europees bedrijf. Kent
+ * geen prompt, wel een lijst woorden met voorrang (`biasFor`).
+ */
+export const MISTRAL_MODEL = 'voxtral-mini-transcribe-3-0';
+
+/** Het model voor een nieuwe uitspraak */
+export function transcribeModel(): string {
+  return devOptionOn('mistral') ? MISTRAL_MODEL : TRANSCRIBE_MODEL;
+}
 
 /**
  * Alleen gewone en vrij gewone soorten (zeldzaamheid 1–2) en geen
@@ -114,6 +128,31 @@ const promptFor = (withGroups: boolean, language: Language = 'nl') =>
       ? PROMPT_WITH_GROUPS
       : PROMPT;
 
+/**
+ * De woorden met voorrang voor Mistral: dezelfde namen als in de prompt
+ * hierboven (soorten, bijnamen, met de keuze voor andere dieren ook die), en
+ * de leeftijdscodes. Mistral weigert geen lange lijst; of een kortere lijst
+ * (alleen de vaakst ingesproken soorten) beter werkt, meet de testset.
+ */
+function biasFor(withGroups: boolean, language: Language): string[] {
+  const nicknames = language === 'en' ? [] : aliasNames;
+  const names = (list: Species[]) =>
+    language === 'en' ? englishNames(list) : commonSpecies(list).map((s) => s.name);
+  const groupNames = withGroups
+    ? otherGroups.flatMap((g) => [
+        ...names(promptSpeciesOf(g.id)),
+        ...(language === 'en' ? [] : aliasesOf(g.id).flatMap((a) => a.bijnamen)),
+      ])
+    : [];
+  const codes =
+    language === 'en'
+      ? ['1cy', '2cy', 'juv', 'ad', 'eclipse', 'Nocmig']
+      : ['1kj', '2kj', 'juv', 'ad', 'eclips', 'Nocmig'];
+  return [...new Set([...names(species), ...nicknames, ...groupNames, ...codes])].filter(
+    (term) => term.length <= 60,
+  );
+}
+
 // ---------------------------------------------------------------------------
 // Teruggegeven prompt. Bij een stuk met weinig of zachte spraak geeft de
 // spraakherkenning soms een stuk van de prompt terug als tekst: de
@@ -184,13 +223,21 @@ export function stripPromptEcho(text: string, prompt: string): { text: string; r
   };
 }
 
-/** Korte hash van model en prompt, zoals bij de interpretatie. */
+/**
+ * Korte hash van model en prompt (bij Mistral de woordenlijst), zoals bij de
+ * interpretatie.
+ */
 export function transcribePromptVersionFor(
   withGroups = false,
   language: Language = 'nl',
+  model = TRANSCRIBE_MODEL,
 ): Promise<string> {
+  const steering =
+    model === MISTRAL_MODEL
+      ? biasFor(withGroups, language).join('\n')
+      : promptFor(withGroups, language);
   return crypto.subtle
-    .digest('SHA-256', new TextEncoder().encode(TRANSCRIBE_MODEL + promptFor(withGroups, language)))
+    .digest('SHA-256', new TextEncoder().encode(model + steering))
     .then((hash) =>
       [...new Uint8Array(hash).slice(0, 4)].map((b) => b.toString(16).padStart(2, '0')).join(''),
     );
@@ -206,7 +253,7 @@ export function transcribePromptVersionFor(
 export async function transcribe(
   audio: Blob,
   {
-    model = TRANSCRIBE_MODEL,
+    model = transcribeModel(),
     sessionId,
     groups = false,
     language = 'nl',
@@ -222,7 +269,9 @@ export async function transcribe(
   const prompt = promptFor(groups, language);
   const { data, timing } = await transcribeAudio(audio, {
     model,
-    prompt,
+    // Mistral kent geen prompt, wel een woordenlijst; de prompt blijft nodig
+    // om een teruggegeven stuk eruit te halen
+    ...(model === MISTRAL_MODEL ? { bias: biasFor(groups, language) } : { prompt }),
     sessionId,
     language,
     kind,

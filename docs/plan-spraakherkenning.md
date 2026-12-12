@@ -1,6 +1,6 @@
 # Plan: de spraakherkenning beter maken
 
-11 dec 2026. Status: stap 1 (meten) gebouwd; stap 2a (vooropname) als ontwikkeloptie in #483; stap 2b (telefoonmicrofoon) in #485; stap 2c geparkeerd.
+11 dec 2026. Status: stap 1 (meten) gebouwd; stap 2a (vooropname) als ontwikkeloptie in #483; stap 2b (telefoonmicrofoon) in #485; stap 2c geparkeerd; stap 3b geen effect; stap 4: Mistral als ontwikkeloptie `mistral`.
 
 De meeste fouten zitten in de spraakherkenning, niet in het model. Dit plan meet dat eerst en zet daarna de maatregelen op volgorde van wat ze kosten en waarschijnlijk opleveren. Doel: **vier keer minder gemiste soortnamen**, van ongeveer 12% naar 3%.
 

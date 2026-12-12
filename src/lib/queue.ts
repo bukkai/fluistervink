@@ -26,7 +26,7 @@ import { region } from './region';
 import { promptVersionFor } from './prompt';
 import type { Recording } from './recorder.svelte';
 import { confirmAloud, confirmCatchUp } from './spoken';
-import { TRANSCRIBE_MODEL, transcribe, transcribePromptVersionFor } from './transcribe';
+import { transcribe, transcribeModel, transcribePromptVersionFor } from './transcribe';
 import { attachPosition } from './utterancePosition';
 import { checkZeemeeuw } from './zeemeeuw.svelte';
 import { checkEasterEggs } from './eastereggs.svelte';
@@ -750,7 +750,9 @@ async function transcribeUtterance(
   const groups = preferenceOn('soortgroepen');
   const language = utterance.language ?? 'nl';
   const session = await db.sessions.get(utterance.sessionId);
+  const model = transcribeModel();
   const { text, confidence, timing, promptEcho } = await transcribe(audioBlob(utterance.audio!), {
+    model,
     sessionId: utterance.sessionId,
     groups,
     language,
@@ -759,8 +761,8 @@ async function transcribeUtterance(
   const changes = {
     transcript: text,
     transcription: {
-      model: TRANSCRIBE_MODEL,
-      promptVersion: await transcribePromptVersionFor(groups, language),
+      model,
+      promptVersion: await transcribePromptVersionFor(groups, language, model),
       ...timing,
       confidence,
       ...(promptEcho ? { promptEcho } : {}),

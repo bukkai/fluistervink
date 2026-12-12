@@ -69,6 +69,12 @@
       hint: 'Elke opname begint een halve seconde vóór de druk op de knop, zodat het eerste woord er altijd bij is ("roepje vink" werd "hoepje"). Daarvoor blijft de microfoon aan zolang de sessie open staat; er gaat niets weg zolang je niet opneemt. Met "Opnemen met het scherm uit" doet de service dat ook met het scherm uit (vanaf de debug-APK van 12 dec; niet samen met het wake word). Neemt Merlin al op, dan wacht de app tot hij klaar is; pakt Merlin de microfoon later, dan opent een opname hem gewoon opnieuw (docs/plan-spraakherkenning.md, stap 2a).',
     },
     {
+      option: 'mistral',
+      group: 'understanding',
+      label: 'Spraakherkenning door Mistral',
+      hint: 'Je uitspraken gaan naar Mistral (een Europees bedrijf) in plaats van OpenAI om ze in tekst om te zetten, met de soortnamen als woordenlijst. Op 170 opnames van 12 dec verstond Mistral 83% van de soortnamen, OpenAI 81%; Mistral is ook goedkoper. Geldt voor nieuwe uitspraken en "Opnieuw" (docs/plan-spraakherkenning.md, stap 4).',
+    },
+    {
       option: 'wekwoord',
       group: 'field',
       label: 'Wake word "Fluistervink" (proef, alleen loggen)',

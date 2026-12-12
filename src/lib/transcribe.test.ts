@@ -1,6 +1,13 @@
-import { beforeAll, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { transcribe as transcribeAudio, type TranscribeOptions } from './api';
-import { stripPromptEcho, transcribe, transcribePromptVersionFor } from './transcribe';
+import { setDevOption } from './devOptions';
+import {
+  MISTRAL_MODEL,
+  stripPromptEcho,
+  transcribe,
+  transcribeModel,
+  transcribePromptVersionFor,
+} from './transcribe';
 
 // Wat de app naar de spraakherkenning stuurt (via de proxy), zonder echte
 // aanroep: het verzoek zelf wordt nagebootst.
@@ -43,6 +50,44 @@ describe('transcribe', () => {
       transcribePromptVersionFor(true, 'en'),
     ]);
     expect(new Set(versions).size).toBe(4);
+  });
+});
+
+describe('Mistral (ontwikkeloptie mistral)', () => {
+  afterEach(() => setDevOption('mistral', false));
+
+  it('kiest Mistral alleen met de ontwikkeloptie', () => {
+    expect(transcribeModel()).toBe('gpt-transcribe');
+    setDevOption('mistral', true);
+    expect(transcribeModel()).toBe(MISTRAL_MODEL);
+  });
+
+  it('stuurt een woordenlijst in plaats van de prompt', async () => {
+    setDevOption('mistral', true);
+    await transcribe(audio);
+    const { model, prompt, bias } = sent();
+    expect(model).toBe(MISTRAL_MODEL);
+    expect(prompt).toBeUndefined();
+    expect(bias).toEqual(expect.arrayContaining(['Vink', 'Houtduif', 'tova', '1kj']));
+    expect(bias).not.toContain('Common Wood Pigeon');
+    expect(bias!.every((term) => term.length <= 60)).toBe(true);
+    expect(new Set(bias).size).toBe(bias!.length);
+  });
+
+  it('met andere dieren ook hun namen, in het Engels de Engelse', async () => {
+    await transcribe(audio, { model: MISTRAL_MODEL });
+    const birds = sent().bias!.length;
+    await transcribe(audio, { model: MISTRAL_MODEL, groups: true });
+    expect(sent().bias!.length).toBeGreaterThan(birds);
+    await transcribe(audio, { model: MISTRAL_MODEL, language: 'en' });
+    expect(sent().bias).toContain('Common Wood Pigeon');
+    expect(sent().bias).not.toContain('Houtduif');
+  });
+
+  it('heeft een eigen promptversie', async () => {
+    expect(await transcribePromptVersionFor(false, 'nl', MISTRAL_MODEL)).not.toBe(
+      await transcribePromptVersionFor(false, 'nl'),
+    );
   });
 });
 
