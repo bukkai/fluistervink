@@ -1,5 +1,6 @@
-// Maakt het icoon en het opstartscherm van de Android-app uit public/icon.svg,
-// in alle formaten die Android vraagt (android/app/src/main/res).
+// Maakt het icoon en het opstartscherm van de Android- en de iOS-app uit
+// public/icon.svg, in alle formaten die Android vraagt (android/app/src/main/res)
+// en die iOS vraagt (ios/App/App/Assets.xcassets).
 //
 //   npm run app-icons
 //
@@ -83,4 +84,26 @@ await splash(`${RES}/drawable/splash.png`, 480, 320);
 for (const [name, [w, h]] of Object.entries(SPLASH)) {
   await splash(`${RES}/drawable-port-${name}/splash.png`, w, h);
   await splash(`${RES}/drawable-land-${name}/splash.png`, h, w);
+}
+
+// iOS (docs/plan-ios.md): één icoon van 1024 px, zonder doorzichtigheid (iOS
+// rondt de hoeken zelf af), en het opstartscherm. Dat laatste is een vierkant
+// van 2732 px dat iOS het scherm laat vullen (LaunchScreen.storyboard,
+// scaleAspectFill): de tegel staat in het midden en is zo groot dat hij op een
+// telefoon ongeveer even breed is als op Android (40% van de breedte).
+const IOS = 'ios/App/App/Assets.xcassets';
+await svg(icon, 1024)
+  .flatten({ background: BACKGROUND })
+  .png()
+  .toFile(`${IOS}/AppIcon.appiconset/AppIcon-512@2x.png`);
+const IOS_SPLASH = 2732;
+const tile = Math.round(IOS_SPLASH * 0.18);
+const iosSplash = await sharp({
+  create: { width: IOS_SPLASH, height: IOS_SPLASH, channels: 4, background: BACKGROUND },
+})
+  .composite([{ input: await rounded(tile, tile * 0.22), gravity: 'center' }])
+  .png()
+  .toBuffer();
+for (const file of ['splash-2732x2732.png', 'splash-2732x2732-1.png', 'splash-2732x2732-2.png']) {
+  await writeFile(`${IOS}/Splash.imageset/${file}`, iosSplash);
 }
