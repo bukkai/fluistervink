@@ -15,7 +15,7 @@ Alles wat op `main` staat zonder schakelaar. Testers krijgen het met de volgende
 
 | Onderdeel | Getest | Nog te doen |
 | --- | --- | --- |
-| Model: dezelfde soort is een nieuwe waarneming, feedback wordt nooit uitgevoerd, "lifer", "die hadden we al" (#342, #346, #351, #356) | testset | `draaiboek-testen.md`, 2.1 |
+| Model: dezelfde soort is een nieuwe waarneming, feedback wordt nooit uitgevoerd, "lifer", "die hadden we al" (#342, #346, #351, #356) | testset; draaiboek 2.1, 12 dec | |
 | Afschermen en embargo, "onbekend aantal" (#336–#345) | draaiboek thuis H, 22 nov | |
 | Nalopen: soortveld, aanpassen maakt zeker (#344, #347) | draaiboek release R, 23 nov | |
 | Stop tijdens het inspreken bewaart de opname (#366) | test | |
@@ -80,7 +80,7 @@ Met "scherm uit" aan start en stopt ook de knop op de oortjes een opname. Daarvo
 Opnemen met de microfoon van Bluetooth-oortjes in plaats van die van de telefoon.
 
 - **Soort:** web en native (de toestemming "Apparaten in de buurt"). De plugin zit sinds v0.7 in beide builds, maar de stabiele build haalt de toestemming sinds v0.8 uit het manifest (`android/app/src/stable/AndroidManifest.xml`), zodat Play hem niet aan iedereen vraagt. Bij de lancering: die twee regels weghalen, een nieuwe app-versie, en de rubriek Gegevensveiligheid in Play nalopen.
-- **Nog testen:** `draaiboek-testen.md`, 2.3: op 24 nov ging ronde 2 via de service, dus met de telefoonmicrofoon. Daarna de rondes door de testset: kost Bluetooth herkenning?
+- **12 dec, Hatertse Vennen (draaiboek 2.3):** de twaalf zinnen met de oortjes, telefoon in de zak, scherm aan: 12/12, net als met de telefoonmicrofoon op 24 nov. Over de hele wandeling (vier sessies, deels via de service) 88% van de soortnamen verstaan, gelijk aan het beginpunt; de missers zaten vooral aan het begin of eind van een opname.
 - **11 dec, Hatertse Hei:** in de wind slecht verstaan ("Eén meer" voor "één merel"); uitgezet, daarna met de telefoon goed. Buiten blijft de telefoon de standaard (`docs/plan-spraakherkenning.md`, stap 2b); de oortjes alleen als bewuste keuze.
 - **Open vraag:** moet de trektelling in de service ook de oortjes gebruiken (`setPreferredDevice` in `TrektelOpname`, native)?
 - **Lanceren:** pas als de testset laat zien dat het binnen en zonder wind niet slechter verstaat; plugin in de stabiele build, nieuwe tag, keuze bij Instellingen, standaard uit, met in de uitleg dat hij het beste werkt binnen en zonder wind (buiten de telefoon).

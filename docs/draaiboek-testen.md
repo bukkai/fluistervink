@@ -18,42 +18,7 @@ Helemaal gedaan op 25 nov; wat werkte is weggehaald. Ook 1.10 (knop op de oortje
 
 Een gewone sessie, ontwikkelopties zoals je ze normaal hebt. De zinnen tussen echte waarnemingen door.
 
-**2.1 Het model sinds de release van 24 nov (#342–#356, was draaiboek release S)**
-
-Gelopen op 11 dec (Hatertse Hei): punt 4–10 goed. Punt 2 is niet te beoordelen: "een merel" werd in de wind "Eén meer." verstaan en bij de twee merels opgeteld (een verstaanfout); punt 3 is niet gezegd. Dus nog, met de telefoonmicrofoon:
-
-1. "Twee merels" → 2 Merels.
-2. Even later: "een merel" → een **nieuwe** waarneming, niet genegeerd en niet opgeteld (#342).
-3. "Nog een merel" → telt op bij de vorige (aantal 2).
-
-- [ ] Elke uitspraak gaf de verwachte tril, ook met het scherm uit.
-- [ ] Geen dubbele of verdwenen waarnemingen na ontgrendelen.
-
-**2.3 Oortjesmicrofoon, telefoon in de zak (#267; ronde 2 opnieuw)**
-
-**De service:** met "Opnemen met het scherm uit" (`schermUit`) aan neemt bij een **uit of vergrendeld scherm** niet de app op, maar de service van de Android-app (volumeknop, knopje of oortjesknop; ook een hele trektelling). De service gebruikt altijd de **telefoonmicrofoon**: hij kiest de oortjes nog niet (`setPreferredDevice`). Met het scherm aan neemt de app zelf op, met de oortjes als `oortjesMicrofoon` aanstaat; een opname met de knop in de app die al liep, blijft dat ook als het scherm op slot gaat. Met `schermUit` uit neemt de service nooit op, maar stopt een opname als het scherm uitgaat.
-
-Op 24 nov ging het scherm in de zak uit en ging deze ronde via de service, dus met de telefoonmicrofoon (alleen de eerste zin, nog met het scherm aan, ging via "Bluetooth headset"). Nu zonder service, met het scherm aan, zodat alles via de app en de oortjes gaat:
-
-- [ ] `schermUit` **uit**, `oortjesMicrofoon` aan, "Scherm aan houden" aan. Sessie "Mic oortjes zak", telefoon in de borstzak, inspreken met het knopje of de knop in de app.
-- [ ] De twaalf zinnen (hieronder), rustig, op normale fluistersterkte. Stoppen en delen.
-- [ ] Log: `mic_opened` "Bluetooth headset", `preferHeadset: true`, en **geen** `screen_off_recording`.
-- [ ] Thuis door de testset en vergelijken met ronde 1 van 24 nov (12/12). Niet slechter: de oortjesmicrofoon kan mee (`docs/vrijgave.md`). Duidelijk beter: ook in de service (`setPreferredDevice` in `TrektelOpname`, native).
-
-De twaalf zinnen (dezelfde als op 24 nov, zodat de rondes te vergelijken zijn):
-
-1. Zes overvliegende houtduiven
-2. Roepje vink
-3. Nee, keep in plaats van vink
-4. Twee buizerds, vijfhonderd meter zuid
-5. Een grote zilverreiger ter plaatse
-6. Nog drie erbij
-7. Een groepje van twintig kieviten
-8. Die laatste weg
-9. Een zingende winterkoning
-10. Drie kauwen en een zwarte kraai
-11. Een man en een vrouw grote bonte specht
-12. Vijftien graspiepers overvliegend naar het zuidwesten
+Gedaan op 12 dec (Hatertse Vennen) en weggehaald: 2.1 (de merels: "twee merels", daarna "een merel" als nieuwe waarneming, "nog een merel" telt op) en 2.3 (de twaalf zinnen met de oortjesmicrofoon, telefoon in de zak, scherm aan: 12/12, net als met de telefoonmicrofoon op 24 nov, alles via "Bluetooth headset" en geen `screen_off_recording`). De oortjesmicrofoon verstaat de vaste zinnen dus niet slechter (`docs/vrijgave.md`); of hij ook in de service moet, is nog een open vraag (`NOTES.md`, Microfoon van de oortjes).
 
 **2.4 Gebeld worden in een gewone opname (robuustheid #12)**
 
@@ -61,11 +26,10 @@ De twaalf zinnen (dezelfde als op 24 nov, zodat de rondes te vergelijken zijn):
 
 **2.5 Microfoon delen met het scherm uit (debug-APK van 10 dec, stap 4 van `docs/roadmap-android.md`)**
 
-Met "Opnemen met het scherm uit" aan, scherm op slot.
+Met "Opnemen met het scherm uit" aan, scherm op slot. Merlin bij een losse opname gedaan op 12 dec: anders dan verwacht geen drie korte trillen, maar Merlin ging bij elke opname op pauze en de opname lukte gewoon (telefoon in de rugzak).
 
 - [ ] Laten bellen, opnemen en tijdens het gesprek de volumeknop: drie korte trillen, er komt geen uitspraak bij. In Developer `screen_off_weggegooid` met `reden: "stil"`.
 - [ ] Een opname starten, een paar seconden inspreken, dan laten bellen: wat je zei, staat erin; in `screen_off_recording` staat `silencedMs`.
-- [ ] Merlin laten luisteren (Sound ID), dan met de volumeknop inspreken: drie korte trillen. Merlin weer dicht, opnieuw inspreken: gaat gewoon door.
 - [ ] In een trektelling met het scherm uit gebeld worden en Merlin openen: pauzeert met de lange tril en gaat vanzelf verder (`screen_off_trektel_microfoon`).
 
 **Thuis afmaken**
