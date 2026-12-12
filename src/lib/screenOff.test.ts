@@ -111,7 +111,22 @@ describe('opnemen met het scherm uit', () => {
       zichtbaar: true,
       oortjesKnop: true,
       wekwoord: true,
+      vooropname: true,
     });
+  });
+
+  it('zet de vooropname alleen aan met zijn ontwikkeloptie', () => {
+    devOptionOn.mockReturnValue(false);
+    startScreenOff('s1', 180_000, onPress);
+    expect(native.listenScreenOff.mock.calls[0][0]).toMatchObject({ vooropname: false });
+  });
+
+  it('bewaart bij een opname met vooropname hoeveel geluid van vóór de druk erin zit', async () => {
+    startScreenOff('s1', 180_000, onPress);
+    handlers.onStart(1000, 'volume_up');
+    handlers.onRecording(recording({ preRollMs: 500 }));
+    await settle();
+    expect(submitRecording.mock.calls[0][1].preRollMs).toBe(500);
   });
 
   it('zet het wake word alleen aan met zijn ontwikkeloptie', () => {

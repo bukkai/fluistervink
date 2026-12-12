@@ -485,6 +485,8 @@ export interface ScreenOffRecording {
   nullenMs?: number;
   /** Proef wake word: hoogste score in deze opname (0–1) */
   wekScore?: number;
+  /** Vooropname: zoveel geluid van vóór de druk zit vooraan (ontbreekt zonder) */
+  preRollMs?: number;
   start?: string;
   stop?: string;
   /** Een stuk van een trektelling in de service (bestandsnaam eindigt op `_trektel`) */
@@ -546,6 +548,12 @@ export interface ScreenOffOptions {
   oortjesKnop?: boolean;
   /** Proef wake word: met het scherm uit luisteren en loggen (ontwikkeloptie `wekwoord`) */
   wekwoord?: boolean;
+  /**
+   * Vooropname met het scherm uit (ontwikkeloptie `vooropname`): de service
+   * houdt de microfoon aan, een opname begint een halve seconde vóór de druk.
+   * Een app zonder deze optie negeert hem.
+   */
+  vooropname?: boolean;
 }
 
 interface SchermUitPlugin {

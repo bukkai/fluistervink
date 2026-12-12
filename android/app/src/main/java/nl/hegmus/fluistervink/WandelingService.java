@@ -136,6 +136,13 @@ public class WandelingService extends Service {
          * en bij een opname met het scherm uit de hoogste score bewaren.
          */
         boolean wekwoord = false;
+        /**
+         * Vooropname (ontwikkeloptie `vooropname`, Vooropname.java): met het
+         * scherm uit blijft de microfoon aan, en een opname begint een halve
+         * seconde vóór de druk. Niet samen met `wekwoord` (dat houdt de
+         * microfoon al open).
+         */
+        boolean vooropname = false;
     }
 
     /** Waar opnames en meldingen heen gaan: SchermUitPlugin */
@@ -201,6 +208,13 @@ public class WandelingService extends Service {
     private Wekwoord wekwoordModel;
     private boolean wekwoordGeenModel = false;
     private WekwoordLuisteraar wekwoordLuisteraar;
+    /** Vooropname met het scherm uit, als die loopt */
+    private Vooropname vooropname;
+    /** Een andere app nam op toen de vooropname wilde beginnen: zo nu en dan opnieuw kijken */
+    private final Runnable vooropnameOpnieuw = this::updateVooropname;
+    private static final long VOOROPNAME_OPNIEUW_MS = 10_000;
+    /** Laatst gelogde reden dat de vooropname niet begon (niet elke 10 s hetzelfde loggen) */
+    private String vooropnameNietGelogd;
 
     @Override
     public void onCreate() {
@@ -243,6 +257,8 @@ public class WandelingService extends Service {
         handler.removeCallbacks(stopAfterMax);
         stopTrektel("service_gestopt");
         stopWekwoord();
+        stopVooropname();
+        handler.removeCallbacks(vooropnameOpnieuw);
         finish("service_gestopt");
         stopRecordingSilence();
         releaseScreenOff();
@@ -787,13 +803,16 @@ public class WandelingService extends Service {
         // De luisteraar van het wake word laat de microfoon en het model los;
         // de opname rekent zelf de score uit
         stopWekwoord();
+        // Vooropname: de opname neemt de microfoon over, met de halve seconde ervoor
+        Vooropname.Overname over = neemVooropname();
         // Eigen naam per opname: de vorige kan op de worker nog afgemaakt worden
         // (finish), en die schreef anders in hetzelfde bestand
         Opname next = new Opname(
             new File(directory(this), "opname-" + System.currentTimeMillis() + ".tmp"),
             this,
             handler,
-            settings.wekwoord ? wekwoordModel() : null
+            settings.wekwoord ? wekwoordModel() : null,
+            over
         );
         try {
             next.start();
@@ -806,6 +825,11 @@ public class WandelingService extends Service {
             return;
         }
         opname = next;
+        if (over != null) {
+            JSObject data = new JSObject();
+            data.put("preRollMs", next.preRollMs());
+            log("vooropname_overgenomen", data);
+        }
         opnameVia = via;
         TrillenPlugin.tril(this, settings.trilStart);
         handler.postDelayed(recordingTooLong, settings.maxMs);
@@ -843,6 +867,8 @@ public class WandelingService extends Service {
             info.put("stop", via);
             if (current.error() != null) info.put("fout", current.error());
             if (current.wekScore() >= 0) info.put("wekScore", Math.round(current.wekScore() * 1000) / 1000.0);
+            long preRollMs = current.preRollMs();
+            if (preRollMs > 0) info.put("preRollMs", preRollMs);
             // Hoe lang een andere app de microfoon had (stap 4: microfoon delen)
             long stilMs = current.stilMs();
             long nullenMs = current.nullenMs();
@@ -850,7 +876,8 @@ public class WandelingService extends Service {
             if (nullenMs > 0) info.put("nullenMs", nullenMs);
             File file = current.file;
             // Een per ongeluk aangetikte knop, of niets opgenomen: weggooien, zoals de webknop
-            if (durationMs < settings.minMs || file.length() == 0 || current.error() != null) {
+            // Zonder de vooropname: die maakt een per ongeluk aangetikte knop niet langer
+            if (durationMs - preRollMs < settings.minMs || file.length() == 0 || current.error() != null) {
                 //noinspection ResultOfMethodCallIgnored
                 file.delete();
                 handler.post(() -> log("weggegooid", info));
@@ -859,7 +886,7 @@ public class WandelingService extends Service {
             // Een andere app (bellen, Merlin) had de microfoon: dan kregen wij
             // stilte. Niet naar de spraakherkenning (die verzint bij stilte
             // soms een soort), en laten voelen dat het mislukt is.
-            if (Opname.teWeinigGeluid(durationMs, current.peak(), stilMs, nullenMs, settings.minMs)) {
+            if (Opname.teWeinigGeluid(durationMs - preRollMs, current.peak(), stilMs, nullenMs, settings.minMs)) {
                 //noinspection ResultOfMethodCallIgnored
                 file.delete();
                 info.put("reden", "stil");
@@ -893,6 +920,7 @@ public class WandelingService extends Service {
         if (opname != null) return "opname loopt";
         if (!microphoneReady()) return microphoneError != null ? microphoneError : "geen type microfoon";
         stopWekwoord();
+        stopVooropname();
         TrektelOpname next = new TrektelOpname(
             this,
             directory(this),
@@ -945,6 +973,8 @@ public class WandelingService extends Service {
      * en, bij een opname, het model). Anders stoppen. Op de hoofdthread.
      */
     synchronized void updateWekwoord() {
+        // Op dezelfde momenten: ook de vooropname wil de microfoon met het scherm uit
+        updateVooropname();
         Config settings = config;
         boolean moet =
             settings != null &&
@@ -982,6 +1012,80 @@ public class WandelingService extends Service {
         if (current == null) return;
         wekwoordLuisteraar = null;
         current.stop();
+    }
+
+    // --- Vooropname (ontwikkeloptie `vooropname`) ---
+
+    /**
+     * Houdt de microfoon aan voor de vooropname als dat nu kan: optie aan,
+     * scherm uit, type microfoon, geen wake word, en geen opname of
+     * trektelling. Neemt een andere app op (Merlin), dan niet: die zou door
+     * ons stil gezet worden; over 10 s opnieuw kijken. Op de hoofdthread.
+     */
+    synchronized void updateVooropname() {
+        handler.removeCallbacks(vooropnameOpnieuw);
+        Config settings = config;
+        boolean moet =
+            settings != null &&
+            settings.vooropname &&
+            !settings.wekwoord &&
+            screenOff &&
+            opname == null &&
+            trektel == null &&
+            !webRecording &&
+            microphoneReady();
+        if (!moet) {
+            stopVooropname();
+            return;
+        }
+        if (vooropname != null) return;
+        if (Vooropname.andereAppNeemtOp(this)) {
+            vooropnameNiet("andere app");
+            handler.postDelayed(vooropnameOpnieuw, VOOROPNAME_OPNIEUW_MS);
+            return;
+        }
+        Vooropname next = new Vooropname(this, handler);
+        try {
+            next.start();
+        } catch (IOException e) {
+            vooropnameNiet(e.getMessage());
+            handler.postDelayed(vooropnameOpnieuw, VOOROPNAME_OPNIEUW_MS);
+            return;
+        }
+        vooropname = next;
+        vooropnameNietGelogd = null;
+        log("vooropname_start", new JSObject());
+    }
+
+    private void vooropnameNiet(String reden) {
+        String r = reden != null ? reden : "onbekend";
+        if (r.equals(vooropnameNietGelogd)) return;
+        vooropnameNietGelogd = r;
+        JSObject data = new JSObject();
+        data.put("reden", r);
+        log("vooropname_niet_gestart", data);
+    }
+
+    synchronized void stopVooropname() {
+        Vooropname current = vooropname;
+        if (current == null) return;
+        vooropname = null;
+        current.stop();
+    }
+
+    /** Voor een opname: de microfoon van de vooropname, of null (dan opent de opname hem zelf). */
+    private synchronized Vooropname.Overname neemVooropname() {
+        Vooropname current = vooropname;
+        if (current == null) return null;
+        vooropname = null;
+        Vooropname.Overname over = current.neem();
+        if (over == null) {
+            JSObject data = new JSObject();
+            data.put("reden", current.waaromNiet());
+            current.stop();
+            log("vooropname_niet_overgenomen", data);
+        }
+        return over;
     }
 
     /** Het model, eenmaal geladen; null als het niet in deze build zit. */

@@ -127,7 +127,12 @@ export async function receiveScreenOffRecording(
     const audio = toBlob(recording);
     const saved = await submitRecording(
       recording.sessieId,
-      { audio, startedAt: recording.startedAt, durationMs: recording.durationMs },
+      {
+        audio,
+        startedAt: recording.startedAt,
+        durationMs: recording.durationMs,
+        preRollMs: recording.preRollMs,
+      },
       position,
       trektel ? { trektel: true } : {},
     );
@@ -148,6 +153,7 @@ export async function receiveScreenOffRecording(
         zeroMs: recording.nullenMs,
         // Proef wake word: hoe zeker het model was dat "Fluistervink" erin zat
         wakeScore: recording.wekScore,
+        preRollMs: recording.preRollMs,
         start: recording.start,
         stop: recording.stop,
         // Trektelstuk: spraak en niveaus (zoals trektel_silence), en hoe lang het scherm uit was
@@ -274,6 +280,7 @@ export function startScreenOff(
       zichtbaar,
       oortjesKnop: earbudButtonEnabled(),
       wekwoord: devOptionOn('wekwoord'),
+      vooropname: devOptionOn('vooropname'),
     },
     {
       onStart: (startedAt, via) => {

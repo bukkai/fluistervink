@@ -53,8 +53,18 @@ final class Opname {
     private final short[] wekStap = new short[Wekwoord.STAP];
     private int wekGevuld = 0;
     private volatile float wekScore = -1;
-    /** Moment waarop de microfoon echt aan ging (ms sinds 1970) */
+    /**
+     * Begin van het geluid (ms sinds 1970): het moment waarop de microfoon aan
+     * ging, of met vooropname een halve seconde vóór de druk
+     */
     long startedAt;
+    /**
+     * Vooropname (Vooropname.java): de microfoon liep al, en dit geluid van
+     * vóór de druk gaat eerst naar de encoder. Null zonder vooropname.
+     */
+    private final Vooropname.Overname over;
+    private byte[] voor;
+    private int voorPos = 0;
 
     private AudioRecord record;
     private MediaCodec codec;
@@ -70,15 +80,26 @@ final class Opname {
     /** Hoe lang Android ons stil zette, vastgelegd bij het stoppen */
     private long stilMs = 0;
 
-    Opname(File file, Context context, Handler handler, Wekwoord wekwoord) {
+    Opname(File file, Context context, Handler handler, Wekwoord wekwoord, Vooropname.Overname over) {
         this.file = file;
         this.bezet = new MicrofoonBezet(context, handler);
         this.wekwoord = wekwoord;
+        this.over = over;
+        this.voor = over != null ? over.voor : null;
+    }
+
+    /** Zoveel geluid van vóór de druk zit vooraan (0 zonder vooropname) */
+    long preRollMs() {
+        return over != null ? over.ms() : 0;
     }
 
     /** Start de microfoon; gooit als dat niet lukt (geen toestemming, microfoon bezet). */
     @SuppressLint("MissingPermission") // De service controleert RECORD_AUDIO vóór het starten
     void start() throws IOException {
+        if (over != null) {
+            startOver();
+            return;
+        }
         int minBuffer = AudioRecord.getMinBufferSize(
             RATE,
             AudioFormat.CHANNEL_IN_MONO,
@@ -96,15 +117,8 @@ final class Opname {
             throw new IOException("AudioRecord niet klaar");
         }
 
-        MediaFormat format = MediaFormat.createAudioFormat(MediaFormat.MIMETYPE_AUDIO_AAC, RATE, 1);
-        format.setInteger(MediaFormat.KEY_AAC_PROFILE, MediaCodecInfo.CodecProfileLevel.AACObjectLC);
-        format.setInteger(MediaFormat.KEY_BIT_RATE, BIT_RATE);
-        format.setInteger(MediaFormat.KEY_MAX_INPUT_SIZE, 16_384);
         try {
-            codec = MediaCodec.createEncoderByType(MediaFormat.MIMETYPE_AUDIO_AAC);
-            codec.configure(format, null, null, MediaCodec.CONFIGURE_FLAG_ENCODE);
-            codec.start();
-            muxer = new MediaMuxer(file.getAbsolutePath(), MediaMuxer.OutputFormat.MUXER_OUTPUT_MPEG_4);
+            maakEncoder();
             record.startRecording();
         } catch (IOException | RuntimeException e) {
             release();
@@ -115,6 +129,23 @@ final class Opname {
             throw new IOException("microfoon ging niet aan (bezet?)");
         }
         startedAt = System.currentTimeMillis();
+        begin();
+    }
+
+    /** Met vooropname: de microfoon loopt al, alleen de encoder erbij. */
+    private void startOver() throws IOException {
+        record = over.record;
+        try {
+            maakEncoder();
+        } catch (IOException | RuntimeException e) {
+            release();
+            throw e instanceof IOException ? (IOException) e : new IOException(e);
+        }
+        startedAt = System.currentTimeMillis() - over.ms();
+        begin();
+    }
+
+    private void begin() {
         bezet.volg(record.getAudioSessionId(), null);
         if (wekwoord != null) {
             synchronized (wekwoord) {
@@ -123,6 +154,17 @@ final class Opname {
         }
         thread = new Thread(this::loop, "Opname");
         thread.start();
+    }
+
+    private void maakEncoder() throws IOException {
+        MediaFormat format = MediaFormat.createAudioFormat(MediaFormat.MIMETYPE_AUDIO_AAC, RATE, 1);
+        format.setInteger(MediaFormat.KEY_AAC_PROFILE, MediaCodecInfo.CodecProfileLevel.AACObjectLC);
+        format.setInteger(MediaFormat.KEY_BIT_RATE, BIT_RATE);
+        format.setInteger(MediaFormat.KEY_MAX_INPUT_SIZE, 16_384);
+        codec = MediaCodec.createEncoderByType(MediaFormat.MIMETYPE_AUDIO_AAC);
+        codec.configure(format, null, null, MediaCodec.CONFIGURE_FLAG_ENCODE);
+        codec.start();
+        muxer = new MediaMuxer(file.getAbsolutePath(), MediaMuxer.OutputFormat.MUXER_OUTPUT_MPEG_4);
     }
 
     /** Stopt en wacht tot het bestand af is. Geeft de duur in ms (van de audio zelf). */
@@ -188,7 +230,7 @@ final class Opname {
                     if (in >= 0) {
                         ByteBuffer buffer = codec.getInputBuffer(in);
                         buffer.clear();
-                        int read = record.read(buffer, buffer.remaining());
+                        int read = leesInvoer(buffer);
                         int size = Math.max(read, 0);
                         measurePeak(buffer, size);
                         if (!stopRequested) wekwoordMee(buffer, size);
@@ -224,6 +266,18 @@ final class Opname {
             Log.w(TAG, "opname mislukt", e);
             error = e.getClass().getSimpleName() + ": " + e.getMessage();
         }
+    }
+
+    /** Eerst het geluid van vóór de druk (vooropname), dan de microfoon. */
+    private int leesInvoer(ByteBuffer buffer) {
+        if (voor != null && voorPos < voor.length) {
+            int n = Math.min(buffer.remaining(), voor.length - voorPos);
+            buffer.put(voor, voorPos, n);
+            voorPos += n;
+            if (voorPos >= voor.length) voor = null;
+            return n;
+        }
+        return record.read(buffer, buffer.remaining());
     }
 
     /** Proef wake word: de samples in stappen van 80 ms door het model. */
