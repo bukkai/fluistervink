@@ -286,6 +286,13 @@ describe('bijnamen', () => {
     expect(heardNames(roodborst)).toContain('goudborstje');
     expect(aliases.flatMap((a) => a.bijnamen)).not.toContain('goudborst');
   });
+
+  it('kent "kauwtje" als bijnaam en "koudjes" als verhaspeling (12 dec)', () => {
+    const kauw = aliases.find((a) => a.soort === 126)!;
+    expect(kauw.bijnamen).toContain('kauwtje');
+    expect(heardNames(kauw)).toContain('koudjes');
+    expect(aliases.flatMap((a) => a.bijnamen)).not.toContain('koudjes');
+  });
 });
 
 describe('soortenlijst', () => {
