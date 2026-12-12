@@ -183,6 +183,7 @@ export const nl = {
   'settings.title': 'Instellingen',
   'settings.version': 'versie {version}',
   'settings.androidApp': 'Android-app {version}',
+  'settings.iosApp': 'iPhone-app {version}',
   'settings.checkUpdate': 'Zoek naar een nieuwe versie',
   'settings.update.checking': 'Zoeken naar een nieuwe versie…',
   'settings.update.latest': 'Je hebt de nieuwste versie.',
@@ -568,6 +569,7 @@ export const nl = {
     'Dan tellen je tuinvogels ook mee in de verspreidingskaarten, het hele jaar door. Het hoeft niet.',
   'past.tuintelExportOpen': 'Laat zien hoe',
   'past.readyTitle': 'Klaar met nalopen?',
+  'past.toReadyLabel': 'Naar Klaar met nalopen, onderaan',
   'past.exportedOn': 'Geëxporteerd op {date} om {time}.',
   'past.isReady':
     'Deze sessie staat klaar. Exporteer alle klaarstaande sessies in één keer bij Sessies.',

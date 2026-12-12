@@ -60,6 +60,8 @@ interface Secrets {
   ACCESS_CODE?: string;
   OPENAI_API_KEY: string;
   ANTHROPIC_API_KEY: string;
+  /** Mistral (Voxtral), spraakherkenning met de ontwikkeloptie `mistral` */
+  MISTRAL_API_KEY?: string;
   /** Optioneel: webhook (Discord) voor waarschuwingen aan de eigenaar, worker/alert.ts */
   ALERT_WEBHOOK?: string;
 }
@@ -73,13 +75,23 @@ const TRANSCRIBE_MODELS = [
   'gpt-4o-transcribe',
   'gpt-4o-mini-transcribe',
   'whisper-1',
+  'voxtral-mini-transcribe-3-0',
 ];
+
+/**
+ * Spraakherkenning van Mistral (docs/plan-spraakherkenning.md, stap 4): in
+ * plaats van een prompt een lijst woorden met voorrang (`context_bias`).
+ */
+const MISTRAL_MODEL = 'voxtral-mini-transcribe-3-0';
+/** Grenzen aan die lijst: de app stuurt ±500 soortnamen en bijnamen */
+const MAX_BIAS_TERMS = 1000;
+const MAX_BIAS_TERM_LENGTH = 60;
 /**
  * Voor iedereen behalve de eigenaar (die met de testset ook de andere
  * vergelijkt): de modellen die per seconde audio rekenen, want alleen daarvan
  * kent de proxy de duur voor het plafond per dag. De app gebruikt gpt-transcribe.
  */
-const PER_SECOND_MODELS = ['gpt-transcribe', 'whisper-1'];
+const PER_SECOND_MODELS = ['gpt-transcribe', 'whisper-1', MISTRAL_MODEL];
 
 /**
  * Talen voor de spraakherkenning: Nederlands, en Engels voor de ontwikkeloptie
@@ -364,6 +376,10 @@ async function transcribe(
     }
   }
 
+  if (model === MISTRAL_MODEL) {
+    return await transcribeMistral(audio, form.getAll('context_bias'), language, env, meter);
+  }
+
   const upstream = new FormData();
   upstream.set('file', audio);
   upstream.set('model', model);
@@ -407,6 +423,62 @@ async function transcribe(
     200,
     Date.now() - start,
   );
+}
+
+/**
+ * Spraak naar tekst via Mistral. Dezelfde controles als bij OpenAI zijn al
+ * gedaan (model, taal, grootte, plafond); hier nog de woordenlijst.
+ */
+async function transcribeMistral(
+  audio: File,
+  bias: (string | File)[],
+  language: string,
+  env: WorkerEnv,
+  meter: Meter,
+): Promise<Response> {
+  if (
+    bias.length > MAX_BIAS_TERMS ||
+    bias.some((term) => typeof term !== 'string' || term.length > MAX_BIAS_TERM_LENGTH)
+  ) {
+    return json({ error: 'Woordenlijst te lang' }, 400);
+  }
+  if (!env.MISTRAL_API_KEY) return json({ error: 'Mistral is niet ingesteld' }, 502);
+
+  const upstream = new FormData();
+  upstream.set('file', audio);
+  upstream.set('model', MISTRAL_MODEL);
+  upstream.set('language', language);
+  for (const term of bias) upstream.append('context_bias', term);
+
+  const start = Date.now();
+  const response = await fetch('https://api.mistral.ai/v1/audio/transcriptions', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${env.MISTRAL_API_KEY}` },
+    body: upstream,
+  });
+  const result = (await response.json().catch(() => ({}))) as {
+    text?: string;
+    usage?: { prompt_audio_seconds?: number };
+    message?: string;
+    type?: string;
+  };
+  if (!response.ok) {
+    // 402: geen tegoed of geen betaalmethode op het account
+    if (keyOrCreditProblem(response.status) || response.status === 402) {
+      await alert(
+        env,
+        'mistral_sleutel',
+        `Mistral weigert de sleutel of het tegoed is op (${response.status}${result.type ? `, ${result.type}` : ''}). Spraakherkenning met Mistral werkt nu niet.`,
+      );
+    }
+    return json(
+      { error: result.message ?? 'Fout bij Mistral' },
+      response.status === 402 ? 502 : upstreamStatus(response.status),
+    );
+  }
+  const seconds = result.usage?.prompt_audio_seconds;
+  meter(MISTRAL_MODEL, seconds !== undefined ? { audioSeconds: seconds } : {});
+  return json({ text: result.text ?? '', model: MISTRAL_MODEL }, 200, Date.now() - start);
 }
 
 /**

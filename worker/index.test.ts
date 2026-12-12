@@ -155,6 +155,7 @@ beforeEach(() => {
     INSTALL_SECRET,
     OPENAI_API_KEY: 'sk-openai-geheim',
     ANTHROPIC_API_KEY: 'sk-ant-geheim',
+    MISTRAL_API_KEY: 'mistral-geheim',
     FEEDBACK: kv,
     TESTERS: testersKv,
     USAGE: memoryD1(),
@@ -1017,6 +1018,74 @@ describe('/api/transcribe (OpenAI)', () => {
   });
 });
 
+describe('/api/transcribe (Mistral)', () => {
+  const MODEL = 'voxtral-mini-transcribe-3-0';
+  function post(bias: string[], fields: Record<string, string> = {}, code = ANNA_CODE) {
+    const form = new FormData();
+    form.set('audio', new File([new Uint8Array(100)], 'opname.webm', { type: 'audio/webm' }));
+    form.set('model', MODEL);
+    for (const term of bias) form.append('context_bias', term);
+    for (const [key, value] of Object.entries(fields)) form.set(key, value);
+    return call('/api/transcribe', { method: 'POST', body: form, code });
+  }
+
+  it('stuurt door met onze sleutel, de taal en de woordenlijst, zonder prompt', async () => {
+    upstream.mockResolvedValue(
+      Response.json({ text: 'Zes houtduiven.', usage: { prompt_audio_seconds: 3 } }),
+    );
+    const response = await post(['Houtduif', 'Grote Bonte Specht'], { prompt: 'Vogelnamen' });
+    expect(response.status).toBe(200);
+    expect(await response.json()).toMatchObject({ text: 'Zes houtduiven.', model: MODEL });
+
+    const [url, init] = upstream.mock.calls[0];
+    expect(url).toBe('https://api.mistral.ai/v1/audio/transcriptions');
+    expect(new Headers(init?.headers).get('Authorization')).toBe('Bearer mistral-geheim');
+    const sent = init?.body as FormData;
+    expect(sent.get('model')).toBe(MODEL);
+    expect(sent.get('language')).toBe('nl');
+    expect(sent.getAll('context_bias')).toEqual(['Houtduif', 'Grote Bonte Specht']);
+    expect(sent.has('prompt')).toBe(false);
+  });
+
+  it('geeft Engels door', async () => {
+    upstream.mockResolvedValue(Response.json({ text: 'six Woodpigeons' }));
+    await post([], { language: 'en' });
+    expect((upstream.mock.calls[0][1]?.body as FormData).get('language')).toBe('en');
+  });
+
+  it('weigert een te lange woordenlijst', async () => {
+    expect((await post(Array(1001).fill('Vink'))).status).toBe(400);
+    expect((await post(['x'.repeat(61)])).status).toBe(400);
+    expect(upstream).not.toHaveBeenCalled();
+  });
+
+  it('houdt het plafond van 5 uur per dag aan, net als bij OpenAI', async () => {
+    const key = { tester: ANNA, channel: 'stable', session: 's', model: MODEL };
+    await recordUsage(env.USAGE as never, key, { audioSeconds: 5 * 60 * 60 });
+    const response = await post([]);
+    expect(response.status).toBe(429);
+    expect(await response.json()).toMatchObject({ code: 'audio_limit' });
+    expect(upstream).not.toHaveBeenCalled();
+  });
+
+  it('een geweigerde sleutel of geen tegoed wordt 502', async () => {
+    for (const status of [401, 402]) {
+      upstream.mockResolvedValueOnce(
+        Response.json({ message: 'nee', type: 'billing_no_api_budget_configured' }, { status }),
+      );
+      expect((await post([])).status, String(status)).toBe(502);
+    }
+    upstream.mockResolvedValueOnce(Response.json({ message: 'druk' }, { status: 429 }));
+    expect((await post([])).status).toBe(429);
+  });
+
+  it('zonder sleutel in de Worker: 502, zonder verzoek naar Mistral', async () => {
+    delete env.MISTRAL_API_KEY;
+    expect((await post([])).status).toBe(502);
+    expect(upstream).not.toHaveBeenCalled();
+  });
+});
+
 describe('/api/area (waarneming.nl)', () => {
   it('weigert ongeldige coördinaten', async () => {
     expect((await call('/api/area?lat=abc&lon=5')).status).toBe(400);
@@ -1581,7 +1650,7 @@ describe('/api/usage (verbruik)', () => {
     expect((await rows())[0].day).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   });
 
-  it('telt tokens bij gpt-4o-transcribe en seconden bij whisper-1 en gpt-transcribe', async () => {
+  it('telt tokens bij gpt-4o-transcribe en seconden bij whisper-1, gpt-transcribe en Mistral', async () => {
     upstream.mockImplementation(async () =>
       Response.json({
         text: 'vink',
@@ -1594,10 +1663,15 @@ describe('/api/usage (verbruik)', () => {
     );
     await transcribe('whisper-1', 'sessie-1', OWNER_CODE);
     await transcribe('gpt-transcribe', 'sessie-1', OWNER_CODE);
+    upstream.mockImplementation(async () =>
+      Response.json({ text: 'vink', usage: { prompt_audio_seconds: 7, prompt_tokens: 500 } }),
+    );
+    await transcribe('voxtral-mini-transcribe-3-0', 'sessie-1', OWNER_CODE);
 
     expect(await rows()).toEqual([
       expect.objectContaining({ model: 'gpt-4o-transcribe', inputTokens: 80, outputTokens: 3 }),
       expect.objectContaining({ model: 'gpt-transcribe', audioSeconds: 4, inputTokens: 0 }),
+      expect.objectContaining({ model: 'voxtral-mini-transcribe-3-0', audioSeconds: 7 }),
       expect.objectContaining({ model: 'whisper-1', audioSeconds: 4, inputTokens: 0 }),
     ]);
   });
