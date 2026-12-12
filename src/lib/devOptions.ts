@@ -34,7 +34,7 @@
  *   doet de service hetzelfde (Vooropname.java), in een app die de optie
  *   `vooropname` kent; niet samen met `wekwoord`
  * - `mistral`: spraakherkenning door Mistral (Voxtral) in plaats van OpenAI,
- *   met de soortnamen als woordenlijst (transcribe.ts, `MISTRAL_MODEL`;
+ *   met de eigen top 100 vogels als woordenlijst (transcribe.ts, `mistralBias`;
  *   docs/plan-spraakherkenning.md, stap 4)
  */
 export type DevOption =

@@ -47,12 +47,12 @@ Elke opname begint een halve seconde vóór de druk op de knop, zodat het eerste
 
 ### Spraakherkenning door Mistral (`mistral`)
 
-Uitspraken gaan naar Mistral (Voxtral Mini Transcribe 3) in plaats van OpenAI, met de soortnamen als woordenlijst. Op 170 opnames van 12 dec 83% van de soortnamen verstaan tegen 81% voor `gpt-transcribe`; $0,0035 tegen $0,0045 per minuut; een Europees bedrijf. Plan: `docs/plan-spraakherkenning.md`, stap 4.
+Uitspraken gaan naar Mistral (Voxtral Mini Transcribe 3) in plaats van OpenAI, met als woordenlijst de 100 vogels die je zelf het vaakst waarnam (met weinig eigen waarnemingen aangevuld met de gewone). Op 170 opnames van 12 dec 82% van de soortnamen verstaan tegen 81% voor `gpt-transcribe`; voor iemand zonder eigen waarnemingen 77% (de gewone vogels), dus slechter; $0,0035 tegen $0,0045 per minuut; een Europees bedrijf. Plan: `docs/plan-spraakherkenning.md`, stap 4.
 
 - **Soort:** web en proxy; geen nieuwe app-versie nodig. In de Worker het geheim `MISTRAL_API_KEY` (beta en stable).
 - **Prijs:** een tweede aanbieder voor de opnames. Een uitspraak die eerder door OpenAI ging, gaat met "Opnieuw" door Mistral.
-- **Nagaan:** in Developer per uitspraak `transcription.model`; met de testset (`--stt voxtral-mini-transcribe-3-0 --verstaan`) of de volle woordenlijst beter werkt dan een kortere. In het veld: verhaspelde gewone namen ("Dank u wel" voor "een ooievaar").
-- **Lanceren:** gewoon aan voor iedereen (geen keuze), dan `#privacy` en `Privacy.en.svelte` (de opnames gaan naar Mistral in plaats van OpenAI), de Gegevensveiligheid in Play, de uitleg als die OpenAI noemt, `TRANSCRIBE_MODEL` omzetten en een regel in de changelog.
+- **Nagaan:** in Developer per uitspraak `transcription.model`; met de testset (`--stt voxtral-mini-transcribe-3-0 --verstaan`; die geeft geen eigen tellingen mee, dus meet de lijst voor een nieuwe gebruiker). In het veld: verhaspelde gewone namen ("Dank u wel" voor "een ooievaar").
+- **Lanceren:** pas als het ook voor nieuwe gebruikers niet slechter is (bijvoorbeeld OpenAI tot iemand genoeg eigen waarnemingen heeft); dan gewoon aan (geen keuze), dan `#privacy` en `Privacy.en.svelte` (de opnames gaan naar Mistral in plaats van OpenAI), de Gegevensveiligheid in Play, de uitleg als die OpenAI noemt, `TRANSCRIBE_MODEL` omzetten en een regel in de changelog.
 
 ### Zelf de plek kiezen (`plekKiezen`)
 

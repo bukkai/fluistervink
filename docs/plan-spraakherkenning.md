@@ -70,6 +70,19 @@ Conclusie: Mistral is even goed tot iets beter, goedkoper ($0,0035 tegen $0,0045
 
 **Twee transcripten aan het model, 12 dec:** dezelfde 170 opnames, het model (Haiku, prompt 7345bc4e) kreeg na het opgeslagen transcript van `gpt-transcribe` ook dat van Mistral, met één regel uitleg ("dezelfde opname door een tweede spraakherkenning … tel niets dubbel"; `testset/proef-twee-transcripten.json`, ± $0,40). Helemaal goed: 133 van 170 met één transcript, 133 met twee. Soorten gevonden 194 → 195 van 222. Vier uitspraken gingen beter ("Luister, jagend" → buizerd, "koninkje" → winterkoning, de keep-correctie), vier slechter, deels gewoon wisselvalligheid van het model. Bij "Spijgoutduif" / "Spreek Houtduif" vond het model de soort, maar nam het aantal niet over. De bovengrens van 87% verstaan wordt dus geen winst in waarnemingen: zonder vaste regel in de systeemprompt kiest het model niet beter. Niet verder, tenzij stap 5 (een tweede kans alleen bij twijfel) dezelfde opzet nodig heeft.
 
+**Welke woordenlijst bij Mistral, 12 dec** (dezelfde 170 opnames, 232 namen, ± $0,80 voor vier runs). Soortnaam verstaan:
+
+| Woordenlijst | Verstaan |
+| --- | --- |
+| eigen top 100 (alle waarnemingen, ook uit deze opnames) | 192 (83%) |
+| eigen top 100, alleen waarnemingen van vóór deze opnames | 190 (82%) |
+| *`gpt-transcribe` met de prompt* | *187 (81%)* |
+| de 118 gewone vogels (zeldzaamheid 1), voor iedereen gelijk | 178 (77%) |
+| de hele lijst van de prompt (± 500 namen en bijnamen) | 173 (75%) |
+| geen lijst | 122 (53%) |
+
+De lijst maakt bij Mistral het verschil; een lange lijst trekt naar verkeerde namen. De ontwikkeloptie `mistral` (#488) gebruikt de eigen top 100, aangevuld met de gewone vogels. Voor een nieuwe gebruiker is Mistral dus slechter dan nu.
+
 **Wat de proxy per dienst vraagt** (`worker/index.ts`, `/api/transcribe`): een eigen geheim (`ELEVENLABS_API_KEY` enz.), de modelnaam in `TRANSCRIBE_MODELS` met het juiste verzoek per aanbieder (ElevenLabs en Mistral multipart zoals OpenAI, Deepgram de audio als body met de keyterms in de URL), afrekenen per seconde (`PER_SECOND_MODELS`, `src/lib/costs.ts`), de plafonds per installatie zoals nu, en een melding bij een geweigerde sleutel (`worker/alert.ts`). In de app: `transcribe.ts` stuurt bij die modellen de woordenlijst mee in plaats van (of naast) de prompt. En `#privacy` (NL en EN) plus de Gegevensveiligheid in Play: de opnames gaan dan naar een andere aanbieder.
 
 ## 5. Een tweede kans bij twijfel (later)

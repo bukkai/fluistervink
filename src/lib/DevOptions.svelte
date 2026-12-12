@@ -72,7 +72,7 @@
       option: 'mistral',
       group: 'understanding',
       label: 'Spraakherkenning door Mistral',
-      hint: 'Je uitspraken gaan naar Mistral (een Europees bedrijf) in plaats van OpenAI om ze in tekst om te zetten, met de soortnamen als woordenlijst. Op 170 opnames van 12 dec verstond Mistral 83% van de soortnamen, OpenAI 81%; Mistral is ook goedkoper. Geldt voor nieuwe uitspraken en "Opnieuw" (docs/plan-spraakherkenning.md, stap 4).',
+      hint: 'Je uitspraken gaan naar Mistral (een Europees bedrijf) in plaats van OpenAI om ze in tekst om te zetten, met als woordenlijst de 100 vogels die je zelf het vaakst waarnam. Op 170 opnames van 12 dec verstond Mistral zo 82% van de soortnamen, OpenAI 81%; Mistral is ook goedkoper. Geldt voor nieuwe uitspraken en "Opnieuw" (docs/plan-spraakherkenning.md, stap 4).',
     },
     {
       option: 'wekwoord',

@@ -1,8 +1,11 @@
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { transcribe as transcribeAudio, type TranscribeOptions } from './api';
 import { setDevOption } from './devOptions';
+import { species } from './vocab';
 import {
+  MISTRAL_BIAS_SIZE,
   MISTRAL_MODEL,
+  mistralBias,
   stripPromptEcho,
   transcribe,
   transcribeModel,
@@ -62,26 +65,41 @@ describe('Mistral (ontwikkeloptie mistral)', () => {
     expect(transcribeModel()).toBe(MISTRAL_MODEL);
   });
 
-  it('stuurt een woordenlijst in plaats van de prompt', async () => {
+  it('stuurt de eigen top 100 als woordenlijst in plaats van de prompt', async () => {
     setDevOption('mistral', true);
-    await transcribe(audio);
+    // Koolmees (vaak), ijsvogel (één keer); de rest aangevuld met de gewoonste
+    await transcribe(audio, {
+      speciesCounts: new Map([
+        [37, 1],
+        [140, 9],
+      ]),
+    });
     const { model, prompt, bias } = sent();
     expect(model).toBe(MISTRAL_MODEL);
     expect(prompt).toBeUndefined();
-    expect(bias).toEqual(expect.arrayContaining(['Vink', 'Houtduif', 'tova', '1kj']));
-    expect(bias).not.toContain('Common Wood Pigeon');
-    expect(bias!.every((term) => term.length <= 60)).toBe(true);
-    expect(new Set(bias).size).toBe(bias!.length);
+    // Met maar twee eigen soorten aangevuld met de gewone, tot 118
+    expect(bias).toHaveLength(118);
+    expect(new Set(bias).size).toBe(118);
+    expect(bias!.slice(0, 2)).toEqual(['Koolmees', 'IJsvogel']);
   });
 
-  it('met andere dieren ook hun namen, in het Engels de Engelse', async () => {
-    await transcribe(audio, { model: MISTRAL_MODEL });
-    const birds = sent().bias!.length;
-    await transcribe(audio, { model: MISTRAL_MODEL, groups: true });
-    expect(sent().bias!.length).toBeGreaterThan(birds);
-    await transcribe(audio, { model: MISTRAL_MODEL, language: 'en' });
-    expect(sent().bias).toContain('Common Wood Pigeon');
-    expect(sent().bias).not.toContain('Houtduif');
+  it('zonder eigen waarnemingen de gewoonste vogels; in het Engels Engelse namen', () => {
+    const common = mistralBias(new Map(), 'nl');
+    expect(common).toHaveLength(118);
+    expect(common).toContain('Vink');
+    expect(common).not.toContain('tova');
+    expect(mistralBias(new Map(), 'en')).toContain('Eurasian Chaffinch');
+  });
+
+  it('met veel eigen soorten precies de eigen top 100', () => {
+    const counts = new Map<number, number>();
+    // 150 soorten met een eigen telling: alleen de 100 vaakste
+    const ids = species.filter((s) => s.type === 'S' && s.rarity <= 2).slice(0, 150);
+    ids.forEach((s, i) => counts.set(s.id, 1000 - i));
+    const bias = mistralBias(counts, 'nl');
+    expect(bias).toHaveLength(MISTRAL_BIAS_SIZE);
+    expect(bias[0]).toBe(ids[0].name);
+    expect(bias).not.toContain(ids[120].name);
   });
 
   it('heeft een eigen promptversie', async () => {

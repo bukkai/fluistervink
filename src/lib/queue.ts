@@ -26,7 +26,12 @@ import { region } from './region';
 import { promptVersionFor } from './prompt';
 import type { Recording } from './recorder.svelte';
 import { confirmAloud, confirmCatchUp } from './spoken';
-import { transcribe, transcribeModel, transcribePromptVersionFor } from './transcribe';
+import {
+  MISTRAL_MODEL,
+  transcribe,
+  transcribeModel,
+  transcribePromptVersionFor,
+} from './transcribe';
 import { attachPosition } from './utterancePosition';
 import { checkZeemeeuw } from './zeemeeuw.svelte';
 import { checkEasterEggs } from './eastereggs.svelte';
@@ -738,6 +743,18 @@ export function usageKind(utterance: Utterance, session: Session | undefined): U
   return utterance.trektel ? 'trektel' : 'knop';
 }
 
+/** Hoe vaak elke soort is waargenomen, voor de woordenlijst van Mistral; 10 minuten bewaard */
+let countsCache: { at: number; counts: Map<number, number> } | undefined;
+const COUNTS_MAX_AGE_MS = 10 * 60 * 1000;
+
+async function speciesCounts(): Promise<Map<number, number>> {
+  if (countsCache && Date.now() - countsCache.at < COUNTS_MAX_AGE_MS) return countsCache.counts;
+  const counts = new Map<number, number>();
+  await db.observations.each((o) => counts.set(o.speciesId, (counts.get(o.speciesId) ?? 0) + 1));
+  countsCache = { at: Date.now(), counts };
+  return counts;
+}
+
 /**
  * Zet de opname om in tekst en slaat het transcript op. Undefined als de
  * poging intussen niet meer geldt (`isCurrentAttempt`): dan niets opslaan,
@@ -753,6 +770,7 @@ async function transcribeUtterance(
   const model = transcribeModel();
   const { text, confidence, timing, promptEcho } = await transcribe(audioBlob(utterance.audio!), {
     model,
+    ...(model === MISTRAL_MODEL ? { speciesCounts: await speciesCounts() } : {}),
     sessionId: utterance.sessionId,
     groups,
     language,

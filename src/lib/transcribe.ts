@@ -28,7 +28,7 @@ export const TRANSCRIBE_MODEL = 'gpt-transcribe';
  * Mistral (ontwikkeloptie `mistral`, docs/plan-spraakherkenning.md, stap 4):
  * op 170 opnames van 12 dec 83% van de soortnamen verstaan tegen 81%,
  * goedkoper ($0,0035 tegen $0,0045 per minuut) en een Europees bedrijf. Kent
- * geen prompt, wel een lijst woorden met voorrang (`biasFor`).
+ * geen prompt, wel een lijst woorden met voorrang (`mistralBias`).
  */
 export const MISTRAL_MODEL = 'voxtral-mini-transcribe-3-0';
 
@@ -128,30 +128,34 @@ const promptFor = (withGroups: boolean, language: Language = 'nl') =>
       ? PROMPT_WITH_GROUPS
       : PROMPT;
 
+/** Zoveel soorten in de woordenlijst voor Mistral */
+export const MISTRAL_BIAS_SIZE = 100;
+
 /**
- * De woorden met voorrang voor Mistral: dezelfde namen als in de prompt
- * hierboven (soorten, bijnamen, met de keuze voor andere dieren ook die), en
- * de leeftijdscodes. Mistral weigert geen lange lijst; of een kortere lijst
- * (alleen de vaakst ingesproken soorten) beter werkt, meet de testset.
+ * De woorden met voorrang voor Mistral: de 100 vogels die de gebruiker zelf
+ * het vaakst waarnam (`counts`, soort-ID → aantal waarnemingen), aangevuld
+ * met de gewoonste. Gemeten op 12 dec (170 opnames, 232 soortnamen): eigen
+ * top 100 (alleen uit waarnemingen van vóór die opnames) 82%, de 118
+ * gewone vogels (zeldzaamheid 1) voor iedereen 77%, de hele lijst van de prompt (±500
+ * namen) 75%, geen lijst 53%; `gpt-transcribe` 81%. Een lange lijst trekt
+ * dus naar verkeerde namen; geen bijnamen of codes.
  */
-function biasFor(withGroups: boolean, language: Language): string[] {
-  const nicknames = language === 'en' ? [] : aliasNames;
-  const names = (list: Species[]) =>
-    language === 'en' ? englishNames(list) : commonSpecies(list).map((s) => s.name);
-  const groupNames = withGroups
-    ? otherGroups.flatMap((g) => [
-        ...names(promptSpeciesOf(g.id)),
-        ...(language === 'en' ? [] : aliasesOf(g.id).flatMap((a) => a.bijnamen)),
-      ])
-    : [];
-  const codes =
-    language === 'en'
-      ? ['1cy', '2cy', 'juv', 'ad', 'eclipse', 'Nocmig']
-      : ['1kj', '2kj', 'juv', 'ad', 'eclips', 'Nocmig'];
-  return [...new Set([...names(species), ...nicknames, ...groupNames, ...codes])].filter(
-    (term) => term.length <= 60,
-  );
+export function mistralBias(counts: ReadonlyMap<number, number>, language: Language): string[] {
+  const birds = commonSpecies(species);
+  const own = birds
+    .filter((s) => (counts.get(s.id) ?? 0) > 0)
+    .sort((a, b) => counts.get(b.id)! - counts.get(a.id)!)
+    .slice(0, MISTRAL_BIAS_SIZE);
+  if (own.length === MISTRAL_BIAS_SIZE) return own.map((s) => nameOf(s, language));
+  // Met minder eigen soorten aanvullen met de gewone vogels (zeldzaamheid 1,
+  // 118 soorten), tot zoveel als die lijst lang is
+  const common = birds.filter((s) => s.rarity === 1);
+  const fill = common.filter((s) => !own.includes(s)).slice(0, common.length - own.length);
+  return [...own, ...fill].map((s) => nameOf(s, language));
 }
+
+const nameOf = (s: Species, language: Language) =>
+  language === 'en' ? speciesNameIn('en', s.id) : s.name;
 
 // ---------------------------------------------------------------------------
 // Teruggegeven prompt. Bij een stuk met weinig of zachte spraak geeft de
@@ -232,9 +236,10 @@ export function transcribePromptVersionFor(
   language: Language = 'nl',
   model = TRANSCRIBE_MODEL,
 ): Promise<string> {
+  // Bij Mistral verschilt de lijst per gebruiker; de versie zegt dan alleen hoe hij gemaakt is
   const steering =
     model === MISTRAL_MODEL
-      ? biasFor(withGroups, language).join('\n')
+      ? `eigen top ${MISTRAL_BIAS_SIZE}, ${language}`
       : promptFor(withGroups, language);
   return crypto.subtle
     .digest('SHA-256', new TextEncoder().encode(model + steering))
@@ -249,6 +254,8 @@ export function transcribePromptVersionFor(
  * `model`: alleen anders voor de testset (scripts/testset.mjs). `sessionId`:
  * voor het verbruik per sessie. `groups`: ook namen van andere dieren.
  * `language`: de taal waarin is ingesproken (prompt en spraakherkenning).
+ * `speciesCounts`: voor Mistral, hoe vaak de gebruiker elke soort waarnam
+ * (`mistralBias`); zonder: de gewoonste vogels.
  */
 export async function transcribe(
   audio: Blob,
@@ -258,12 +265,14 @@ export async function transcribe(
     groups = false,
     language = 'nl',
     kind,
+    speciesCounts,
   }: {
     model?: string;
     sessionId?: string;
     groups?: boolean;
     language?: Language;
     kind?: UsageKind;
+    speciesCounts?: ReadonlyMap<number, number>;
   } = {},
 ): Promise<{ text: string; confidence?: number; timing: Timing; promptEcho?: number }> {
   const prompt = promptFor(groups, language);
@@ -271,7 +280,9 @@ export async function transcribe(
     model,
     // Mistral kent geen prompt, wel een woordenlijst; de prompt blijft nodig
     // om een teruggegeven stuk eruit te halen
-    ...(model === MISTRAL_MODEL ? { bias: biasFor(groups, language) } : { prompt }),
+    ...(model === MISTRAL_MODEL
+      ? { bias: mistralBias(speciesCounts ?? new Map(), language) }
+      : { prompt }),
     sessionId,
     language,
     kind,
