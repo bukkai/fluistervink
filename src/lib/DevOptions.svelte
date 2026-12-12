@@ -69,6 +69,12 @@
       hint: 'Elke opname begint een halve seconde vóór de druk op de knop, zodat het eerste woord er altijd bij is ("roepje vink" werd "hoepje"). Daarvoor blijft de microfoon aan zolang de sessie open staat; er gaat niets weg zolang je niet opneemt. Met "Opnemen met het scherm uit" doet de service dat ook met het scherm uit (vanaf de debug-APK van 12 dec; niet samen met het wake word). Neemt Merlin al op, dan wacht de app tot hij klaar is; pakt Merlin de microfoon later, dan opent een opname hem gewoon opnieuw (docs/plan-spraakherkenning.md, stap 2a).',
     },
     {
+      option: 'tweedeKans',
+      group: 'understanding',
+      label: 'Tweede kans bij twijfel tussen soorten',
+      hint: 'Twijfelt de app tussen twee of drie soorten ("piepomees": pimpelmees of koolmees?), dan luistert hij de opname nog eens, met alleen die soorten als hint. Hoort hij er dan precies één, dan wordt het die soort, zonder twijfel. Kost een tweede keer verstaan, alleen bij zo\'n twijfel (ongeveer 1 op de 100 uitspraken). Op 13 uitspraken van 12 dec: 5 goed gekozen, geen fout (docs/plan-spraakherkenning.md, stap 5).',
+    },
+    {
       option: 'wekwoord',
       group: 'field',
       label: 'Wake word "Fluistervink" (proef, alleen loggen)',

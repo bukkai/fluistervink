@@ -36,6 +36,15 @@ Gedaan op 9 dec (#433, de dag van de productierelease): #362 ("nieuw" in plaats 
 
 Elk met een eigen schakelaar. De volgorde na de lancering staat in `docs/roadmap.md`; per onderdeel wat er nog moet en hoe het gelanceerd wordt.
 
+### Tweede kans bij twijfel (`tweedeKans`)
+
+Twijfelt het model tussen twee of drie soorten, dan gaat de opname nog eens door de spraakherkenning, met alleen die soorten als hint; hoort die er precies één, dan wordt het die soort, zonder twijfel. Plan: `docs/plan-spraakherkenning.md`, stap 5.
+
+- **Soort:** alleen web (`secondChance.ts`, in de wachtrij na het model); geen nieuwe app-versie, niets in de proxy.
+- **Prijs:** een tweede keer spraakherkenning, alleen bij zo'n twijfel (15 van de 1239 uitspraken van de eigenaar); de uitspraak is iets later klaar.
+- **Nagaan:** in Developer de gebeurtenis `tweede_kans` (met `chosen`) en bij de uitspraak `metrics.secondChance`; bij het nalopen of de gekozen soort klopt. Proef 12 dec: 13 uitspraken, 5 goed gekozen, 0 fout, 8 open.
+- **Lanceren:** gewoon aan; `#privacy` hoeft niet (dezelfde opname naar dezelfde aanbieder). De uitleg noemt twijfel tussen soorten: een zin dat de app het dan eerst zelf nog eens probeert. Een regel in de changelog.
+
 ### Halve seconde vooropname (`vooropname`)
 
 Elke opname begint een halve seconde vóór de druk op de knop, zodat het eerste woord er altijd bij is: de microfoon openen kost na een druk 0,2 s (mediaan) tot 0,7 s (1 op 10), met de oortjes soms seconden (log tot 11 dec). Plan: `docs/plan-spraakherkenning.md`, stap 2a.

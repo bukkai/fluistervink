@@ -5,6 +5,7 @@ import {
   storeAudio,
   type PositionLookup,
   type ProcessingMetrics,
+  type SecondChanceRecord,
   type Session,
   type Utterance,
   type WaitingFor,
@@ -21,12 +22,14 @@ import { currentPosition } from './location.svelte';
 import { APP_VERSION, logEvent, wasHiddenSince } from './log';
 import { PLATFORM } from './native';
 import { listObservations, spokenAt } from './observations';
+import { devOptionOn } from './devOptions';
 import { preferenceOn } from './preferences';
 import { region } from './region';
 import { promptVersionFor } from './prompt';
 import type { Recording } from './recorder.svelte';
 import { confirmAloud, confirmCatchUp } from './spoken';
 import { TRANSCRIBE_MODEL, transcribe, transcribePromptVersionFor } from './transcribe';
+import { needsSecondChance, secondChance } from './secondChance';
 import { attachPosition } from './utterancePosition';
 import { checkZeemeeuw } from './zeemeeuw.svelte';
 import { checkEasterEggs } from './eastereggs.svelte';
@@ -522,6 +525,7 @@ async function processUtterance(utterance: Utterance): Promise<'wait' | void> {
   let step: 'transcribe' | 'interpret' = 'transcribe';
   let interpretation: Interpretation;
   let contextMs: number | undefined;
+  let secondChanceRecord: SecondChanceRecord | undefined;
   try {
     // Opname: eerst spraak naar tekst. Na een fout bij de interpretatie blijft
     // het transcript bewaard, zodat "Opnieuw" alleen die stap herhaalt.
@@ -574,6 +578,24 @@ async function processUtterance(utterance: Utterance): Promise<'wait' | void> {
     });
     if (interpretation.warnings.length) {
       logEvent('species_id_fixed', { warnings: interpretation.warnings }, ids);
+    }
+    // Twijfel tussen een paar soorten: dezelfde opname nog eens verstaan, met
+    // alleen die soorten als hint. Mislukt dat, dan blijft de eerste uitkomst:
+    // de waarneming is er al, alleen nog onzeker.
+    if (devOptionOn('tweedeKans') && utterance.audio && needsSecondChance(interpretation.actions)) {
+      try {
+        const second = await secondChance(interpretation.actions, audioBlob(utterance.audio), {
+          language,
+          sessionId: utterance.sessionId,
+          kind: usageKind(utterance, session),
+        });
+        interpretation = { ...interpretation, actions: second.actions };
+        secondChanceRecord = second.record;
+        logEvent('tweede_kans', { chosen: second.record.chosen }, ids);
+      } catch (error) {
+        const message = error instanceof Error ? error.message : String(error);
+        logEvent('tweede_kans_mislukt', { error: message }, ids);
+      }
     }
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
@@ -649,6 +671,7 @@ async function processUtterance(utterance: Utterance): Promise<'wait' | void> {
     contextMs,
     wasHidden: wasHiddenSince(utterance.recordedAt),
     online: navigator.onLine,
+    ...(secondChanceRecord ? { secondChance: secondChanceRecord } : {}),
   };
 
   const saveStart = Date.now();

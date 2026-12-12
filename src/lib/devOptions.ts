@@ -33,6 +33,9 @@
  *   (preRoll.ts; docs/plan-spraakherkenning.md, stap 2a). Met het scherm uit
  *   doet de service hetzelfde (Vooropname.java), in een app die de optie
  *   `vooropname` kent; niet samen met `wekwoord`
+ * - `tweedeKans`: twijfelt het model tussen twee of drie soorten, dan nog eens
+ *   verstaan met alleen die soorten als hint (secondChance.ts;
+ *   docs/plan-spraakherkenning.md, stap 5)
  */
 export type DevOption =
   | 'oortjesMicrofoon'
@@ -43,7 +46,8 @@ export type DevOption =
   | 'broedcodes'
   | 'webviewSlapen'
   | 'wekwoord'
-  | 'vooropname';
+  | 'vooropname'
+  | 'tweedeKans';
 
 const PREFIX = 'fluistervink.dev.';
 

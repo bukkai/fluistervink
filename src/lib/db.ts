@@ -288,6 +288,16 @@ export interface ProcessingMetrics {
   /** De app was tussen uitspraak en eind verwerking (even) op de achtergrond */
   wasHidden: boolean;
   online: boolean;
+  /** Tweede kans bij twijfel tussen soorten (ontwikkeloptie `tweedeKans`, secondChance.ts) */
+  secondChance?: SecondChanceRecord;
+}
+
+/** Wat de tweede kans deed: het tweede transcript en per twijfel de gekozen soort */
+export interface SecondChanceRecord {
+  transcript: string;
+  /** Per waarneming met kandidaten: de gekozen soort, of undefined als het open bleef */
+  chosen: (number | undefined)[];
+  requestMs?: number;
 }
 
 export type Change =
