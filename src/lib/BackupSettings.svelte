@@ -7,7 +7,7 @@
   import { onMount } from 'svelte';
   import { backupStatus, lastBackupAt, makeBackup, type BackupStatus } from './backup';
   import { canChoosePlace, describeImport, importJson } from './export';
-  import { nativeFileSaveSupported } from './native';
+  import { isAndroidApp, nativeFileSaveSupported } from './native';
 
   let backedUpAt = $state(lastBackupAt());
   let status = $state<BackupStatus>();
@@ -80,7 +80,7 @@
       <p class="hint">
         {canChoosePlace()
           ? t('backup.moreChoose')
-          : nativeFileSaveSupported
+          : isAndroidApp && nativeFileSaveSupported
             ? t('backup.moreNative')
             : t('backup.more')}
       </p>
