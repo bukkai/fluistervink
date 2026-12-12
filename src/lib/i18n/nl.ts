@@ -729,7 +729,8 @@ export const nl = {
   // Na een export (waarnemingExport.ts, ebirdExport.ts)
   'export.continue': 'Toch exporteren?',
   'export.saveFailed': 'Opslaan mislukt: {error}',
-  'export.otherPlace': 'Op een andere plek opslaan',
+  'export.toDownloads': 'Komt in Downloads.',
+  'export.changePlace': 'wijzig',
   'export.savedIn': 'Het bestand staat in {folder}.',
   'export.obscurityLater': {
     one: '1 waarneming moest verborgen of op 5 km vervaagd: de import van waarneming.nl kent alleen "afgeschermd". Zet hem daar na het importeren zelf goed.',

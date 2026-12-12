@@ -10,6 +10,7 @@
   import EbirdEffort from './EbirdEffort.svelte';
   import { sessionDurationMs } from './effort';
   import { confirmDeleteText, countRecordings, deleteRecordings } from './recordings';
+  import ExportPlace from './ExportPlace.svelte';
   import ObservationMap from './ObservationMap.svelte';
   import SessionLog from './SessionLog.svelte';
   import SessionSummary from './SessionSummary.svelte';
@@ -117,7 +118,7 @@
 
   /** Uitkomst van de laatste export, om onder de knop te tonen */
   let exportResult = $state<string>();
-  /** "Op een andere plek opslaan" naast Exporteren (`canChoosePlace`) */
+  /** Onder Exporteren "Komt in Downloads", met "wijzig" (`canChoosePlace`) */
   const choosePlace = canChoosePlace();
 
   /** "Alles klopt": de rest geldt als nagelopen (de onzekere blijven onzeker), en de sessie staat klaar */
@@ -325,13 +326,7 @@
               {t('sessions.exportWaarneming')}
             </button>
             {#if choosePlace}
-              <button
-                class="btn secondary block"
-                onclick={() => exportOnlyThis(true)}
-                disabled={!!$unprocessed}
-              >
-                {t('export.otherPlace')}
-              </button>
+              <ExportPlace onchange={() => exportOnlyThis(true)} disabled={!!$unprocessed} />
             {/if}
             {#if exportResult}
               <p role="status">{exportResult}</p>

@@ -47,7 +47,7 @@ Elke opname begint een halve seconde vóór de druk op de knop, zodat het eerste
 
 ### Zelf de plek kiezen (`plekKiezen`)
 
-Een back-up vraagt waar hij heen moet (Drive, een SD-kaart, een andere map); bij exporteren voor waarneming.nl en eBird komt "Op een andere plek opslaan" naast Exporteren, dat in Downloads blijft.
+Een back-up vraagt waar hij heen moet (Drive, een SD-kaart, een andere map); bij exporteren voor waarneming.nl en eBird staat onder Exporteren "Komt in Downloads." met een linkje "wijzig" ernaast (12 dec, wens van de eigenaar in plaats van een tweede knop).
 
 - **Soort:** native (`kiezen` in `BestandPlugin.java`, gemeld als `plekKiezen`) en web. Een oudere app slaat alles op in Downloads.
 - **Getest 11 dec** (debug-APK `…+220`, draaiboek 1.11): het werkte. Back-up via het venster naar Drive en terugzetten; een export naar Drive en naar een map naar keuze; gewoon Exporteren komt in Downloads.

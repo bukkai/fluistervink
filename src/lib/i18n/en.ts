@@ -736,7 +736,8 @@ export const en: Dictionary = {
   // Na een export
   'export.continue': 'Export anyway?',
   'export.saveFailed': 'Couldn’t save: {error}',
-  'export.otherPlace': 'Save somewhere else',
+  'export.toDownloads': 'Goes to Downloads.',
+  'export.changePlace': 'change',
   'export.savedIn': 'The file is in {folder}.',
   'export.obscurityLater': {
     one: '1 observation was to be hidden or blurred to 5 km: the waarneming.nl import only knows "obscured". Set it there yourself after importing.',

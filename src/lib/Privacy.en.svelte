@@ -147,7 +147,7 @@
         <a href="{app}#instellingen">Settings</a> is a file that only goes where you put it. In the Android
         app you choose the place yourself, for example a folder on your phone or Google Drive (an older
         version of the app always puts it in Downloads). When exporting for waarneming.nl or eBird you
-        can do the same, with "Save somewhere else".
+        can do the same, with "change" below Export.
       </p>
       <p>
         In the Android app, Fluistervink shows a notification during a session, so the app keeps

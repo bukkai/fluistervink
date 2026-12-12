@@ -6,6 +6,7 @@
   // docs/archief/plan-ebird.md). Wijzigingen gaan meteen naar de database (`setChecklist`).
   import type { EbirdProtocol, Session } from './db';
   import ChecklistAnswers from './ChecklistAnswers.svelte';
+  import ExportPlace from './ExportPlace.svelte';
   import { ebirdProtocol } from './effort';
   import { EBIRD_IMPORT_URL, exportForEbird, resolveChecklist, setChecklist } from './ebirdExport';
   import { canChoosePlace } from './export';
@@ -50,7 +51,7 @@
   let exportResult = $state<string>();
   let busy = $state(false);
 
-  /** "Op een andere plek opslaan" naast Exporteren (`canChoosePlace`) */
+  /** Onder Exporteren "Komt in Downloads", met "wijzig" (`canChoosePlace`) */
   const choosePlace = canChoosePlace();
 
   async function exportThis(choose = false) {
@@ -151,13 +152,10 @@
       {t('sessions.exportEbird')}
     </button>
     {#if choosePlace}
-      <button
-        class="btn secondary block"
+      <ExportPlace
+        onchange={() => exportThis(true)}
         disabled={busy || checklist.complete === undefined}
-        onclick={() => exportThis(true)}
-      >
-        {t('export.otherPlace')}
-      </button>
+      />
     {/if}
     <p class="muted small">
       {#if checklist.complete === undefined}

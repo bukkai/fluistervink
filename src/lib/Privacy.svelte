@@ -154,7 +154,7 @@
         <a href="{app}#instellingen">Instellingen</a> is een bestand dat alleen gaat waar jij het neerzet.
         In de Android-app kies je zelf de plek, bijvoorbeeld een map op je telefoon of Google Drive (in
         een oudere versie van de app komt hij altijd in Downloads). Bij exporteren voor waarneming.nl
-        of eBird kan dat ook, met "Op een andere plek opslaan".
+        of eBird kan dat ook, met "wijzig" onder Exporteren.
       </p>
       <p>
         In de Android-app staat tijdens een sessie een melding van Fluistervink, zodat de app met
