@@ -38,7 +38,22 @@ Nu: voorbeeldzinnen, alle gewone soorten (zeldzaamheid 1–2) en de bijnamen. Te
 
 ## 4. Een andere spraakherkenning (kost tegoed; eerst vragen)
 
-Diensten met een echte lijst voorrangswoorden (Deepgram, ElevenLabs, Google) en modellen die het geluid zelf begrijpen (de opname rechtstreeks naar een model dat ook de acties geeft, zonder tekst ertussen). Vergelijken met `--verstaan` op dezelfde export. Een volledige ronde is ruim 1400 opnames, ongeveer 500 minuten: bij de prijzen van nu enkele dollars per dienst. Eerst een kleinere proef met `--max`. Een nieuwe dienst moet ook door de proxy (`worker/`), met plafonds, en in `#privacy`.
+Stap 3b liet zien dat `gpt-transcribe` nauwelijks reageert op wat er in de prompt staat (ook de `keywords` deden niets). De kans zit dus in een dienst die een lijst woorden echt voorrang geeft. Verkenning 12 dec (prijzen van de sites van de aanbieders en van prijsvergelijkers; die spraken elkaar soms tegen, dus vóór gebruik nakijken):
+
+| Dienst | Nederlands | Woordenlijst met voorrang | Prijs per minuut (batch) | Bijzonder |
+| --- | --- | --- | --- | --- |
+| `gpt-transcribe` (nu) | ja | alleen de prompt, doet weinig | $0,0045 | — |
+| ElevenLabs Scribe v3 | ja (90+ talen) | `keyterms`, tot 1000 (elk ≤ 5 woorden) | ± $0,0033 (+ ± $0,0008 met keyterms) | de hele lijst past (232 vogels, 126 andere dieren, 130 bijnamen); boven 100 keyterms telt elke opname als minstens 20 s |
+| Deepgram Nova-3 | ja, eigen model `nl` en `nl-BE` | keyterm prompting, tot 100 | ± $0,0052 + $0,0013 | lijst moet kiezen (de soorten van seizoen en sessie) |
+| Mistral Voxtral Transcribe 3 | ja (50+ talen) | `context_bias`, tot 100 | ± $0,0035 (Mini) | Europees bedrijf (privacy); voor Voxtral 2 was voorrang buiten het Engels nog "experimenteel" |
+| Soniox | ja | context als tekst (prijs per token) | ± $0,0017 | goedkoopst; vergelijkt zichzelf gunstig met OpenAI voor Nederlands (eigen site) |
+| Gemini (audio begrijpen) | ja | de hele soortenlijst in de prompt, zoals bij het model nu | ± $0,005 | kan in één stap ook de acties geven (spraak en model samen); grotere ombouw, voor later |
+
+Afgevallen: Google Chirp 3 (Nederlands en voorrang wel, maar een Google Cloud-project met service-account in de Worker is veel gedoe), Azure en Speechmatics (prijs niet te vinden zonder account; Speechmatics zou per verzoek één taal willen, wat bij Engels inspreken een tweede instelling vraagt).
+
+**Voorstel voor een proef:** ElevenLabs (de hele lijst past), Deepgram (eigen Nederlands model) en Mistral (Europees), naast `gpt-transcribe`, op de proefset van 139 opnames (`testset/proef-stt-sessie.json`, 41 minuten): samen ruwweg $0,50. Zonder de proxy om te bouwen: een los script (`testset/`, buiten git) dat de opnames rechtstreeks naar de dienst stuurt met een sleutel uit `.dev.vars`, en scoort met `scripts/verstaan.ts`. Daarvoor maakt de eigenaar zelf een account met een sleutel bij elke dienst. Pas met een duidelijke winnaar de proxy uitbreiden.
+
+**Wat de proxy per dienst vraagt** (`worker/index.ts`, `/api/transcribe`): een eigen geheim (`ELEVENLABS_API_KEY` enz.), de modelnaam in `TRANSCRIBE_MODELS` met het juiste verzoek per aanbieder (ElevenLabs en Mistral multipart zoals OpenAI, Deepgram de audio als body met de keyterms in de URL), afrekenen per seconde (`PER_SECOND_MODELS`, `src/lib/costs.ts`), de plafonds per installatie zoals nu, en een melding bij een geweigerde sleutel (`worker/alert.ts`). In de app: `transcribe.ts` stuurt bij die modellen de woordenlijst mee in plaats van (of naast) de prompt. En `#privacy` (NL en EN) plus de Gegevensveiligheid in Play: de opnames gaan dan naar een andere aanbieder.
 
 ## 5. Een tweede kans bij twijfel (later)
 
