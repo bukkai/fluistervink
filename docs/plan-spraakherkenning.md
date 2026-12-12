@@ -33,7 +33,7 @@ Wat er nu misgaat, uit de lijst "Niet verstaan":
 Nu: voorbeeldzinnen, alle gewone soorten (zeldzaamheid 1–2) en de bijnamen. Te proberen, elk met `--verstaan --stt gpt-transcribe` naast elkaar:
 
 - **a. Seizoen en streek:** alleen de soorten die nu te verwachten zijn (een wekelijkse lijst, zoals gepland bij `plan-insecten.md`), zodat de lijst korter en gerichter is.
-- **b. De sessie vooraan:** de soorten die in deze sessie al zijn ingesproken eerst, plus de laatste paar transcripten als voorbeeld van hoe deze spreker praat.
+- **b. De sessie vooraan:** de soorten die in deze sessie al zijn ingesproken eerst, plus de laatste paar transcripten als voorbeeld van hoe deze spreker praat. **Geprobeerd 12 dec, geen effect:** 139 opnames met de huidige prompt en eerdere waarnemingen in de sessie (41 min, $0,37 met een verse nulmeting). De soorten van de sessie achter de prompt ("Al gezien in deze sessie: …"): 150 van de 187 soortnamen verstaan tegen 149 zonder; 4 beter ("kautjes" → "kauwtjes"), 3 slechter ("koolmezen" → "kolmezen"), 110 van de 139 transcripten letterlijk gelijk. De code is niet bewaard; de proefset staat in `testset/proef-stt-sessie.json` (buiten git). Ook opvallend: holenduif en houtduif wisselen tussen twee rondes van dezelfde opname.
 - **c. Voorbeeldzinnen met de lastige gevallen:** "roepje vink", "drie kauwtjes", "graspieper".
 
 ## 4. Een andere spraakherkenning (kost tegoed; eerst vragen)
