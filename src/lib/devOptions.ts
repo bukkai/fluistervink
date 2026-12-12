@@ -30,8 +30,9 @@
  *   build met het model (debug-APK, wakeword/naar_app.py)
  * - `vooropname`: zolang het sessiescherm open is, blijft de microfoon aan
  *   en begint elke opname een halve seconde vóór de druk op de knop
- *   (preRoll.ts; docs/plan-spraakherkenning.md, stap 2a). Alleen in de app
- *   zelf, niet in de service met het scherm uit
+ *   (preRoll.ts; docs/plan-spraakherkenning.md, stap 2a). Met het scherm uit
+ *   doet de service hetzelfde (Vooropname.java), in een app die de optie
+ *   `vooropname` kent; niet samen met `wekwoord`
  */
 export type DevOption =
   | 'oortjesMicrofoon'

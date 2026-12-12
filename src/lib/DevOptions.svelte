@@ -66,7 +66,7 @@
       option: 'vooropname',
       group: 'field',
       label: 'Halve seconde vooropname',
-      hint: 'Elke opname begint een halve seconde vóór de druk op de knop, zodat het eerste woord er altijd bij is ("roepje vink" werd "hoepje"). Daarvoor blijft de microfoon aan zolang de sessie open staat; er gaat niets weg zolang je niet opneemt. Alleen met het scherm aan: met het scherm uit neemt de service op zoals altijd. Merlin krijgt de microfoon wel; wij krijgen dan stilte (docs/plan-spraakherkenning.md, stap 2a).',
+      hint: 'Elke opname begint een halve seconde vóór de druk op de knop, zodat het eerste woord er altijd bij is ("roepje vink" werd "hoepje"). Daarvoor blijft de microfoon aan zolang de sessie open staat; er gaat niets weg zolang je niet opneemt. Met "Opnemen met het scherm uit" doet de service dat ook met het scherm uit (vanaf de debug-APK van 12 dec; niet samen met het wake word). Neemt Merlin al op, dan wacht de app tot hij klaar is; pakt Merlin de microfoon later, dan opent een opname hem gewoon opnieuw (docs/plan-spraakherkenning.md, stap 2a).',
     },
     {
       option: 'wekwoord',

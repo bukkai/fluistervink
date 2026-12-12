@@ -85,7 +85,7 @@ public class SchermUitPlugin extends Plugin implements WandelingService.Listener
     }
 
     /**
-     * Aanzetten: { sessieId, maxMs, minMs, trilStart, trilStop, zichtbaar?, oortjesKnop? }.
+     * Aanzetten: { sessieId, maxMs, minMs, trilStart, trilStop, zichtbaar?, oortjesKnop?, wekwoord?, vooropname? }.
      * `zichtbaar`: de WebView blijft zich in beeld melden (ZichtbareWebView).
      */
     @PluginMethod
@@ -101,6 +101,7 @@ public class SchermUitPlugin extends Plugin implements WandelingService.Listener
         config.minMs = getal(call, "minMs", 500L);
         config.oortjesKnop = !Boolean.FALSE.equals(call.getBoolean("oortjesKnop", true));
         config.wekwoord = Boolean.TRUE.equals(call.getBoolean("wekwoord", false));
+        config.vooropname = Boolean.TRUE.equals(call.getBoolean("vooropname", false));
         try {
             config.trilStart = pattern(call.getArray("trilStart"));
             config.trilStop = pattern(call.getArray("trilStop"));
