@@ -57,15 +57,10 @@ Op 12 dec op een geleende iPhone 13 mini (iOS 27.2) gezet, met een gratis Apple-
 
 **Opnieuw installeren** (na 7 dagen, of voor een nieuwe build): iPhone met de kabel aan de Mac, ontgrendeld. `npm run build` en `npx cap sync ios`, dan in `ios/App`: `xcodebuild -project App.xcodeproj -scheme App -destination 'id=<toestel>' -allowProvisioningUpdates DEVELOPMENT_TEAM=<team> build` en `xcrun devicectl device install app`. Het team (Personal Team) staat in Xcode → Signing & Capabilities; niet committen. De gegevens blijven staan.
 
+**Trillen** (12 dec, fase 1 daarmee klaar): de vier patronen (opgeslagen, onzeker, niet begrepen, wacht op bereik) zijn in de hand zonder te kijken uit elkaar te houden.
+
 **Nog te doen aan tafel**
 
-- [ ] Zet in de instellingen van de iPhone (Geluiden en haptiek) "Systeemhaptiek" aan, anders voel je misschien niets.
-- [ ] **Trillen**, telkens telefoon in de hand, zonder te kijken:
-  - "een vink" → opgeslagen: één korte tril.
-  - "een duif" → onzeker: kort, lang (sinds #414 wordt een kale "duif" onzeker).
-  - "hallo, hoe gaat het" → niet begrepen: twee korte.
-  - Vliegtuigmodus aan, "een merel" → wacht op bereik: lang, kort.
-- [ ] Zijn de vier zonder te kijken uit elkaar te houden? Te zwak, te kort, te lang? Opschrijven per patroon (dat is de uitkomst van fase 1).
 - [ ] Op 12 dec kwam één keer "Geen toestemming voor de locatie" in het log, vlak nadat de app weer op het scherm kwam; daarna gewoon GPS. Komt er ooit een tweede vraag om de locatie (van de website in plaats van de app)? In de simulator kwam die na een nieuwe installatie wel.
 
 **Nog te doen: een korte wandeling** (half uur)

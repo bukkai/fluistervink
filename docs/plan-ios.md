@@ -43,6 +43,8 @@ Elke fase is één à twee PR's en wordt in het veld getest voordat de volgende 
 
 ### Fase 1: de schil, en trillen
 
+**Klaar (12 dec):** op een geleende iPhone werkte een sessie zoals in Safari, en de vier trilpatronen zijn zonder te kijken uit elkaar te houden. Uitslag in deel 4 van `docs/draaiboek-testen.md`; daaruit #489, #492 en #494.
+
 Eerste PR, nog zonder iOS: **Android en iOS uit elkaar houden in de webcode.** Op een paar plekken betekent `isNativeApp` nu stilzwijgend "Android". Een `isAndroidApp` (en later `isIosApp`) in `native.ts`, en elke plek nalopen:
 
 - `summaries.ts`: `platform: isNativeApp ? 'android' : 'web'` wordt `ios` op een iPhone (ook in de proxy en Statistieken toelaten).

@@ -40,7 +40,7 @@ Elk plan begint met datum en status. Een afgerond plan gaat naar `archief/`; de 
 | `plan-bmp.md` | Fluistervink bij een broedvogelkartering (BMP) van Sovon: broedcodes, plek van de vogel, aanleveren bij Sovon; verkenning 11 dec; ontwikkeloptie `broedcodes` gebouwd (11 dec), de mail aan Sovon nog niet verstuurd |
 | `plan-andere-landen.md` | soortenlijsten van andere landen en namen in andere talen; uitgewerkt 20 nov, eerst West-Europa; proef Spanje gedaan |
 | `plan-jaarrond-tuintelling.md` | de tuintelmodus ook voor de Jaarrond Tuintelling van Sovon (vrije duur, overvliegers mee); voorstel 22 nov, na de tuintelling van januari |
-| `plan-ios.md` | iPhone-app; voorstel, fase 0–1 (eigen iPhone, gratis) mag al, de rest na de lancering |
+| `plan-ios.md` | iPhone-app; fase 0–1 klaar (12 dec, gratis account), de rest na de lancering |
 | `plan-marketing.md` | Fluistervink bekend maken na de lancering: in stappen vanwege de kosten; onder de radar tot logo en redesign, grote lancering in het voorjaar (besloten 10 dec); kostengrens een voorstel |
 | `plan-testers.md` | na de productierelease: de huidige testers uitfaseren, een nieuwe track "Flierefluiters" met een Google Group, en een uitnodiging op het hoofdscherm voor wie de app echt gebruikt; voorstel 23 nov |
 
