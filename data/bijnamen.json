@@ -9,6 +9,7 @@
  { "soort": 1003144, "naam": "Zangvogel onbekend", "bijnamen": ["KBV", "klein bruin vogeltje"] },
  { "soort": 52, "naam": "Klapekster", "bijnamen": ["klap", "klappie"] },
  { "soort": 140, "naam": "Koolmees", "bijnamen": ["kooltje"] },
+ { "soort": 126, "naam": "Kauw", "bijnamen": ["kauwtje"], "verhaspelingen": ["koudje", "koudjes"] },
  { "soort": 290, "naam": "Middelste Bonte Specht", "bijnamen": ["mibo"] },
  { "soort": 155, "naam": "Oeverzwaluw", "bijnamen": ["oever", "oevertje"] },
  { "soort": 7, "naam": "Ooievaar", "bijnamen": ["ooi"] },
