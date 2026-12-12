@@ -16,6 +16,7 @@
   import { preferenceOn, preferenceSince } from './preferences';
   import { exportForWaarneming, readyForExport } from './waarnemingExport';
   import { canChoosePlace } from './export';
+  import ExportPlace from './ExportPlace.svelte';
   import WaarnemingSteps from './WaarnemingSteps.svelte';
 
   let { sessions }: { sessions: Session[] } = $props();
@@ -29,7 +30,7 @@
   /** Nagelopen sessies, samen in één bestand naar waarneming.nl */
   let ready = $derived(readyForExport(sessions));
   let exportResult = $state<string>();
-  /** "Op een andere plek opslaan" naast Exporteren (`canChoosePlace`) */
+  /** Onder Exporteren "Komt in Downloads", met "wijzig" (`canChoosePlace`) */
   const choosePlace = canChoosePlace();
   /** Nog na te lopen: eerst "Alles klopt", dan pas exporteren */
   const exportable = liveQuery(exportContent);
@@ -187,9 +188,7 @@
                 {t('sessions.exportWaarneming')}
               </button>
               {#if choosePlace}
-                <button class="btn secondary block" onclick={() => exportReady(true)}>
-                  {t('export.otherPlace')}
-                </button>
+                <ExportPlace onchange={() => exportReady(true)} />
               {/if}
             {:else if !exportResult}
               <p class="muted">{t('sessions.step1Nothing')}</p>
@@ -255,13 +254,10 @@
             {t('sessions.exportEbird')}
           </button>
           {#if choosePlace}
-            <button
-              class="btn secondary block"
+            <ExportPlace
+              onchange={() => exportEbird(true)}
               disabled={ebirdBusy || ebirdOpen.length > 0}
-              onclick={() => exportEbird(true)}
-            >
-              {t('export.otherPlace')}
-            </button>
+            />
           {/if}
         {/if}
         {#if ebirdResult}
