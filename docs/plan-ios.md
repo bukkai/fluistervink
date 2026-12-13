@@ -1,6 +1,6 @@
 # Plan: Fluistervink als iPhone-app
 
-Voorstel van 11 nov 2026, bijgewerkt 23 nov. Volgt op `docs/plan-capacitor.md` (de Android-app). **Fase 0 en 1 mogen al nu**, naast de lancering in Google Play (`docs/lancering.md`): ze zijn gratis, alleen op de eigen iPhone, en raken de Android-app niet. Fase 2 tot en met 4 pas na de lancering. Tot dan houden iPhone-gebruikers de PWA (Safari, "Zet op beginscherm").
+Voorstel van 11 nov 2026, bijgewerkt 23 nov. Volgt op `docs/archief/plan-capacitor.md` (de Android-app). **Fase 0 en 1 mogen al nu**, naast de lancering in Google Play (`docs/lancering.md`): ze zijn gratis, alleen op de eigen iPhone, en raken de Android-app niet. Fase 2 tot en met 4 pas na de lancering. Tot dan houden iPhone-gebruikers de PWA (Safari, "Zet op beginscherm").
 
 ## Doel
 
@@ -120,7 +120,7 @@ Claude (in PR's):
 
 - `CLAUDE.md`: onder Platform iOS naast Android, en dat `native.ts` ook Swift-plugins heeft.
 - `README.md`: iOS bouwen en op de eigen iPhone zetten.
-- `docs/plan-capacitor.md` en `docs/google-play.md`: "iPhone-testers houden de PWA" bijwerken zodra er een TestFlight-link is.
+- `docs/archief/plan-capacitor.md` en `docs/google-play.md`: "iPhone-testers houden de PWA" bijwerken zodra er een TestFlight-link is.
 - `NOTES.md` en `docs/README.md`: verwijzen naar dit plan.
 
 ## Bronnen (nagezocht 11 nov 2026)

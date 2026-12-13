@@ -42,7 +42,7 @@
   // Fluistervink in de echte rekening op Developer (worker/billing.ts). Geen
   // geheim. Vars erft env.stable niet, dus daar nog eens.
   // TURNSTILE_SITE_KEY en PLAY_PROJECT_NUMBER: aanmelden zonder code
-  // (worker/install.ts, docs/plan-laagdrempelig.md). Openbaar; de app haalt ze
+  // (worker/install.ts, docs/proxy.md). Openbaar; de app haalt ze
   // op bij /api/install. Leeg = die weg staat uit.
   "vars": {
     "CHANNEL": "beta",

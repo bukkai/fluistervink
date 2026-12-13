@@ -3,7 +3,7 @@
 // krijgt een token. Om te voorkomen dat iemand met een script duizenden
 // installaties aanmaakt, bewijst de app eerst dat hij echt is: de Android-app
 // met de Play Integrity API van Google, de browser met Cloudflare Turnstile.
-// Zie docs/plan-laagdrempelig.md.
+// Zie docs/proxy.md.
 //
 // Het token is ondertekend (HMAC met het geheim INSTALL_SECRET), zodat de
 // proxy het niet bij elk verzoek hoeft op te zoeken. Wel staat elke

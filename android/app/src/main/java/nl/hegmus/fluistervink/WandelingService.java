@@ -42,13 +42,13 @@ import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.TimeUnit;
 
 /**
- * Foreground service tijdens een sessie (fase 2, docs/plan-capacitor.md),
+ * Foreground service tijdens een sessie (fase 2, docs/archief/plan-capacitor.md),
  * met een vaste melding "Aan het vogelen". Houdt Android ervan af de app te
  * bevriezen of te sluiten met het scherm uit, zodat de wachtrij in de
  * webcode doorloopt, de GPS warm blijft en de tril na het verwerken toch
  * komt. Gestart en gestopt door WandelingPlugin.
  *
- * Proef "opnemen met het scherm uit" (docs/roadmap-android.md stap 3,
+ * Proef "opnemen met het scherm uit" (docs/archief/roadmap-android.md stap 3,
  * ontwikkeloptie, SchermUitPlugin): dan krijgt de service ook het type
  * microfoon, vangt hij met het scherm uit de volumeknop op (een mediasessie
  * met een eigen volumeregeling), en neemt hij zelf op (Opname). Elke opname
@@ -56,7 +56,7 @@ import java.util.concurrent.TimeUnit;
  * de oortjes (of een Bluetooth-afstandsbediening die mediatoetsen stuurt)
  * doet hetzelfde als de volumeknop, via dezelfde mediasessie.
  *
- * Trektelling met het scherm uit (zelfde proef, docs/plan-trektelmodus.md):
+ * Trektelling met het scherm uit (zelfde proef, docs/archief/plan-trektelmodus.md):
  * dan neemt de service de hele trektelling op en knipt hij zelf in stukken
  * (TrektelOpname). Elk stuk gaat als opname naar de webcode, net als een
  * opname met de volumeknop.
@@ -618,7 +618,7 @@ public class WandelingService extends Service {
      * speelt een podcast nog, dan zet Android die weer vooraan zodra onze
      * stilte stopt.
      *
-     * Bewust niet verder (proeven 18 nov, docs/roadmap-android.md): stilte
+     * Bewust niet verder (proeven 18 nov, docs/archief/roadmap-android.md): stilte
      * blijven afspelen zolang een podcast speelt gaf ons de knop wel, maar
      * Android (Bluetooth AVRCP) gooit "afspelen" weg als er muziek speelt en
      * "pauzeren" als er niets speelt. Oortjes die die twee zelf afwisselen
@@ -693,7 +693,7 @@ public class WandelingService extends Service {
      * stoppen (11 dec). Met stilte tijdens de opname past het steeds: niets
      * speelt, dus "afspelen" komt door en start; de stilte speelt, dus
      * "pauzeren" komt door en stopt. Op 18 nov liep de stilte de hele tijd
-     * door; dan viel juist "afspelen" weg (docs/roadmap-android.md).
+     * door; dan viel juist "afspelen" weg (docs/archief/roadmap-android.md).
      * Was de laatste toets van de oortjes "pauzeren", dan juist niet
      * (wantsSilence).
      */

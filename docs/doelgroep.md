@@ -28,7 +28,7 @@ Inez is tussen de 50 en 65. Elk weekend loopt ze een ronde door een natuurgebied
 Anne vogelt onderweg: op de fiets, met handschoenen, de telefoon in zijn zak. Tester Maarten is zo iemand. Anne gebruikt het scherm uit, de volumeknop, het sluiterknopje en de oortjes. Hij geeft veel feedback en praat over de app.
 
 - **Wil:** niets op het scherm hoeven doen, en een tril die hij door zijn handschoen heen voelt.
-- **Gebruikt:** opnemen met het scherm uit en de knop op de oortjes (`docs/roadmap-android.md`).
+- **Gebruikt:** opnemen met het scherm uit en de knop op de oortjes (`docs/archief/roadmap-android.md`).
 - **Haakt af als:** een druk niet aankomt, of als een opname stil blijft zonder dat hij het merkt.
 - **Waarde:** hij is maar een kleine groep, maar wat voor hem werkt, werkt voor Inez dubbel. Hij vindt de randen eerder dan zij. De skill `veldtest-review` kijkt door zijn ogen.
 
@@ -48,7 +48,7 @@ Tjeerd is vrijwilliger bij Sovon en telt een vast plot, 5 tot 12 bezoeken per br
 Kas zit een ochtend op een dijk, de telefoon naast zich, en telt honderden vinken en graspiepers die overvliegen. Hij gebruikt Doorluisteren, vaak met het scherm uit, en zou zijn telling graag naar trektellen.nl sturen.
 
 - **Wil:** dat de app urenlang zonder gaten doorloopt en goed optelt.
-- **Gebruikt:** Doorluisteren (`docs/plan-trektelmodus.md`), dat bewust achter een instelling zit.
+- **Gebruikt:** Doorluisteren (`docs/archief/plan-trektelmodus.md`), dat bewust achter een instelling zit.
 - **Haakt af als:** hij gaten in de telling vindt, of als de daglimiet hem midden in de trek stopt.
 - **Kosten:** de hoogste per persoon, tientallen centen per ochtend.
 - **Waarde:** de meest logische betaler voor de betaalde laag. Hij past bij EuroBirdwatch in oktober.

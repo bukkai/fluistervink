@@ -13,7 +13,7 @@ Wat goed genoeg is (voorlopig, bijstellen na de proef):
 
 ## Keuzes
 
-- **openWakeWord** (open source, Apache-2.0), besloten 11 nov (`roadmap-android.md`, "Besloten"). Porcupine viel af om de licentie.
+- **openWakeWord** (open source, Apache-2.0), besloten 11 nov (`archief/roadmap-android.md`, "Besloten"). Porcupine viel af om de licentie.
 - **Alleen de kleine classifier trainen we zelf.** De kenmerkmodellen van openWakeWord (melspectrogram en een embedding die op veel spraak is getraind, 96 getallen per 80 ms) blijven zoals ze zijn. Onze classifier kijkt naar 1,28 s aan kenmerken. Samen ~2,5 MB ONNX; draait op Android met `onnxruntime`.
 - **Synthetische stemmen om te trainen.** In de testset wordt "Fluistervink" maar drie keer gezegd. Piper (open source) heeft 58 Nederlandse en Vlaamse sprekers die het woord klankmatig goed uitspreken (`f l ˈœy s t ə r v ˌɪ ŋ k`). Een deel van de stemmen houden we apart om te meten.
 - **Wat het niet is:** lijkende woorden ("luistervink", "fluisteren", "vink", "goudvink", `wakeword/teksten/lijkt_erop.txt`), het begin of het eind van het woord alleen ("fluister…", "…vink"), de echte veldzinnen uit de testset (door Piper uitgesproken), de veldopnames zelf, en 2000 uur gewone audio van openWakeWord (spraak, muziek, geluid).
@@ -105,5 +105,5 @@ Bronnen: README en LICENSE van `github.com/dscripka/openWakeWord`; `huggingface.
 ## Volgende stappen
 
 1. ~~**Echte opnames van "Fluistervink", na de release**~~ (besloten 19 nov; overgeslagen op 10 dec, zie Proef in de app): testers vragen het wake word in te spreken met een kaart of pop-up die verschijnt als ze de app weer eens gebruiken. Elk vijf à tien keer: gewoon, zacht, fluisterend, snel, aan het begin van een zin, buiten met wind, met de oortjes. Via de app, zodat het dezelfde microfoon is. Uitwerken: wanneer de kaart verschijnt (niet midden in een sessie), hoe vaak hij terugkomt als iemand "Later" kiest, en hoe de opnames bij de ontwikkelaar komen (mee met het delen, met eigen toestemming, ook als opnames delen uit staat?). `#privacy` en `#uitleg` bijwerken. Eerst om te meten, daarna ook om mee te trainen.
-2. **Proef in de app die alleen logt** (`roadmap-android.md`, stap 5; gebouwd 10 dec, zie hierboven): na stap 3 en 4, met de drie ONNX-modellen in de service. Logt score en tijd bij elke melding; de eigenaar zegt af en toe "Fluistervink" en houdt bij wanneer. Daarna beslissen.
+2. **Proef in de app die alleen logt** (`archief/roadmap-android.md`, stap 5; gebouwd 10 dec, zie hierboven): na stap 3 en 4, met de drie ONNX-modellen in de service. Logt score en tijd bij elke melding; de eigenaar zegt af en toe "Fluistervink" en houdt bij wanneer. Daarna beslissen.
 3. `#privacy` en `#uitleg` bijwerken voordat het voor anderen aan kan.

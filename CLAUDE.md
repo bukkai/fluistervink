@@ -16,13 +16,13 @@ Sessie starten (een wandeling, een uur in de hut of de tuin) → knop indrukken 
 - **Interpretatie:** spraak via OpenAI `gpt-transcribe` met soortenlijst in de prompt; daarna een klein LLM (Claude Haiku) met tools `add_observation`, `update_observation`, `delete_observation`, `undo`, `redo`, en de laatste waarnemingen van de sessie als context. Soorten alleen via ID's uit de vaste lijst; de app valideert elk ID. Bij twijfel een `uncertain`-vlag (met kandidaten), nooit terugvragen. Uitspraken zonder waarneming negeren; "feedback …" is een bevinding over de app.
 - **Taal:** Nederlands; Engels als ontwikkeloptie (`docs/plan-engels.md`, `src/lib/promptEn.ts`). Een verbetering aan de ene prompt hoort ook in de andere. Uitleg en privacy hebben een Engelse pagina (`*.en.svelte`): wijzig beide in dezelfde PR.
 - **Tijd en locatie:** vastgelegd bij de start van de opname; de uitspraak wacht niet op de GPS. Geen GPS-track (ook later niet). Een plek in de uitspraak ("500 m zuid") rekent de app uit, niet het model.
-- **Doorluisteren** (trektelmodus, in code `trektel`, `docs/plan-trektelmodus.md`): blijft achter een instelling (kosten).
+- **Doorluisteren** (trektelmodus, in code `trektel`, `docs/archief/plan-trektelmodus.md`): blijft achter een instelling (kosten).
 - **Instellingen en ontwikkelopties:** keuzes voor iedereen in `src/lib/preferences.ts`; nieuwe functies eerst als ontwikkeloptie (`src/lib/devOptions.ts`, standaard uit). Wat wanneer vrijkomt: `docs/vrijgave.md`.
 - **Local-first:** elke uitspraak eerst lokaal opgeslagen, dan verwerkt, één voor één en op volgorde (`src/lib/queue.ts`); zonder bereik wachten. Niets gaat stil verloren: wat niet lukt, krijgt "Opnieuw".
 - **Vormgeving:** rustig, in de kleuren van de mannetjesvink (blauwgrijs, roze-oranje accent). Kleuren en bouwstenen in `src/app.css`, opmaak in `src/lib/format.ts`. Geen webfont.
 - **Trilpatronen** (`src/lib/feedback.ts`): houd ze gelijk met de uitleg.
 - **Proxy:** API-sleutels nooit in de client. De Worker (`worker/`, `docs/proxy.md`) laat alleen de modellen, velden en tools door die de app gebruikt, met plafonds en een noodrem. Terugdraaien: `docs/draaiboek-terugdraaien.md`.
-- **Toegang:** geen accounts; de app meldt zich aan met Play Integrity of Turnstile (`docs/plan-laagdrempelig.md`).
+- **Toegang:** geen accounts; de app meldt zich aan met Play Integrity of Turnstile (`docs/proxy.md`).
 - **Meten en delen:** per uitspraak worden versie, model, promptversie en tijden bewaard, plus een gebeurtenissenlog. Delen met de ontwikkelaar alleen na toestemming, opnames apart; cijferreeksen en e-mailadressen gaan niet mee (`src/lib/personalData.ts`). Anonieme cijfers per sessie: `src/lib/summaries.ts`.
 - **Hosting en omgevingen:** één Cloudflare Worker serveert `/`, `/app/` en `/api`, automatisch gedeployd vanuit GitHub (Workers Builds). Beta = branch `main`, stabiel = branch `stable` (`npm run release`), zie `docs/omgevingen.md`. `main` moet altijd naar stabiel kunnen: nieuwe functies achter een ontwikkeloptie, fixes via `main`.
 

@@ -3,7 +3,7 @@
 // erbuiten (testset).
 
 /**
- * Spraakherkenning (docs/plan-trektelmodus.md, punt 5): een trektelling houdt de
+ * Spraakherkenning (docs/archief/plan-trektelmodus.md, punt 5): een trektelling houdt de
  * microfoon uren aan, en sinds aanmelden zonder code kan iedereen de app
  * installeren. Vijf uur spraak is een hele dag tellen; met de knop haal je dat
  * nooit.

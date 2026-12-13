@@ -1,4 +1,4 @@
-// Trektelmodus (docs/plan-trektelmodus.md): de microfoon blijft aan en de app
+// Trektelmodus (docs/archief/plan-trektelmodus.md): de microfoon blijft aan en de app
 // knipt wat je zegt in stukken, bij een pauze. Elk stuk wordt een gewone
 // uitspraak met eigen tijd en plek. Stukken zonder spraak gaan niet naar de
 // spraakherkenning.

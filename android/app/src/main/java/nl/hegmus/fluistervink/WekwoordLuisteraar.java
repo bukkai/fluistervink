@@ -12,7 +12,7 @@ import java.io.IOException;
 
 /**
  * Proef wake word (ontwikkeloptie `wekwoord`, stap 5 van
- * docs/roadmap-android.md): met het scherm uit luistert de service naar
+ * docs/archief/roadmap-android.md): met het scherm uit luistert de service naar
  * "Fluistervink" en **logt alleen**. Er wordt niets opgenomen of bewaard,
  * er gaat niets weg, en een melding start (nog) geen opname.
  *

@@ -1,4 +1,4 @@
-// Opname in de trektelmodus (docs/plan-trektelmodus.md). De microfoon blijft
+// Opname in de trektelmodus (docs/archief/plan-trektelmodus.md). De microfoon blijft
 // aan; per stuk een nieuwe MediaRecorder op dezelfde stream, zodat elk stuk
 // een los, afspeelbaar bestand is. Het nieuwe stuk start vóórdat het vorige
 // stopt, zodat er tussen twee stukken niets wegvalt. Een AnalyserNode meet

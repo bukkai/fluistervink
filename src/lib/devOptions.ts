@@ -1,5 +1,5 @@
 // Ontwikkelopties: nieuwe functies die eerst alleen de eigenaar ziet, tot ze
-// bevallen (docs/roadmap-android.md, besloten 11 nov). Per telefoon in
+// bevallen (docs/archief/roadmap-android.md, besloten 11 nov). Per telefoon in
 // localStorage; bij Instellingen alleen bij de eigenaar, in de groep waar ze
 // later als gewone keuze komen (DevOptions.svelte).
 
@@ -16,7 +16,7 @@
  * - `broedcodes`: alle broedcodes van Sovon als gedrag ("paartje", "nest met
  *   jongen", "afleidingsgedrag"), in de prompt en bovenaan in het formulier
  *   (vocab.ts, `setBreedingEnabled`; docs/plan-bmp.md, stap 2)
- * - `wekwoord`: proef wake word (docs/roadmap-android.md, stap 5): met
+ * - `wekwoord`: proef wake word (docs/archief/roadmap-android.md, stap 5): met
  *   "Opnemen met het scherm uit" luistert de service met het scherm uit naar
  *   "Fluistervink" en logt alleen (WekwoordLuisteraar.java); een opname met
  *   het scherm uit krijgt de hoogste score (`wakeScore`). Alleen in een

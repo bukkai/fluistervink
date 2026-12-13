@@ -4,7 +4,7 @@ import { language } from './i18n';
 // Het enige bestand dat weet of de app in de Android-app of de iOS-app draait
 // (Capacitor) of in de browser. Elke native functie heeft een terugval op de
 // web-API, zodat de PWA (ook op een iPhone) gewoon blijft werken. Zie
-// docs/plan-capacitor.md en docs/plan-ios.md.
+// docs/archief/plan-capacitor.md en docs/plan-ios.md.
 
 /** In een app (Android of iOS), niet in de browser */
 export const isNativeApp = Capacitor.isNativePlatform();
@@ -616,7 +616,7 @@ export interface ScreenOffHandlers {
 }
 
 /**
- * Opnemen met het scherm uit (proef, docs/roadmap-android.md stap 3): zolang
+ * Opnemen met het scherm uit (proef, docs/archief/roadmap-android.md stap 3): zolang
  * dit loopt, start en stopt de volumeknop met het scherm uit een opname in de
  * service. Geeft een functie terug die het weer uitzet. In de browser niets.
  */

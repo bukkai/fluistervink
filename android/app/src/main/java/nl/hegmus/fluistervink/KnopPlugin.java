@@ -8,7 +8,7 @@ import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
 
 /**
- * De volumeknoppen als inspreekknop (docs/roadmap-android.md, stap 1).
+ * De volumeknoppen als inspreekknop (docs/archief/roadmap-android.md, stap 1).
  * Alleen als de webcode hem aanzet: tijdens een sessie, met de instelling aan
  * (src/lib/volumeKey.ts). Dan vangt MainActivity de volumetoetsen op en geeft
  * elke druk als gebeurtenis "druk" door; het volume verandert dan niet.
