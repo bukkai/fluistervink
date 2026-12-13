@@ -251,7 +251,7 @@
       .join(' · ');
   }
   // Kosten per actieve gebruiker per week, voor de betaalde laag
-  // (docs/roadmap.md, punt 6). Lege weken vóór het eerste gebruik weg.
+  // (docs/roadmap.md, Betaalde laag). Lege weken vóór het eerste gebruik weg.
   const userWeeks = $derived.by(() => {
     const weeks = costPerUserWeek(usageRows, startOfLastMonth(new Date()));
     const last = weeks.findLastIndex((w) => w.users > 0);

@@ -46,7 +46,7 @@ Nagegaan op 18 nov 2026. observation.org is geen ander platform maar dezelfde da
 Gevolgen:
 
 - Een import bij waarneming.nl staat meteen ook op observation.org, ook buiten Nederland (waarneming.nl neemt waarnemingen van overal aan). Voor een Nederlandse gebruiker is "export naar observation.org" er dus al.
-- Wat wél verschilt, is de taal van de site: observation.org staat meestal op Engels, en `activity`, `life stage`, `method` en `counting method` gaan op tekst in die taal (zie hierboven). Exporteren voor een Engelstalige gebruiker vraagt dus alleen een keuze voor de taal van die kolommen; de Engelse namen staan al in `data/attributen-vogels.json` (`en`). Dat hoort bij de app in het Engels (`docs/roadmap.md`, punt 8).
+- Wat wél verschilt, is de taal van de site: observation.org staat meestal op Engels, en `activity`, `life stage`, `method` en `counting method` gaan op tekst in die taal (zie hierboven). Exporteren voor een Engelstalige gebruiker vraagt dus alleen een keuze voor de taal van die kolommen; de Engelse namen staan al in `data/attributen-vogels.json` (`en`). Dat hoort bij de app in het Engels (`docs/roadmap.md`, Engels).
 - Nog na te gaan, ingelogd: of het voorbeeldbestand van observation.org dezelfde kolommen heeft (vrijwel zeker), en of de import naast tekst ook ID's aanneemt (dan valt het taalprobleem helemaal weg).
 
 ## 2. Soortenlijst
