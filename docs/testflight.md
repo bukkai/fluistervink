@@ -1,0 +1,39 @@
+# TestFlight: de iPhone-app bij testers
+
+Besloten op 13 dec 2026: de iPhone-app gaat naar testers via TestFlight (`docs/plan-ios.md`, fase 4). De App Store komt later.
+
+Testers krijgen de **beta** (webcode van `main`). De iPhone-verbeteringen van na de proef staan nog niet in `stable`.
+
+## Eenmalig, in App Store Connect
+
+1. Apps → + → Nieuwe app: iOS, naam Fluistervink, taal Nederlands, bundle-ID `nl.hegmus.fluistervink` (eerst één keer in Xcode het betaalde team kiezen, dan staat hij in de lijst), SKU `fluistervink`, volledige toegang.
+2. TestFlight → Testinformatie: de teksten hieronder.
+3. Externe testers → nieuwe groep, build toevoegen, openbare link aanzetten. De eerste build wordt eerst door Apple gekeurd.
+
+## Een build uploaden
+
+```bash
+npm run build && npx cap sync ios && npx cap open ios
+```
+
+Zonder `CAP_SERVER_URL` is het de beta. In Xcode: target App → Signing & Capabilities → het betaalde team; bovenin "Any iOS Device (arm64)"; Product → Archive → Distribute App → TestFlight & App Store.
+
+Het buildnummer is het aantal commits (`scripts/ios-versie.sh`): voor een nieuwe upload is dus een nieuwe commit nodig. Een build verloopt na 90 dagen.
+
+## Teksten
+
+**Beschrijving van de beta:**
+
+> Fluistervink is een app om tijdens het vogelen waarnemingen in te spreken: "zes overvliegende houtduiven", "roepje vink". De app legt tijd en plek vast, maakt er een waarneming van en exporteert naar waarneming.nl en eBird.
+
+**Wat te testen:**
+
+> Start een sessie, sta de microfoon en de locatie toe en spreek een paar waarnemingen in, buiten als het kan. Verbeter er een met je stem ("nee, keep"). Houd het scherm aan tot je de tril voelt.
+>
+> Let vooral op: voel je het verschil tussen opgeslagen en onzeker, ook met de telefoon in je jaszak? Wat gebeurt er als je het scherm uitzet? Iets raars? Spreek in de app "feedback …" in, of stuur via TestFlight een schermafbeelding.
+
+**E-mailadres voor feedback:** info@fluistervink.nl
+
+**Toelichting voor de keurder (Engels):**
+
+> No account or login is needed. The app records short spoken bird observations in Dutch and turns them into a list with time and place. Tap "Start", allow microphone and location access, hold or tap the record button and say for example "zes overvliegende houtduiven" (six wood pigeons flying over). The app gives haptic feedback, using a native Core Haptics plugin, because Safari cannot vibrate.
