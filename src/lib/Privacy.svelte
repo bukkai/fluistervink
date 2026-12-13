@@ -198,6 +198,16 @@
     <details>
       <summary>Kaart, gebiedsnaam en de eerste keer openen</summary>
       <dl>
+        <dt>Apple</dt>
+        <dd>
+          Test je de iPhone-app, dan installeer je hem met TestFlight van Apple. De ontwikkelaar
+          ziet dan wanneer je hem installeerde, hoe vaak je hem opende en of hij vastliep, met je
+          type toestel en versie van iOS. Ook wat je via TestFlight stuurt (een opmerking,
+          schermafbeelding of foutrapport) komt bij de ontwikkelaar. Doe je mee via een openbare
+          link, dan zonder je naam of e-mailadres, tenzij je die zelf invult of vanuit TestFlight
+          mailt; word je per e-mail uitgenodigd, dan staan ze erbij. Apple bewaart deze gegevens ook
+          zelf.
+        </dd>
         <dt>Waarneming.nl</dt>
         <dd>
           De coördinaten van een waarneming, om de naam van het gebied op te zoeken, via de server
@@ -217,14 +227,14 @@
         </dd>
         <dt>Cloudflare</dt>
         <dd>
-          In de browser, of als Google Play het niet bevestigt, controleert Cloudflare Turnstile bij
-          de eerste keer openen of er een echte browser achter zit, onder andere aan je IP-adres,
-          volgens Cloudflare alleen om robots te herkennen en tegen te houden. Daarna heet je
-          installatie bijvoorbeeld "app-3f9a2b1c", zonder iets wat naar jou verwijst. Bij elke
-          installatie staat ook of het een iPhone, een Android-toestel of een computer is (dat
-          stuurt je browser zelf mee), zodat de ontwikkelaar ziet hoeveel mensen welk soort toestel
-          gebruiken; het merk, het model en de versie niet (die staan alleen in het logboek, als je
-          deelt).
+          In de browser, in de iPhone-app, of als Google Play het niet bevestigt, controleert
+          Cloudflare Turnstile bij de eerste keer openen of er een echte browser achter zit, onder
+          andere aan je IP-adres, volgens Cloudflare alleen om robots te herkennen en tegen te
+          houden. Daarna heet je installatie bijvoorbeeld "app-3f9a2b1c", zonder iets wat naar jou
+          verwijst. Bij elke installatie staat ook of het een iPhone, een Android-toestel of een
+          computer is (dat stuurt je browser zelf mee), zodat de ontwikkelaar ziet hoeveel mensen
+          welk soort toestel gebruiken; het merk, het model en de versie niet (die staan alleen in
+          het logboek, als je deelt).
         </dd>
       </dl>
     </details>
@@ -246,7 +256,7 @@
 </section>
 
 <p class="sources">
-  Bijgewerkt op 11 december 2026. Bronnen, nagekeken op 25 november 2026:
+  Bijgewerkt op 13 december 2026. Bronnen, nagekeken op 25 november 2026:
   <a href="https://developers.openai.com/api/docs/guides/your-data" target="_blank" rel="noopener">
     OpenAI
   </a>,
@@ -280,7 +290,11 @@
     rel="noopener"
   >
     Play Integrity
-  </a>.
+  </a>,
+  <a href="https://www.apple.com/legal/privacy/data/en/test-flight/" target="_blank" rel="noopener">
+    TestFlight
+  </a>
+  (13 december 2026).
 </p>
 
 <style>

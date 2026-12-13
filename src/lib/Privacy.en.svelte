@@ -191,6 +191,15 @@
     <details>
       <summary>Map, area name and opening the app for the first time</summary>
       <dl>
+        <dt>Apple</dt>
+        <dd>
+          If you test the iPhone app, you install it with Apple’s TestFlight. The developer then
+          sees when you installed it, how often you opened it and whether it crashed, with your type
+          of device and iOS version. Whatever you send through TestFlight (a comment, screenshot or
+          crash report) also reaches the developer. If you join through a public link, this is
+          without your name or email address, unless you fill them in yourself or send email from
+          TestFlight; if you’re invited by email, they are shown. Apple keeps this data as well.
+        </dd>
         <dt>Waarneming.nl</dt>
         <dd>
           The coordinates of an observation, to look up the name of the area, via Fluistervink’s
@@ -210,14 +219,14 @@
         </dd>
         <dt>Cloudflare</dt>
         <dd>
-          In the browser, or if Google Play doesn’t confirm it, Cloudflare Turnstile checks the
-          first time you open the app whether there’s a real browser behind it, among other things
-          from your IP address, according to Cloudflare only to recognise and keep out robots. After
-          that your installation is called something like "app-3f9a2b1c", with nothing that points
-          to you. Every installation also notes whether it’s an iPhone, an Android device or a
-          computer (your browser sends that itself), so the developer can see how many people use
-          which kind of device; not the brand, model or version (those are only in the log, if you
-          share).
+          In the browser, in the iPhone app, or if Google Play doesn’t confirm it, Cloudflare
+          Turnstile checks the first time you open the app whether there’s a real browser behind it,
+          among other things from your IP address, according to Cloudflare only to recognise and
+          keep out robots. After that your installation is called something like "app-3f9a2b1c",
+          with nothing that points to you. Every installation also notes whether it’s an iPhone, an
+          Android device or a computer (your browser sends that itself), so the developer can see
+          how many people use which kind of device; not the brand, model or version (those are only
+          in the log, if you share).
         </dd>
       </dl>
     </details>
@@ -240,7 +249,7 @@
 </section>
 
 <p class="sources">
-  Updated on 11 December 2026. Sources, checked on 25 November 2026:
+  Updated on 13 December 2026. Sources, checked on 25 November 2026:
   <a href="https://developers.openai.com/api/docs/guides/your-data" target="_blank" rel="noopener">
     OpenAI
   </a>,
@@ -274,7 +283,11 @@
     rel="noopener"
   >
     Play Integrity
-  </a>.
+  </a>,
+  <a href="https://www.apple.com/legal/privacy/data/en/test-flight/" target="_blank" rel="noopener">
+    TestFlight
+  </a>
+  (13 December 2026).
 </p>
 
 <style>

@@ -2,6 +2,8 @@
 
 Voorstel van 11 nov 2026, bijgewerkt 23 nov. Volgt op `docs/archief/plan-capacitor.md` (de Android-app). **Fase 0 en 1 mogen al nu**, naast de lancering in Google Play (`docs/lancering.md`): ze zijn gratis, alleen op de eigen iPhone, en raken de Android-app niet. Fase 2 tot en met 4 pas na de lancering. Tot dan houden iPhone-gebruikers de PWA (Safari, "Zet op beginscherm").
 
+**Besloten 13 dec:** de app gaat nu al via TestFlight naar testers (fase 4, zonder de App Store), ook al is fase 2 en de rest van fase 3 nog niet gedaan. Stappen en teksten: `docs/testflight.md`. Het privacy manifest en de toevoeging aan `#privacy` zijn klaar; de app staat alleen op iPhone ingesteld.
+
 ## Doel
 
 Hetzelfde als op Android: de app doet wat de PWA in Safari niet kan.
