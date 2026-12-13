@@ -1,27 +1,34 @@
 # Ideeën voor later
 
-Nog niet gepland; eerst overleggen. Verplaatst uit `NOTES.md` op 12 nov 2026. Wat gepland is, staat in `docs/roadmap.md`; een idee dat een plan wordt, krijgt een eigen `docs/plan-*.md` en verdwijnt hier.
+Nog niet gepland; eerst overleggen. Wat gepland is, staat in `docs/roadmap.md`; een idee dat een plan wordt, krijgt een eigen `docs/plan-*.md` en verdwijnt hier.
 
-- **Back-up automatisch** (de kaart "Back-up" bij Instellingen is er sinds PR #167; dit is de automatische variant): via de proxy (dan met een optioneel account) of naar Drive via het deelmenu (native plugin).
-- **Inzenden via de API van waarneming.nl** — op de lange baan (13 okt): toegang is niet vanzelfsprekend; pas aanvragen als blijkt dat er interesse in de app is (meer gebruikers = sterkere aanvraag). Tot die tijd de gebundelde CSV-export. (Uitgezocht 13 okt; de officiële documentatie op `waarneming.nl/api/docs/*.md` gaf ons een 403, dus gecontroleerd in de TypeScript-client [observation-js](https://github.com/robbeverhelst/observation-js); nog na te lopen in de documentatie, ingelogd):
-  - De API kan wel waarnemingen invoeren (niet via het importformulier). `POST /api/v1/observations/create/` ("one-way sync") neemt een lijst waarnemingen en geeft per waarneming de URL of de fouten; een fout houdt de rest niet tegen; `external_id` voorkomt dubbel invoeren (bestaande wordt bijgewerkt). `create-single/` is voor één waarneming met foto's/geluid.
-  - Velden passen op wat we bewaren: `species` (ID), `date`, `time`, `point` (GeoJSON of WKT), `accuracy`, `number`, `sex`, `activity`, `life_stage`, `method`, `counting_method`, `is_certain`, `notes`, `uuid`.
-  - **Sessies** (12 nov, ook uit observation-js): `POST /api/v2/sessions/`, type `point` (één plek) of `transect` (een route als lijn), met begin, eind, notitie en per soortgroep `all_species_counted` en `all_individuals_counted` (ja/nee/onbekend); waarnemingen koppelen met `transect_uuid`. De bulkimport kent dit niet, dus pas met de API. Aansluiting bij eBird en wat we met de route doen (we bewaren er geen): zie `docs/archief/plan-ebird.md`, open vragen.
-  - OAuth: `/api/v1/oauth2/authorize/` en `/api/v1/oauth2/token/` (authorization code of password grant, met client-ID en secret). Testomgeving: `waarneming-test.nl`.
-  - Eerst een client-ID aanvragen via het contactformulier (concept in de sessie van 13 okt: app, nalopen vóór inzenden, vaste soortenlijst, 88% goed; vragen: inlogmethode, client secret, testaccount op waarneming-test.nl, `create/` met `external_id` en welke scope, redirect-URL). Daarna: account koppelen bij Instellingen, route `/api/waarneming` in de proxy (CORS, secret), knop "Inzenden" voor de klaarstaande wandelingen, ID/link van waarneming.nl bewaren, `#privacy` en `#uitleg` bijwerken.
-- Foto koppelen aan een waarneming via tijd en locatie.
-- **Weer bij een sessie** (12 nov): automatisch ophalen bij start en stop (temperatuur, wind, bewolking, neerslag). trektellen.nl vraagt het bij een telling, en het past bij de inspanning voor eBird. Nieuwe externe bron, dus ook `#privacy` en de CSP.
-- **Vragen stellen met de stem** (12 nov): "hoeveel vinken heb ik al?", "wat was de laatste?", "tussenstand" bij een trektelling. Een extra tool die alleen leest, met het antwoord via de gesproken bevestiging (`docs/roadmap-android.md`, stap 2). Past bij vogelen zonder naar het scherm te kijken.
-- **Export naar trektellen.nl** (12 nov, uit "Aanhaken bij telmomenten"; de tuintelling werd `docs/plan-tuintelling.md`): nog niet nagegaan of trektellen.nl een import heeft, anders wordt het een lijst om over te typen.
-- **Ringgegevens doorgeven** (idee eigenaar, 18 nov): een geringde vogel inspreken met de ringcode ("kokmeeuw met gele kleurring, A2K7, linkerpoot"), zodat de code, kleur en poot bij de waarneming bewaard blijven en je hem thuis kunt melden. Spraakherkenning van losse letters en cijfers is lastig, dus altijd onzeker en bij het nalopen controleren. Nagaan: waar je een ring meldt (metalen ringen bij het Vogeltrekstation, kleurringen per project, bv. via cr-birding.org), of daar een import of API voor is, en of waarneming.nl een veld voor ringen heeft of het in de opmerking moet. Anders een overzicht om over te typen, net als bij trektellen.nl.
-- **Plausibiliteit per seizoen** (12 nov): "zeldzame soort wordt onzeker" kijkt alleen naar zeldzaamheid. Een gierzwaluw in december of een koperwiek in juni is net zo verdacht; onzeker maken vangt verkeerd verstane soorten af zonder extra tikken. Vraagt een bron voor het voorkomen per maand (nog niet gezocht).
-- **Omzetten van oude opnames weghalen** (architectuurronde, 18 nov): `src/lib/audioMigration.ts` zet opnames van vóór 28 okt eenmalig om van Blob naar bytes (voor de iPhone, `StoredAudio` in `db.ts`). Nodig zolang een toestel zulke opnames nog heeft; de testers van 17 nov hebben ze niet. Weghalen als de telefoon en de PWA van de eigenaar omgezet zijn (de vlag `fluistervink.audioMigrated` in localStorage staat dan), samen met de aanroep in `queue.ts` en de tests ervoor; daarna kan `audio` bij een uitspraak alleen nog `StoredAudio` zijn (nu `StoredAudio | Blob` in `db.ts`), en vervalt de Blob-tak in `audioBlob` en de grootteberekening. Geen haast: het kost bij het opstarten alleen het lezen van die vlag.
-- **Gif bij de lifer** (idee eigenaar, 22 nov): de easter eggs #tocheenbuizerd en lifer zijn gebouwd (`src/lib/eastereggs.svelte.ts`, de buizerd is een foto van Pixabay); bij de lifer juicht nu de vink met een feesthoedje. De eigenaar wil daar het bekende gif van een juichende vogelaar uit een documentaire. Dat staat op Tenor en Giphy, maar daarmee is het niet vrij te gebruiken, en er staat een echt persoon in. Mogelijk: het gif via Giphy of Tenor tonen in plaats van het zelf mee te leveren (hun voorwaarden staan dat toe, met naamsvermelding), dan moet de CSP en de privacypagina mee, en werkt het niet offline. Of toestemming vragen aan de makers van de documentaire.
-- **Easter egg voor emoji** (idee eigenaar, 12 dec): wie een emoji typt in plaats van een zin (🦢 werd nu stil genegeerd), krijgt een grapje terug. Een zwaan is nog duidelijk, maar bij een eend of een kuiken is de soort een gok; misschien een knipoog in plaats van een waarneming. Hoort bij `src/lib/eastereggs.svelte.ts`.
-- **Export naar GIS** (idee eigenaar, 19 nov): waarnemingen als kaartlaag voor QGIS, ArcGIS of Google Earth. Eenvoudigste vorm: GeoJSON (één punt per waarneming, met soort, wetenschappelijke naam, aantal, gedrag, tijd, nauwkeurigheid, onzeker en sessie als eigenschappen); werkt overal en is in een paar regels te maken uit wat de export al heeft. Eventueel ook KML (Google Earth/Maps) of GPX. De nauwkeurigheid kan mee als straal, en bij een verzette plek ook de oorspronkelijke GPS-positie. Een knop bij de export op het scherm Sessies, of per sessie. Nagaan voor wie het is (eigen analyse, een vereniging, een terreinbeheerder) en of de CSV met lat/lon al genoeg is.
-- **Kaartje in het welkom** (idee eigenaar, 25 nov): in de stap waar je toestemming geeft voor microfoon en locatie meteen een kaartje met de plek zodra die bepaald is. Laat zien dat de locatie werkt. Kaarttegels van OpenStreetMap staan al in de CSP; offline dan zonder kaart.
-- Laten liggen (12 nov): Wear OS (de volumeknop en de oortjes dekken hetzelfde af).
+## Functies
 
-## Verwerken met het scherm uit (18 nov)
+- **Automatische back-up:** via de proxy (met een optioneel account) of naar Drive via het deelmenu (native).
+- **Foto koppelen** aan een waarneming via tijd en locatie.
+- **Weer bij een sessie:** temperatuur, wind, bewolking en neerslag bij start en stop (trektellen.nl vraagt het, past bij eBird). Nieuwe externe bron, dus `#privacy` en CSP erbij.
+- **Vragen stellen met de stem:** "hoeveel vinken heb ik al?", "tussenstand". Een tool die alleen leest, antwoord via de gesproken bevestiging (`docs/roadmap-android.md`, stap 2).
+- **Ringgegevens:** "kokmeeuw met gele kleurring, A2K7, linkerpoot" bewaren om thuis te melden. Letters en cijfers zijn lastig te verstaan, dus altijd onzeker. Nagaan: waar je meldt (Vogeltrekstation, cr-birding.org), of daar een import is, en of waarneming.nl een veld heeft.
+- **Plausibiliteit per seizoen:** een gierzwaluw in december is net zo verdacht als een zeldzame soort; onzeker maken. Vraagt een bron voor het voorkomen per maand.
+- **Kaartje in het welkom:** bij de toestemming voor locatie meteen de plek tonen. OpenStreetMap staat al in de CSP.
+- **Easter eggs** (`src/lib/eastereggs.svelte.ts`):
+  - Bij de lifer het bekende gif van een juichende vogelaar. Niet vrij te gebruiken en er staat een echt persoon in; kan hooguit via Giphy of Tenor tonen (CSP en privacy erbij, niet offline) of met toestemming van de makers.
+  - Een emoji in plaats van een zin (🦢 wordt nu genegeerd) krijgt een grapje terug.
 
-Chromium zet de webcode 60 s na het vergrendelen stil (gemeten bij #289, `page_frozen`), ook met de service en een Web Lock. De service neemt dan wel op, maar de stukken worden pas bij het ontgrendelen verwerkt, en de tril na het verwerken blijft weg. Oplossing: de service verwerkt zelf (spraakherkenning en model via de proxy) zolang de pagina stilstaat, en de webcode neemt de uitkomst over bij het ontgrendelen. Groot, want de wachtrij met zijn regels (op volgorde, wachten op bereik, correcties met context) staat in de webcode. Eerst kijken of het in het veld stoort (Maarten kijkt af en toe op de telefoon).
+## Export
+
+- **Inzenden via de API van waarneming.nl:** pas aanvragen als er meer gebruikers zijn. Bekend uit de client [observation-js](https://github.com/robbeverhelst/observation-js) (de officiële documentatie gaf een 403):
+  - `POST /api/v1/observations/create/` neemt een lijst waarnemingen, geeft per waarneming de URL of fouten; `external_id` voorkomt dubbel. Velden passen op wat we bewaren (`species`, `date`, `time`, `point`, `accuracy`, `number`, `sex`, `activity`, `life_stage`, `method`, `counting_method`, `is_certain`, `notes`, `uuid`).
+  - Sessies: `POST /api/v2/sessions/`, type `point` of `transect`, met per soortgroep `all_species_counted`; koppelen met `transect_uuid`. De bulkimport kent dit niet.
+  - OAuth via `/api/v1/oauth2/authorize/` en `/token/`; testomgeving `waarneming-test.nl`.
+  - Stappen: client-ID aanvragen via het contactformulier; dan account koppelen bij Instellingen, route `/api/waarneming` in de proxy, knop "Inzenden", ID van waarneming.nl bewaren, `#privacy` en `#uitleg` bijwerken.
+- **trektellen.nl:** nagaan of er een import is, anders een lijst om over te typen.
+- **GIS:** GeoJSON (eventueel KML of GPX) met één punt per waarneming en de nauwkeurigheid als straal. Eerst nagaan voor wie het is en of de CSV met lat/lon al genoeg is.
+
+## Opruimen in de code
+
+- **Omzetten van oude opnames weghalen:** `src/lib/audioMigration.ts` zet opnames van vóór 28 okt om van Blob naar bytes. Weghalen als de telefoon en de PWA van de eigenaar omgezet zijn (vlag `fluistervink.audioMigrated`), met de aanroep in `queue.ts` en de tests; daarna kan `audio` alleen nog `StoredAudio` zijn. Geen haast.
+
+## Laten liggen
+
+- Wear OS: de volumeknop en de oortjes dekken hetzelfde af.
