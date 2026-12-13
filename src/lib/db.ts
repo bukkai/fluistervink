@@ -1,7 +1,6 @@
 import Dexie, { type EntityTable } from 'dexie';
 import type { Area } from './api';
 import type { Language } from './i18n';
-import type { Region } from './region';
 import type { LogEvent } from './log';
 import type { SummarySetting } from './stats';
 
@@ -186,11 +185,10 @@ export interface Utterance {
    */
   language?: Language;
   /**
-   * Land van de soortenlijst toen de uitspraak bewaard werd (ontwikkeloptie
-   * "Spanje", docs/plan-andere-landen.md), voor de testset en het log. Leeg =
-   * Nederland. De verwerking gebruikt het land van de app op dat moment.
+   * Land van de soortenlijst, alleen bij uitspraken van de proef met Spanje
+   * (nov 2026, docs/plan-andere-landen.md); leeg = Nederland
    */
-  region?: Exclude<Region, 'nl'>;
+  region?: 'es';
   /**
    * Bij feedback die midden in een uitspraak met waarnemingen zat: de
    * uitspraak waar hij uit komt (die heeft de opname en het hele transcript)

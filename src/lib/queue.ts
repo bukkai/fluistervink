@@ -24,7 +24,6 @@ import { PLATFORM } from './native';
 import { listObservations, spokenAt } from './observations';
 import { devOptionOn } from './devOptions';
 import { preferenceOn } from './preferences';
-import { region } from './region';
 import { promptVersionFor } from './prompt';
 import type { Recording } from './recorder.svelte';
 import { confirmAloud, confirmCatchUp } from './spoken';
@@ -141,7 +140,6 @@ async function submit(
       id,
       ...fields,
       language: appLanguage,
-      ...(region !== 'nl' && { region }),
       savedAt: Date.now(),
       status: 'pending',
     });

@@ -31,14 +31,6 @@
       hint: 'De app in het Engels: schermen, namen van soorten en gedrag, en inspreken. Uitleg, privacy, welkom, de changelog en de ontwikkelopties blijven Nederlands (docs/plan-engels.md, stap 3). Aan- of uitzetten laadt de app opnieuw.',
     },
     {
-      option: 'spanje',
-      group: 'understanding',
-      label: 'Spanje',
-      hint: 'De vogels van Spanje in plaats van die van Nederland. De proef is voorbij (docs/plan-andere-landen.md): zet dit uit, dan verdwijnt het vinkje.',
-      // Alleen nog te zien als hij aan staat, zodat hij uit kan
-      available: devOptionOn('spanje'),
-    },
-    {
       option: 'insecten',
       group: 'understanding',
       label: 'Insecten',
@@ -87,13 +79,6 @@
       hint: 'Met "Opnemen met het scherm uit" aan luistert de app met het scherm uit naar "Fluistervink", op de telefoon zelf. Hij start nog niets en bewaart geen geluid: hij schrijft alleen in het log wanneer hij denkt het te horen, en bij een opname met de volumeknop hoe zeker hij was. Werkt alleen in een debug-APK met het model; kost accu (docs/archief/roadmap-android.md, stap 5).',
       available: screenOffSupported,
     },
-    {
-      option: 'webviewSlapen',
-      group: 'field',
-      label: 'Scherm uit: webcode laten slapen (accuproef)',
-      hint: 'Alleen om te meten wat het kost dat de app met het scherm uit wakker blijft. Aan: de webcode bevriest weer na een minuut met het scherm uit, er is geen tril na een opname of een stuk van de trektelling, en alles wordt pas verwerkt als het scherm aangaat. Opnemen gaat gewoon door. Na de meting weer uitzetten (docs/draaiboek-testen.md, 3.2).',
-      available: screenOffSupported,
-    },
   ];
 
   const shown = items.filter((item) => item.available !== false);
@@ -120,8 +105,8 @@
     }
     if (item.option === 'insecten') void syncInsects();
     if (item.option === 'broedcodes') setBreedingEnabled(checked[item.option]);
-    // De taal en het land staan vast zolang de app draait (i18n/index.ts, region.ts)
-    if (item.option === 'english' || item.option === 'spanje') location.reload();
+    // De taal staat vast zolang de app draait (i18n/index.ts)
+    if (item.option === 'english') location.reload();
   }
 </script>
 

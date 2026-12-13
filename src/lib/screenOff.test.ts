@@ -70,8 +70,8 @@ describe('opnemen met het scherm uit', () => {
     vi.clearAllMocks();
     screenOff.startedAt = undefined;
     screenOff.ready = undefined;
-    // Alle ontwikkelopties aan, behalve de accuproef die iets uitzet
-    devOptionOn.mockImplementation((option: string) => option !== 'webviewSlapen');
+    // Alle ontwikkelopties aan
+    devOptionOn.mockReturnValue(true);
     preferenceOn.mockReturnValue(true);
     native.earbudButtonSupported.mockReturnValue(true);
     native.pendingScreenOffRecordings.mockResolvedValue([]);
@@ -100,7 +100,7 @@ describe('opnemen met het scherm uit', () => {
     expect(native.listenScreenOff).not.toHaveBeenCalled();
   });
 
-  it('geeft de regels van de webknop, de trilpatronen en de proef met de zichtbare WebView mee', () => {
+  it('geeft de regels van de webknop, de trilpatronen en de zichtbare WebView mee', () => {
     startScreenOff('s1', 180_000, onPress);
     expect(native.listenScreenOff.mock.calls[0][0]).toEqual({
       sessieId: 's1',
@@ -145,15 +145,6 @@ describe('opnemen met het scherm uit', () => {
     native.earbudButtonSupported.mockReturnValue(false);
     startScreenOff('s1', 180_000, onPress);
     expect(native.listenScreenOff.mock.calls[0][0]).toMatchObject({ oortjesKnop: false });
-  });
-
-  it('houdt de WebView in beeld, behalve met de ontwikkeloptie webviewSlapen', () => {
-    startScreenOff('s1', 180_000, onPress);
-    expect(native.listenScreenOff.mock.calls[0][0]).toMatchObject({ zichtbaar: true });
-
-    devOptionOn.mockImplementation((option: string) => option === 'webviewSlapen');
-    startScreenOff('s2', 180_000, onPress);
-    expect(native.listenScreenOff.mock.calls[1][0]).toMatchObject({ zichtbaar: false });
   });
 
   it('bewaart de opname met de positie van het begin, en ruimt dan het bestand op', async () => {

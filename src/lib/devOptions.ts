@@ -7,10 +7,6 @@
  * - `oortjesMicrofoon`: de microfoon van Bluetooth-oortjes (microphone.ts)
  * - `english`: de app in het Engels, scherm én inspreken (docs/plan-engels.md,
  *   stap 3); aan- of uitzetten laadt de app opnieuw (i18n/index.ts)
- * - `spanje`: de soortenlijst van Spanje in plaats van die van Nederland
- *   (docs/plan-andere-landen.md, proef van 19 nov); laadt de app opnieuw
- *   (region.ts). Het vinkje staat er alleen nog als hij aan staat; de
- *   testset gebruikt hem met `--land es`
  * - `tuintelling`: een knop "Tuintelling" op het startscherm: een half uur
  *   tellen, daarna per soort het hoogste aantal (tuintelling.ts,
  *   docs/plan-tuintelling.md)
@@ -20,9 +16,6 @@
  * - `broedcodes`: alle broedcodes van Sovon als gedrag ("paartje", "nest met
  *   jongen", "afleidingsgedrag"), in de prompt en bovenaan in het formulier
  *   (vocab.ts, `setBreedingEnabled`; docs/plan-bmp.md, stap 2)
- * - `webviewSlapen`: met het scherm uit de WebView níet in beeld houden
- *   (`keepWebviewVisible` in screenOff.svelte.ts), alleen om de accu te
- *   vergelijken; dan geen tril en geen verwerking tot het scherm aangaat
  * - `wekwoord`: proef wake word (docs/archief/roadmap-android.md, stap 5): met
  *   "Opnemen met het scherm uit" luistert de service met het scherm uit naar
  *   "Fluistervink" en logt alleen (WekwoordLuisteraar.java); een opname met
@@ -43,11 +36,9 @@
 export type DevOption =
   | 'oortjesMicrofoon'
   | 'english'
-  | 'spanje'
   | 'tuintelling'
   | 'insecten'
   | 'broedcodes'
-  | 'webviewSlapen'
   | 'wekwoord'
   | 'vooropname'
   | 'mistral'
