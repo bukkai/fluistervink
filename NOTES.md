@@ -26,7 +26,7 @@ Waar de rest staat: afspraken in `CLAUDE.md`, ontwerp in `docs/ontwerp.md`, rich
 - **Insecten** (`docs/plan-insecten.md`): laag 1 is ontwikkeloptie `insecten`; "een uil" blijft Vogel onbekend tot "Uil onbekend" met de wekelijkse soortenlijst in de prompt komt.
 - **Robuustheid** (`docs/plan-robuustheid.md`): open zijn dubbele undo en redo (de testset scoort redo niet) en de drie gevallen voor de telefoon. Als het zich voordoet: wifi met inlogpagina (#268), en "Geen bereik, … wachten" dat blijft staan na weer verbinding (#260).
 - **Meertalig** (`docs/plan-engels.md`): volgende is stap 4, een Engelse testset met Engelstalige sprekers. Bij een eBird-import nagaan of eBird de namen herkent. De Engelse stem van de gesproken bevestiging pas als Engels naar productie gaat (native, `SprekenPlugin.java`).
-- **Microfoon van de oortjes** (#267, ontwikkeloptie): de testset voor wat Bluetooth kost. Open vraag aan de eigenaar: moet de trektelling in de service ook de oortjesmicrofoon gebruiken (`setPreferredDevice` in `TrektelOpname`)? De gesproken bevestiging was met de koptelefoon maar de helft van de keren te horen terwijl het log `gesproken: true` zegt; vermoeden: Bluetooth schakelt na de opname terug van bellen naar muziek en het begin valt weg.
+- **Microfoon van de oortjes** (#267, ontwikkeloptie): verstaat bij rustig weer niet slechter dan de telefoon (`docs/vrijgave.md`); beslissen of hij als keuze (standaard uit) meegaat met de volgende app-versie. Open vraag aan de eigenaar: moet de trektelling in de service ook de oortjesmicrofoon gebruiken (`setPreferredDevice` in `TrektelOpname`)? De gesproken bevestiging was met de koptelefoon maar de helft van de keren te horen terwijl het log `gesproken: true` zegt; vermoeden: Bluetooth schakelt na de opname terug van bellen naar muziek en het begin valt weg.
 - **Opnemen met het scherm uit** (#253): de trektelling werkt (accu ruwweg 9–14% per uur, geen gaten). Nog: gebeld worden, Merlin openen. Daarna naar iedereen (Maarten).
 - **Wake word, proef die alleen logt** (`docs/plan-wakeword.md`, ontwikkeloptie `wekwoord`): verder testen met dit model, alleen in de eigen debug-APK (draaiboek 2.6), en vrienden "Fluistervink, een merel" laten inspreken. Model, scripts en kenmerken in `../fluistervink-wakeword/wakeword/`.
 
@@ -35,7 +35,7 @@ Waar de rest staat: afspraken in `CLAUDE.md`, ontwerp in `docs/ontwerp.md`, rich
 Alles wat nog moet staat in `docs/draaiboek-testen.md`. Bevindingen hier; wat werkt, ook uit het draaiboek weghalen. Het sluiterknopje (volume omhoog) werkt: Maarten aanraden voor op het stuur.
 
 - Bij de volgende trektelling letten op de te lange twijfelreden (in de testset niet terug te zien).
-- De oortjesmicrofoon-rondes van 21 nov (`testset/feedback/oortjesproef/`, buiten git) nog door de testset, samen met de rondes uit het draaiboek. Opnemen met het knopje op de fiets in de wind ging slecht door verstaanfouten; pas iets aan doen (altijd via de service opnemen) als het vaker voorkomt.
+- Opnemen met het knopje op de fiets in de wind ging slecht door verstaanfouten; pas iets aan doen (altijd via de service opnemen) als het vaker voorkomt.
 
 ## Met de testset nagaan
 
