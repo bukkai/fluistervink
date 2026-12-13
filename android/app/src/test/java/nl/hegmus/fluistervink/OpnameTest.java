@@ -7,7 +7,7 @@ import org.junit.Test;
 
 /**
  * Wanneer de service een losse opname met het scherm uit weggooit omdat een
- * andere app de microfoon had (stap 4 van docs/roadmap-android.md).
+ * andere app de microfoon had (stap 4 van docs/archief/roadmap-android.md).
  * Draaien met `./gradlew testDebugUnitTest` (in android/).
  */
 public class OpnameTest {

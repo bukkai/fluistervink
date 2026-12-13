@@ -1,5 +1,5 @@
 // Gesproken bevestiging na het verwerken van een uitspraak, in de oortjes
-// (SprekenPlugin.java, docs/roadmap-android.md stap 2). Een proef bij
+// (SprekenPlugin.java, docs/archief/roadmap-android.md stap 2). Een proef bij
 // Instellingen, standaard uit (preferences.ts). De tril blijft gewoon;
 // dit zegt erbij *wat* er is vastgelegd, zodat je in het veld kunt verbeteren
 // zonder te kijken.

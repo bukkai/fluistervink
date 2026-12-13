@@ -24,8 +24,6 @@ Elk plan begint met datum en status. Een afgerond plan gaat naar `archief/`; de 
 
 | Plan | Status |
 | --- | --- |
-| `roadmap-android.md` | vogelen zonder naar de telefoon te kijken, vijf stappen; stap 1–2 gebouwd, stap 3 (scherm uit) sinds v0.7 voor iedereen (keuze bij Instellingen), knop op de oortjes nog een ontwikkeloptie, de rest na de productierelease |
-| `plan-trektelmodus.md` | trektelmodus; gebouwd, proef met tester Maarten; met het scherm uit sinds v0.7 voor iedereen (keuze bij Instellingen) |
 | `plan-tuintelling.md` | Nationale Tuinvogeltelling (29–31 jan 2027): kern gebouwd als ontwikkeloptie (21 nov); in januari voor iedereen, zonder officiële samenwerking met Vogelbescherming (besloten 24 nov) |
 | `plan-insecten.md` | insecten inspreken: vangnet per groep met opzoeken (nu), korte lijst opvallende soorten in de prompt (april); laag 1 gebouwd als ontwikkeloptie `insecten` (22 nov) |
 | `plan-spraakherkenning.md` | de spraakherkenning beter maken (doel: vier keer minder gemiste soortnamen); stap 1, de maat Verstaan in de testset, gebouwd (11 dec), beginpunt 88% |
@@ -43,13 +41,6 @@ Elk plan begint met datum en status. Een afgerond plan gaat naar `archief/`; de 
 | `plan-ios.md` | iPhone-app; fase 0–1 klaar (12 dec, gratis account), de rest na de lancering |
 | `plan-marketing.md` | Fluistervink bekend maken na de lancering: in stappen vanwege de kosten; onder de radar tot logo en redesign, grote lancering in het voorjaar (besloten 10 dec); kostengrens een voorstel |
 | `plan-testers.md` | na de productierelease: de huidige testers uitfaseren, een nieuwe track "Flierefluiters" met een Google Group, en een uitnodiging op het hoofdscherm voor wie de app echt gebruikt; voorstel 23 nov |
-
-**Afgerond, naslag:**
-
-| Plan | Status |
-| --- | --- |
-| `plan-capacitor.md` | de native laag; fase 0–2 en 4 klaar, fase 3 loopt via `roadmap-android.md` |
-| `plan-laagdrempelig.md` | aanmelden zonder code; naslag voor het instellen |
 
 ## Naslag
 
@@ -72,6 +63,10 @@ Afgerond, alleen nog om terug te lezen.
 - `archief/plan-soortgroepen.md`: zoogdieren, reptielen en amfibieën, dagvlinders en libellen (afgerond 16 nov).
 - `archief/plan-offline.md`: de offline wachtrij (op stable sinds 18 nov).
 - `archief/plan-afschermen.md`: afschermen en embargo met de stem, mee naar waarneming.nl (afgerond 22 nov).
+- `archief/plan-capacitor.md`: de native laag (Android-app om de webcode heen).
+- `archief/roadmap-android.md`: vogelen zonder naar de telefoon te kijken, vijf stappen; wat openstaat, staat in `draaiboek-testen.md`, `vrijgave.md` en `plan-wakeword.md`.
+- `archief/plan-trektelmodus.md`: Doorluisteren (trektelling), ook met het scherm uit.
+- `archief/plan-laagdrempelig.md`: aanmelden zonder code; het instellen staat in `proxy.md`.
 - `archief/draaiboek-thuis.md`, `archief/draaiboek-buiten.md`, `archief/draaiboek-release.md`: de proeven van 22–24 nov met hun uitslag; wat over was, staat in `draaiboek-testen.md` (25 nov).
 - `archief/draaiboek-telling.md`: trektelling met het scherm uit en tuintelling op de telefoon (afgerond 23 nov).
 - `archief/werklog-2026.md`: de oude stand uit `NOTES.md` (13 okt – 22 nov).

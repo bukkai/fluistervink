@@ -2,7 +2,7 @@ import { language, t } from './i18n';
 import { logEvent } from './log';
 import { isAndroidApp, playIntegrityToken } from './native';
 
-// Aanmelden zonder toegangscode (docs/plan-laagdrempelig.md). Bij de eerste
+// Aanmelden zonder toegangscode (docs/proxy.md). Bij de eerste
 // keer openen maakt de app een id voor deze installatie en vraagt de proxy om
 // een token (worker/install.ts). Eerst bewijst de app dat hij echt is: in de
 // Android-app met Play Integrity (Google), anders of als dat niet lukt met

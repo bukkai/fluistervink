@@ -9,7 +9,7 @@ import android.service.quicksettings.TileService;
 
 /**
  * Tegel "Begin met vogelen" in de snelle instellingen (van boven naar beneden
- * vegen; docs/roadmap-android.md, stap 1). Tikken opent de app met dezelfde
+ * vegen; docs/archief/roadmap-android.md, stap 1). Tikken opent de app met dezelfde
  * intent als de snelkoppeling op het pictogram (SnelkoppelingPlugin), dus de
  * webcode start een sessie. Op het vergrendelscherm vraagt Android eerst om te
  * ontgrendelen. Toevoegen doet de gebruiker zelf (potloodje), of vanaf

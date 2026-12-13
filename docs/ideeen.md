@@ -7,8 +7,9 @@ Nog niet gepland; eerst overleggen. Wat gepland is, staat in `docs/roadmap.md`; 
 - **Automatische back-up:** via de proxy (met een optioneel account) of naar Drive via het deelmenu (native).
 - **Foto koppelen** aan een waarneming via tijd en locatie.
 - **Weer bij een sessie:** temperatuur, wind, bewolking en neerslag bij start en stop (trektellen.nl vraagt het, past bij eBird). Nieuwe externe bron, dus `#privacy` en CSP erbij.
-- **Vragen stellen met de stem:** "hoeveel vinken heb ik al?", "tussenstand". Een tool die alleen leest, antwoord via de gesproken bevestiging (`docs/roadmap-android.md`, stap 2).
+- **Vragen stellen met de stem:** "hoeveel vinken heb ik al?", "tussenstand". Een tool die alleen leest, antwoord via de gesproken bevestiging (`docs/archief/roadmap-android.md`, stap 2).
 - **Ringgegevens:** "kokmeeuw met gele kleurring, A2K7, linkerpoot" bewaren om thuis te melden. Letters en cijfers zijn lastig te verstaan, dus altijd onzeker. Nagaan: waar je meldt (Vogeltrekstation, cr-birding.org), of daar een import is, en of waarneming.nl een veld heeft.
+- **Geen verzonnen soort bij een onverstaanbare opname** ("Roepje vink." uit de soortenlijst in de prompt van de spraakherkenning): meten met de testset.
 - **Plausibiliteit per seizoen:** een gierzwaluw in december is net zo verdacht als een zeldzame soort; onzeker maken. Vraagt een bron voor het voorkomen per maand.
 - **Kaartje in het welkom:** bij de toestemming voor locatie meteen de plek tonen. OpenStreetMap staat al in de CSP.
 - **Easter eggs** (`src/lib/eastereggs.svelte.ts`):

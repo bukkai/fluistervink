@@ -18,7 +18,7 @@ import java.nio.ByteOrder;
 
 /**
  * Eén opname met de microfoon van de telefoon, in de service (opnemen met het
- * scherm uit, docs/roadmap-android.md stap 3). AudioRecord geeft de ruwe
+ * scherm uit, docs/archief/roadmap-android.md stap 3). AudioRecord geeft de ruwe
  * samples (later ook nodig voor het wake word en het delen van de microfoon);
  * MediaCodec maakt er AAC van, MediaMuxer een .m4a ("audio/mp4", zoals de
  * webknop in Safari). Opus kan Android pas vanaf versie 10 maken, en de app

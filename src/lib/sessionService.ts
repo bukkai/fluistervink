@@ -7,7 +7,7 @@ import {
 } from './native';
 
 // Houdt de foreground service van de Android-app gelijk met de lopende
-// sessie (fase 2, docs/plan-capacitor.md). Aanroepen bij elke wijziging van
+// sessie (fase 2, docs/archief/plan-capacitor.md). Aanroepen bij elke wijziging van
 // de lopende sessie, bij terugkomen in de app en bij het begin van een
 // opname: de service start alleen als de app op het scherm staat en de
 // locatietoestemming er is, dus bij de eerste sessie lukt het pas later.

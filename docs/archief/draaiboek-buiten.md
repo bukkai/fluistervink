@@ -90,7 +90,7 @@ Gevallen die de testset nog niet heeft. Eén sessie "Testset lastig". Achteraf b
 
 ## C. Trektelling met het scherm uit, lang
 
-Bellen en Merlin afgevinkt op 24 nov: getest tijdens trektellingen met de service (scherm aan), dezelfde pauze bij een andere app als met het scherm uit. Accu en gaten: uitslag hierboven. Wat over is, is de tweede meting zonder zichtbare WebView. (`docs/plan-trektelmodus.md`, punt 4)
+Bellen en Merlin afgevinkt op 24 nov: getest tijdens trektellingen met de service (scherm aan), dezelfde pauze bij een andere app als met het scherm uit. Accu en gaten: uitslag hierboven. Wat over is, is de tweede meting zonder zichtbare WebView. (`docs/archief/plan-trektelmodus.md`, punt 4)
 
 Op 22 nov werkte het in drie korte tellingen (stukken meteen verwerkt, met tril). Nog niet geprobeerd: een lange telling voor de accu, gebeld worden, Merlin. Een aparte sessie, één tot twee uur, op een vaste plek; liefst met wat vogels of zelf af en toe een zin inspreken, zodat er stukken met spraak zijn. Daarna beslissen of het na de productierelease naar iedereen gaat (Maarten).
 
