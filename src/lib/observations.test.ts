@@ -1389,6 +1389,27 @@ describe('netwerk weg', () => {
     expect(done?.waitingSince).toBeUndefined();
   });
 
+  it('een afgekapt antwoord van het model voert niets uit: mislukt, met "Opnieuw" alsnog', async () => {
+    model.respond = () => ({
+      ...toolResponse(['add_observation', { species_id: HOUTDUIF, count: 6 }]),
+      stop_reason: 'max_tokens',
+    });
+    const id = await queue('zes houtduiven en nog veel meer');
+    await processQueue();
+
+    expect(await listObservations(SESSION)).toHaveLength(0);
+    expect(await db.utterances.get(id)).toMatchObject({
+      status: 'failed',
+      error: expect.stringContaining('niet af'),
+      transcript: 'zes houtduiven en nog veel meer',
+    });
+
+    model.respond = () => toolResponse(['add_observation', { species_id: HOUTDUIF, count: 6 }]);
+    await retry(id);
+    await vi.waitFor(async () => expect((await db.utterances.get(id))?.status).toBe('done'));
+    expect(await listObservations(SESSION)).toHaveLength(1);
+  });
+
   it('fout van het model na het verstaan: transcript blijft, opnieuw slaat het verstaan over', async () => {
     network(true);
     model.respond = () => {
