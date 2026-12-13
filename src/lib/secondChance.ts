@@ -6,8 +6,7 @@ import { mentions } from './mentions';
 import { TRANSCRIBE_MODEL } from './transcribe';
 import { speciesName, speciesNameIn } from './vocab';
 
-// Tweede kans bij twijfel (ontwikkeloptie `tweedeKans`,
-// docs/plan-spraakherkenning.md, stap 5). Twijfelt het model tussen twee of
+// Tweede kans bij twijfel (docs/plan-spraakherkenning.md, stap 5). Twijfelt het model tussen twee of
 // drie soorten ("piepomees": pimpelmees of koolmees?), dan gaat dezelfde
 // opname nog eens door de spraakherkenning, met alleen die soorten als hint.
 // Noemt het nieuwe transcript er precies één, dan wordt de waarneming die

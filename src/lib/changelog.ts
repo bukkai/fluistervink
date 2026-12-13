@@ -33,6 +33,14 @@ export interface ChangelogEntry {
 // staat in git (vóór de PR "Lanceringsdag").
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: '2026-12-13',
+    topics: {
+      Inspreken: [
+        'Twijfelt de app tussen twee of drie soorten (pimpelmees of koolmees?), dan luistert hij eerst zelf nog eens naar je opname. Hoort hij dan duidelijk één van die soorten, dan hoef je niets meer te kiezen.',
+      ],
+    },
+  },
+  {
     date: '2026-12-12',
     topics: {
       Nalopen: [

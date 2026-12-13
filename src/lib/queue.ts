@@ -585,7 +585,7 @@ async function processUtterance(utterance: Utterance): Promise<'wait' | void> {
     // Twijfel tussen een paar soorten: dezelfde opname nog eens verstaan, met
     // alleen die soorten als hint. Mislukt dat, dan blijft de eerste uitkomst:
     // de waarneming is er al, alleen nog onzeker.
-    if (devOptionOn('tweedeKans') && utterance.audio && needsSecondChance(interpretation.actions)) {
+    if (utterance.audio && needsSecondChance(interpretation.actions)) {
       try {
         const second = await secondChance(interpretation.actions, audioBlob(utterance.audio), {
           language,

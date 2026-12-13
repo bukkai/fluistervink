@@ -29,9 +29,6 @@
  * - `mistral`: spraakherkenning door Mistral (Voxtral) in plaats van OpenAI,
  *   met de eigen top 100 vogels als woordenlijst (transcribe.ts, `mistralBias`;
  *   docs/plan-spraakherkenning.md, stap 4)
- * - `tweedeKans`: twijfelt het model tussen twee of drie soorten, dan nog eens
- *   verstaan met alleen die soorten als hint (secondChance.ts;
- *   docs/plan-spraakherkenning.md, stap 5)
  */
 export type DevOption =
   | 'oortjesMicrofoon'
@@ -41,8 +38,7 @@ export type DevOption =
   | 'broedcodes'
   | 'wekwoord'
   | 'vooropname'
-  | 'mistral'
-  | 'tweedeKans';
+  | 'mistral';
 
 const PREFIX = 'fluistervink.dev.';
 

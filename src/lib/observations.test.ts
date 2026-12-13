@@ -2202,7 +2202,7 @@ describe('andere soortgroepen', () => {
   });
 });
 
-describe('tweede kans bij twijfel (ontwikkeloptie tweedeKans)', () => {
+describe('tweede kans bij twijfel', () => {
   const KOOLMEES = 140;
   const PIMPELMEES = 161;
   const audio = new Blob(['opus'], { type: 'audio/webm' });
@@ -2213,7 +2213,6 @@ describe('tweede kans bij twijfel (ontwikkeloptie tweedeKans)', () => {
 
   beforeEach(() => {
     localStorage.setItem('fluistervink.installToken', 'i1.token-van-anna');
-    localStorage.setItem('fluistervink.dev.tweedeKans', '1');
     vibrations = [];
     prompts = [];
     vi.stubGlobal('navigator', {
@@ -2243,7 +2242,6 @@ describe('tweede kans bij twijfel (ontwikkeloptie tweedeKans)', () => {
   });
 
   afterEach(() => {
-    localStorage.removeItem('fluistervink.dev.tweedeKans');
     stopWaiting();
     vi.unstubAllGlobals();
   });
@@ -2297,14 +2295,6 @@ describe('tweede kans bij twijfel (ontwikkeloptie tweedeKans)', () => {
         candidates: [PIMPELMEES, KOOLMEES],
       });
     }
-  });
-
-  it('zonder de ontwikkeloptie geen tweede verzoek', async () => {
-    localStorage.removeItem('fluistervink.dev.tweedeKans');
-    answers = [() => Response.json({ text: 'Eén piepomees.' })];
-    await record();
-    expect(prompts).toHaveLength(1);
-    expect((await listObservations(SESSION))[0]).toMatchObject({ uncertain: true });
   });
 
   it('zonder twijfel tussen soorten geen tweede verzoek', async () => {
