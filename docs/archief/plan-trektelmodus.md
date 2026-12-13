@@ -1,5 +1,7 @@
 # Plan: trektelmodus
 
+**Gearchiveerd op 13 dec 2026: gebouwd. Export naar trektellen.nl staat in `docs/ideeen.md`.**
+
 Voorstel van 8 nov 2026, dezelfde dag goedgekeurd. Fase 1 gebouwd (8 nov), met al het harde maximum van 4 uur uit punt 3 en een eigen trilpatroon als de telling vanzelf stopt. Aanleiding: tester Maarten doet vaak trektellen en wil langer achter elkaar kunnen inspreken. Nu stopt een opname vanzelf na 3 minuten (`MAX_RECORDING_MS` in `src/lib/ActiveSession.svelte`, op 28 okt verhoogd van 1 minuut).
 
 ## Doel
@@ -51,11 +53,11 @@ Stukken van een paar minuten lossen dit allemaal op. Daarom geen langere limiet,
 
 ### 4. Scherm aan
 
-Een opname stopt nu als het scherm op slot gaat (bewust zo gelaten, zie `docs/plan-capacitor.md`, fase 2). In de trektelmodus houdt de app het scherm daarom aan (behalve in de proef met het scherm uit, hieronder) met de Wake Lock API, met een gedimd scherm als dat kan. Dat kost accu. Opnemen met het scherm uit kan pas met de native opname uit fase 3 van het Capacitor-plan, en hoort niet bij dit plan.
+Een opname stopt nu als het scherm op slot gaat (bewust zo gelaten, zie `docs/archief/plan-capacitor.md`, fase 2). In de trektelmodus houdt de app het scherm daarom aan (behalve in de proef met het scherm uit, hieronder) met de Wake Lock API, met een gedimd scherm als dat kan. Dat kost accu. Opnemen met het scherm uit kan pas met de native opname uit fase 3 van het Capacitor-plan, en hoort niet bij dit plan.
 
 De microfoon blijft in deze modus continu bezet. Merlin kan er dan niet tussendoor bij (nu gaat de microfoon na elke opname uit). Dat moet in de uitleg bij de instelling staan.
 
-**Proef met het scherm uit (18 nov, beta-build, ontwikkeloptie "Opnemen met het scherm uit").** Sinds v0.4 kan de service zelf opnemen (`docs/roadmap-android.md` stap 3). Heeft hij het type microfoon, dan neemt hij nu ook de trektelling over: het scherm mag uit, er is geen Wake Lock, en vergrendelen pauzeert niet meer.
+**Proef met het scherm uit (18 nov, beta-build, ontwikkeloptie "Opnemen met het scherm uit").** Sinds v0.4 kan de service zelf opnemen (`docs/archief/roadmap-android.md` stap 3). Heeft hij het type microfoon, dan neemt hij nu ook de trektelling over: het scherm mag uit, er is geen Wake Lock, en vergrendelen pauzeert niet meer.
 
 - **Knippen in de service, niet in de webcode.** Met het scherm uit vertraagt de WebView zijn klokjes, en de webcode meet het geluid elke 100 ms met `setInterval`. Dat is met het scherm uit niet te vertrouwen. De service leest de microfoon (`AudioRecord`) op een eigen thread en knipt met dezelfde regels (`Knipper.java`, de getallen komen van de webcode). Zolang de microfoon opneemt, houdt Android de telefoon wakker; een eigen wakelock (een nieuwe toestemming) is niet nodig.
 - **De hele telling in de service, ook met het scherm aan.** Zo is er nooit een overdracht tussen webcode en service: geen dubbele opname, geen gat. Het volgende stuk begint met het eerstvolgende blokje samples. Op het scherm verandert niets (lampje, tellers, stopknop).
@@ -97,6 +99,6 @@ Elke fase is één PR.
 - **Antwoorden van Maarten** (8 nov): hij legt de telefoon naast zich op een verhoging en zegt alles wat hij ziet. Dat is precies deze modus: een vaste post, dus de positie per stuk is vrijwel gelijk, en de knop indrukken is onhandig. Scherm aan is bij het trektellen geen probleem. Hij telt nu vooral met de Live Atlas-app van Sovon (ook voor BMP en atlasblokken), gekoppeld aan zijn account bij waarneming.nl. Hij test graag mee, dus de proef uit fase 1 doet hij.
 - **Wat er misging met de 3 minuten:** hij keek naar de lucht en merkte niet dat de opname vanzelf was gestopt, zodat hij steeds opnieuw moest indrukken. Het probleem is dus niet de lengte, maar dat het stoppen ongemerkt gebeurt en de knop je aandacht van de lucht haalt. Met de telefoon op een verhoging voel je de tril bij het stoppen niet.
 - **Trektellen.nl:** trektellers melden vaak daar, met tellingen per uur of tijdvak. Maarten vindt een export daarheen "een goede extra optie". Los van dit plan, later uitzoeken (importformaat van trektellen.nl).
-- **Fietsen met oortjes (buiten dit plan):** Maarten wil ook op de fiets waarnemingen roepen via de microfoon van zijn oortjes, met het scherm uit. Daarvoor zijn twee dingen nodig die er nog niet zijn: opnemen met het scherm uit (de native opname uit fase 3 van `docs/plan-capacitor.md`) en een manier om een opname te starten zonder scherm: de knop op de oortjes (mediasessie) of later het wake word. Let op: de app neemt nu bewust op met de microfoon van de telefoon en niet met die van een Bluetooth-headset (fase 0 van dat plan, tegen het haperen van audio), dus de microfoon van de oortjes vraagt een eigen keuze en een proef. Een sterk argument om fase 3 op te pakken.
+- **Fietsen met oortjes (buiten dit plan):** Maarten wil ook op de fiets waarnemingen roepen via de microfoon van zijn oortjes, met het scherm uit. Daarvoor zijn twee dingen nodig die er nog niet zijn: opnemen met het scherm uit (de native opname uit fase 3 van `docs/archief/plan-capacitor.md`) en een manier om een opname te starten zonder scherm: de knop op de oortjes (mediasessie) of later het wake word. Let op: de app neemt nu bewust op met de microfoon van de telefoon en niet met die van een Bluetooth-headset (fase 0 van dat plan, tegen het haperen van audio), dus de microfoon van de oortjes vraagt een eigen keuze en een proef. Een sterk argument om fase 3 op te pakken.
 - **Gedeelde opnames:** bij delen met de ontwikkelaar kunnen dat bij een trektelling veel stukken zijn. Opnames gaan alleen mee als de gebruiker dat apart aanzet; nagaan of KV en de limiet per tester dat aankunnen.
 - **Getallen** (60 s, 0,7 s stilte, 45 en 15 minuten, 4 uur, 5 uur per dag) zijn een eerste voorstel en volgen uit de proef.

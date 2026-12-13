@@ -13,7 +13,7 @@ import java.io.IOException;
 import java.util.function.BooleanSupplier;
 
 /**
- * Trektelling in de service (proef scherm uit, docs/plan-trektelmodus.md):
+ * Trektelling in de service (proef scherm uit, docs/archief/plan-trektelmodus.md):
  * één microfoon die blijft lopen, geknipt in stukken zoals de webcode dat
  * doet (Knipper, dezelfde regels als trektel.ts). Elk stuk wordt een eigen
  * .m4a (AacBestand). Het volgende stuk begint met het eerstvolgende blokje
@@ -24,7 +24,7 @@ import java.util.function.BooleanSupplier;
  * elke 100 ms. De opnamethread hier leest gewoon door; zolang de microfoon
  * opneemt houdt Android de telefoon wakker (geen eigen wakelock nodig).
  *
- * Microfoon delen (stap 4 van docs/roadmap-android.md): wil een andere app de
+ * Microfoon delen (stap 4 van docs/archief/roadmap-android.md): wil een andere app de
  * microfoon (bellen, Merlin), dan geeft Android die app het geluid en ons
  * stilte (vanaf Android 10). Dat zien we aan MicrofoonBezet
  * (`isClientSilenced`, Android 10+) of aan een seconde lang alleen nullen.

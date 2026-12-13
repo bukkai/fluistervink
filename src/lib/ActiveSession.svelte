@@ -381,7 +381,7 @@
   });
   let micLine = $derived(microphoneLine());
 
-  // Trektelmodus (docs/plan-trektelmodus.md): alleen als hij bij Instellingen
+  // Trektelmodus (docs/archief/plan-trektelmodus.md): alleen als hij bij Instellingen
   // aanstaat. Niet bij een tuintelling: die heeft zijn eigen knop onderaan.
   let trektelOn = $derived(trektelEnabled() && trektelSupported() && !session.tuintelling);
   let trektelUsed = $state(trektelUsedBefore());

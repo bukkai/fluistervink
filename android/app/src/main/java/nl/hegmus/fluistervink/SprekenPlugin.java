@@ -20,7 +20,7 @@ import java.util.UUID;
 
 /**
  * Gesproken bevestiging in de oortjes ("houtduif, zes, overvliegend";
- * docs/roadmap-android.md, stap 2). Met de tekst-naar-spraak van Android zelf:
+ * docs/archief/roadmap-android.md, stap 2). Met de tekst-naar-spraak van Android zelf:
  * geen API, geen kosten. Alleen als er oortjes of een headset aan zitten,
  * nooit via de luidspreker (besloten 11 nov). Een podcast gaat even zachter
  * (audiofocus "ducking") en daarna weer verder.

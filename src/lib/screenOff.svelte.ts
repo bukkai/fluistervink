@@ -19,7 +19,7 @@ import { MIN_DURATION_MS } from './recorder.svelte';
 import { takeChunkLookup } from './trektelRecorder.svelte';
 import { trektelLookup } from './trektelPosition';
 
-// Opnemen met het scherm uit (docs/roadmap-android.md stap 3; keuze
+// Opnemen met het scherm uit (docs/archief/roadmap-android.md stap 3; keuze
 // `schermUit` bij Instellingen, tot v0.7 een ontwikkeloptie). Met het scherm uit start en stopt de
 // volumeknop een opname in de service van de Android-app
 // (WandelingService.java). Met de aparte keuze `oortjesKnop` (sinds 24 nov

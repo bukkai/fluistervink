@@ -1,6 +1,8 @@
 # Roadmap: de Android-app na Terschelling
 
-Voorstel van 11 nov 2026, dezelfde dag goedgekeurd (besluiten onderaan). Bundelt de ideeën voor de native laag die sinds oktober op verschillende plekken staan (`docs/plan-capacitor.md` fase 3, `docs/plan-trektelmodus.md`, de lijst "Voorstellen van Claude" en de roadmap naar v1.0 (nu `docs/roadmap.md`)) en zet ze in een volgorde. Loopt naast de lancering in Play (`docs/lancering.md`), en houdt die niet op.
+**Gearchiveerd op 13 dec 2026: grotendeels gebouwd. Wat openstaat: de proeven (`docs/draaiboek-testen.md`), de knop op de oortjes (`docs/vrijgave.md`) en het wake word (`docs/plan-wakeword.md`).**
+
+Voorstel van 11 nov 2026, dezelfde dag goedgekeurd (besluiten onderaan). Bundelt de ideeën voor de native laag die sinds oktober op verschillende plekken staan (`docs/archief/plan-capacitor.md` fase 3, `docs/archief/plan-trektelmodus.md`, de lijst "Voorstellen van Claude" en de roadmap naar v1.0 (nu `docs/roadmap.md`)) en zet ze in een volgorde. Loopt naast de lancering in Play (`docs/lancering.md`), en houdt die niet op.
 
 ## Rode draad
 
@@ -97,7 +99,7 @@ Wat de proeven lieten zien (18 nov, Sony WH-1000XM5, Pocket Casts, Fairphone 5 m
 
 Logcat met draadloze foutopsporing: verbinding valt weg zodra het scherm uitgaat; het log daarna ophalen met `adb logcat -b all -d`, en vooraf de buffer vergroten (`adb logcat -G 16M`), want Bluetooth vult de gewone in ±1,5 minuut.
 
-**Trektelling met het scherm uit (18 nov, proef in de beta):** met de ontwikkeloptie aan en de service met het type microfoon neemt de service de hele trektelling op en knipt hij zelf, ook met het scherm aan (geen overdracht, dus geen gat of dubbele opname). Geen Wake Lock meer, vergrendelen pauzeert niet. Waarom knippen in Java en hoe het werkt: `docs/plan-trektelmodus.md`, punt 4. Gemeten op 18 nov: de opname is in orde, maar Chromium zet de webcode 60 s na het vergrendelen stil, zodat de stukken pas bij het ontgrendelen verwerkt worden (niets verloren, wel geen tril). Opgelost met de proef van 20 nov (de WebView blijft zich in beeld melden): op 22 nov kwamen in drie tellingen met het scherm uit alle stukken meteen binnen en werden ze binnen 4–15 s verwerkt, met tril; accu ruwweg 7–14% per uur (`docs/plan-trektelmodus.md`, punt 4). Nog in het veld na te gaan: een lange telling voor de accu, gebeld worden, Merlin openen.
+**Trektelling met het scherm uit (18 nov, proef in de beta):** met de ontwikkeloptie aan en de service met het type microfoon neemt de service de hele trektelling op en knipt hij zelf, ook met het scherm aan (geen overdracht, dus geen gat of dubbele opname). Geen Wake Lock meer, vergrendelen pauzeert niet. Waarom knippen in Java en hoe het werkt: `docs/archief/plan-trektelmodus.md`, punt 4. Gemeten op 18 nov: de opname is in orde, maar Chromium zet de webcode 60 s na het vergrendelen stil, zodat de stukken pas bij het ontgrendelen verwerkt worden (niets verloren, wel geen tril). Opgelost met de proef van 20 nov (de WebView blijft zich in beeld melden): op 22 nov kwamen in drie tellingen met het scherm uit alle stukken meteen binnen en werden ze binnen 4–15 s verwerkt, met tril; accu ruwweg 7–14% per uur (`docs/archief/plan-trektelmodus.md`, punt 4). Nog in het veld na te gaan: een lange telling voor de accu, gebeld worden, Merlin openen.
 
 ## Stap 4: de microfoon delen
 

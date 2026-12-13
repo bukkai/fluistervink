@@ -1,6 +1,6 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
-// Android-app (Capacitor), zie docs/plan-capacitor.md. De app laadt de
+// Android-app (Capacitor), zie docs/archief/plan-capacitor.md. De app laadt de
 // webcode live van de site, zodat een gemergde PR meteen ook in de app staat;
 // alleen wijzigingen in android/ vragen een nieuwe app-versie. `webDir` is
 // verplicht, maar wordt met `server.url` alleen als terugval meegeleverd:

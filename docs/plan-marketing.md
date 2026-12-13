@@ -101,7 +101,7 @@ De teksten staan in `docs/play-store/README.md`; daar ook bijwerken als hier iet
 
 Voorstel van 22 nov, getallen nog te toetsen aan Developer na de proef (tot 1 dec).
 
-**Wat we weten:** met de knop kost een uitspraak ongeveer een halve cent (feedback van 6 nov, `docs/archief/werklog-2026.md`). Een wandeling van 50 à 70 uitspraken kost dus zo'n $0,25–0,35; een tuintelling van een half uur doorlopend luisteren $0,15–0,20 en een ochtend trektellen tientallen centen (`docs/plan-tuintelling.md`, punt 13; `docs/plan-trektelmodus.md`). Een vogelaar die elke week een keer wandelt, kost dan ruwweg **$1–1,50 per maand**; een trekteller die vaak telt meer.
+**Wat we weten:** met de knop kost een uitspraak ongeveer een halve cent (feedback van 6 nov, `docs/archief/werklog-2026.md`). Een wandeling van 50 à 70 uitspraken kost dus zo'n $0,25–0,35; een tuintelling van een half uur doorlopend luisteren $0,15–0,20 en een ochtend trektellen tientallen centen (`docs/plan-tuintelling.md`, punt 13; `docs/archief/plan-trektelmodus.md`). Een vogelaar die elke week een keer wandelt, kost dan ruwweg **$1–1,50 per maand**; een trekteller die vaak telt meer.
 
 **Wat een betaalde laag kan dragen:** een abonnement van €2–3 per maand of €20–25 per jaar is gangbaar voor een app als deze. Google houdt 15% in, en betaalt maar een deel van de gebruikers. Bij een op de tien betalers moet het gemiddelde dus onder de **€0,25 à 0,40 per actieve gebruiker per maand** blijven om quitte te spelen. Gratis met de knop wandelen en betaald voor doorlopend luisteren (trektelling, tuin) past daarbij: het dure deel zit achter de betaalde laag.
 

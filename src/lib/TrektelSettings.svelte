@@ -2,7 +2,7 @@
   import { t } from './i18n';
   import { screenOffSupported } from './native';
   import Explained from './Explained.svelte';
-  // Trektelmodus aan of uit (docs/plan-trektelmodus.md)
+  // Trektelmodus aan of uit (docs/archief/plan-trektelmodus.md)
   import { setTrektelEnabled, trektelEnabled } from './trektel';
 
   let enabled = $state(trektelEnabled());

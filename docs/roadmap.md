@@ -24,7 +24,7 @@ Ernaast lopen de proeven op de telefoon (`docs/draaiboek-testen.md`) en de nativ
 
 Alles eerst achter een ontwikkeloptie op `main`.
 
-**Vogelen zonder scherm** (helpt vooral Anne, blijft een proef; `docs/roadmap-android.md`):
+**Vogelen zonder scherm** (helpt vooral Anne, blijft een proef; `docs/vrijgave.md`, `docs/plan-wakeword.md`):
 
 - **Knop op de oortjes:** keuze `oortjesKnop` vanaf de app-versie na v0.8 (`docs/vrijgave.md`).
 - **Microfoon delen** met Merlin en bellen (stap 4), nodig voor het wake word.

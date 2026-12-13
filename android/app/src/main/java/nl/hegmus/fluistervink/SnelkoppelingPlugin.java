@@ -18,7 +18,7 @@ import java.util.Collections;
 
 /**
  * Snelkoppeling "Begin met vogelen" (lang drukken op het app-pictogram;
- * docs/roadmap-android.md, stap 1). De webcode zet hem aan of uit
+ * docs/archief/roadmap-android.md, stap 1). De webcode zet hem aan of uit
  * (src/lib/shortcut.ts), zodat hij eerst alleen bij de eigenaar verschijnt.
  * Tikken opent de app met een extra in de intent; de webcode haalt die op
  * met wachtend() (koude start) of krijgt hem als gebeurtenis "actie" (de app

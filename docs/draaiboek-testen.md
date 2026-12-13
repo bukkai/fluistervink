@@ -24,7 +24,7 @@ Gedaan op 12 dec (Hatertse Vennen) en weggehaald: Thuis afmaken (nalopen, "Alles
 
 - [ ] Met oortjes in, midden in een opname laten bellen. Goed als: de opname tot dan toe staat erin en de knop hangt niet op "opnemen".
 
-**2.5 Microfoon delen met het scherm uit (debug-APK van 10 dec, stap 4 van `docs/roadmap-android.md`)**
+**2.5 Microfoon delen met het scherm uit (debug-APK van 10 dec, stap 4 van `docs/archief/roadmap-android.md`)**
 
 Met "Opnemen met het scherm uit" aan, scherm op slot. Merlin bij een losse opname gedaan op 12 dec: anders dan verwacht geen drie korte trillen, maar Merlin ging bij elke opname op pauze en de opname lukte gewoon (telefoon in de rugzak).
 

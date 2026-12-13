@@ -9,7 +9,7 @@ import java.util.List;
 
 /**
  * Merkt dat een andere app de microfoon heeft (stap 4 van
- * docs/roadmap-android.md). Vanaf Android 10 delen apps de microfoon: wil een
+ * docs/archief/roadmap-android.md). Vanaf Android 10 delen apps de microfoon: wil een
  * andere app hem (bellen, Merlin), dan krijgt die het geluid en wij stilte.
  * Android meldt dat met AudioRecordingCallback (`isClientSilenced`). Wij
  * krijgen alleen onze eigen opnames te zien (die van andere apps naamloos).

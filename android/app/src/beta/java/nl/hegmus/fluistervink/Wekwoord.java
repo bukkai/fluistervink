@@ -12,7 +12,7 @@ import org.tensorflow.lite.Interpreter;
 
 /**
  * Herkent "Fluistervink" in doorlopend geluid, op de telefoon zelf (proef,
- * ontwikkeloptie `wekwoord`, stap 5 van docs/roadmap-android.md). Er gaat niets
+ * ontwikkeloptie `wekwoord`, stap 5 van docs/archief/roadmap-android.md). Er gaat niets
  * naar een server.
  *
  * Zelfde stappen als openWakeWord doorlopend luistert (AudioFeatures in
