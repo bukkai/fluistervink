@@ -75,12 +75,6 @@
       hint: 'Je uitspraken gaan naar Mistral (een Europees bedrijf) in plaats van OpenAI om ze in tekst om te zetten, met als woordenlijst de 100 vogels die je zelf het vaakst waarnam. Op 170 opnames van 12 dec verstond Mistral zo 82% van de soortnamen, OpenAI 81%; Mistral is ook goedkoper. Geldt voor nieuwe uitspraken en "Opnieuw" (docs/plan-spraakherkenning.md, stap 4).',
     },
     {
-      option: 'tweedeKans',
-      group: 'understanding',
-      label: 'Tweede kans bij twijfel tussen soorten',
-      hint: 'Twijfelt de app tussen twee of drie soorten ("piepomees": pimpelmees of koolmees?), dan luistert hij de opname nog eens, met alleen die soorten als hint. Hoort hij er dan precies één, dan wordt het die soort, zonder twijfel. Kost een tweede keer verstaan, alleen bij zo\'n twijfel (ongeveer 1 op de 100 uitspraken). Op 13 uitspraken van 12 dec: 5 goed gekozen, geen fout (docs/plan-spraakherkenning.md, stap 5).',
-    },
-    {
       option: 'wekwoord',
       group: 'field',
       label: 'Wake word "Fluistervink" (proef, alleen loggen)',

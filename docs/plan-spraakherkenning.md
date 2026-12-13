@@ -1,6 +1,6 @@
 # Plan: de spraakherkenning beter maken
 
-11 dec 2026. Status: stap 1 (meten) gebouwd; stap 2a (vooropname) als ontwikkeloptie in #483; stap 2b (telefoonmicrofoon) in #485; stap 2c geparkeerd; stap 3a, 3b en 3c geen (overtuigend) effect; stap 4: Mistral als ontwikkeloptie `mistral`; stap 5 (tweede kans) als ontwikkeloptie `tweedeKans`.
+11 dec 2026. Status: stap 1 (meten) gebouwd; stap 2a (vooropname) als ontwikkeloptie in #483; stap 2b (telefoonmicrofoon) in #485; stap 2c geparkeerd; stap 3a, 3b en 3c geen (overtuigend) effect; stap 4: Mistral als ontwikkeloptie `mistral`; stap 5 (tweede kans) voor iedereen (13 dec).
 
 De meeste fouten zitten in de spraakherkenning, niet in het model. Dit plan meet dat eerst en zet daarna de maatregelen op volgorde van wat ze kosten en waarschijnlijk opleveren. Doel: **vier keer minder gemiste soortnamen**, van ongeveer 12% naar 3%.
 
@@ -93,7 +93,7 @@ Is het model onzeker tussen twee of drie soorten, dan dezelfde opname nog eens d
 
 Afgevallen: bij elke `uncertain` (zonder kandidaten) een tweede transcript door Mistral aan het model geven. Op de 25 onzekere uitspraken van de proefset van 170: 15 goed met één transcript, 13 met twee.
 
-Gebouwd als ontwikkeloptie `tweedeKans` (`secondChance.ts`).
+Gebouwd in `secondChance.ts`, eerst als ontwikkeloptie; sinds 13 dec voor iedereen. In Developer is het te volgen aan de gebeurtenis `tweede_kans` (met `chosen`) en bij de uitspraak aan `metrics.secondChance`.
 
 ## Volgorde
 

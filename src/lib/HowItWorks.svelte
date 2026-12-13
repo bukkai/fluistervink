@@ -208,6 +208,7 @@
       Een programma van OpenAI (de makers van ChatGPT) maakt tekst van je opname. Daarna leest
       Claude, de AI van Anthropic, wat je bedoelt. Het kiest alleen uit een vaste lijst Nederlandse
       soorten (vogels, en als je dat aan hebt ook andere dieren) en kan dus geen soorten verzinnen.
+      Twijfelt de app tussen een paar soorten, dan luistert hij eerst zelf nog eens naar je opname.
       Bij twijfel, een heel zeldzame soort of een opname met bijna geen tekst wordt de waarneming
       onzeker.
     </p>

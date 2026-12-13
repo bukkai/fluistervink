@@ -288,7 +288,7 @@ export interface ProcessingMetrics {
   /** De app was tussen uitspraak en eind verwerking (even) op de achtergrond */
   wasHidden: boolean;
   online: boolean;
-  /** Tweede kans bij twijfel tussen soorten (ontwikkeloptie `tweedeKans`, secondChance.ts) */
+  /** Tweede kans bij twijfel tussen soorten (secondChance.ts) */
   secondChance?: SecondChanceRecord;
 }
 

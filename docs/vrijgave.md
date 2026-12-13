@@ -32,18 +32,11 @@ Alles wat op `main` staat zonder schakelaar. Testers krijgen het met de volgende
 
 Gedaan op 9 dec (#433, de dag van de productierelease): #362 ("nieuw" in plaats van "nog in ontwikkeling") en #363 (link naar Google Play op de voorpagina). Ze stonden op `main`, maar zijn voor de release van 4 dec teruggedraaid; op de lanceringsdag weer terugzetten met draft #433 (`docs/lancering.md`, punt 5, stap 2), daarna `npm run release`.
 
+Aangezet op 13 dec: de tweede kans bij twijfel tussen soorten (`docs/plan-spraakherkenning.md`, stap 5), met de volgende `npm run release` naar stable.
+
 ## Wacht nog
 
 Elk met een eigen schakelaar. De volgorde na de lancering staat in `docs/roadmap.md`; per onderdeel wat er nog moet en hoe het gelanceerd wordt.
-
-### Tweede kans bij twijfel (`tweedeKans`)
-
-Twijfelt het model tussen twee of drie soorten, dan gaat de opname nog eens door de spraakherkenning, met alleen die soorten als hint; hoort die er precies één, dan wordt het die soort, zonder twijfel. Plan: `docs/plan-spraakherkenning.md`, stap 5.
-
-- **Soort:** alleen web (`secondChance.ts`, in de wachtrij na het model); geen nieuwe app-versie, niets in de proxy.
-- **Prijs:** een tweede keer spraakherkenning, alleen bij zo'n twijfel (15 van de 1239 uitspraken van de eigenaar); de uitspraak is iets later klaar.
-- **Nagaan:** in Developer de gebeurtenis `tweede_kans` (met `chosen`) en bij de uitspraak `metrics.secondChance`; bij het nalopen of de gekozen soort klopt. Proef 12 dec: 13 uitspraken, 5 goed gekozen, 0 fout, 8 open.
-- **Lanceren:** gewoon aan; `#privacy` hoeft niet (dezelfde opname naar dezelfde aanbieder). De uitleg noemt twijfel tussen soorten: een zin dat de app het dan eerst zelf nog eens probeert. Een regel in de changelog.
 
 ### Halve seconde vooropname (`vooropname`)
 
