@@ -70,4 +70,19 @@ describe('tweede kans bij twijfel', () => {
     expect(actions[2]).toEqual(twijfel([140, 161]));
     expect(record.chosen).toEqual([BUIZERD, undefined]);
   });
+
+  it('een soort die al zeker in de uitspraak staat, beslist de twijfel niet', async () => {
+    const zeker: Action = { type: 'add', fields: { speciesId: BUIZERD, count: 1 } };
+    said('Een buizerd en een ruigpootbuizerd.');
+    const een = await secondChance([zeker, twijfel([BUIZERD, RUIGPOOTBUIZERD])], audio, {
+      language: 'nl',
+    });
+    expect(een.record.chosen).toEqual([RUIGPOOTBUIZERD]);
+    said('Een buizerd en nog een buizerd.');
+    const twee = await secondChance([zeker, twijfel([BUIZERD, RUIGPOOTBUIZERD])], audio, {
+      language: 'nl',
+    });
+    expect(twee.record.chosen).toEqual([undefined]);
+    expect(twee.actions[1]).toEqual(twijfel([BUIZERD, RUIGPOOTBUIZERD]));
+  });
 });

@@ -63,11 +63,16 @@ export async function secondChance(
   });
   const transcript = data.text.trim();
   // De hint teruggegeven in plaats van spraak: dan staan alle namen er, en kiest hij niets
+  // Een soort die in dezelfde uitspraak al zeker is waargenomen ("een koolmees
+  // en een piepomees"), staat ook in het transcript: die zegt niets over de twijfel
+  const sure = new Set(
+    actions.flatMap((a) => (a.type === 'add' && !doubtful(a) ? [a.fields.speciesId] : [])),
+  );
   const chosen: (number | undefined)[] = [];
   const result = actions.map((action): Action => {
     if (!doubtful(action) || action.type !== 'add') return action;
-    const heard = action.fields.candidates!.filter((id) =>
-      mentions(transcript, [nameOf(id, language)]),
+    const heard = action.fields.candidates!.filter(
+      (id) => !sure.has(id) && mentions(transcript, [nameOf(id, language)]),
     );
     const pick = heard.length === 1 ? heard[0] : undefined;
     chosen.push(pick);
