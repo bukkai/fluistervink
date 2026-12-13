@@ -138,6 +138,5 @@ Schermen en inspreken in het Engels (`docs/plan-engels.md`).
 
 ### Elders, niet in deze app-versie
 
-- **Wake word:** geparkeerd op een eigen branch (#290), eerst een proef die alleen logt.
+- **Wake word** (`wekwoord`): een proef die alleen logt, alleen in de debug-APK van de eigenaar (`docs/plan-wakeword.md`).
 - **iPhone-app:** eigen schil in `ios/` (#360), eigen lancering in de App Store (`docs/plan-ios.md`).
-- **Spanje** (`spanje`): de proef is voorbij; de optie verdwijnt als hij uit staat.

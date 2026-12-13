@@ -64,7 +64,7 @@ const MAX_COUNT = 999_999;
  * wat afstand tot de grens. Samen dekken ze het grootste deel van Nederland
  * (niet Zuid-Limburg, het zuiden van Brabant rond Baarle en Zeeuws-
  * Vlaanderen), het midden en de kust van België, en een deel van Spanje
- * (ontwikkeloptie "Spanje").
+ * (op vakantie).
  */
 const INSIDE: [code: string, box: [number, number, number, number]][] = [
   // Zeeland, Holland, Utrecht, het noorden van Brabant, Friesland, tot Arnhem

@@ -14,9 +14,7 @@ import allSpeciesList from '../../data/soorten-nl-alle.json';
 import ebirdNames from '../../data/ebird-namen.json';
 import namesEn from '../../data/namen-en.json';
 import speciesList from '../../data/soorten-nl.json';
-import spainList from '../../data/soorten-es.json';
 import { language as appLanguage, LOCALE, t, type Language } from './i18n';
-import { region, type Region } from './region';
 
 // Vaste lijsten met waarneming.nl-ID's: soorten, gedrag, methode, kleed en
 // telmethode. Zie docs/waarneming-nl.md. Naast vogels ook zoogdieren,
@@ -58,43 +56,10 @@ export interface Code {
   name: string;
 }
 
-/** Soort in de lijst van een ander land; `prompt`: het model kiest hieruit */
-interface CountrySpecies extends Species {
-  prompt?: boolean;
-}
-
-const countryBirds: Record<Exclude<Region, 'nl'>, CountrySpecies[]> = {
-  es: spainList as CountrySpecies[],
+const lists = {
+  prompt: speciesList as Species[],
+  all: allSpeciesList as Species[],
 };
-
-/**
- * Soortenlijsten voor een land (region.ts, docs/plan-andere-landen.md). Een
- * ander land heeft alleen een eigen lijst met vogels, met de zeldzaamheid van
- * dat land; de andere soortgroepen blijven die van Nederland. Nederlandse
- * vogels die daar niet in staan, blijven op te zoeken (oude sessies), zonder
- * zeldzaamheid: dan zijn ze daar ook geen dwaalgast.
- */
-export function speciesListsFor(r: Region): { prompt: Species[]; all: Species[] } {
-  const dutchPrompt = speciesList as Species[];
-  const dutchAll = allSpeciesList as Species[];
-  if (r === 'nl') return { prompt: dutchPrompt, all: dutchAll };
-  const birds = countryBirds[r].map(({ prompt, ...s }) => ({ s, prompt }));
-  const ids = new Set(birds.map(({ s }) => s.id));
-  return {
-    prompt: [
-      ...birds.filter(({ prompt }) => prompt).map(({ s }) => s),
-      ...dutchPrompt.filter((s) => s.group !== BIRDS),
-    ],
-    all: [
-      ...birds.map(({ s }) => s),
-      ...dutchAll
-        .filter((s) => !ids.has(s.id))
-        .map((s) => (s.group === BIRDS ? { ...s, rarity: 0 } : s)),
-    ],
-  };
-}
-
-const lists = speciesListsFor(region);
 
 /**
  * Soorten in de prompt van alle groepen met de keuze 'soortgroepen', zonder
@@ -491,8 +456,6 @@ export const heardNames = (a: Alias): string[] => [...a.bijnamen, ...(a.verhaspe
 const allAliases = (aliasList as Alias[]).filter((a) => {
   if (isPromptSpecies(a.soort, true)) return true;
   if (vagrantIds.has(a.soort)) return false; // alleen voor findVagrant
-  // In een ander land ontbreken sommige Nederlandse soorten gewoon
-  if (region !== 'nl') return false;
   console.warn(`bijnamen.json: onbekende soort-ID ${a.soort} (${a.naam})`);
   return false;
 });

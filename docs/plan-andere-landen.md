@@ -1,6 +1,6 @@
 # Plan: vogels van andere landen, in andere talen
 
-Voorstel van 19 nov 2026, uitgewerkt op 20 nov; **voor later**. Eerst blijft de focus op Nederland; de eerste uitbreiding wordt West-Europa. De proef met Spanje werkte (zie hieronder); het vinkje is op 20 nov weer weggehaald, de testset kan Spanje nog gebruiken (`--land es`). Punt 7 van "Na v1.0" in `docs/roadmap.md`, en het vervolg op `docs/plan-engels.md`. Dit plan vervangt het idee "Vogels van andere landen" uit `docs/ideeen.md`.
+Voorstel van 19 nov 2026, uitgewerkt op 20 nov; **voor later**. Eerst blijft de focus op Nederland; de eerste uitbreiding wordt West-Europa. De proef met Spanje werkte (zie hieronder); op 13 dec is de proef uit de code gehaald (vinkje, `region.ts`, `data/soorten-es.json`, `--land es` en `--landen`); hij staat in de git-geschiedenis (#308). Wat hieronder over de code staat, beschrijft de proef van toen. Punt 7 van "Na v1.0" in `docs/roadmap.md`, en het vervolg op `docs/plan-engels.md`. Dit plan vervangt het idee "Vogels van andere landen" uit `docs/ideeen.md`.
 
 ## Doel
 
@@ -151,7 +151,7 @@ Voor later: eerst Nederland. De volgorde als we beginnen:
 6. **Rest van Europa en het Middellandse Zeegebied**, eilanden, landen zonder eigen lijst via de buurlanden.
 7. **Met het Engels:** soortnamen in een andere taal, en een proef met een groot land buiten Europa.
 
-Gedaan: **Proef Spanje** (19 nov, #308): zeldzaamheid uit aantallen, `data/soorten-es.json`, testset 37/40 tegen 26/40 met de Nederlandse lijst. Het vinkje is weg (20 nov); het script maakt de Spaanse lijst nog wekelijks, de testset gebruikt hem met `--land es`.
+Gedaan: **Proef Spanje** (19 nov, #308): zeldzaamheid uit aantallen, `data/soorten-es.json`, testset 37/40 tegen 26/40 met de Nederlandse lijst. Op 13 dec uit de code gehaald.
 
 ## Open vragen
 

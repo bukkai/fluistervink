@@ -210,20 +210,6 @@ export async function collectPendingScreenOffRecordings(): Promise<void> {
 }
 
 /**
- * Proef (20 nov): de WebView blijft zich met het scherm uit in beeld melden
- * (ZichtbareWebView.java), zodat Chromium de pagina niet stilzet en stukken
- * meteen verwerkt worden, met tril. Meten: geen `page_frozen` meer, `hidden`
- * false bij `trektel_stuk` met het scherm uit, en de accu in
- * `trektel_native_end`; hoe vaak het nodig was in `screen_off_webview_zichtbaar`.
- * Standaard aan. De ontwikkeloptie `webviewSlapen` zet het uit, om te meten
- * wat de zichtbare WebView aan accu kost (docs/draaiboek-testen.md, 3.2);
- * dan bevriest de webcode weer en is er met het scherm uit geen tril.
- */
-export function keepWebviewVisible(): boolean {
-  return !devOptionOn('webviewSlapen');
-}
-
-/**
  * Chromium zet een pagina die niet in beeld is na een minuut stil (Page
  * Lifecycle "freeze"), ook met de service en een vastgehouden Web Lock
  * (gemeten 18 nov: stilgezet 60 s na het vergrendelen, tot het ontgrendelen).
@@ -267,7 +253,6 @@ export function startScreenOff(
 ): () => void {
   if (!screenOffEnabled()) return () => {};
   const context = { sessionId };
-  const zichtbaar = keepWebviewVisible();
   let lookup: Promise<PositionLookup> | undefined;
 
   const { done, stop } = listenScreenOff(
@@ -277,7 +262,10 @@ export function startScreenOff(
       minMs: MIN_DURATION_MS,
       trilStart: vibrationPattern('screenOffStart'),
       trilStop: vibrationPattern('screenOffStop'),
-      zichtbaar,
+      // De WebView blijft zich in beeld melden (ZichtbareWebView.java), anders
+      // zet Chromium de pagina na een minuut stil en komt er met het scherm uit
+      // niets verwerkt en geen tril (docs/plan-trektelmodus.md)
+      zichtbaar: true,
       oortjesKnop: earbudButtonEnabled(),
       wekwoord: devOptionOn('wekwoord'),
       vooropname: devOptionOn('vooropname'),
@@ -323,7 +311,7 @@ export function startScreenOff(
   const stopWatching = watchPageFreeze(context);
   done.then((result) => {
     if (result.ok) screenOff.ready = true;
-    logEvent('screen_off_on', { ...result, zichtbaar }, context);
+    logEvent('screen_off_on', { ...result }, context);
   });
   // Wat de service maakte terwijl de app dicht was
   pendingScreenOffRecordings().then((recordings) =>
