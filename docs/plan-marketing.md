@@ -4,7 +4,7 @@ Voorstel van 22 nov 2026; titel, filmpje en december besloten op 22 nov, de kost
 
 ## Uitgangspunt: elke gebruiker kost geld
 
-Elke uitspraak gaat naar OpenAI en Anthropic, en er is nog geen betaalde laag (`docs/roadmap.md`, punt 6). Meer gebruikers betekent dus meteen hogere kosten, en een plotselinge piek kan het plafond bij de aanbieders raken, waarna de app voor iedereen stopt. Daarom:
+Elke uitspraak gaat naar OpenAI en Anthropic, en er is nog geen betaalde laag (`docs/roadmap.md`, Betaalde laag). Meer gebruikers betekent dus meteen hogere kosten, en een plotselinge piek kan het plafond bij de aanbieders raken, waarna de app voor iedereen stopt. Daarom:
 
 - **Groeien in stappen**, niet zo groot mogelijk. Na elke stap de kosten per actieve gebruiker (Developer) en het aantal dat terugkomt (Statistieken) bekijken voordat de volgende stap komt.
 - **Vóór elke push** de plafonds nalopen: per installatie in de proxy (`docs/proxy.md`) en bij OpenAI en Anthropic.
@@ -92,7 +92,7 @@ De teksten staan in `docs/play-store/README.md`; daar ook bijwerken als hier iet
 2. **Tot de grote lancering onder de radar:** alleen de Discord van Vogelspotcast en de eigen Instagram. De app staat wel openbaar in Play.
 3. **De grote lancering hangt aan voorwaarden, niet aan een datum**, zodat hij niet steeds doorschuift:
    - logo en redesign zijn klaar (native release `v1.0`, `docs/lancering.md`, Logo);
-   - de betaalde laag werkt (`docs/roadmap.md`, punt 6), of de kosten per actieve gebruiker zijn bekend en het budget kan een piek aan (Kostengrens per stap);
+   - de betaalde laag werkt (`docs/roadmap.md`, Betaalde laag), of de kosten per actieve gebruiker zijn bekend en het budget kan een piek aan (Kostengrens per stap);
    - over de iPhone-app is beslist: mee met de lancering, of bewust later (`docs/plan-ios.md`).
 
    Richting: het voorjaar (maart, april), als de trek op gang komt; dat valt samen met de insecten (`docs/plan-insecten.md`).

@@ -1,6 +1,6 @@
 # Plan: Fluistervink in het Engels
 
-Voorstel van 19 nov 2026; stap 1 gedaan op 19 nov (#292–#297), stap 2 (#298) en 3 (ontwikkeloptie "English") ook. Punt 8 van "Na v1.0" in `docs/roadmap.md`; komt na de betaalde laag (punt 6), want een tweede taal maakt het publiek veel groter. Het vervolg, vogels van andere landen en namen in andere talen, staat in `docs/plan-andere-landen.md`. Dit plan vervangt het idee "App in het Engels" uit `docs/ideeen.md`.
+Voorstel van 19 nov 2026; stap 1 gedaan op 19 nov (#292–#297), stap 2 (#298) en 3 (ontwikkeloptie "English") ook. "Engels" onder Daarna in `docs/roadmap.md`; komt na de betaalde laag, want een tweede taal maakt het publiek veel groter. Het vervolg, vogels van andere landen en namen in andere talen, staat in `docs/plan-andere-landen.md`. Dit plan vervangt het idee "App in het Engels" uit `docs/ideeen.md`.
 
 ## Doel
 

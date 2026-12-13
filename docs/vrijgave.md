@@ -134,7 +134,7 @@ Schermen en inspreken in het Engels (`docs/plan-engels.md`).
 
 - **Soort:** web, eigen prompt; de Engelse stem van de gesproken bevestiging is native.
 - **Nog testen:** stap 4, een Engelse testset met Engelstalige sprekers.
-- **Lanceren:** een taalkeuze bij Instellingen; pas na de betaalde laag (`docs/roadmap.md`, punt 8).
+- **Lanceren:** een taalkeuze bij Instellingen; pas na de betaalde laag (`docs/roadmap.md`, Engels).
 
 ### Elders, niet in deze app-versie
 
