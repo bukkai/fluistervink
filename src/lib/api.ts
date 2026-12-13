@@ -68,6 +68,12 @@ const TIMEOUT_MS = 30_000;
  */
 const UPLOAD_BYTES_PER_EXTRA_S = 50_000;
 
+/**
+ * Time-out voor het model: een lange opname met veel soorten duurt ±15 s,
+ * en bij het maximum aan uitvoer ongeveer het dubbele
+ */
+const MESSAGE_TIMEOUT_MS = 60_000;
+
 /** Time-out voor de spraakherkenning, naar de grootte van de opname. */
 export function transcribeTimeout(bytes: number): number {
   return TIMEOUT_MS + Math.ceil(bytes / UPLOAD_BYTES_PER_EXTRA_S) * 1000;
@@ -290,11 +296,15 @@ export async function createMessage<T = unknown>(
   params: object,
   usage: UsageTag = {},
 ): Promise<{ data: T; timing: Timing }> {
-  return timedRequest('/api/messages', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...usageHeaders(usage) },
-    body: JSON.stringify(params),
-  });
+  return timedRequest(
+    '/api/messages',
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', ...usageHeaders(usage) },
+      body: JSON.stringify(params),
+    },
+    MESSAGE_TIMEOUT_MS,
+  );
 }
 
 /**

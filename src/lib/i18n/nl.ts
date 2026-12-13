@@ -847,6 +847,8 @@ export const nl = {
   'error.proxyInternal': 'Interne fout in de proxy',
   'error.refused': 'Verzoek geweigerd (HTTP {status})',
   'error.modelRefused': 'Het model weigerde de uitspraak te verwerken',
+  'error.modelTruncated':
+    'Het antwoord van het model was niet af, dus er is niets opgeslagen. Probeer het opnieuw.',
   'error.recordingUnreadable': 'Opname niet meer te lezen',
   'error.interrupted': 'Het verwerken werd steeds onderbroken. De opname is bewaard.',
   'error.unknownSpecies': '{tool}: onbekende soort-ID {id}',

@@ -850,6 +850,7 @@ export const en: Dictionary = {
   'error.proxyInternal': 'Internal error in the proxy',
   'error.refused': 'Request refused (HTTP {status})',
   'error.modelRefused': 'The model refused to process the voice note',
+  'error.modelTruncated': 'The model did not finish its answer, so nothing was saved. Try again.',
   'error.recordingUnreadable': 'The recording can no longer be read',
   'error.interrupted': 'Processing kept being interrupted. The recording has been kept.',
   'error.unknownSpecies': '{tool}: unknown species ID {id}',

@@ -111,7 +111,7 @@ const CLAUDE_MODELS = ['claude-haiku-5-5', 'claude-sonnet-5-5', 'claude-opus-5-5
 const APP_CLAUDE_MODEL = 'claude-haiku-5-5';
 
 /** Bovengrens voor uitvoer: een uitspraak levert maar een paar tool calls op. */
-const MAX_OUTPUT_TOKENS = 4096;
+const MAX_OUTPUT_TOKENS = 8192;
 /**
  * Een verzoek van de app (systeemprompt met soortenlijst, tools, uitspraak) is
  * ~30 kB; dit is ruim, maar houdt enorme invoer op ons tegoed tegen.

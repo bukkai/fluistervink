@@ -258,6 +258,11 @@ export function parseResponse(
   withGroups = false,
   language: Language = 'nl',
 ): { actions: Action[]; rejected: string[]; warnings: string[] } {
+  // Afgekapt op max_tokens: de lijst acties is niet af. Niets uitvoeren, anders
+  // verdwijnt de rest ongemerkt; de uitspraak mislukt en kan met "Opnieuw"
+  if (response.stop_reason === 'max_tokens') {
+    throw new Error(t('error.modelTruncated'));
+  }
   const actions: Action[] = [];
   const rejected: string[] = [];
   const warnings: string[] = [];
@@ -363,7 +368,9 @@ export async function interpret(
   const { data: response, timing } = await createMessage<Anthropic.Message>(
     {
       model: options.model ?? MODEL,
-      max_tokens: 4096,
+      // Met nadenken mee; een opname van 100 s met negen soorten gebruikte al
+      // ±4000. De proxy laat niet meer door (worker/index.ts)
+      max_tokens: 8192,
       // Weinig nadenken: snelheid telt in het veld, en de taak is eenvoudig
       output_config: { effort: 'low' },
       tools,

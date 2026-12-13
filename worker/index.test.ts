@@ -751,7 +751,7 @@ describe('/api/messages (Anthropic)', () => {
     const [url, init] = upstream.mock.calls[0];
     expect(url).toBe('https://api.anthropic.com/v1/messages');
     expect(new Headers(init?.headers).get('authorization')).toBe('Bearer sk-ant-geheim');
-    expect(JSON.parse(String(init?.body))).toMatchObject({ max_tokens: 4096, stream: false });
+    expect(JSON.parse(String(init?.body))).toMatchObject({ max_tokens: 8192, stream: false });
   });
 
   it('laat een verzoek zoals de app het stuurt door', async () => {

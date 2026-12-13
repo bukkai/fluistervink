@@ -37,6 +37,7 @@ export const CHANGELOG: ChangelogEntry[] = [
     topics: {
       Inspreken: [
         'Twijfelt de app tussen twee of drie soorten (pimpelmees of koolmees?), dan luistert hij eerst zelf nog eens naar je opname. Hoort hij dan duidelijk één van die soorten, dan hoef je niets meer te kiezen.',
+        'Zeg je heel veel soorten in één opname, dan vallen er niet meer ongemerkt waarnemingen weg. Komt de app er niet uit, dan meldt hij dat en kun je het met "Opnieuw" nog eens proberen.',
       ],
     },
   },
