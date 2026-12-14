@@ -10,7 +10,7 @@ Sessie starten (een wandeling, een uur in de hut of de tuin) → knop indrukken 
 
 ## Ontwerpkeuzes
 
-- **Doelgroep:** recreatief vogelen voor persoonlijk gebruik, geen inventarisatieprotocollen. Persona's: `docs/doelgroep.md`.
+- **Doelgroep:** recreatief vogelen voor persoonlijk gebruik; van de inventarisatieprotocollen alleen de BMP van Sovon, als ontwikkeloptie (`docs/plan-bmp.md`). Persona's: `docs/doelgroep.md`.
 - **Stack:** Vite, Svelte 5 met TypeScript, Dexie (IndexedDB), vite-plugin-pwa.
 - **Platform:** Android-app in Capacitor die de webcode live van de site laadt; alleen native wijzigingen vragen een nieuwe app-versie (tag `v0.*`, `docs/google-play.md`). Native functies alleen via `src/lib/native.ts`, met de web-API als terugval: de PWA (ook Safari op iPhone) blijft werken. Wat alleen over Android gaat, achter `isAndroidApp`, niet `isNativeApp` (iOS-proef: `docs/plan-ios.md`). Een toestemming waarvoor Google een verklaring wil, eerst alleen in de beta-build; de stabiele haalt hem eruit (`android/app/src/stable/AndroidManifest.xml`).
 - **Interpretatie:** spraak via OpenAI `gpt-transcribe` met soortenlijst in de prompt; daarna een klein LLM (Claude Haiku) met tools `add_observation`, `update_observation`, `delete_observation`, `undo`, `redo`, en de laatste waarnemingen van de sessie als context. Soorten alleen via ID's uit de vaste lijst; de app valideert elk ID. Bij twijfel een `uncertain`-vlag (met kandidaten), nooit terugvragen. Uitspraken zonder waarneming negeren; "feedback …" is een bevinding over de app.

@@ -1,6 +1,6 @@
 # Plan: Fluistervink bij een broedvogelkartering (BMP)
 
-Verkenning van 11 dec 2026; **voor later**, nog niets gebouwd. Vervangt het idee "Avimap" uit `docs/ideeen.md` (18 nov). Aanleiding: de eigenaar telt zelf een BMP-plot en wil Fluistervink daarbij gebruiken.
+Verkenning van 11 dec 2026; **voor later**; alleen de ontwikkeloptie `broedcodes` is gebouwd (stap 2). Vervangt het idee "Avimap" uit `docs/ideeen.md` (18 nov). Aanleiding: de eigenaar telt zelf een BMP-plot en wil Fluistervink daarbij gebruiken.
 
 ## Waarom dit opnieuw bekijken
 
@@ -146,6 +146,5 @@ Een bezoek van twee à drie uur met de knop geeft al snel honderd uitspraken, du
 
 ## Open beslissingen
 
-1. **Doelgroep in `CLAUDE.md`:** "Geen professionele inventarisatieprotocollen" aanpassen, bijvoorbeeld naar "recreatief vogelen, plus de BMP van Sovon als ontwikkeloptie". Pas als stap 2 begint.
-2. **De track** (vraag 4).
-3. **Volgorde:** stap 2 en de proef vallen samen met de grote lancering in het voorjaar en de insecten. Welke heeft voorrang?
+1. **De track** (vraag 4).
+2. **Volgorde:** stap 2 en de proef vallen samen met de grote lancering in het voorjaar en de insecten. Welke heeft voorrang?

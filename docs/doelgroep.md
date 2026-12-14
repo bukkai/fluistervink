@@ -98,7 +98,7 @@ Tjeerd krijgt een eigen spoor, omdat het broedseizoen een harde deadline is en d
 
 ## Meten
 
-Uitgewerkt op 11 dec, nog niet gebouwd. Het doel is de twee getallen voor Inez (Hoe we dat volgen, punt 2) apart te zien van de anderen.
+Uitgewerkt en gebouwd op 11 dec (deel A en B). Het doel is de twee getallen voor Inez (Hoe we dat volgen, punt 2) apart te zien van de anderen.
 
 ### Wat er al is, en wat niet kan
 
@@ -116,7 +116,7 @@ Uitgewerkt op 11 dec, nog niet gebouwd. Het doel is de twee getallen voor Inez (
   - **met de knop:** de rest. Dat zijn Inez, Anne en Tjeerd, die je hier niet van elkaar kunt onderscheiden, maar Inez is verreweg de grootste groep.
 - **Statistieken** toont de bestaande tabel "blijven ze?" per soort: na 1, 2, 4 en 8 weken nog actief. Het getal voor Inez is "met de knop, na 8 weken".
 - **Code:** `activitySince` in `worker/usage.ts` telt per dag en installatie ook de uitspraken per `kind`. Daarna `cohorts` met een groep erbij in `src/lib/stats.ts`, en de tabel in `src/lib/Statistics.svelte`.
-- **Privacy:** er gaat niets nieuws van de telefoon af. Het verbruik per installatie bestaat al en wordt na 13 maanden ingekort (`pruneUsage`). Wel nagaan of de tekst op `#privacy` "statistieken" al dekt.
+- **Privacy:** er gaat niets nieuws van de telefoon af. Het verbruik per installatie bestaat al en wordt na 13 maanden ingekort (`pruneUsage`).
 - **Grens:** percentages pas vanaf 5 mensen per groep, zoals nu. Voor de trektellers en tuintellers duurt dat waarschijnlijk tot het voorjaar.
 
 ### Deel B: hoe een sessie ging, per soort sessie
@@ -146,6 +146,4 @@ Uitgewerkt op 11 dec, nog niet gebouwd. Het doel is de twee getallen voor Inez (
 
 ## Open
 
-- Meten: deel A en B bouwen (uitgewerkt 11 dec).
 - De uitkomst van de gesprekken (punt 3 bij Hoe we dat volgen).
-- De doelgroep in `CLAUDE.md` aanpassen voor de BMP: pas als die ontwikkeloptie begint (`docs/plan-bmp.md`, Open beslissingen).
