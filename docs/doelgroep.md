@@ -92,9 +92,8 @@ Tjeerd krijgt een eigen spoor, omdat het broedseizoen een harde deadline is en d
 
 1. **Een vaste vraag bij elke keuze:** maakt dit de wandeling van Inez beter, of neemt het een reden weg waarom ze afhaakt? Zo niet, dan gaat het achter een ontwikkeloptie of naar `docs/ideeen.md`. Stel dezelfde vraag bij een vrijgave (`docs/vrijgave.md`).
 2. **Twee getallen voor Inez:** het deel van de gebruikers dat na acht weken nog wekelijks een sessie heeft (Statistieken, terugkeer per week), en het deel van de sessies dat naar waarneming.nl gaat ("geëxporteerd" in de anonieme cijfers, `src/lib/summaries.ts`).
-3. **Gesprekken, zolang de aantallen klein zijn:** vijf korte gesprekken in de Discord van Vogelspotcast. Hoe en waar gebruik je hem? Waarom ben je gestopt, of juist niet? Zet de uitkomst hier.
-4. **Een brug van Joyce naar Inez:** na de tuintelling een uitnodiging in de app om hem ook eens mee te nemen op een wandeling. Alleen als januari goed gaat.
-5. **De bijvangst in het verhaal:** toegankelijkheid als onderwerp voor Vroege Vogels en de regionale pers (`docs/plan-marketing.md`, Kanalen).
+3. **Een brug van Joyce naar Inez:** na de tuintelling een uitnodiging in de app om hem ook eens mee te nemen op een wandeling. Alleen als januari goed gaat.
+4. **De bijvangst in het verhaal:** toegankelijkheid als onderwerp voor Vroege Vogels en de regionale pers (`docs/plan-marketing.md`, Kanalen).
 
 ## Meten
 
@@ -143,7 +142,3 @@ Uitgewerkt en gebouwd op 11 dec (deel A en B). Het doel is de twee getallen voor
 3. **Het kost niets aan API-tegoed.** Alleen rekenwerk op de proxy en de telefoon.
 
 **Wat het niet kan:** Inez en Anne zijn in deel A allebei "met de knop". In deel B zijn hun sessies allebei "onderweg". Een fietser is niet van een wandelaar te onderscheiden zonder snelheid, en die laten we bewust weg. Voor de focus is dat genoeg: de vraag is of de mensen die onderweg met de knop vogelen blijven en exporteren.
-
-## Open
-
-- De uitkomst van de gesprekken (punt 3 bij Hoe we dat volgen).
