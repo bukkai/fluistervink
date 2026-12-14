@@ -42,7 +42,7 @@ Volg de stappen 1–6 van `docs/kwaliteitsronde.md`, in die volgorde. Aanvullend
 
 Verzamel dit en leg het aan het eind in één keer voor, met aantallen en namen:
 
-- branches op GitHub verwijderen;
+- branches op GitHub verwijderen: tel ze pas na een verse `git fetch --prune`, zonder `main`, `stable` en branches van open PR's. GitHub haalt een branch na het mergen van de PR zelf weg, dus meestal blijven er alleen branches met werk dat niet in `main` staat over; is er niets gemerged over, dan vervalt de vraag;
 - branches of worktrees met werk dat niet in `main` staat;
 - grote updates van pakketten;
 - ingrijpende reparaties (wachtrij of offline-logica, proxy, beveiliging, native code, gegevens van gebruikers, ontwerpkeuzes): beschrijf het probleem en je voorstel. Is het een lek dat nu misbruikt kan worden, meld het dan meteen.
