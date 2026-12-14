@@ -14,7 +14,7 @@ Testers krijgen de **beta** (webcode van `main`). De iPhone-verbeteringen van na
 
 Een tag `v0.*` start naast de Android-bouw ook `.github/workflows/release-ios.yml`: een macOS-runner bouwt de beta (webcode van `main`, zonder `CAP_SERVER_URL`-wijziging), ondertekent met Xcode's automatische ondertekening en uploadt naar TestFlight. Handmatig starten kan ook (Actions → Release iOS → Run workflow). Het buildnummer is het aantal commits: dezelfde commit twee keer uploaden weigert App Store Connect. De job mislukt zonder de secrets hieronder, de Android-bouw heeft daar geen last van.
 
-**Eenmalig:** in App Store Connect → Gebruikers en toegang → Integraties → App Store Connect API → een sleutel met rol **App Manager** (genoeg voor ondertekenen en uploaden); download het `.p8`-bestand, dat kan maar één keer. Noteer het Key ID en het Issuer ID. Het Team ID staat onder Membership details in het Developer-account. Zet in GitHub (Settings → Secrets and variables → Actions):
+**Eenmalig:** in App Store Connect → Gebruikers en toegang → Integraties → App Store Connect API → een sleutel met rol **Admin** (App Manager is te weinig: Xcode kan dan het distributiecertificaat niet in de cloud aanmaken, "Cloud signing permission error"; bewaar de sleutel alleen als GitHub-secret en in de password manager); download het `.p8`-bestand, dat kan maar één keer. Noteer het Key ID en het Issuer ID. Het Team ID staat onder Membership details in het Developer-account. Zet in GitHub (Settings → Secrets and variables → Actions):
 
 | Secret                    | Wat                                                       |
 | ------------------------- | --------------------------------------------------------- |
