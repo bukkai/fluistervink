@@ -1,0 +1,102 @@
+# Bij een tag (bv. v0.9): de beta van de iPhone-app bouwen, ondertekenen en naar
+# TestFlight uploaden (webcode van workers.dev, zie docs/omgevingen.md). De
+# stabiele app komt pas met de App Store (docs/plan-ios.md). Wat er vooraf moet
+# (API-sleutel van App Store Connect, secrets): docs/testflight.md.
+# Handmatig starten kan ook (Actions → Release iOS → Run workflow), bv. na een
+# mislukte upload; het buildnummer is het aantal commits, dus een tweede upload
+# van dezelfde commit weigert App Store Connect.
+name: Release iOS
+
+on:
+  push:
+    tags: ['v0.*']
+  workflow_dispatch:
+
+jobs:
+  testflight:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    env:
+      FLUISTERVINK_KANAAL: beta
+      CAP_SERVER_URL: https://fluistervink.stephanmullernl.workers.dev
+    steps:
+      # Volledige geschiedenis: het buildnummer is het aantal commits
+      # (scripts/ios-versie.sh).
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npx cap sync ios
+      - name: API-sleutel van App Store Connect klaarzetten
+        env:
+          APPSTORE_KEY_ID: ${{ secrets.APPSTORE_KEY_ID }}
+          APPSTORE_ISSUER_ID: ${{ secrets.APPSTORE_ISSUER_ID }}
+          APPSTORE_KEY_P8_BASE64: ${{ secrets.APPSTORE_KEY_P8_BASE64 }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          for naam in APPSTORE_KEY_ID APPSTORE_ISSUER_ID APPSTORE_KEY_P8_BASE64 APPLE_TEAM_ID; do
+            if [ -z "${!naam}" ]; then
+              echo "::error::Secret $naam ontbreekt, zie docs/testflight.md"
+              exit 1
+            fi
+          done
+          echo "$APPSTORE_KEY_P8_BASE64" | base64 --decode > "$RUNNER_TEMP/AuthKey.p8"
+          {
+            echo "AUTH_KEY_PATH=$RUNNER_TEMP/AuthKey.p8"
+            echo "AUTH_KEY_ID=$APPSTORE_KEY_ID"
+            echo "AUTH_ISSUER_ID=$APPSTORE_ISSUER_ID"
+            echo "TEAM_ID=$APPLE_TEAM_ID"
+          } >> "$GITHUB_ENV"
+      - name: Archief maken
+        # Automatische ondertekening: Xcode haalt certificaat en profiel zelf
+        # op met de API-sleutel (-allowProvisioningUpdates).
+        working-directory: ios/App
+        run: |
+          xcodebuild archive \
+            -project App.xcodeproj \
+            -scheme App \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/App.xcarchive" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$AUTH_KEY_PATH" \
+            -authenticationKeyID "$AUTH_KEY_ID" \
+            -authenticationKeyIssuerID "$AUTH_ISSUER_ID" \
+            DEVELOPMENT_TEAM="$TEAM_ID"
+      - name: Naar TestFlight uploaden
+        working-directory: ios/App
+        run: |
+          cat > "$RUNNER_TEMP/ExportOptions.plist" <<EOF
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>method</key>
+            <string>app-store-connect</string>
+            <key>destination</key>
+            <string>upload</string>
+            <key>teamID</key>
+            <string>$TEAM_ID</string>
+            <key>signingStyle</key>
+            <string>automatic</string>
+            <key>uploadSymbols</key>
+            <true/>
+          </dict>
+          </plist>
+          EOF
+          xcodebuild -exportArchive \
+            -archivePath "$RUNNER_TEMP/App.xcarchive" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" \
+            -exportPath "$RUNNER_TEMP/export" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$AUTH_KEY_PATH" \
+            -authenticationKeyID "$AUTH_KEY_ID" \
+            -authenticationKeyIssuerID "$AUTH_ISSUER_ID"
+      - name: Sleutel opruimen
+        if: always()
+        run: rm -f "$RUNNER_TEMP/AuthKey.p8"
