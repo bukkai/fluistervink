@@ -791,10 +791,6 @@ export const groups: Group[] = Object.values(GROUPS).filter((g) => !isInsectGrou
 /** Insectengroepen, in de volgorde van INSECT_GROUPS */
 export const insectGroups: Group[] = INSECT_GROUPS.map((id) => GROUPS[id]);
 
-export function getGroup(id: GroupId): Group {
-  return GROUPS[id];
-}
-
 /** Groep van een soort; vogels als het ID onbekend is (oude of vervangen soort) */
 export function groupOf(speciesId: number): GroupId {
   return getSpecies(speciesId)?.group ?? BIRDS;
