@@ -10,7 +10,22 @@ Testers krijgen de **beta** (webcode van `main`). De iPhone-verbeteringen van na
 2. TestFlight → Testinformatie: de teksten hieronder.
 3. Externe testers → nieuwe groep, build toevoegen, openbare link aanzetten. De eerste build wordt eerst door Apple gekeurd.
 
-## Een build uploaden
+## Automatisch uploaden (GitHub Actions)
+
+Een tag `v0.*` start naast de Android-bouw ook `.github/workflows/release-ios.yml`: een macOS-runner bouwt de beta (webcode van `main`, zonder `CAP_SERVER_URL`-wijziging), ondertekent met Xcode's automatische ondertekening en uploadt naar TestFlight. Handmatig starten kan ook (Actions → Release iOS → Run workflow). Het buildnummer is het aantal commits: dezelfde commit twee keer uploaden weigert App Store Connect. De job mislukt zonder de secrets hieronder, de Android-bouw heeft daar geen last van.
+
+**Eenmalig:** in App Store Connect → Gebruikers en toegang → Integraties → App Store Connect API → een sleutel met rol **App Manager** (genoeg voor ondertekenen en uploaden); download het `.p8`-bestand, dat kan maar één keer. Noteer het Key ID en het Issuer ID. Het Team ID staat onder Membership details in het Developer-account. Zet in GitHub (Settings → Secrets and variables → Actions):
+
+| Secret                    | Wat                                                       |
+| ------------------------- | --------------------------------------------------------- |
+| `APPSTORE_KEY_ID`         | het Key ID van de API-sleutel                             |
+| `APPSTORE_ISSUER_ID`      | het Issuer ID (bovenaan de pagina met sleutels)           |
+| `APPSTORE_KEY_P8_BASE64`  | het `.p8`-bestand als tekst: `base64 -i AuthKey_XXX.p8 \| pbcopy` |
+| `APPLE_TEAM_ID`           | het Team ID (10 tekens)                                   |
+
+De app zelf moet eenmalig in App Store Connect bestaan (stap 1 hierboven); de eerste build kan dan al via de Action. Niet getest tot de eerste tag: loopt de ondertekening vast (certificaat of profiel), dan de eerste keer met de hand uploaden (hieronder) en daarna opnieuw proberen.
+
+## Een build met de hand uploaden
 
 ```bash
 npm run build && npx cap sync ios && npx cap open ios
