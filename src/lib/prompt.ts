@@ -446,6 +446,7 @@ Voorbeelden:
 - "Blauwe reiger aan de overkant van de rivier" → place_description "aan de overkant van de rivier", place_distance_m null, place_direction null.
 - "Buizerd overvliegend, 500 m zuid van hier" → activiteit overvliegend (zonder richting), place_description "500 m zuid van hier", place_distance_m 500, place_direction Z.
 - "Buizerd overvliegend naar het zuiden" is een vliegrichting, geen plek: geen plekvelden.
+- Een plek in een uitspraak met meer soorten ("honderd meter west, vijf kuifeenden, één fuut", "tien meerkoeten, honderd meter naar het oosten en één dodaars") geldt voor alle soorten daarin, tot er een nieuwe plek wordt genoemd: roep voor elke soort een eigen add_observation aan, elk met dezelfde plekvelden. Laat nooit een soort weg omdat er een plek bij staat.
 Laat de plekvelden weg als de vogel bij de gebruiker is, of als het alleen gaat om waar hij zit zonder dat het een andere plek is ("zat op het hek", "in de rietkraag" → remarks). Een plek voor een eerdere waarneming ("die reiger zat eigenlijk 300 m noord") → update_observation met de plekvelden.
 
 ## Afschermen

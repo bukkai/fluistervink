@@ -33,6 +33,14 @@ export interface ChangelogEntry {
 // staat in git (vóór de PR "Lanceringsdag").
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: '2026-12-16',
+    topics: {
+      Inspreken: [
+        'Noem je een afstand en daarna meer soorten ("honderd meter west, vijf kuifeenden en één fuut"), dan krijgen alle soorten die plek. Eerder viel de tweede soort soms weg.',
+      ],
+    },
+  },
+  {
     date: '2026-12-13',
     topics: {
       Inspreken: [
