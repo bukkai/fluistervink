@@ -59,6 +59,12 @@ export interface InstallRecord {
   /** Naam die de gebruiker zelf opgaf (Instellingen), zodat de eigenaar weet wie het is */
   displayName?: string;
   /**
+   * Naam die alleen de eigenaar aan een installatie hangt (Developer), om met
+   * toestemming met de tester te kunnen overleggen. Komt nooit in exports of
+   * cijfers voor anderen.
+   */
+  label?: string;
+  /**
    * Een installatie van de eigenaar zelf (aangemeld voordat de code erin
    * stond): telt in Statistieken en de kosten als de eigenaar, niet als
    * gebruiker.

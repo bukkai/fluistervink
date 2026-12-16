@@ -12,6 +12,7 @@
     hideTester,
     listSharedNotes,
     listTesters,
+    labelInstall,
     markOwnInstall,
     listUsage,
     markNotesProcessed,
@@ -121,7 +122,11 @@
 
   /** "Anna (app-3f9a2b1c)" als een installatie een eigen naam opgaf, anders de naam zelf */
   const displayNames = $derived(
-    new Map((testers ?? []).filter((t) => t.displayName).map((t) => [t.name, t.displayName!])),
+    new Map(
+      (testers ?? [])
+        .filter((t) => t.label || t.displayName)
+        .map((t) => [t.name, (t.label ?? t.displayName)!]),
+    ),
   );
   function who(name: string): string {
     const display = displayNames.get(name);
@@ -369,6 +374,19 @@
       changeTester(tester.name, { owner: !tester.owner || undefined });
     } catch (error) {
       testersError = `Aanpassen mislukt: ${errorText(error)}`;
+    }
+  }
+
+  async function rename(tester: Tester) {
+    const answer = prompt(
+      `Naam voor ${tester.name} (alleen jij ziet die; leeg haalt hem weg):`,
+      tester.label ?? tester.displayName ?? '',
+    );
+    if (answer === null) return;
+    try {
+      changeTester(tester.name, { label: await labelInstall(tester.name, answer) });
+    } catch (error) {
+      testersError = `Naam opslaan mislukt: ${errorText(error)}`;
     }
   }
 
@@ -914,6 +932,7 @@
               </span>
               <span class="usage muted">{usageText(tester)}</span>
             </span>
+            <button class="link" onclick={() => rename(tester)}>Naam</button>
             <button class="link" onclick={() => toggleOwn(tester)}>
               {tester.owner ? 'Niet van mij' : 'Van mij'}
             </button>
