@@ -98,6 +98,12 @@
       kept until you ask for it to be erased: email
       <a href="mailto:{CONTACT}">{CONTACT}</a>, or send feedback while sharing is on.
     </p>
+    <p>
+      If the developer knows who you are, for example because you contacted them yourself, they may
+      give your installation a name for their own reference. That name is only stored with your
+      installation on the server and is shared with no one. Prefer not? Email
+      <a href="mailto:{CONTACT}">{CONTACT}</a> and they will remove the name.
+    </p>
   </div>
 </section>
 

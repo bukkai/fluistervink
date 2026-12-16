@@ -457,6 +457,42 @@ describe('/api/install (aanmelden zonder code)', () => {
     expect((await mark('1', OWNER_CODE, 'app-00000000')).status).toBe(404);
   });
 
+  it('hangt een eigen naam aan een installatie, en haalt hem weer weg', async () => {
+    turnstileAnswers();
+    const { token } = (await (await register({ id: ID, turnstile: 'goed' })).json()) as {
+      token: string;
+    };
+    const label = (value: string, code: string = OWNER_CODE, name = 'app-3f9a2b1c') =>
+      call(`/api/testers?name=${name}&label=${encodeURIComponent(value)}`, {
+        code,
+        method: 'PATCH',
+      });
+    const listed = async () =>
+      (
+        (await (await call('/api/testers', { code: OWNER_CODE })).json()) as {
+          testers: { name: string; label?: string; owner?: boolean }[];
+        }
+      ).testers.find((t) => t.name === 'app-3f9a2b1c');
+
+    expect((await listed())?.label).toBeUndefined();
+    const set = await label('  Iris \n (iPhone) ');
+    expect(set.status).toBe(200);
+    expect(((await set.json()) as { label: string }).label).toBe('Iris (iPhone)');
+    expect((await listed())?.label).toBe('Iris (iPhone)');
+    // Te lang wordt afgekapt, en een label raakt "van mij" niet
+    await label('x'.repeat(100));
+    expect((await listed())?.label).toHaveLength(40);
+    expect((await listed())?.owner).toBeUndefined();
+    // Leeg haalt hem weg
+    expect((await label('  ')).status).toBe(200);
+    expect((await listed())?.label).toBeUndefined();
+
+    // Alleen de eigenaar, en alleen een bestaande installatie; de installatie werkt gewoon
+    expect((await label('Iris', token)).status).toBe(403);
+    expect((await label('Iris', OWNER_CODE, 'app-00000000')).status).toBe(404);
+    expect((await call('/api/ping', { code: token })).status).toBe(200);
+  });
+
   it('zet een eerdere wijziging niet terug als de lijst van KV achterloopt', async () => {
     turnstileAnswers();
     await register({ id: ID, turnstile: 'goed' });

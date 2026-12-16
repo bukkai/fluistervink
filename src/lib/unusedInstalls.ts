@@ -8,6 +8,7 @@ type Tester = {
   usage?: { lastActivity?: number };
   lastUsed?: string;
   displayName?: string;
+  label?: string;
   owner?: boolean;
   blocked?: boolean;
 };
@@ -18,10 +19,15 @@ const dayOf = (ms: number) => dayFormat.format(ms);
 
 /**
  * Teken van leven na het aanmelden: een uitspraak in een sessie (ook zonder
- * delen, uit het verbruik), iets gedeeld, of een eigen naam opgegeven.
+ * delen, uit het verbruik), iets gedeeld, of een eigen naam opgegeven (of een label van de eigenaar).
  */
 export function hasActivity(tester: Tester): boolean {
-  return tester.usage !== undefined || tester.lastUsed !== undefined || !!tester.displayName;
+  return (
+    tester.usage !== undefined ||
+    tester.lastUsed !== undefined ||
+    !!tester.displayName ||
+    !!tester.label
+  );
 }
 
 /**

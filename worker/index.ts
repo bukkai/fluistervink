@@ -719,7 +719,18 @@ async function billing(env: WorkerEnv, tester: string): Promise<Response> {
  */
 async function installList(env: WorkerEnv, { strict = false } = {}) {
   const installs = (await listInstalls(env.TESTERS)).map(
-    ({ name, registeredAt, via, device, blocked, hidden, hiddenAt, displayName, owner }) => ({
+    ({
+      name,
+      registeredAt,
+      via,
+      device,
+      blocked,
+      hidden,
+      hiddenAt,
+      displayName,
+      label,
+      owner,
+    }) => ({
       name,
       source: 'install' as const,
       invitedAt: registeredAt,
@@ -729,6 +740,7 @@ async function installList(env: WorkerEnv, { strict = false } = {}) {
       hidden: hidden || undefined,
       hiddenAt,
       displayName,
+      label,
       owner: owner || undefined,
     }),
   );
@@ -746,6 +758,18 @@ async function installList(env: WorkerEnv, { strict = false } = {}) {
   }));
 }
 
+/** Een label netjes: spaties opgeschoond, stuurtekens weg, hoogstens 40 tekens; leeg wordt `undefined`. */
+function cleanLabel(raw: string): string | undefined {
+  // eslint-disable-next-line no-control-regex
+  const label = raw
+    .replace(/[\u0000-\u001f\u007f]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 40)
+    .trim();
+  return label || undefined;
+}
+
 /**
  * Installaties beheren vanuit de app (alleen de eigenaar).
  *
@@ -753,6 +777,7 @@ async function installList(env: WorkerEnv, { strict = false } = {}) {
  * - DELETE /api/testers?name=…     installatie afsluiten
  * - DELETE /api/testers?name=…&hide=1  afgesloten installatie uit de lijst halen
  * - PATCH /api/testers?name=…&owner=1  installatie van de eigenaar zelf (0: toch niet)
+ * - PATCH /api/testers?name=…&label=Iris  eigen naam voor een installatie (leeg: weghalen)
  * - POST /api/testers?cleanup=1     ongebruikte installaties uit de lijst (`isUnused`)
  * - POST /api/testers?cleanup=testfase&since=2026-12-03  testfase uit de lijst (`isLeftover`)
  */
@@ -817,6 +842,13 @@ async function testers(request: Request, env: WorkerEnv, tester: string): Promis
     const found = name.startsWith('app-') ? await findInstall(env.TESTERS, name) : undefined;
     if (!found) return json({ error: 'Niet gevonden' }, 404);
     const { id, ...record } = found;
+    if (params.has('label')) {
+      const label = cleanLabel(params.get('label') ?? '');
+      if (record.label !== label) {
+        await putInstall(env.TESTERS, id, { ...record, label });
+      }
+      return json({ ok: true, label: label ?? null });
+    }
     const owner = params.get('owner') === '1';
     if (!!record.owner !== owner) {
       await putInstall(env.TESTERS, id, { ...record, owner: owner || undefined });

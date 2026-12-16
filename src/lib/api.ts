@@ -404,6 +404,8 @@ export interface Tester {
   blocked?: boolean;
   /** Naam die een installatie zelf opgaf */
   displayName?: string;
+  /** Naam die de eigenaar zelf aan de installatie hing (alleen zichtbaar op Developer) */
+  label?: string;
   /** Een installatie van de eigenaar zelf: telt mee als de eigenaar */
   owner?: boolean;
   /** Laatste dag met een uitspraak ("2026-11-03"), ook zonder delen; uit het verbruik */
@@ -458,6 +460,18 @@ export async function markOwnInstall(name: string, owner: boolean): Promise<void
   await request(`/api/testers?name=${encodeURIComponent(name)}&owner=${owner ? 1 : 0}`, {
     method: 'PATCH',
   });
+}
+
+/**
+ * Een eigen naam aan een installatie hangen ("Iris"), of (leeg) weghalen. Geeft
+ * het label terug zoals de proxy het bewaarde (opgeschoond, hoogstens 40 tekens).
+ */
+export async function labelInstall(name: string, label: string): Promise<string | undefined> {
+  const result = await request<{ label: string | null }>(
+    `/api/testers?name=${encodeURIComponent(name)}&label=${encodeURIComponent(label)}`,
+    { method: 'PATCH' },
+  );
+  return result.label ?? undefined;
 }
 
 /** Feedback van alle testers, zoals de proxy hem heeft (alleen voor de eigenaar). */

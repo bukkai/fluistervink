@@ -22,6 +22,7 @@ describe('ongebruikte installaties', () => {
     expect(isUnused(tester({ lastUsed: '2026-11-20' }), now)).toBe(false);
     expect(isUnused(tester({ usage: { sessions: 0, utterances: 1, notes: 1 } }), now)).toBe(false);
     expect(isUnused(tester({ displayName: 'Kees' }), now)).toBe(false);
+    expect(isUnused(tester({ label: 'Iris' }), now)).toBe(false);
     expect(isUnused(tester({ invitedAt: hoursAgo(23) }), now)).toBe(false);
     expect(isUnused(tester({ invitedAt: undefined }), now)).toBe(false);
   });
