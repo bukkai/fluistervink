@@ -285,6 +285,7 @@ Examples:
 - "Grey Heron across the river" → place_description "across the river", place_distance_m null, place_direction null.
 - "Buzzard flying over, 500 m south of here" → activity flying over (without direction), place_description "500 m south of here", place_distance_m 500, place_direction Z.
 - "Buzzard flying south" is a flight direction, not a place: no place fields.
+- A place in an utterance with several species ("a hundred metres west, five Tufted Ducks, one Great Crested Grebe", "ten Coots, a hundred metres to the east and one Little Grebe") applies to all species in it, until a new place is mentioned: call add_observation once per species, each with the same place fields. Never drop a species because a place is mentioned.
 Leave the place fields out if the bird is where the user is, or if it is only about where it sits without being somewhere else ("on the fence", "in the reeds" → remarks). A place for an earlier observation ("that heron was actually 300 m north") → update_observation with the place fields.
 
 ## Hiding
