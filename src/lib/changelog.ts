@@ -35,6 +35,9 @@ export const CHANGELOG: ChangelogEntry[] = [
   {
     date: '2026-12-16',
     topics: {
+      Doorluisteren: [
+        'Hoort Doorluisteren een tijd lang vooral gepraat en geen vogels (een gesprek naast je), dan waarschuwt hij één keer met een melding en een tril. Zo loopt hij niet ongemerkt door en kost het geen opnames voor niets.',
+      ],
       Inspreken: [
         'Noem je een afstand en daarna meer soorten ("honderd meter west, vijf kuifeenden en één fuut"), dan krijgen alle soorten die plek. Eerder viel de tweede soort soms weg.',
       ],

@@ -10,7 +10,14 @@
   import { recordFix } from './effort';
   import { watchKeyboard } from './keyboard';
   import { currentPosition, gps, startTracking, stopTracking } from './location.svelte';
-  import { onDailyLimit, onLongWait, onSaveFailed, submitRecording, submitText } from './queue';
+  import {
+    onDailyLimit,
+    onLongWait,
+    onSaveFailed,
+    onTalkative,
+    submitRecording,
+    submitText,
+  } from './queue';
   import {
     onRecordingInterrupted,
     recorder,
@@ -468,6 +475,20 @@
     }),
   );
 
+  // Doorluisteren hoort veel gepraat en geen vogels (kost spraakherkenning): één
+  // melding boven de stopknop en een tril. De telling gaat gewoon door.
+  let talkNotice = $state(false);
+  $effect(() =>
+    onTalkative(() => {
+      if (trektel.status === 'idle') return;
+      talkNotice = true;
+      vibrate('trektelTalk');
+    }),
+  );
+  $effect(() => {
+    if (trektel.status === 'idle') talkNotice = false;
+  });
+
   function endTrektel() {
     stopTrektel();
     vibrate('recorded');
@@ -609,6 +630,14 @@
       </svg>
       <span>{t('session.trektelStop', { clock: clock(trektelElapsed) })}</span>
     </button>
+    {#if talkNotice}
+      <div class="talk-notice" role="status">
+        <p>{t('session.trektelTalk')}</p>
+        <button type="button" onclick={() => (talkNotice = false)}>
+          {t('session.trektelTalkOk')}
+        </button>
+      </div>
+    {/if}
     <!-- Altijd één regel even breed: liep hij over naar twee regels zodra de
          app spraak hoorde, dan sprong de stopknop steeds op en neer (Maarten) -->
     <p class="mic listening">
@@ -748,6 +777,25 @@
 
   .gps.denied,
   .gps.unavailable,
+  .talk-notice {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0 0 0.5rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.5rem;
+    background: var(--amber-soft);
+    color: var(--fg);
+    font-size: 0.9rem;
+  }
+  .talk-notice p {
+    margin: 0;
+    flex: 1;
+  }
+  .talk-notice button {
+    min-height: 44px;
+    padding: 0 0.9rem;
+  }
   .mic.denied {
     color: var(--red);
   }

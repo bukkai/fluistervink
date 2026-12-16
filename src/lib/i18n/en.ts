@@ -349,6 +349,9 @@ export const en: Dictionary = {
   'session.saveFailedFull':
     'Your phone is full: the last recording couldn’t be saved. Free up some space (delete photos or old recordings, for example) and try again.',
   'session.saveFailed': 'The last recording couldn’t be saved. Please try again.',
+  'session.trektelTalk':
+    'I hear a lot of talking and no birds. That uses up recordings for nothing: tap the stop button if you are doing something else for a while.',
+  'session.trektelTalkOk': 'Keep going',
   'session.trektelStoppedSave': 'Stopped listening. {why}',
 
   // Microfoon

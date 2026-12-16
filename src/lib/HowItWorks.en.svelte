@@ -123,6 +123,9 @@
       also happens when you’ve already spoken for 5 hours that day, the daily maximum, or when the
       microphone won’t switch on any more; the screen then says why. Without signal it simply keeps
       listening; after 2 hours without signal you also get two long buzzes, but then it carries on.
+      If Continuous listening hears mostly talking and no birds for a while (a conversation next to
+      you), you get one message on the screen with a long, short, long buzz; stop listening yourself
+      when you are doing something else.
     </p>
     {#if isAndroidApp}
       <p>

@@ -342,6 +342,9 @@ export const nl = {
   'session.saveFailedFull':
     'De telefoon is vol: de laatste opname kon niet bewaard worden. Maak ruimte vrij (bijvoorbeeld foto’s of oude opnames wissen) en probeer het opnieuw.',
   'session.saveFailed': 'De laatste opname kon niet bewaard worden. Probeer het opnieuw.',
+  'session.trektelTalk':
+    'Ik hoor veel gepraat en geen vogels. Dat kost opnames voor niets: tik op de stopknop als je even iets anders doet.',
+  'session.trektelTalkOk': 'Doorgaan',
   'session.trektelStoppedSave': 'Gestopt met doorluisteren. {why}',
 
   // Microfoon (microphoneStatus.svelte.ts)
