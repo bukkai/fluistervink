@@ -94,7 +94,7 @@ Op volgorde (25 nov). Wat de proxy en Play al hebben: daglimiet van het model pe
 - [ ] De eerste weken Statistieken en Kosten op Developer volgen; bij 80% van het dagbudget komt er een bericht in Discord (`docs/draaiboek-terugdraaien.md`, C).
 - [ ] Bekendheid geven in stappen, eerst in eigen kring: `docs/plan-marketing.md`.
 - [ ] Een paar weken na de release: `legacyIntegrityNonce` in de proxy weghalen (#404).
-- [ ] Drie maanden na de release: op Developer "Testfase opruimen" (testers die sindsdien niets meer deden; ze blijven werken).
+- [ ] Een week na de release (sinds 16 dec): op Developer "Testfase opruimen" (testers die sindsdien niets meer deden; ze blijven werken).
 
 ## 6. Na de productierelease: testers die er zelf voor kiezen
 
