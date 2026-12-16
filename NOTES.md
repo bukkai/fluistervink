@@ -35,6 +35,7 @@ Waar de rest staat: afspraken in `CLAUDE.md`, ontwerp in `docs/ontwerp.md`, rich
 Alles wat nog moet staat in `docs/draaiboek-testen.md`. Bevindingen hier; wat werkt, ook uit het draaiboek weghalen. Het sluiterknopje (volume omhoog) werkt: Maarten aanraden voor op het stuur.
 
 - Bij de volgende trektelling letten op de te lange twijfelreden (in de testset niet terug te zien).
+- Doorluisteren-waarschuwing bij veel gepraat (#511, na de merge): komt hij niet te vaak of te laat bij 4 van de laatste 5 stukken? Kijk in het log naar `trektel_gepraat`. Losse getallen uit een gesprek ("tweeëntwintig") die als correctie gelden, zijn nog niet opgelost (promptregel werkte 1 à 2 van 3; mogelijk een controle in de code).
 - Opnemen met het knopje op de fiets in de wind ging slecht door verstaanfouten; pas iets aan doen (altijd via de service opnemen) als het vaker voorkomt.
 
 ## Met de testset nagaan
@@ -42,7 +43,7 @@ Alles wat nog moet staat in `docs/draaiboek-testen.md`. Bevindingen hier; wat we
 Promptregels alleen als het vaker voorkomt:
 
 - **Oortjes na een gesprek** (18 nov): de microfoon ging pas na 0,65 s open en het begin viel weg. Komt het vaker voor, nagaan of de oortjesmicrofoon sneller of warm kan.
-- **Na een plek in de uitspraak valt de rest weg:** "Eén kauwtje in de tuin van de buren. Eén koolmees. En twee pimpelmeesjes." geeft alleen de kauw. En "… ongedaan. Oh nee, wacht, doe toch maar wel eigenlijk. Vijfentwintig spreeuwen …" geeft alleen een undo.
+- **Na een plek in de uitspraak valt de rest weg:** een afstand met twee soorten in één zin is opgelost met een promptregel (#509, 16 dec; testset 9–10 van 10). Nog open: "… ongedaan. Oh nee, wacht, doe toch maar wel eigenlijk. Vijfentwintig spreeuwen …" geeft alleen een undo.
 - **Eerste soort van een opsomming valt weg** (#356) als die soort al bij de recente waarnemingen staat ("Kauw, Ekster, …" mist de kauw). Drie promptregels zonder effect; één keer in 883.
 - **Onzeker goedkeuren met de stem** kan niet ("twee spechten is niet onzeker", 4 dec).
 - Verder: "die houtduiven" zonder eerdere waarneming (waarschijnlijk "drie"); bereik als schatting ("tussen de vijftig en honderd", #215); preciezere leeftijd ("juveniel, derde kalenderjaar").
