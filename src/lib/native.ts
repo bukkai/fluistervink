@@ -405,20 +405,20 @@ export function listenShortcut(onAction: (action: string) => void): void {
 
 interface SprekenPlugin {
   /**
-   * `taal`: de taal van de tekst. SprekenPlugin.java kiest nu nog altijd een
-   * Nederlandse stem (nl-NL) en negeert dit veld; een volgende app-versie kan
-   * het gebruiken voor een Engelse stem (ontwikkeloptie "English").
+   * `taal`: de taal van de tekst. SprekenPlugin.swift (iOS) kiest daarmee een
+   * Nederlandse of Engelse stem; SprekenPlugin.java (Android) kiest nog altijd
+   * nl-NL en negeert dit veld (ontwikkeloptie "English").
    */
   zeg(options: { tekst: string; taal: string }): Promise<{ gesproken: boolean; reden?: string }>;
 }
 
 const Spreken = registerPlugin<SprekenPlugin>('Spreken');
 
-/** Kan deze app hardop praten in de oortjes (SprekenPlugin.java)? */
+/** Kan deze app hardop praten in de oortjes (SprekenPlugin.java of .swift)? */
 export const speechSupported = isNativeApp && Capacitor.isPluginAvailable('Spreken');
 
 /**
- * Zegt de tekst in de oortjes, met de spraak van Android. Zonder oortjes
+ * Zegt de tekst in de oortjes, met de spraak van het toestel. Zonder oortjes
  * zegt hij niets (nooit via de luidspreker): `gesproken` is dan false.
  */
 export async function speakNative(text: string): Promise<{ gesproken: boolean; reden?: string }> {
