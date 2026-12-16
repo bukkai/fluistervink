@@ -68,7 +68,7 @@ export function usedSince(tester: Tester, day: string): boolean {
 
 /**
  * Achtergebleven uit de testfase: aangemeld vóór de productierelease
- * (`launchDay`) en sindsdien niets meer gedaan. Op Developer na drie maanden
+ * (`launchDay`) en sindsdien niets meer gedaan. Op Developer na een week
  * op te ruimen; net als bij `isUnused` blijft hij werken.
  */
 export function isLeftover(tester: Tester, launchDay: string): boolean {
@@ -81,4 +81,4 @@ export function isLeftover(tester: Tester, launchDay: string): boolean {
 }
 
 /** Zo lang na de productierelease kan de testfase worden opgeruimd */
-export const LEFTOVER_DAYS = 90;
+export const LEFTOVER_DAYS = 7;
