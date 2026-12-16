@@ -4,7 +4,9 @@
   import { speciesLabel } from './vocab';
 
   // Feest bij een lifer (zie eastereggs.svelte.ts): slingers, confetti en een
-  // juichende vink. Tikken sluit, en na een paar seconden is het vanzelf voorbij.
+  // juichend gifje van een vogelaar (met toestemming van de maker). Lukt het
+  // laden niet (geen bereik) of staat beweging uit, dan juicht de vink. Tikken
+  // sluit, en na een paar seconden is het vanzelf voorbij.
 
   const SHOW_MS = 7000;
   const PIECES = 70;
@@ -25,6 +27,7 @@
 
   let pieces = $state<Piece[]>([]);
   let leaving = $state(false);
+  let gifFailed = $state(false);
   const species = $derived(lifer.speciesId !== undefined ? speciesLabel(lifer.speciesId) : '');
 
   const rand = (min: number, max: number) => min + Math.random() * (max - min);
@@ -113,7 +116,16 @@
     </div>
 
     <div class="stage">
-      <div class="vink">
+      {#if !gifFailed}
+        <img
+          class="gif"
+          src="/lifer.gif"
+          alt=""
+          draggable="false"
+          onerror={() => (gifFailed = true)}
+        />
+      {/if}
+      <div class="vink" class:backup={!gifFailed}>
         <span class="hat"></span>
         <img src="/icon.svg" alt="" draggable="false" />
       </div>
@@ -179,6 +191,18 @@
     flex-direction: column;
     align-items: center;
     margin-bottom: 6rem;
+  }
+  .gif {
+    display: block;
+    width: min(70vw, 36vh, 18rem);
+    aspect-ratio: 356 / 270;
+    border-radius: var(--radius);
+    box-shadow: 0 4px 16px rgb(0 0 0 / 0.25);
+    animation: hop 0.5s ease-in-out infinite alternate;
+  }
+  /* De vink is de reserve: alleen zichtbaar als het gifje er niet is */
+  .vink.backup {
+    display: none;
   }
   .vink {
     position: relative;
@@ -283,6 +307,13 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
+    /* Een bewegend gifje past hier niet: dan juicht de stilstaande vink */
+    .gif {
+      display: none;
+    }
+    .vink.backup {
+      display: block;
+    }
     .overlay,
     .bunting,
     .vink,
