@@ -13,7 +13,6 @@ Nog niet gepland; eerst overleggen. Wat gepland is, staat in `docs/roadmap.md`; 
 - **Plausibiliteit per seizoen:** een gierzwaluw in december is net zo verdacht als een zeldzame soort; onzeker maken. Vraagt een bron voor het voorkomen per maand.
 - **Kaartje in het welkom:** bij de toestemming voor locatie meteen de plek tonen. OpenStreetMap staat al in de CSP.
 - **Easter eggs** (`src/lib/eastereggs.svelte.ts`):
-  - Bij de lifer het bekende gif van een juichende vogelaar. Niet vrij te gebruiken en er staat een echt persoon in; kan hooguit via Giphy of Tenor tonen (CSP en privacy erbij, niet offline) of met toestemming van de makers.
   - Een emoji in plaats van een zin (🦢 wordt nu genegeerd) krijgt een grapje terug.
 
 ## Export
