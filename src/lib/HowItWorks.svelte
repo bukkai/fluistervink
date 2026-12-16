@@ -126,7 +126,9 @@
       is. Dat gebeurt ook als je die dag al 5 uur hebt ingesproken, het maximum per dag, of als de
       microfoon niet meer aangaat; op het scherm staat dan waarom. Zonder bereik luistert hij gewoon
       door; na 2 uur zonder bereik komen er ook twee lange trillen, maar dan gaat het luisteren
-      door.
+      door. Hoort Doorluisteren een tijd lang vooral gepraat en geen vogels (een gesprek naast je),
+      dan komt er één melding op het scherm met een lange, korte en lange tril; stop het luisteren
+      zelf als je even iets anders doet.
     </p>
     {#if isAndroidApp}
       <p>

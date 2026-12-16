@@ -35,6 +35,7 @@ import {
 } from './transcribe';
 import { needsSecondChance, secondChance } from './secondChance';
 import { attachPosition } from './utterancePosition';
+import { noteTrektelChunk } from './trektelGepraat';
 import { checkZeemeeuw } from './zeemeeuw.svelte';
 import { checkEasterEggs } from './eastereggs.svelte';
 
@@ -154,6 +155,17 @@ async function submit(
   processQueue();
   attachPosition(id, lookup);
   return true;
+}
+
+const talkativeListeners = new Set<() => void>();
+
+/**
+ * Doorluisteren hoort veel gepraat en geen vogels (`trektelGepraat.ts`): het
+ * sessiescherm waarschuwt één keer. Geeft een functie om af te melden.
+ */
+export function onTalkative(listener: () => void): () => void {
+  talkativeListeners.add(listener);
+  return () => talkativeListeners.delete(listener);
 }
 
 /** Welk plafond per dag van de proxy: spraak (`audio_limit`) of het model (`message_limit`) */
@@ -679,6 +691,7 @@ async function processUtterance(utterance: Utterance): Promise<'wait' | void> {
 
   const saveStart = Date.now();
   let saved = false;
+  let talkative = false;
   await db.transaction('rw', db.observations, db.deletedObservations, db.utterances, async () => {
     // Opnieuw ophalen: de positie kan intussen binnengekomen zijn
     const latest = await db.utterances.get(utterance.id);
@@ -732,7 +745,20 @@ async function processUtterance(utterance: Utterance): Promise<'wait' | void> {
       error: interpretation.rejected.length ? interpretation.rejected.join('; ') : undefined,
     });
     saved = true;
+    if (
+      !devNote &&
+      latest.trektel &&
+      noteTrektelChunk(latest.sessionId, {
+        transcript: latest.transcript,
+        result: !acted ? 'ignored' : uncertain ? 'uncertain' : 'saved',
+      })
+    )
+      talkative = true;
   });
+  if (talkative) {
+    logEvent('trektel_gepraat', {}, ids);
+    for (const listener of talkativeListeners) listener();
+  }
   // De buizerd of de lifer, pas als de waarneming er staat
   if (saved) checkEasterEggs(utterance.transcript ?? '', interpretation.actions);
 }

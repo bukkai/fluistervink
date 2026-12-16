@@ -38,6 +38,8 @@ const PATTERNS = {
   failed: [120, 150, 120, 150, 120],
   /** Trektelling vanzelf gestopt (maximum bereikt, app naar de achtergrond): twee lange */
   trektelStopped: [500, 200, 500],
+  /** Doorluisteren hoort veel gepraat en geen vogels: lang, kort, lang */
+  trektelTalk: [500, 150, 500],
   /** Trektelling gepauzeerd (naar een andere app of scherm op slot): één lange */
   trektelPaused: [500],
   /** Tuintelling: nog vijf minuten (tuintelling.ts): twee middellange */

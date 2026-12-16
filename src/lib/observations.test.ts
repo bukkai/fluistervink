@@ -39,6 +39,7 @@ import {
   LONG_WAIT_MS,
   onLongWait,
   onSaveFailed,
+  onTalkative,
   processQueue,
   retry,
   retryNow,
@@ -52,6 +53,7 @@ import { setPreference } from './preferences';
 import { UNKNOWN_PLACE_ACCURACY } from './spokenPlace';
 import { distanceMeters } from './geo';
 import { receiveScreenOffRecording } from './screenOff.svelte';
+import { resetTalkWatches } from './trektelGepraat';
 import { noteTrektelFix, resetTrektelPosition, startTrektelPosition } from './trektelPosition';
 
 // De wachtrij van begin tot eind, met een nagebootst model: wat het model
@@ -1089,6 +1091,27 @@ describe('wachtrij', () => {
     expect(interpret).toHaveBeenCalled();
     expect(await db.observations.count()).toBe(1);
     expect(await db.utterances.get(id)).toMatchObject({ result: 'saved' });
+  });
+
+  it('waarschuwt één keer als een trektelling vooral gepraat hoort zonder waarneming', async () => {
+    resetTalkWatches();
+    const warned = vi.fn();
+    const off = onTalkative(warned);
+    model.respond = () => toolResponse();
+    for (let i = 0; i < 6; i++) {
+      await db.utterances.add({
+        id: crypto.randomUUID(),
+        sessionId: SESSION,
+        recordedAt: (clock += 60_000),
+        transcript: 'ja ik denk dat we dat morgen nog even moeten bespreken',
+        status: 'pending',
+        trektel: true,
+      });
+      await processQueue();
+      // Pas bij het vierde stuk, daarna een kwartier niet meer
+      expect(warned).toHaveBeenCalledTimes(i < 3 ? 0 : 1);
+    }
+    off();
   });
 
   it('verwerkt wachtende uitspraken op volgorde', async () => {
