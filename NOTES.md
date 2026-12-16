@@ -35,7 +35,7 @@ Waar de rest staat: afspraken in `CLAUDE.md`, ontwerp in `docs/ontwerp.md`, rich
 Alles wat nog moet staat in `docs/draaiboek-testen.md`. Bevindingen hier; wat werkt, ook uit het draaiboek weghalen. Het sluiterknopje (volume omhoog) werkt: Maarten aanraden voor op het stuur.
 
 - Bij de volgende trektelling letten op de te lange twijfelreden (in de testset niet terug te zien).
-- Doorluisteren-waarschuwing bij veel gepraat (#511, na de merge): komt hij niet te vaak of te laat bij 4 van de laatste 5 stukken? Kijk in het log naar `trektel_gepraat`. Losse getallen uit een gesprek ("tweeëntwintig") die als correctie gelden, zijn nog niet opgelost (promptregel werkte 1 à 2 van 3; mogelijk een controle in de code).
+- Doorluisteren-waarschuwing bij veel gepraat (#511, gemerged 16 dec): komt hij niet te vaak of te laat bij 4 van de laatste 5 stukken? Kijk in het log naar `trektel_gepraat`. Losse getallen uit een gesprek ("tweeëntwintig") die als correctie gelden, zijn nog niet opgelost (promptregel werkte 1 à 2 van 3; mogelijk een controle in de code).
 - Opnemen met het knopje op de fiets in de wind ging slecht door verstaanfouten; pas iets aan doen (altijd via de service opnemen) als het vaker voorkomt.
 
 ## Met de testset nagaan
