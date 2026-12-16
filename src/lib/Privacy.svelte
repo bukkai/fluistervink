@@ -103,12 +103,6 @@
       installatie en blijft tot je vraagt het te wissen: mail naar
       <a href="mailto:{CONTACT}">{CONTACT}</a>, of stuur feedback zolang delen aan staat.
     </p>
-    <p>
-      Weet de ontwikkelaar wie je bent, bijvoorbeeld omdat je zelf contact opnam, dan kan hij je
-      installatie voor zichzelf een naam geven. Die naam staat alleen bij je installatie op de
-      server en wordt met niemand gedeeld. Liever niet? Mail naar
-      <a href="mailto:{CONTACT}">{CONTACT}</a> en hij haalt de naam weg.
-    </p>
   </div>
 </section>
 
