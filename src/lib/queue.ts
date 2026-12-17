@@ -39,6 +39,7 @@ import { attachPosition } from './utterancePosition';
 import { noteTrektelChunk } from './trektelGepraat';
 import { checkZeemeeuw } from './zeemeeuw.svelte';
 import { checkEasterEggs } from './eastereggs.svelte';
+import { outcomeOf } from './utteranceOutcome';
 
 // Local-first verwerking: elke uitspraak wordt eerst opgeslagen (status
 // `pending`) en daarna één voor één, op volgorde, door het model gehaald.
@@ -538,10 +539,52 @@ async function processUtterance(utterance: Utterance): Promise<'wait' | void> {
   const groups = preferenceOn('soortgroepen');
   const language = utterance.language ?? 'nl';
 
+  const understood = await understand(utterance, attempts, ids, groups, language);
+  if (understood.kind === 'finished') return;
+  if (understood.kind === 'failed') return handleFailure(understood, attempts, startedAt, ids);
+
+  const metrics = await processingMetrics(understood, startedAt, groups, language);
+  const saved = await saveResult(understood, attempts, metrics, ids);
+  // De buizerd of de lifer, pas als de waarneming er staat
+  if (saved)
+    checkEasterEggs(understood.utterance.transcript ?? '', understood.interpretation.actions);
+}
+
+type Ids = { sessionId: string; utteranceId: string };
+
+/**
+ * Wat `understand` opleverde:
+ * - `finished`: al afgerond zonder model (feedback, niets verstaan) of de
+ *   poging gold niet meer;
+ * - `failed`: een fout bij spraak naar tekst of bij het model, met de stap;
+ * - `understood`: de interpretatie, klaar om op te slaan.
+ *
+ * `utterance` is de uitspraak zoals hij na spraak naar tekst is (met transcript).
+ */
+type Understood =
+  | { kind: 'finished' }
+  | { kind: 'failed'; utterance: Utterance; step: 'transcribe' | 'interpret'; error: unknown }
+  | {
+      kind: 'understood';
+      utterance: Utterance;
+      interpretation: Interpretation;
+      contextMs: number;
+      secondChanceRecord?: SecondChanceRecord;
+    };
+
+/**
+ * Spraak naar tekst, feedback en lege uitspraken afvangen, context ophalen,
+ * het model laten interpreteren en bij twijfel een tweede kans. Gooit niet:
+ * een fout komt terug als `failed`.
+ */
+async function understand(
+  utterance: Utterance,
+  attempts: number,
+  ids: Ids,
+  groups: boolean,
+  language: NonNullable<Utterance['language']>,
+): Promise<Understood> {
   let step: 'transcribe' | 'interpret' = 'transcribe';
-  let interpretation: Interpretation;
-  let contextMs: number | undefined;
-  let secondChanceRecord: SecondChanceRecord | undefined;
   try {
     // Opname: eerst spraak naar tekst. Na een fout bij de interpretatie blijft
     // het transcript bewaard, zodat "Opnieuw" alleen die stap herhaalt.
@@ -549,7 +592,7 @@ async function processUtterance(utterance: Utterance): Promise<'wait' | void> {
       const transcribed = await transcribeUtterance(utterance, attempts);
       if (!transcribed) {
         logEvent('stale_result', { attempt: attempts, step }, ids);
-        return;
+        return { kind: 'finished' };
       }
       utterance = transcribed;
     }
@@ -561,12 +604,12 @@ async function processUtterance(utterance: Utterance): Promise<'wait' | void> {
     // "feedback" begint, kan daarna nog waarnemingen bevatten.
     if (!utterance.trektel && devNoteText(transcript) !== undefined) {
       await finishWithout(utterance.id, attempts, { kind: 'dev_note', result: 'note' });
-      return;
+      return { kind: 'finished' };
     }
     // Niets verstaan (wind, per ongeluk ingedrukt): niet naar het model
     if (!transcript) {
       await finishWithout(utterance.id, attempts, { result: 'ignored' });
-      return;
+      return { kind: 'finished' };
     }
 
     step = 'interpret';
@@ -582,8 +625,8 @@ async function processUtterance(utterance: Utterance): Promise<'wait' | void> {
     ]);
     const here = fresh?.position;
     const recent = all.filter((o) => o.observedAt <= utterance.recordedAt);
-    contextMs = Date.now() - contextStart;
-    interpretation = await interpret(transcript, recent, {
+    const contextMs = Date.now() - contextStart;
+    let interpretation = await interpret(transcript, recent, {
       here,
       sessionId: utterance.sessionId,
       groups,
@@ -598,6 +641,7 @@ async function processUtterance(utterance: Utterance): Promise<'wait' | void> {
     // Twijfel tussen een paar soorten: dezelfde opname nog eens verstaan, met
     // alleen die soorten als hint. Mislukt dat, dan blijft de eerste uitkomst:
     // de waarneming is er al, alleen nog onzeker.
+    let secondChanceRecord: SecondChanceRecord | undefined;
     if (utterance.audio && needsSecondChance(interpretation.actions)) {
       try {
         const second = await secondChance(interpretation.actions, audioBlob(utterance.audio), {
@@ -613,67 +657,94 @@ async function processUtterance(utterance: Utterance): Promise<'wait' | void> {
         logEvent('tweede_kans_mislukt', { error: message }, ids);
       }
     }
+    return { kind: 'understood', utterance, interpretation, contextMs, secondChanceRecord };
   } catch (error) {
-    const message = error instanceof Error ? error.message : String(error);
-    const status = error instanceof ApiError ? error.status : undefined;
-    if (isTemporary(error)) {
-      // Eén keer in de log bij het begin van het wachten, niet per poging
-      if (!utterance.waitingSince) {
-        logEvent(
-          'queue_waiting',
-          { attempt: attempts, step, error: message, status, online: navigator.onLine },
-          ids,
-        );
-      }
-      const waitingSince = utterance.waitingSince ?? Date.now();
-      await db.transaction('rw', db.utterances, async () => {
-        const latest = await db.utterances.get(utterance.id);
-        if (isCurrentAttempt(latest, attempts))
-          await db.utterances.update(utterance.id, {
-            status: 'pending',
-            waitingSince,
-            // Bij elke poging opnieuw: de reden kan veranderen (eerst de
-            // noodrem, dan geen bereik)
-            waitingFor: waitingFor(error),
-          });
-      });
-      return 'wait';
-    }
-    // In de log, want een volgende poging overschrijft de fout bij de uitspraak
-    logEvent(
-      'attempt_failed',
-      {
-        attempt: attempts,
-        step,
-        error: message,
-        status,
-        waitedMs: startedAt - spokenAt(utterance),
-        durationMs: Date.now() - startedAt,
-        wasHidden: wasHiddenSince(utterance.recordedAt),
-        online: navigator.onLine,
-      },
-      ids,
-    );
+    return { kind: 'failed', utterance, step, error };
+  }
+}
 
+/**
+ * Na een fout: bij een tijdelijke (geen bereik, noodrem, overbelast) terug in
+ * de wachtrij en `wait`; anders mislukt, met "Opnieuw", en bij een daglimiet
+ * een seintje aan het scherm.
+ */
+async function handleFailure(
+  { utterance, step, error }: Extract<Understood, { kind: 'failed' }>,
+  attempts: number,
+  startedAt: number,
+  ids: Ids,
+): Promise<'wait' | void> {
+  const message = error instanceof Error ? error.message : String(error);
+  const status = error instanceof ApiError ? error.status : undefined;
+  if (isTemporary(error)) {
+    // Eén keer in de log bij het begin van het wachten, niet per poging
+    if (!utterance.waitingSince) {
+      logEvent(
+        'queue_waiting',
+        { attempt: attempts, step, error: message, status, online: navigator.onLine },
+        ids,
+      );
+    }
+    const waitingSince = utterance.waitingSince ?? Date.now();
     await db.transaction('rw', db.utterances, async () => {
       const latest = await db.utterances.get(utterance.id);
       if (isCurrentAttempt(latest, attempts))
         await db.utterances.update(utterance.id, {
-          status: 'failed',
-          error: step === 'transcribe' ? t('error.transcribePrefix', { message }) : message,
-          waitingSince: undefined,
-          waitingFor: undefined,
+          status: 'pending',
+          waitingSince,
+          // Bij elke poging opnieuw: de reden kan veranderen (eerst de
+          // noodrem, dan geen bereik)
+          waitingFor: waitingFor(error),
         });
     });
-    // De opname blijft bewaard: morgen met "Opnieuw" alsnog verwerken
-    const code = error instanceof ApiError ? error.code : undefined;
-    const limit: DailyLimit | undefined =
-      code === 'audio_limit' ? 'audio' : code === 'message_limit' ? 'messages' : undefined;
-    if (limit) for (const listener of dailyLimitListeners) listener(limit);
-    return;
+    return 'wait';
   }
+  // In de log, want een volgende poging overschrijft de fout bij de uitspraak
+  logEvent(
+    'attempt_failed',
+    {
+      attempt: attempts,
+      step,
+      error: message,
+      status,
+      waitedMs: startedAt - spokenAt(utterance),
+      durationMs: Date.now() - startedAt,
+      wasHidden: wasHiddenSince(utterance.recordedAt),
+      online: navigator.onLine,
+    },
+    ids,
+  );
 
-  const metrics: ProcessingMetrics = {
+  await db.transaction('rw', db.utterances, async () => {
+    const latest = await db.utterances.get(utterance.id);
+    if (isCurrentAttempt(latest, attempts))
+      await db.utterances.update(utterance.id, {
+        status: 'failed',
+        error: step === 'transcribe' ? t('error.transcribePrefix', { message }) : message,
+        waitingSince: undefined,
+        waitingFor: undefined,
+      });
+  });
+  // De opname blijft bewaard: morgen met "Opnieuw" alsnog verwerken
+  const code = error instanceof ApiError ? error.code : undefined;
+  const limit: DailyLimit | undefined =
+    code === 'audio_limit' ? 'audio' : code === 'message_limit' ? 'messages' : undefined;
+  if (limit) for (const listener of dailyLimitListeners) listener(limit);
+}
+
+/** Versie, model, promptversie en tijden van deze verwerking, bij de uitspraak bewaard. */
+async function processingMetrics(
+  {
+    utterance,
+    interpretation,
+    contextMs,
+    secondChanceRecord,
+  }: Extract<Understood, { kind: 'understood' }>,
+  startedAt: number,
+  groups: boolean,
+  language: NonNullable<Utterance['language']>,
+): Promise<ProcessingMetrics> {
+  return {
     appVersion: APP_VERSION,
     platform: PLATFORM,
     model: MODEL,
@@ -689,7 +760,19 @@ async function processUtterance(utterance: Utterance): Promise<'wait' | void> {
     online: navigator.onLine,
     ...(secondChanceRecord ? { secondChance: secondChanceRecord } : {}),
   };
+}
 
+/**
+ * Slaat de uitkomst in één transactie op: waarnemingen toevoegen of wijzigen,
+ * feedback tussen waarnemingen afsplitsen, de uitkomst bij de uitspraak. Geeft
+ * `true` als het opgeslagen is (false als de poging niet meer gold).
+ */
+async function saveResult(
+  { utterance, interpretation }: Extract<Understood, { kind: 'understood' }>,
+  attempts: number,
+  metrics: ProcessingMetrics,
+  ids: Ids,
+): Promise<boolean> {
   const saveStart = Date.now();
   let saved = false;
   let talkative = false;
@@ -705,12 +788,12 @@ async function processUtterance(utterance: Utterance): Promise<'wait' | void> {
       changes.flatMap((c) => (c.type === 'delete' ? [] : [c.observationId])),
     );
     const uncertain = touched.some((obs) => obs?.uncertain);
-    const notes = interpretation.actions.filter((a) => a.type === 'dev_note');
+    const outcome = outcomeOf({ acted, uncertain, actions: interpretation.actions });
     // Alleen feedback: de uitspraak zelf wordt feedback. Feedback tussen
     // waarnemingen (vooral in een trektelling) wordt een eigen uitspraak, zodat
     // de waarnemingen gewone waarnemingen blijven.
-    const devNote = notes.length > 0 && notes.length === interpretation.actions.length;
-    if (!devNote) {
+    if (outcome !== 'dev_note') {
+      const notes = interpretation.actions.filter((a) => a.type === 'dev_note');
       for (const [i, note] of notes.entries()) {
         await db.utterances.add({
           id: crypto.randomUUID(),
@@ -734,25 +817,16 @@ async function processUtterance(utterance: Utterance): Promise<'wait' | void> {
       llmOutput: interpretation.response,
       metrics: { ...metrics, saveMs: Date.now() - saveStart },
       changes,
-      // Alleen feedback (een trektelstuk dat met "feedback" begint, of het woord
-      // verhaspeld door de spraakherkenning): de uitspraak wordt feedback
-      ...(devNote
+      ...(outcome === 'dev_note'
         ? { kind: 'dev_note' as const, result: 'note' as const }
-        : {
-            // Niets gedaan ("ongedaan maken" zonder iets om terug te draaien,
-            // een waarneming die al weg was): "niet begrepen", geen "opgeslagen"
-            result: !acted ? 'ignored' : uncertain ? 'uncertain' : 'saved',
-          }),
+        : { result: outcome }),
       error: interpretation.rejected.length ? interpretation.rejected.join('; ') : undefined,
     });
     saved = true;
     if (
-      !devNote &&
+      outcome !== 'dev_note' &&
       latest.trektel &&
-      noteTrektelChunk(latest.sessionId, {
-        transcript: latest.transcript,
-        result: !acted ? 'ignored' : uncertain ? 'uncertain' : 'saved',
-      })
+      noteTrektelChunk(latest.sessionId, { transcript: latest.transcript, result: outcome })
     )
       talkative = true;
   });
@@ -760,8 +834,7 @@ async function processUtterance(utterance: Utterance): Promise<'wait' | void> {
     logEvent('trektel_gepraat', {}, ids);
     for (const listener of talkativeListeners) listener();
   }
-  // De buizerd of de lifer, pas als de waarneming er staat
-  if (saved) checkEasterEggs(utterance.transcript ?? '', interpretation.actions);
+  return saved;
 }
 
 /** Afronden zonder model (feedback, niets verstaan), als de poging nog geldt. */
