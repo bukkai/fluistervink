@@ -19,7 +19,7 @@ De inspanning wordt vanaf de eerste fase bewaard, ook bij wie (nog) geen eBird g
 
 ### 1. Wat de app per sessie bewaart
 
-Een nieuw veld `effort` op `Session` (`src/lib/db.ts`):
+Een nieuw veld `effort` op `Session` (`src/lib/store/db.ts`):
 
 - **Duur** (`activeMs`): de tijd dat de sessie liep. Telt op per stuk: wie een sessie stopt en later voortzet (`resumeSession`), krijgt de tussentijd niet mee. Een vergeten sessie die vanzelf stopt (`checkStaleSession`), eindigt al bij de laatste uitspraak; dat blijft zo.
 - **Afstand** (`distanceM`): zie punt 2.
@@ -31,17 +31,17 @@ Oude sessies hebben geen `effort`. Daarvoor rekent de app de duur uit begin- en 
 
 ### 2. Afstand zonder track
 
-- In `src/lib/location.svelte.ts` draait tijdens een sessie al `watchPosition`. Bij elke meting telt de app de afstand tot het vorige **ankerpunt** op als die groter is dan de onnauwkeurigheid van beide metingen (en minstens 20 m). Dan wordt de nieuwe meting het ankerpunt. Metingen met een onnauwkeurigheid boven 50 m slaat hij over. Zo loopt de teller niet op door GPS-ruis terwijl je in een vogelhut zit.
+- In `src/lib/recording/location.svelte.ts` draait tijdens een sessie al `watchPosition`. Bij elke meting telt de app de afstand tot het vorige **ankerpunt** op als die groter is dan de onnauwkeurigheid van beide metingen (en minstens 20 m). Dan wordt de nieuwe meting het ankerpunt. Metingen met een onnauwkeurigheid boven 50 m slaat hij over. Zo loopt de teller niet op door GPS-ruis terwijl je in een vogelhut zit.
 - Het ankerpunt staat tijdelijk bij de lopende sessie (één punt, steeds overschreven), zodat een herstart van de app niet de hele afstand tot dan toe kwijtraakt. Bij het stoppen gaat het weg.
 - Staat de app op de achtergrond of het scherm op slot, dan komen er geen metingen. Bij terugkomst telt de app de rechte lijn vanaf het ankerpunt. Dat is een onderschatting, maar eBird vraagt ook om een schatting.
 - De afstand wordt bijgewerkt in de database bij elke stap die meetelt (dus hooguit om de 20 m), en een sprong van meer dan 180 km/u telt niet: dat is de GPS, geen verplaatsing.
-- De rekenregels (wel of niet optellen, afstand tussen twee punten) komen in een losse functie zonder browser-API's (`src/lib/effort.ts`), met tests.
+- De rekenregels (wel of niet optellen, afstand tussen twee punten) komen in een losse functie zonder browser-API's (`src/lib/session/effort.ts`), met tests.
 - CLAUDE.md en `#privacy` aanpassen: de app telt de afstand op, maar bewaart geen route.
 
 ### 3. De vraag bij het stoppen
 
 - Alleen voor wie eBird gebruikt (fase 3: de instelling "Ik gebruik eBird"; daarvóór een ontwikkeloptie). Na Stop komt één vraag: **"Heb je alles genoteerd wat je kon herkennen?"** met **Ja** en **Nee**, en daaronder kleiner het aantal waarnemers (− 1 +). Wegtikken mag: dan staat het antwoord op "nog niet gevraagd", en vraagt de app het opnieuw bij de eBird-export.
-- Bij het nalopen van de sessie (`src/lib/PastSession.svelte`) een kaartje **eBird** met duur, afstand, waarnemers, alles genoteerd en protocol, allemaal aan te passen. Daar kan ook de afstand verbeterd worden, als de GPS slecht was.
+- Bij het nalopen van de sessie (`src/lib/session/PastSession.svelte`) een kaartje **eBird** met duur, afstand, waarnemers, alles genoteerd en protocol, allemaal aan te passen. Daar kan ook de afstand verbeterd worden, als de GPS slecht was.
 - De uitleg bij de vraag (onder "Wat betekent dit?"): alles noteren betekent niet dat je elke vogel telde, wel dat je geen soort bewust wegliet.
 
 ### 4. Van sessie naar checklist
@@ -71,7 +71,7 @@ Oude sessies hebben geen `effort`. Daarvoor rekent de app de duur uit begin- en 
 - Vóór de bouw de precieze kolomvolgorde controleren tegen de sjabloon van eBird (bijlage A van de importhandleiding) en daar een test van maken.
 - Eén of meer sessies in één bestand, net als bij waarneming.nl. Bestandsnaam `ebird-<datum>.csv`.
 - In de Android-app eerst testen of het uploadveld van eBird een .csv accepteert. Bij waarneming.nl lukte dat niet (vandaar de xlsx); eBird neemt geen xlsx, dus als het misgaat moet de app het bestand een ander type geven.
-- Nieuwe logica in `src/lib/ebirdExport.ts`, naast `waarnemingExport.ts`, met tests voor het optellen, het protocol, de mijlen en het opschonen van tekst.
+- Nieuwe logica in `src/lib/export/ebirdExport.ts`, naast `waarnemingExport.ts`, met tests voor het optellen, het protocol, de mijlen en het opschonen van tekst.
 
 ### 7. Uitleg, privacy en meten
 
@@ -86,8 +86,8 @@ Voorstel van 12 nov, dezelfde dag goedgekeurd. Aanleiding: de eerste echte impor
 
 **De instelling**
 
-- "Ik gebruik eBird" bij Instellingen onder "Nalopen en export", standaard uit. Hij vervangt de ontwikkeloptie `ebird` (`src/lib/devOptions.ts`); de eigenaar zet hem daarna zelf aan.
-- `src/lib/preferences.ts` kent nu alleen keuzes die standaard aan staan (alleen "uit" wordt bewaard). Deze staat standaard uit, dus `preferenceOn` krijgt per keuze een standaard.
+- "Ik gebruik eBird" bij Instellingen onder "Nalopen en export", standaard uit. Hij vervangt de ontwikkeloptie `ebird` (`src/lib/settings/devOptions.ts`); de eigenaar zet hem daarna zelf aan.
+- `src/lib/settings/preferences.ts` kent nu alleen keuzes die standaard aan staan (alleen "uit" wordt bewaard). Deze staat standaard uit, dus `preferenceOn` krijgt per keuze een standaard.
 - Alles hieronder bestaat alleen als de instelling aan staat.
 
 **De vraag, op het moment dat je het nog weet**
@@ -95,25 +95,25 @@ Voorstel van 12 nov, dezelfde dag goedgekeurd. Aanleiding: de eerste echte impor
 De vraag komt op drie plekken langs, steeds dezelfde, en elk antwoord geldt overal (`checklist.complete`):
 
 1. **Na Stop** (punt 3, zoals goedgekeurd): één vraag met Ja en Nee, daaronder het aantal waarnemers. Wegtikken mag.
-2. **Bij het klaarzetten** (`approveSession`, "Alles klopt"): is de vraag nog open, dan komt hij daar nog één keer. Wegtikken mag weer. Het eBird-kaartje bij het nalopen (`src/lib/EbirdEffort.svelte`) blijft de plek om alles aan te passen.
+2. **Bij het klaarzetten** (`approveSession`, "Alles klopt"): is de vraag nog open, dan komt hij daar nog één keer. Wegtikken mag weer. Het eBird-kaartje bij het nalopen (`src/lib/session/EbirdEffort.svelte`) blijft de plek om alles aan te passen.
 3. **Op het scherm Sessies**, als vangnet: zie hieronder.
 
 Geen standaardantwoord ("ik noteer meestal alles"). eBird leidt uit dat veld af welke soorten er niet waren; een automatisch "ja" maakt de gegevens ongemerkt onjuist.
 
-**Het scherm Sessies** (`src/lib/PastSessions.svelte`)
+**Het scherm Sessies** (`src/lib/session/PastSessions.svelte`)
 
 - Een tweede knop onder die van waarneming.nl: **"Exporteren voor eBird (3 sessies)"**. Hij neemt alle sessies die klaarstaan of al naar waarneming.nl zijn geëxporteerd en nog geen `ebirdExportedAt` hebben. Eén bestand; `buildEbirdExport` kan dat al.
 - Sessies waar de vraag nog open is, staan boven de knop als korte lijst: datum, gebied, en **Ja** / **Nee**. Eén tik per sessie. Zolang er een open is, is de knop uit, met de regel "Beantwoord eerst de vraag bij 2 sessies".
 - Waarnemers en soort telling vraagt de lijst niet: de app kiest die al (laatst gekozen aantal, protocol uit de afstand), en ze zijn aan te passen in de sessie zelf.
 - De waarschuwingen (langer dan 8 km, over middernacht, onzekere waarnemingen) komen samen in één bevestiging, met de naam van de sessie ervoor. Dat doet `exportForEbird` al.
 - Onder de knop de uitleg over "eBird Record Format (Extended)", zoals bij de losse export.
-- De keuze welke sessies meegaan komt als losse functie in `src/lib/ebirdExport.ts`, met tests.
+- De keuze welke sessies meegaan komt als losse functie in `src/lib/export/ebirdExport.ts`, met tests.
 
 **Status per doel**
 
 - "Klaar" blijft één status voor beide. "Geëxporteerd" wordt per doel bijgehouden; dat doet de code al (`exportedAt` en `ebirdExportedAt`).
 - In de lijst met sessies ziet een eBird-gebruiker per sessie waar hij heen is: "waarneming.nl" en "eBird", elk met een vinkje. Wie geen eBird gebruikt, ziet wat hij nu ziet.
-- De herinnering aan de export (`src/lib/exportReminder.ts`) blijft alleen over waarneming.nl gaan.
+- De herinnering aan de export (`src/lib/export/exportReminder.ts`) blijft alleen over waarneming.nl gaan.
 
 **Ook in deze fase** (punt 7): een alinea in `#uitleg`, `#privacy` (het bestand gaat alleen naar eBird als je het zelf uploadt), een regel in de changelog onder Export.
 
@@ -133,7 +133,7 @@ Geen standaardantwoord ("ik noteer meestal alles"). eBird leidt uit dat veld af 
 
 1. **Inspanning vastleggen** (punt 1 en 2, plus het eBird-kaartje bij het nalopen, alleen kijken). Voor iedereen, onzichtbaar: de app bewaart duur en afstand. Zichtbaar alleen voor de eigenaar (ontwikkeloptie). Een paar wandelingen en een fietstocht laten zien of de afstand redelijk klopt met wat Strava of Komoot zegt.
 2. **Export naar eBird** (punt 3 tot 6), als ontwikkeloptie. De eigenaar importeert een paar eigen sessies echt bij eBird en controleert soorten, plek en inspanning. In twee PR's:
-   - **Deel 1, het exportbestand** (12 nov, `src/lib/ebirdExport.ts`): het eBird-kaartje bij het nalopen wordt invulbaar (soort telling, afstand, waarnemers, alles genoteerd) met een knop "Exporteren voor eBird" voor die ene sessie. Afwijkend van punt 1 en 3: de antwoorden staan in een eigen veld `checklist` bij de sessie, niet in `effort` (dat meet de app zelf; zo werkt het ook bij sessies van vóór de inspanning, die zonder afstand standaard Incidental worden). De vraag bij het stoppen komt pas in fase 3; tot dan blokkeert de export zolang "alles genoteerd" niet beantwoord is. Soorten gaan alleen met de wetenschappelijke naam (kolommen Genus en Species); land vast `NL`. Kolomvolgorde nagekeken op 12 nov tegen bijlage A en het voorbeeldbestand van eBird (namen van de 19 kolommen; vastgelegd in een test).
+   - **Deel 1, het exportbestand** (12 nov, `src/lib/export/ebirdExport.ts`): het eBird-kaartje bij het nalopen wordt invulbaar (soort telling, afstand, waarnemers, alles genoteerd) met een knop "Exporteren voor eBird" voor die ene sessie. Afwijkend van punt 1 en 3: de antwoorden staan in een eigen veld `checklist` bij de sessie, niet in `effort` (dat meet de app zelf; zo werkt het ook bij sessies van vóór de inspanning, die zonder afstand standaard Incidental worden). De vraag bij het stoppen komt pas in fase 3; tot dan blokkeert de export zolang "alles genoteerd" niet beantwoord is. Soorten gaan alleen met de wetenschappelijke naam (kolommen Genus en Species); land vast `NL`. Kolomvolgorde nagekeken op 12 nov tegen bijlage A en het voorbeeldbestand van eBird (namen van de 19 kolommen; vastgelegd in een test).
    - **Deel 2, soortnamen van eBird** (punt 5): pas als blijkt hoe vaak "Fix Species" nodig is bij een echte import. Bekende gevallen: verzamelsoorten ("Anatinae indet."), *Nannus troglodytes* (eBird: *Troglodytes troglodytes*), Stadsduif.
    - Echte import (12 nov): twee sessies van de eigenaar geïmporteerd. Bij eBird moet je zelf "eBird Record Format (Extended)" kiezen; met het voorgekozen "Checklist Format (Grid)" mislukt het met "Missing location name detected in first row". De uitleg onder de knop zegt dat nu (#225).
    - Nog te doen na deel 1: noteren welke soorten "Fix Species" nodig hadden, en in de Android-app nagaan of het uploadveld van eBird de .csv neemt. Export van alle sessies tegelijk (scherm Sessies): zie punt 8.

@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { claimOwnInstall, createMessage, proxyErrorText, transcribeTimeout } from './api';
 import { STORINGEN } from '../test-helpers';
-import { usageKind } from './queue';
+import { usageKind } from './processing/queue';
 
 describe('time-out van de spraakherkenning', () => {
   it('is 30 s voor een korte opname', () => {

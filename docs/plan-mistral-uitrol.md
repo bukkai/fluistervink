@@ -46,7 +46,7 @@ Daarna: een lijst die met het seizoen meebeweegt (zomergasten in zomer), zoals g
 
 ### 2. Eigen waarnemingen blijven voorgaan, de laatste weken zwaarder
 
-Zoals nu: de eigen top 100, met wat ontbreekt aangevuld uit de startlijst en daarna uit de gewone vogels (`mistralBias` in `src/lib/transcribe.ts`). Sinds 17 dec tellen eigen waarnemingen naar leeftijd mee (`src/lib/recency.ts`): elke 60 dagen half zo zwaar, nooit nul. Zo beweegt de lijst met het seizoen van de gebruiker mee, zonder dat er iets gedeeld wordt. Niet gemeten op de testset (geen gebruiker met een jaar aan waarnemingen); te volgen in het veld. Hoeveel eigen soorten genoeg zijn om de startlijst te laten vallen, is ook nog niet gemeten (bijvoorbeeld de eigen top 30 plus de startlijst).
+Zoals nu: de eigen top 100, met wat ontbreekt aangevuld uit de startlijst en daarna uit de gewone vogels (`mistralBias` in `src/lib/processing/transcribe.ts`). Sinds 17 dec tellen eigen waarnemingen naar leeftijd mee (`src/lib/species/recency.ts`): elke 60 dagen half zo zwaar, nooit nul. Zo beweegt de lijst met het seizoen van de gebruiker mee, zonder dat er iets gedeeld wordt. Niet gemeten op de testset (geen gebruiker met een jaar aan waarnemingen); te volgen in het veld. Hoeveel eigen soorten genoeg zijn om de startlijst te laten vallen, is ook nog niet gemeten (bijvoorbeeld de eigen top 30 plus de startlijst).
 
 Voor het voorjaar: een vaste lijst per seizoen (twee- of vierwekelijks) als startlijst, zie "Daarna" bij stap 1.
 
@@ -66,7 +66,7 @@ Voor het voorjaar: een vaste lijst per seizoen (twee- of vierwekelijks) als star
 
 #### Terugval bij storing (gebouwd in #520, 17 dec)
 
-**Nu:** valt Mistral uit, dan hangt het af van de fout. Een 502, 503 of 504 (waaronder een geweigerde sleutel of een leeg tegoed, die de Worker als 502 doorgeeft) laat de uitspraak wachten en elke paar minuten opnieuw proberen (`TEMPORARY_STATUS` in `src/lib/queue.ts`). Een 500 of 429 van Mistral laat hem mislukken ("Opnieuw"). Niets gaat verloren (local-first), maar tijdens een storing komt er niets binnen, en een lege sleutel of tegoed merkt de gebruiker pas als hij ziet dat het niet verwerkt wordt. De eigenaar krijgt wel een melding (`mistral_sleutel` in `worker/alert.ts`).
+**Nu:** valt Mistral uit, dan hangt het af van de fout. Een 502, 503 of 504 (waaronder een geweigerde sleutel of een leeg tegoed, die de Worker als 502 doorgeeft) laat de uitspraak wachten en elke paar minuten opnieuw proberen (`TEMPORARY_STATUS` in `src/lib/processing/queue.ts`). Een 500 of 429 van Mistral laat hem mislukken ("Opnieuw"). Niets gaat verloren (local-first), maar tijdens een storing komt er niets binnen, en een lege sleutel of tegoed merkt de gebruiker pas als hij ziet dat het niet verwerkt wordt. De eigenaar krijgt wel een melding (`mistral_sleutel` in `worker/alert.ts`).
 
 **Gekozen en gebouwd: de terugval in de Worker, niet in de wachtrij.** De Worker (`transcribeMistral` in `worker/index.ts`) probeert bij een mislukte aanvraag aan Mistral dezelfde opname meteen bij `gpt-transcribe`, binnen hetzelfde verzoek. Voor de app is het één geslaagd antwoord.
 

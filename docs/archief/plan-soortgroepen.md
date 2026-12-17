@@ -32,13 +32,13 @@ Tijdens een sessie kun je ook zoogdieren, dagvlinders en libellen inspreken ("tw
 - De attributen komen per groep in een eigen bestand: `data/attributen-zoogdieren.json`, `data/attributen-dagvlinders.json`, `data/attributen-libellen.json`, naast `data/attributen-vogels.json`.
 - Bijnamen voor de lange officiële namen in `data/bijnamen.json`: "eekhoorn" → Europese Rode Eekhoorn, "egel" → West-Europese Egel, "haas", "mol", "otter", "bever", "wild zwijn" en "zwijn", "zeehond", "dwergvleermuis" → Gewone Dwergvleermuis, "koolwitje" → Koolwitje onbekend.
 
-### 2. Codes per groep (`src/lib/vocab.ts`)
+### 2. Codes per groep (`src/lib/species/vocab.ts`)
 
 - `codesFor(groep)` geeft gedrag, methode en kleed van die groep, met per groep een korte lijst voor de prompt (zoals nu `FIELD_ACTIVITIES` voor vogels) en een standaard ("ter plaatse", "gezien").
 - `codeName` krijgt de soort mee, zodat de lijst, de context voor het model, het bewerkformulier, het nalopen en de export de goede naam tonen.
 - **Van groep wisselen.** Verandert een waarneming van groep (met de stem "nee, een vos", of in het formulier), dan zet de app gedrag, methode en kleed om op naam ("ter plaatse" blijft "ter plaatse", "foeragerend" blijft "foeragerend"). Bestaat de naam in de nieuwe groep niet, dan wordt het de standaard. Hetzelfde geldt bij `copyObservation`.
 
-### 3. Het model (`src/lib/interpret.ts`)
+### 3. Het model (`src/lib/processing/interpret.ts`)
 
 - De soortenlijst in de prompt krijgt per groep een kopje. Er komt een korte sectie "Andere dieren" bij, met per groep de codes uit de korte lijst en de belangrijkste woorden: "in copula", "paring" en "tandem" (libellen), "rups" en "pop" (vlinders), "prenten", "sporen", "uitwerpselen", "batdetector" en "doodgereden" (zoogdieren).
 - In het tool-schema worden `activity_id`, `method_id` en `life_stage_id` de vereniging van de korte lijsten van alle groepen. Het aantal optionele velden blijft gelijk, dus de grens van 24 (`MAX_OPTIONAL_PARAMETERS`) komt niet in gevaar.
@@ -61,7 +61,7 @@ De STT-prompt krijgt de namen van de andere groepen erbij (ongeveer 220 namen). 
 
 ### 6. Aan- en uitzetten
 
-- **Fase 1: ontwikkeloptie** `soortgroepen` (`src/lib/devOptions.ts`, standaard uit), met een eigen promptvariant zoals `kandidaten`. Testers merken niets: hun prompt blijft precies gelijk.
+- **Fase 1: ontwikkeloptie** `soortgroepen` (`src/lib/settings/devOptions.ts`, standaard uit), met een eigen promptvariant zoals `kandidaten`. Testers merken niets: hun prompt blijft precies gelijk.
 - **Fase 2: voor iedereen,** pas als (a) de testset geen achteruitgang bij vogels laat zien, (b) een echte import bij waarneming.nl gelukt is, en (c) een paar wandelingen met andere dieren goed gingen. Dan ook `#uitleg` (een voorbeeld met een ree of een vlinder), de changelog en de Play-vermelding bijwerken, en `CLAUDE.md` ("Nederlandse vogels" wordt "vogels, zoogdieren, dagvlinders en libellen"). `#privacy` hoeft niet: er gaan geen gegevens een nieuwe kant op.
 
 ## Fasen

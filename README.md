@@ -68,7 +68,7 @@ De WebView komt alleen op de domeinen in `WKAppBoundDomains` (`ios/App/App/Info.
 
 - [Vite](https://vite.dev) als build tool en dev server
 - [Svelte 5](https://svelte.dev) met TypeScript
-- [Dexie](https://dexie.org) als wrapper om IndexedDB (`src/lib/db.ts`)
+- [Dexie](https://dexie.org) als wrapper om IndexedDB (`src/lib/store/db.ts`)
 - [vite-plugin-pwa](https://vite-pwa-org.netlify.app) voor manifest en service worker
 - [Capacitor](https://capacitorjs.com) voor de Android-app (`android/`)
 - Cloudflare Worker (`worker/index.ts`) als proxy naar OpenAI en Anthropic, met [@cloudflare/vite-plugin](https://developers.cloudflare.com/workers/vite-plugin/) zodat hij in de dev server meedraait

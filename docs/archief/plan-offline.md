@@ -10,9 +10,9 @@ Het doel: **zonder bereik gewoon doorvogelen.** De app bewaart alles en verwerkt
 
 ## Wat er al is
 
-- Elke uitspraak staat eerst in IndexedDB (`pending`), daarna verwerkt de wachtrij ze één voor één op `recordedAt` (`src/lib/queue.ts`). Een uitspraak die bleef hangen, gaat bij de start opnieuw.
+- Elke uitspraak staat eerst in IndexedDB (`pending`), daarna verwerkt de wachtrij ze één voor één op `recordedAt` (`src/lib/processing/queue.ts`). Een uitspraak die bleef hangen, gaat bij de start opnieuw.
 - Tijd en GPS komen van de telefoon zelf; de GPS werkt zonder internet.
-- Het gebied van waarneming.nl (`/api/area`) wordt al alsnog opgezocht als het eerst niet lukte (`src/lib/area.ts`).
+- Het gebied van waarneming.nl (`/api/area`) wordt al alsnog opgezocht als het eerst niet lukte (`src/lib/species/area.ts`).
 - De app zelf staat in de cache van de service worker (vite-plugin-pwa, `globPatterns`), dus de PWA opent ook zonder netwerk.
 - `api.ts` geeft bij een netwerkfout een `ApiError` met status 0 ("Geen internetverbinding" of "Proxy niet bereikbaar").
 
@@ -46,7 +46,7 @@ Een poging die weer een netwerkfout geeft, kost niets (geen verzoek bij de aanbi
 - **Tril bij het opslaan:** zonder bereik weet de gebruiker nu pas na de time-out dat het mis is, en dan krijgt hij drie korte trillen ("fout"). Straks: bij een netwerkfout een eigen patroon, "bewaard, wacht op bereik" (open vraag 1). Bij de volgende uitspraken zolang er gewacht wordt, alleen dat patroon, direct bij het opslaan (er komt toch geen antwoord).
 - **Na het verwerken:** de trillen die normaal per uitspraak komen, blijven achterwege als hij langer dan een minuut heeft gewacht: twintig trillen achter elkaar als je weer bereik hebt, helpen niemand. Eén korte tril als alles binnen is, met de gesproken bevestiging "zes uitspraken verwerkt" (als die aan staat).
 - **Op het sessiescherm** een rustige regel boven de lijst: "Geen bereik: 3 uitspraken wachten. Ze worden verwerkt zodra er verbinding is." Geen foutkleur; het is geen fout. In de lijst staan de wachtende uitspraken met hun tijd (zoals nu bij `pending`).
-- **Bij Stop:** wachten er nog uitspraken, dan stopt de sessie gewoon; de samenvatting en de naam van het gebied komen als ze verwerkt zijn. Nalopen en klaarzetten gaan pas als alles verwerkt is (zoals nu bij `unprocessed` in `src/lib/sessions.ts`).
+- **Bij Stop:** wachten er nog uitspraken, dan stopt de sessie gewoon; de samenvatting en de naam van het gebied komen als ze verwerkt zijn. Nalopen en klaarzetten gaan pas als alles verwerkt is (zoals nu bij `unprocessed` in `src/lib/store/sessions.ts`).
 
 ### 4. De app opent zonder netwerk
 
@@ -66,7 +66,7 @@ Een trektelling zonder bereik blijft gewoon opnemen: de stukken stapelen zich op
 
 ## Volgorde en PR's
 
-1. **Wachten in plaats van mislukken** (punt 1 en 2), met tests (bij de wachtrijtests in `src/lib/observations.test.ts`, of een eigen `queue.test.ts`) (nagebootste `fetch` die eerst offline is en daarna weer online). Achter een ontwikkeloptie `offlineWachtrij` (werkwijze tijdens de proef, `docs/omgevingen.md`).
+1. **Wachten in plaats van mislukken** (punt 1 en 2), met tests (bij de wachtrijtests in `src/lib/store/observations.test.ts`, of een eigen `queue.test.ts`) (nagebootste `fetch` die eerst offline is en daarna weer online). Achter een ontwikkeloptie `offlineWachtrij` (werkwijze tijdens de proef, `docs/omgevingen.md`).
 2. **Laten zien en voelen** (punt 3): regel op het sessiescherm, trilpatroon. `#uitleg` en de trilpatronen daar bijwerken.
 3. **Proeven** (punt 4 en 5): vliegtuigmodus in de PWA en de app, een wandeling met het netwerk uit, een korte trektelling offline. Daarna de ontwikkeloptie weg en voor iedereen aan, met een regel in de changelog en `CLAUDE.md` bijgewerkt (de zin onder "Local-first" en de MVP-lijst).
 
@@ -78,6 +78,6 @@ Alles is webcode: geen nieuwe app-versie nodig, tenzij de proef in punt 4 laat z
 
 Alle drie gebouwd volgens het voorstel; bij te stellen na de proeven.
 
-1. **Trilpatroon voor "bewaard, wacht op bereik"** (`src/lib/feedback.ts`): lang, kort (450, 150, 120), het spiegelbeeld van onzeker (kort, lang). Eén lange is al "trektelling gepauzeerd", drie korte blijft voor een echte fout.
-2. **Na hoeveel wachten geen tril meer per uitspraak?** Een minuut (`CATCH_UP_AFTER_MS` in `src/lib/queue.ts`).
+1. **Trilpatroon voor "bewaard, wacht op bereik"** (`src/lib/recording/feedback.ts`): lang, kort (450, 150, 120), het spiegelbeeld van onzeker (kort, lang). Eén lange is al "trektelling gepauzeerd", drie korte blijft voor een echte fout.
+2. **Na hoeveel wachten geen tril meer per uitspraak?** Een minuut (`CATCH_UP_AFTER_MS` in `src/lib/processing/queue.ts`).
 3. **Grens voor een trektelling offline:** na 2 uur een melding en twee lange trillen, de telling loopt door (`LONG_WAIT_MS`).

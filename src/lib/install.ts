@@ -1,7 +1,7 @@
 import { language, t } from './i18n';
 import { logEvent } from './log';
 import { isAndroidApp, playIntegrityToken } from './native';
-import { STORAGE_KEYS } from './storageKeys';
+import { STORAGE_KEYS } from './settings/storageKeys';
 
 // Aanmelden zonder toegangscode (docs/proxy.md). Bij de eerste
 // keer openen maakt de app een id voor deze installatie en vraagt de proxy om

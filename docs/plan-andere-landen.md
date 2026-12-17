@@ -61,7 +61,7 @@ Nu staan soort, naam en zeldzaamheid samen in `data/soorten-nl.json`. Wordt:
 
 - **Per land:** `soorten-<land>.json` met alleen ID, type, groep en zeldzaamheid in dat land (en welke in de prompt komen).
 - **Per taal:** `namen-<taal>.json` met per ID de naam, en `bijnamen-<taal>.json`.
-- `src/lib/vocab.ts` voegt ze samen tot wat de rest van de app nu gebruikt, zodat er buiten `vocab.ts` weinig verandert.
+- `src/lib/species/vocab.ts` voegt ze samen tot wat de rest van de app nu gebruikt, zodat er buiten `vocab.ts` weinig verandert.
 
 Zo is elke combinatie mogelijk zonder voor elk paar een bestand te maken: een Nederlander in Spanje is `soorten-es` met `namen-nl`.
 

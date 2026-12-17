@@ -11,7 +11,7 @@ import java.util.List;
 import org.junit.Test;
 
 /**
- * Dezelfde gevallen als `createChunker` in src/lib/trektel.test.ts: de
+ * Dezelfde gevallen als `createChunker` in src/lib/trektel/trektel.test.ts: de
  * trektelling in de service moet net zo knippen als die in de webcode.
  * Draaien met `./gradlew testDebugUnitTest` (in android/).
  */

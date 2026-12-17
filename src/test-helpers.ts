@@ -1,8 +1,8 @@
 // Bouwstenen voor de tests: nepwaarnemingen en nepantwoorden van het model.
 import { expect, vi } from 'vitest';
-import { crc32 } from './lib/xlsx';
+import { crc32 } from './lib/export/xlsx';
 import type Anthropic from '@anthropic-ai/sdk';
-import type { Observation } from './lib/db';
+import type { Observation } from './lib/store/db';
 
 export const VINK = 193;
 export const KEEP = 127;

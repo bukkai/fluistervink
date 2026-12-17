@@ -1,4 +1,4 @@
-import { devNoteText } from '../src/lib/devNotePrefix';
+import { devNoteText } from '../src/lib/processing/devNotePrefix';
 import { json, MAX_AUDIO_BYTES, readBody } from './common';
 import { guardShare } from './guard';
 
@@ -184,7 +184,7 @@ async function sharedNotes(env: Env): Promise<SharedNote[]> {
   return [...unique.values()].sort((a, b) => b.recordedAt - a.recordedAt);
 }
 
-/** Wat de app deelt (src/lib/share.ts), voor zover de proxy het leest. */
+/** Wat de app deelt (src/lib/share/share.ts), voor zover de proxy het leest. */
 interface SharedSession {
   appVersion?: string;
   /** `name` is de oude plek van de gebiedsnaam, nu `place.name` */

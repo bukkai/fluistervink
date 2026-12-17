@@ -3,12 +3,12 @@
 // keer ingevuld bij Instellingen en daarna in localStorage bewaard, samen met
 // de naam die de proxy erbij teruggeeft.
 
-import type { SummaryRow } from './stats';
+import type { SummaryRow } from './owner/stats';
 import { language, t } from './i18n';
-import type { Billing, UsageRow } from './costs';
+import type { Billing, UsageRow } from './owner/costs';
 import { existingInstallName, forgetInstallToken, getInstallToken, register } from './install';
-import type { ActivityRow } from './stats';
-import { STORAGE_KEYS } from './storageKeys';
+import type { ActivityRow } from './owner/stats';
+import { STORAGE_KEYS } from './settings/storageKeys';
 
 /** Naam die de proxy geeft bij de toegangscode van de eigenaar. */
 export const OWNER = 'eigenaar';

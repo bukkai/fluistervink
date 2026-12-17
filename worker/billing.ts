@@ -1,5 +1,5 @@
 // De echte rekening van OpenAI en Anthropic, als controle op wat de proxy zelf
-// telt (worker/usage.ts) en de prijstabel in src/lib/costs.ts. Elk met een
+// telt (worker/usage.ts) en de prijstabel in src/lib/owner/costs.ts. Elk met een
 // eigen beheersleutel (OPENAI_ADMIN_KEY, ANTHROPIC_ADMIN_KEY), die alleen hier
 // staat. Zonder sleutel slaat de proxy die aanbieder over.
 //
@@ -18,7 +18,7 @@
 // proxy de laatst bekende rekening van deze maand terug met de fout erbij
 // (`stale`), en probeert hij het pas na een minuut opnieuw.
 
-import type { Bill, Provider } from '../src/lib/costs';
+import type { Bill, Provider } from '../src/lib/owner/costs';
 
 export interface BillingKeys {
   OPENAI_ADMIN_KEY?: string;

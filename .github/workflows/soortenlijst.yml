@@ -54,6 +54,6 @@ jobs:
             echo
             cat "$CHANGES"
             echo
-            echo "Na het mergen: verdwenen soorten nagaan (\`REPLACED\` in \`src/lib/vocab.ts\`, \`EXTRA_IDS\` in \`scripts/fetch-species.mjs\`)."
+            echo "Na het mergen: verdwenen soorten nagaan (\`REPLACED\` in \`src/lib/species/vocab.ts\`, \`EXTRA_IDS\` in \`scripts/fetch-species.mjs\`)."
           } > body.md
           gh pr create --title "Soortenlijst bijgewerkt ($(date +%-d-%-m))" --body-file body.md

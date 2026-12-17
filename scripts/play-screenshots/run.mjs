@@ -192,7 +192,7 @@ try {
 
   // De lopende sessie stoppen, zodat de vorige sessies te openen zijn
   await evaluate(`(async () => {
-    const { db } = await import('/src/lib/db.ts');
+    const { db } = await import('/src/lib/store/db.ts');
     await db.sessions.update(${JSON.stringify(ids.active)}, { status: 'ended', endedAt: Date.now() - 60000 });
   })()`);
   await open(`#sessie/${ids.review}`);
@@ -203,7 +203,7 @@ try {
   await shoot('5-export');
   // Het startscherm zonder lopende sessie
   await evaluate(`(async () => {
-    const { db } = await import('/src/lib/db.ts');
+    const { db } = await import('/src/lib/store/db.ts');
     await db.sessions.delete(${JSON.stringify(ids.active)});
   })()`);
   await open('');
@@ -218,7 +218,7 @@ try {
   })()`);
   await open('');
   await evaluate(`(async () => {
-    const { trektel } = await import('/src/lib/trektelRecorder.svelte.ts');
+    const { trektel } = await import('/src/lib/trektel/trektelRecorder.svelte.ts');
     Object.assign(trektel, { status: 'running', startedAt: ${count.countStart}, speaking: false, sent: 9, skipped: 3 });
   })()`);
   await sleep(1500);

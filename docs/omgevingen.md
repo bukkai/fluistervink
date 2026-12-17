@@ -26,13 +26,13 @@ npm run release
 
 Afvinklijst voor elke release, ook met een nieuwe app-versie: `docs/draaiboek-uitbrengen.md`.
 
-Dat laat zien welke commits meegaan en wanneer de laatste kwaliteitsronde was, vraagt of je door wilt, en zet dan `stable` gelijk aan `origin/main` (alleen vooruit; heeft `stable` een hotfix die nog niet op `main` staat, dan weigert het, zie hieronder). Workers Builds deployt daarna `fluistervink.nl`. Kort bij de release de changelog in: de dagen van vóór de vorige release alleen nog de hoofdzaken, zonder onderwerpen (`src/lib/changelog.ts`). Na de release is het tijd voor een kwaliteitsronde op de beta (`docs/kwaliteitsronde.md`).
+Dat laat zien welke commits meegaan en wanneer de laatste kwaliteitsronde was, vraagt of je door wilt, en zet dan `stable` gelijk aan `origin/main` (alleen vooruit; heeft `stable` een hotfix die nog niet op `main` staat, dan weigert het, zie hieronder). Workers Builds deployt daarna `fluistervink.nl`. Kort bij de release de changelog in: de dagen van vóór de vorige release alleen nog de hoofdzaken, zonder onderwerpen (`src/lib/pages/changelog.ts`). Na de release is het tijd voor een kwaliteitsronde op de beta (`docs/kwaliteitsronde.md`).
 
 ## Nieuwe functies en fixes
 
 Besloten 17 nov, toen de eerste testers op stabiel kwamen; geldt ook na de lancering, voor alle gebruikers van stabiel.
 
-**Nieuwe functies** gaan gewoon naar `main`, het liefst achter een ontwikkeloptie (`src/lib/devOptions.ts`). Dan kan `main` op elk moment naar `stable` zonder dat gebruikers iets nieuws zien, en gaat een fix de gewone weg: PR naar `main`, daarna `npm run release`. Een wijziging in de prompt of de tools geldt meteen voor iedereen; zet die ook achter een optie, of laat de PR liggen tot je hem naar stabiel wilt.
+**Nieuwe functies** gaan gewoon naar `main`, het liefst achter een ontwikkeloptie (`src/lib/settings/devOptions.ts`). Dan kan `main` op elk moment naar `stable` zonder dat gebruikers iets nieuws zien, en gaat een fix de gewone weg: PR naar `main`, daarna `npm run release`. Een wijziging in de prompt of de tools geldt meteen voor iedereen; zet die ook achter een optie, of laat de PR liggen tot je hem naar stabiel wilt.
 
 **Hotfix**, alleen als `main` al iets heeft dat nog niet naar stabiel mag:
 

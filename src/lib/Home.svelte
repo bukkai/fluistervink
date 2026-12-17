@@ -1,12 +1,18 @@
 <script lang="ts">
   import { t } from './i18n';
   import { dayFormat, formatMoment } from './format';
-  import type { Session } from './db';
+  import type { Session } from './store/db';
   import { liveQuery } from 'dexie';
-  import { exportContent, exportReminder, reminderText, snooze, snoozedAt } from './exportReminder';
-  import { preferenceOn } from './preferences';
-  import type { StaleCheck } from './sessions';
-  import { dismissTelweekendNotice, showTelweekendNotice } from './tuintelling';
+  import {
+    exportContent,
+    exportReminder,
+    reminderText,
+    snooze,
+    snoozedAt,
+  } from './export/exportReminder';
+  import { preferenceOn } from './settings/preferences';
+  import type { StaleCheck } from './store/sessions';
+  import { dismissTelweekendNotice, showTelweekendNotice } from './session/tuintelling';
 
   // Startscherm als er geen sessie loopt: de startknop, met daarboven wat er
   // eerst gezegd moet worden (aanmelden mislukt, vergeten sessie,

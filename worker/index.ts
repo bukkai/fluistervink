@@ -21,7 +21,7 @@ import {
   type InstallSecrets,
 } from './install';
 import { messages } from './messages';
-import { activeAfter, hasActivity, isLeftover, isUnused } from '../src/lib/unusedInstalls';
+import { activeAfter, hasActivity, isLeftover, isUnused } from '../src/lib/owner/unusedInstalls';
 import { AREA_LOOKUPS_PER_INSTALL_PER_DAY, SUMMARIES_PER_INSTALL_PER_DAY } from '../src/lib/limits';
 import { checkSummary, storeSummary, summariesSince } from './summaries';
 import { transcribe } from './transcribe';

@@ -20,7 +20,7 @@ import org.json.JSONException;
 /**
  * Opnemen met het scherm uit (docs/archief/roadmap-android.md stap 3; sinds v0.7 de
  * keuze "Opnemen met het scherm uit" bij Instellingen). De webcode zet het
- * aan zolang een sessie loopt (src/lib/screenOff.svelte.ts); dan neemt
+ * aan zolang een sessie loopt (src/lib/recording/screenOff.svelte.ts); dan neemt
  * WandelingService op als de volumeknop met het scherm uit wordt ingedrukt.
  *
  * Elke opname staat eerst als bestand op de telefoon en gaat dan als

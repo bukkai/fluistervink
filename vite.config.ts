@@ -33,7 +33,7 @@ export default defineConfig({
   // (app/index.html). Zie docs/ontwerp.md, Voorpagina.
   // Alleen voor de client: de Worker heeft zijn eigen ingang (wrangler.jsonc).
   // De insectenlijst (data/soorten-insecten.json, ±530 kB, gzip ±105 kB) is een
-  // los bestand dat pas laadt als het nodig is (src/lib/insects.ts)
+  // los bestand dat pas laadt als het nodig is (src/lib/species/insects.ts)
   build: { chunkSizeWarningLimit: 600 },
   environments: {
     client: {
@@ -65,7 +65,7 @@ export default defineConfig({
     // Maakt het manifest en een service worker (Workbox) die de app-bestanden
     // cachet, zodat de app installeerbaar is en ook zonder netwerk opent.
     VitePWA({
-      // Niet vanzelf herladen bij een nieuwe versie: src/lib/update.ts wacht
+      // Niet vanzelf herladen bij een nieuwe versie: src/lib/pages/update.ts wacht
       // tot er geen wandeling loopt
       registerType: 'prompt',
       workbox: {

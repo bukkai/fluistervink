@@ -1,15 +1,15 @@
 // Verbruik van OpenAI en Anthropic, door de proxy zelf geteld: per dag,
 // tester, omgeving, sessie en model de tokens (of seconden audio bij
 // whisper-1) en het aantal verzoeken. Geen inhoud, alleen getallen. De app
-// rekent het met een prijstabel om naar dollars (src/lib/costs.ts), zodat een
+// rekent het met een prijstabel om naar dollars (src/lib/owner/costs.ts), zodat een
 // prijswijziging geen oude cijfers raakt.
 //
 // In D1 (binding USAGE), omdat elk verzoek optelt: KV kan dat niet veilig bij
 // gelijktijdige verzoeken (de testset stuurt er veel tegelijk), en heeft in het
 // gratis plan maar ~1000 schrijfacties per dag.
 
-import { dayOf, type UsageRow } from '../src/lib/costs';
-import type { ActivityRow } from '../src/lib/stats';
+import { dayOf, type UsageRow } from '../src/lib/owner/costs';
+import type { ActivityRow } from '../src/lib/owner/stats';
 
 /** Wat één verzoek verbruikte. */
 export type Usage = Pick<
@@ -258,7 +258,7 @@ export async function usageSince(db: D1Database, from: string): Promise<UsageRow
 }
 
 /**
- * Wie op welke dag de app gebruikte (scherm Statistieken, src/lib/stats.ts), samengevat uit de usage-tabel: geen
+ * Wie op welke dag de app gebruikte (scherm Statistieken, src/lib/owner/stats.ts), samengevat uit de usage-tabel: geen
  * nieuw gegeven, alleen anders geteld. Met de uitspraken uit Doorluisteren en
  * de tuintelling apart, voor "Blijven ze?" per soort gebruiker
  * (docs/doelgroep.md, Meten, deel A; vóór 23 nov is er geen soort: knop). Verzoeken zonder sessie (de testset)

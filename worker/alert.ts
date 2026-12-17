@@ -7,7 +7,7 @@
 // gaat alleen de soort en een paar getallen mee: geen installatie, geen plek,
 // geen tekst van een gebruiker. Zonder ALERT_WEBHOOK alleen het log.
 
-import { dayOf } from '../src/lib/costs';
+import { dayOf } from '../src/lib/owner/costs';
 
 export interface AlertEnv {
   TESTERS: KVNamespace;

@@ -10,7 +10,7 @@ Voor elke release naar stable, met of zonder nieuwe app-versie. Kopieer de stapp
 
 ## 2. Changelog
 
-In `src/lib/changelog.ts`, op een branch met een PR (CI draait mee), vóór `npm run release`:
+In `src/lib/pages/changelog.ts`, op een branch met een PR (CI draait mee), vóór `npm run release`:
 
 - [ ] **Inkorten:** de dagen van vóór de vorige release worden `items` zonder onderwerpen: per dag één tot vier korte regels met de hoofdzaken; kleine fixes vallen weg. De dagen sinds de vorige release houden hun onderwerpen en volledige regels. De datum van de vorige release staat in `NOTES.md` ("Stable staat op …") of `git log -1 --format=%cs origin/stable`.
 - [ ] **Nalezen:** de regels van na de vorige release kloppen met wat er nu werkelijk meegaat, in gewone taal, zonder ontwikkelopties. Komt er een nieuwe app-versie, dan noemt een regel die daarvan afhangt de versie ("vanaf versie 0.7 van de app").

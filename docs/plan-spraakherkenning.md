@@ -83,7 +83,7 @@ Conclusie: Mistral is even goed tot iets beter, goedkoper ($0,0035 tegen $0,0045
 
 De lijst maakt bij Mistral het verschil; een lange lijst trekt naar verkeerde namen. De ontwikkeloptie `mistral` (#488) gebruikt de eigen top 100, aangevuld met de gewone vogels. Voor een nieuwe gebruiker is Mistral dus slechter dan nu.
 
-**Wat de proxy per dienst vraagt** (`worker/transcribe.ts`, `/api/transcribe`): een eigen geheim (`ELEVENLABS_API_KEY` enz.), de modelnaam in `TRANSCRIBE_MODELS` met het juiste verzoek per aanbieder (ElevenLabs en Mistral multipart zoals OpenAI, Deepgram de audio als body met de keyterms in de URL), afrekenen per seconde (`PER_SECOND_MODELS`, `src/lib/costs.ts`), de plafonds per installatie zoals nu, en een melding bij een geweigerde sleutel (`worker/alert.ts`). In de app: `transcribe.ts` stuurt bij die modellen de woordenlijst mee in plaats van (of naast) de prompt. En `#privacy` (NL en EN) plus de Gegevensveiligheid in Play: de opnames gaan dan naar een andere aanbieder.
+**Wat de proxy per dienst vraagt** (`worker/transcribe.ts`, `/api/transcribe`): een eigen geheim (`ELEVENLABS_API_KEY` enz.), de modelnaam in `TRANSCRIBE_MODELS` met het juiste verzoek per aanbieder (ElevenLabs en Mistral multipart zoals OpenAI, Deepgram de audio als body met de keyterms in de URL), afrekenen per seconde (`PER_SECOND_MODELS`, `src/lib/owner/costs.ts`), de plafonds per installatie zoals nu, en een melding bij een geweigerde sleutel (`worker/alert.ts`). In de app: `transcribe.ts` stuurt bij die modellen de woordenlijst mee in plaats van (of naast) de prompt. En `#privacy` (NL en EN) plus de Gegevensveiligheid in Play: de opnames gaan dan naar een andere aanbieder.
 
 ## 5. Een tweede kans bij twijfel
 
