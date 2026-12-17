@@ -65,57 +65,22 @@ export const CHANGELOG: ChangelogEntry[] = [
   },
   {
     date: '2026-12-12',
-    topics: {
-      Nalopen: [
-        'Bij het nalopen van een sessie staat onderaan in beeld een knop "Klaar met nalopen?". Die brengt je naar "Alles klopt", dat onder de lijst staat en makkelijk over het hoofd werd gezien.',
-      ],
-    },
+    items: ['Bij het nalopen staat onderaan een knop "Klaar met nalopen?".'],
   },
   {
     date: '2026-12-11',
-    topics: {
-      Inspreken: [
-        '"Probeer het eens" in het welkom blijft niet meer hangen als het lang duurt: na anderhalve minuut zie je dat je het nog eens kunt proberen.',
-      ],
-      Doorluisteren: [
-        'Tel mee met de Nationale Tuinvogeltelling (29, 30 en 31 januari): van 22 januari tot en met 31 januari staat op het startscherm een knop Tuintelling. Je zegt een half uur lang wat je ziet, en daarna staat per soort het hoogste aantal klaar om over te nemen op mijntuinvogeltelling.nl.',
-        'De trektelmodus heet nu Doorluisteren: hij is voor elke telling op één plek, ook in een vogelhut of bij een plas. Je vindt hem nog steeds bij Instellingen, onder Tellen.',
-        'Met de volumeknop als inspreekknop stopt een druk op de volumeknop nu ook het doorluisteren, net als de stopknop op het scherm.',
-        'Na "Stop met luisteren" vraagt de app of je ook de sessie wilt stoppen, zodat hij niet per ongeluk blijft doorlopen.',
-        'Bij Instellingen staat nu naast elkaar wat het verschil is tussen gewoon inspreken en Doorluisteren, en onder de knop "Doorluisteren starten" staat in één zin wat hij doet (tot je hem een keer gebruikt hebt).',
-      ],
-      Nalopen: [
-        'In de lijst met sessies zie je meteen welke een tuintelling was en in welke je doorluisterde.',
-      ],
-      Export: [
-        'In de Android-app kun je een export ook op een plek naar keuze zetten, zoals Google Drive: onder Exporteren staat dat het bestand in Downloads komt, met "wijzig" ernaast om een andere plek te kiezen. Dit werkt vanaf de volgende versie van de app.',
-        'Onder een sessie staat "Alleen deze sessie exporteren" nu ingeklapt. De gewone weg is de sessie klaarzetten en bij Sessies alles in één keer exporteren.',
-      ],
-      'Back-up': [
-        'In de Android-app vraagt een back-up nu waar hij heen moet, zodat je hem meteen buiten de telefoon kunt zetten, bijvoorbeeld in Google Drive. Dit werkt vanaf de volgende versie van de app.',
-      ],
-      'Android-app': [
-        'Bij het opstarten blijft het logo staan tot de app geladen is, in plaats van een zwart scherm. Dit werkt vanaf de volgende versie van de app.',
-      ],
-      'Over de app': [
-        'De anonieme cijfers per sessie zeggen nu ook of je onderweg was of op één plek bleef, niet hoe ver of waar. Uitzetten kan bij Instellingen.',
-      ],
-    },
+    items: [
+      'Tuintelling: van 22 tot en met 31 januari een knop op het startscherm voor de Nationale Tuinvogeltelling.',
+      'De trektelmodus heet nu Doorluisteren; na "Stop met luisteren" vraagt de app of de sessie ook mag stoppen.',
+      'In de Android-app kies je zelf waar een export of back-up heen gaat, zoals Google Drive (vanaf de volgende versie van de app).',
+    ],
   },
   {
     date: '2026-12-10',
-    topics: {
-      'Android-app': [
-        'Met "Opnemen met het scherm uit" aan kan ook de knop op je oortjes of koptelefoon een opname starten en stoppen: zet "Ook de knop op de oortjes" aan bij Instellingen. Dit werkt vanaf de volgende versie van de app.',
-        'Neem je met het scherm uit op terwijl een andere app de microfoon heeft, bijvoorbeeld als je gebeld wordt, dan trilt de telefoon drie keer kort en wordt er niets bewaard. Wat je vóór het gesprek zei, blijft gewoon staan. Dit werkt vanaf de volgende versie van de app.',
-      ],
-      Export: [
-        'Een waarneming met een soort die de app niet meer kent, wordt na het exporteren nog maar één keer genoemd.',
-      ],
-      'Over de app': [
-        'In het donker zijn de genummerde stappen naar waarneming.nl, het vraagteken bij Instellingen en het labeltje "klaar" beter te lezen.',
-      ],
-    },
+    items: [
+      'Opnemen met het scherm uit kan ook met de knop op je oortjes, en een telefoongesprek midden in een opname gaat veilig (vanaf de volgende versie van de app).',
+      'In het donker beter te lezen.',
+    ],
   },
   {
     date: '2026-12-09',
