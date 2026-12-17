@@ -13,7 +13,7 @@ Maatstaf is Inez, de wekelijkse wandelvogelaar (`docs/doelgroep.md`). Wat haar l
 1. **De dagen na de lancering** (`docs/lancering.md`, punt 5–6): kosten en Statistieken volgen. Onder de radar tot de grote lancering (`docs/plan-marketing.md`).
 2. **Voor Inez:** meten of ze terugkomt (wekelijks na acht weken, deel van de sessies naar waarneming.nl; `docs/doelgroep.md`, Meten); minder verstaanfouten bij korte uitspraken (`docs/plan-spraakherkenning.md`); elke melding over de import meteen oppakken.
 3. **Broedcodes vóór het broedseizoen**, voor Tjeerd (`docs/plan-bmp.md`): mail aan Sovon, ontwikkeloptie `broedcodes` klaar in februari, eigen proef van maart tot juli.
-4. **Tuintelling** (29–31 jan, `docs/plan-tuintelling.md`): voor iedereen, zonder campagne. Gaat januari goed, dan een uitnodiging om de app ook mee te nemen op een wandeling.
+4. **Tuintelling** (29–31 jan, `docs/plan-tuintelling.md`): voor iedereen aan, maar niet actief gepromoot (besloten 17 dec): stilletjes aan voor wie de app al gebruikt. Gaat januari goed, dan een uitnodiging om de app ook mee te nemen op een wandeling.
 5. **Beslissing over de iPhone, dan de grote lancering in het voorjaar** (`docs/plan-ios.md`, met de cijfers van #367). Voorwaarde "betaalde laag of de kosten bekend": waarschijnlijk via de kosten (Inez ruwweg $1–1,50 per maand), te bevestigen met december en januari.
 6. **Insecten laag 2** (april, `docs/plan-insecten.md`): bijvangst, na de broedcodes.
 7. **Betaalde laag richting oktober** (hieronder), voor Kas en de trek.

@@ -80,6 +80,8 @@ Liefst staat Fluistervink half januari openbaar in Play. Lukt dat niet, dan gaat
 
 ## Promotie
 
+**Bijgesteld op 17 dec: niet actief gepromoot dit jaar.** De modus blijft stilletjes aan voor wie de app toevallig al gebruikt; geen filmpje, geen zin of schermafbeelding in Play, geen bericht op de Discord of Instagram. Wat hieronder over de pagina, Play en berichten staat, is daarmee vervallen tot de telling van 2028.
+
 **Bijgesteld op 10 dec** (`docs/plan-marketing.md`, Besloten 10 dec): geen grote push rond de telling. De tuintelmodus gaat wel voor iedereen aan, maar bekendheid alleen via de Discord van Vogelspotcast en de eigen Instagram. Wat hieronder staat over kanalen en pers bewaren we voor de grote lancering (voorjaar) of de telling van 2028.
 
 ### Het verhaal

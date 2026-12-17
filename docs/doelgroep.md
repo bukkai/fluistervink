@@ -68,7 +68,7 @@ Joyce is geen vogelaar. Ze telt één weekend per jaar mee met de Nationale Tuin
 We richten ons niet op deze groepen, maar het is goed als ze vanzelf komen. We gebruiken ze in het verhaal, niet om er functies voor te bouwen.
 
 - **Vogelaars voor wie typen lastig is:** stijve of trillende handen, of slecht zien. Spraak en trillen zijn voor hen de manier die het meest werkt. Dit is het sterkste verhaal voor de radio en de pers.
-- **Ouders met een kind:** het kind spreekt in, de ouder hoeft niets te doen (`docs/draaiboek-testen.md`, met een kind). Goed voor de naam van de app, maar er gaat weinig naar waarneming.nl.
+- **Ouders met een kind:** het kind spreekt in, de ouder hoeft niets te doen. Goed voor de naam van de app, maar er gaat weinig naar waarneming.nl.
 - **Nederlanders op vakantie:** dezelfde mensen als Inez, in ring 2 van de roadmap (`docs/plan-andere-landen.md`).
 - **Brede natuurliefhebbers van KNNV en IVN:** insecten en zoogdieren (`docs/plan-insecten.md`). Ze passen bij het voorjaar.
 - **Engelstaligen in Nederland en België:** pas als er vraag naar is (`docs/plan-engels.md`).

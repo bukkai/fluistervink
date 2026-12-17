@@ -40,7 +40,7 @@ Voor het voorjaar: een vaste lijst per seizoen (twee- of vierwekelijks) als star
 
 ### 3. Wat nog gemeten moet worden voor het voor iedereen gaat
 
-- Andere sprekers dan de eigenaar, met hun eigen nagelopen opnames, en een kinderstem (Tuintelling 29–31 jan 2027).
+- Andere sprekers dan de eigenaar, met hun eigen nagelopen opnames.
 - Doorluisteren (Mistral per opname of per stuk).
 - De Engelse namen in de lijst (`nameOf`, `en`).
 
