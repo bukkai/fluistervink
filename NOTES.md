@@ -9,16 +9,17 @@ Waar de rest staat: afspraken in `CLAUDE.md`, ontwerp in `docs/ontwerp.md`, rich
 - **Na de lancering** (9 dec in Play, NL en BE; `docs/lancering.md`, punt 5–6; stable op f36954e, release 17 dec): rond 17 dec kijken of anonieme cijfers met de kolom `settings` (#437) binnenkomen; kosten volgen (echte nieuwe gebruikers: Play Console, Grow users → Store listing acquisitions); over een paar weken `legacyIntegrityNonce` weg (#404); bij de volgende eBird-import nagaan of de landcode goed binnenkomt (#406). Het dagbudget van $5 blijft; bij 80% komt een bericht in Discord, dan zo nodig verhogen.
 - **Release 17 dec gedaan** (f36954e, alleen webcode, tegelijk met de native `v0.9` van een andere sessie): changelog van vóór 13 dec ingekort; Mistral nu standaard voor stable (`MISTRAL_API_KEY` stond er al), zonder de week beta die het plan vroeg (jouw keuze). Nog na te lopen: Gegevensveiligheid in Play voor Mistral, en een week kijken naar `transcription.model`, correcties en `stt_terugval`. Testers mailen als je wilt (`docs/lancering.md`, punt 4).
 - **Testfase opruimen** (#512, gemerged 16 dec): de knop op Developer kan nu een week na de lancering. Na de deploy op de beta: "Testfase opruimen" gebruiken en kijken of de oude installaties uit de lijst gaan. Open vraag: zie je in Statistieken met het vinkje "Testers van vóór 9 dec meetellen" uit nog oude sessies? Dan zoeken waar die doorkomen (verbergen raakt alleen de lijst op Developer, niet `/api/stats`).
-- **Native release `v0.9`** (17 dec: tag op 83f4ceb, workflow groen, AAB's in `apk/v0.9/`): de knop op de oortjes, zelf de plek kiezen, microfoon delen (#453) en het opstartscherm. Nog te doen in Play Console (door de eigenaar): interne test = beta-AAB, productie = stabiele AAB, releasenaam `v0.9`; daarna bij App-bundels de toestemmingen van de stabiele nagaan. Draaiboek 2.5: Merlin in een telling werkt; gebeld worden vertrouwd, niet getest. Bij het publiceren ook de klaargezette winkeltekst DOORLUISTEREN publiceren (na een `npm run release`). `v1.0` wordt de release met het logo.
-  - Release notes stabiel (voorstel):
-    ```
-    <nl-NL>
-    Nieuw: een knop op je oortjes start en stopt een opname (Instellingen), je kiest zelf waar een back-up of export komt, en de microfoon wordt gedeeld met andere apps. Verder: een rustiger opstartscherm.
-    </nl-NL>
-    <en-US>
-    New: the button on your earbuds starts and stops a recording (Settings), you choose where a backup or export is saved, and the microphone is shared with other apps. Also: a calmer startup screen.
-    </en-US>
-    ```
+- **Release 17 dec gedaan:** webcode naar stable (f36954e) en native `v0.9` (tag 83f4ceb): interne test goed, stabiele AAB door Google goedgekeurd. Mistral is voor iedereen standaard: de eerste dagen op Android de correcties en kosten volgen. Draaiboek 2.5: Merlin in een telling werkt; gebeld worden vertrouwd, niet getest. Bij het publiceren ook de klaargezette winkeltekst DOORLUISTEREN publiceren. `v1.0` wordt de release met het logo.
+- **iPhone, TestFlight v0.9:** build staat in App Store Connect, bewust nog niet uitgerold naar testers tot Mistral op Android een paar dagen gelopen heeft. Bij het uitrollen "What to Test" meegeven (voorstel hieronder, ook om de testers te vragen een waarneming met "Fluistervink" te beginnen voor het wake word). Voor andere stemmen eerst `#privacy` aanvullen (plan-wakeword.md, stap 4).
+  ```
+  Nieuw in deze versie: de app spreekt een korte bevestiging uit na elke waarneming, en Mistral herkent nu je spraak.
+  Wat ik graag van je hoor:
+  1. Doe een korte sessie (tuin, wandeling) en spreek een paar waarnemingen in.
+  2. Begin een paar keer met "Fluistervink", bijvoorbeeld "Fluistervink, een merel" of "Fluistervink, zes houtduiven". Ik onderzoek of de app zo straks zonder knop kan starten.
+  3. Zet bij Instellingen "Opnames delen" aan en deel de sessie daarna (alleen als je het goed vindt): zo kan ik naluisteren hoe het woord klinkt.
+  4. Probeer ook een correctie met je stem ("nee, keep") en een opname met oortjes.
+  Fouten of rare dingen: via de knop Feedback in de app.
+  ```
 - **Op de telefoon:** debug-APK `apk/fluistervink-0.8+256-vooropname-service.apk` (12 dec; na een nieuwe installatie de toegangscode opnieuw invullen). De beta-AAB van v0.9 staat in `apk/v0.9/`.
 - **Testers** (`docs/plan-testers.md`): **ma 14 dec, in het werkprofiel:** kijken wat er staat, testprogramma verlaten, verwijderen, productie installeren; dan lid van `fluistervink-testers` en tester van "Flierefluiters", en kijken of Play "Bijwerken" naar de beta aanbiedt (zo niet: op de uitnodigingskaart "eerst verwijderen"); daarna of de back-up van stabiel terugkomt. Nagaan dat de beta-AAB v0.8 in "Flierefluiters" staat en goedgekeurd is. Daarna de uitnodigingskaart (stap 4, een maand of zo na de lancering). Plafond per installatie per dag: spraak 5 uur, model 500 verzoeken; bijstellen met de kosten per gebruiker op Developer. Discord-feedback in `testset/feedback/discord/` (buiten git).
 - **Plan komende weken** (`docs/roadmap.md`, 11 dec): (1) de dagen na de lancering; (2) voor Inez, de wandelvogelaar: meten of ze terugkomt, herkenning, export; (3) broedcodes vóór het broedseizoen; (4) de tuintelling; (5) beslissing over de iPhone, dan de grote lancering in het voorjaar; (6) insecten laag 2; (7) de betaalde laag richting oktober.
