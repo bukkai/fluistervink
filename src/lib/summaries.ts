@@ -17,10 +17,11 @@ import { db, type Position } from './db';
 import { distanceMeters } from './geo';
 import { isAndroidApp, isIosApp } from './native';
 import { SUMMARY_SETTINGS, type SessionSpread, type SessionSummary } from './stats';
+import { STORAGE_KEYS } from './storageKeys';
 
-const ENABLED_KEY = 'fluistervink.anonStats';
-const SENT_KEY = 'fluistervink.anonStatsSent';
-const SINCE_KEY = 'fluistervink.anonStatsSince';
+const ENABLED_KEY = STORAGE_KEYS.anonStats;
+const SENT_KEY = STORAGE_KEYS.anonStatsSent;
+const SINCE_KEY = STORAGE_KEYS.anonStatsSince;
 /** Zo lang na het stoppen gaat een sessie die niet geëxporteerd is alsnog */
 export const WAIT_MS = 7 * 24 * 60 * 60_000;
 

@@ -1,3 +1,4 @@
+import { DEV_OPTION_PREFIX } from './storageKeys';
 // Ontwikkelopties: nieuwe functies die eerst alleen de eigenaar ziet, tot ze
 // bevallen (docs/archief/roadmap-android.md, besloten 11 nov). Per telefoon in
 // localStorage; bij Instellingen alleen bij de eigenaar, in de groep waar ze
@@ -40,7 +41,7 @@ export type DevOption =
   | 'vooropname'
   | 'openai';
 
-const PREFIX = 'fluistervink.dev.';
+const PREFIX = DEV_OPTION_PREFIX;
 
 export function devOptionOn(option: DevOption): boolean {
   try {

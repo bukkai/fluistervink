@@ -1,6 +1,7 @@
 import { t } from './i18n';
 import { db, isStoredAudio, storeAudio, type Utterance } from './db';
 import { logEvent } from './log';
+import { STORAGE_KEYS } from './storageKeys';
 
 // Opnames van vóór 28 okt staan nog als Blob in de database; iPhones konden die
 // niet altijd teruglezen. De wachtrij zet ze bij de eerste ronde na het
@@ -24,7 +25,7 @@ function migrateError(error: unknown, u: Utterance): void {
 let audioMigration: Promise<void> | undefined;
 
 /** Gezet als alle opnames bytes zijn; nieuwe opnames zijn dat altijd. */
-const AUDIO_MIGRATED_KEY = 'fluistervink.audioMigrated';
+const AUDIO_MIGRATED_KEY = STORAGE_KEYS.audioMigrated;
 
 /**
  * `migrateAudio` één keer per apparaat: daarna hoeft de app niet bij elke

@@ -1,3 +1,4 @@
+import { PREFERENCE_PREFIX, PREFERENCE_SINCE_SUFFIX } from './storageKeys';
 // Gewone keuzes bij Instellingen (eerst ontwikkelopties, voor iedereen sinds
 // 11 nov; andere soortgroepen, de volumeknop en de gesproken bevestiging sinds
 // 16 nov; de samenvatting van een sessie is sinds 16 nov geen keuze meer).
@@ -39,8 +40,8 @@ const OFF_BY_DEFAULT: readonly Preference[] = [
   'oortjesKnop',
 ];
 
-const PREFIX = 'fluistervink.pref.';
-const SINCE = '.sinds';
+const PREFIX = PREFERENCE_PREFIX;
+const SINCE = PREFERENCE_SINCE_SUFFIX;
 
 /** De stand van een keuze op een nieuwe installatie */
 export function preferenceDefault(preference: Preference): boolean {

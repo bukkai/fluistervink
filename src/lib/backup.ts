@@ -2,6 +2,7 @@ import { db, type Session, type Utterance } from './db';
 import { exportAllJson, saveFile } from './export';
 import { logEvent } from './log';
 import type { SaveResult } from './native';
+import { STORAGE_KEYS } from './storageKeys';
 
 // Back-up voor de gebruiker: alles staat alleen op de telefoon, dus wie hem
 // kwijtraakt of de app verwijdert, is niet-geëxporteerde sessies kwijt. De
@@ -14,7 +15,7 @@ import type { SaveResult } from './native';
 // bestand vele malen groter. Het bestand wordt per uitspraak opgebouwd en gaat
 // in de app in stukken naar Android (`exportAllJson`, `saveFileNative`).
 
-const LAST_BACKUP_KEY = 'fluistervink.lastBackupAt';
+const LAST_BACKUP_KEY = STORAGE_KEYS.lastBackupAt;
 
 /** Tijdstip van de laatste back-up op dit apparaat, of undefined */
 export function lastBackupAt(): number | undefined {

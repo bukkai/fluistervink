@@ -3,6 +3,7 @@ import { audioBlob, audioSize, db, type Observation, type Utterance } from './db
 import { NO_SESSION } from './devNotes';
 import { APP_VERSION, CHANNEL, logEvent } from './log';
 import { hasPersonalData, redactDeep } from './personalData';
+import { STORAGE_KEYS } from './storageKeys';
 
 // Delen met de ontwikkelaar: gestopte sessies (uitspraken, transcripten,
 // uitvoer van het model, de nagelopen waarnemingen, feedback en het log van
@@ -18,14 +19,14 @@ import { hasPersonalData, redactDeep } from './personalData';
 // opname van zo'n uitspraak ook niet (personalData.ts). Op de telefoon blijft
 // alles staan.
 
-const ENABLED_KEY = 'fluistervink.share';
-const AUDIO_KEY = 'fluistervink.shareAudio';
+const ENABLED_KEY = STORAGE_KEYS.share;
+const AUDIO_KEY = STORAGE_KEYS.shareAudio;
 /** Gezet zodra de keuze over opnames bewust gemaakt is (kaart of Instellingen) */
-const AUDIO_ASKED_KEY = 'fluistervink.shareAudioAsked';
-const SENT_KEY = 'fluistervink.shared';
+const AUDIO_ASKED_KEY = STORAGE_KEYS.shareAudioAsked;
+const SENT_KEY = STORAGE_KEYS.shared;
 /** Willekeurige id van dit apparaat (deze database), voor de losse feedback. */
-const DEVICE_KEY = 'fluistervink.device';
-const SENT_AT_KEY = 'fluistervink.sharedAt';
+const DEVICE_KEY = STORAGE_KEYS.device;
+const SENT_AT_KEY = STORAGE_KEYS.sharedAt;
 
 interface Sent {
   /** Hash van de laatst verstuurde versie per sessie */

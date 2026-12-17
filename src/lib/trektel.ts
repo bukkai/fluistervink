@@ -9,6 +9,7 @@
 
 import type { Utterance } from './db';
 import { t } from './i18n';
+import { STORAGE_KEYS } from './storageKeys';
 
 /** Zo vaak meet de opname het geluidsniveau. */
 export const FRAME_MS = 100;
@@ -147,7 +148,7 @@ export const TREKTEL_MAX_MS = 4 * 60 * 60_000;
  */
 export const TREKTEL_PAUSE_MAX_MS = 15 * 60_000;
 
-const SETTING_KEY = 'fluistervink.trektelmodus';
+const SETTING_KEY = STORAGE_KEYS.trektelmodus;
 
 /** Staat de trektelmodus aan bij Instellingen? */
 export function trektelEnabled(): boolean {
@@ -164,7 +165,7 @@ export function setTrektelEnabled(on: boolean): void {
 }
 
 // Ooit gestart: dan hoeft de uitleg onder de knop "Doorluisteren starten" niet meer
-const USED_KEY = 'fluistervink.trektelGebruikt';
+const USED_KEY = STORAGE_KEYS.trektelGebruikt;
 
 export function trektelUsedBefore(): boolean {
   try {

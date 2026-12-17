@@ -3,8 +3,9 @@
 // …" (src/lib/UpdateStatus.svelte). De update zelf staat in update.ts.
 
 import { APP_VERSION } from './log';
+import { STORAGE_KEYS } from './storageKeys';
 
-const LAST_VERSION_KEY = 'fluistervink.lastVersion';
+const LAST_VERSION_KEY = STORAGE_KEYS.lastVersion;
 
 export const updateStatus = $state({
   /** Er komt een nieuwe versie binnen (service worker installeert) */

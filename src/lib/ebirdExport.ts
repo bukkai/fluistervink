@@ -15,6 +15,7 @@ import { logEvent } from './log';
 import { listObservations, listUtterances } from './observations';
 import { activityName, BIRDS, getSpecies, groupOf, methodName } from './vocab';
 import { fileTimestamp, isoDate, pad } from './waarnemingExport';
+import { STORAGE_KEYS } from './storageKeys';
 
 // Export van sessies als eBird-checklists, voor de import bij eBird
 // (Submit → Import data, "eBird Record Format"; docs/archief/plan-ebird.md, fase 2).
@@ -131,7 +132,7 @@ export function resolveChecklist(session: Session): ResolvedChecklist {
   };
 }
 
-const OBSERVERS_KEY = 'fluistervink.ebird.observers';
+const OBSERVERS_KEY = STORAGE_KEYS.ebirdObservers;
 
 /** Laatst gekozen aantal waarnemers: wie altijd met z'n tweeën vogelt, hoeft het niet steeds in te vullen */
 export function lastObservers(): number {

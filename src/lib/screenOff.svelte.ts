@@ -18,6 +18,7 @@ import { submitRecording } from './queue';
 import { MIN_DURATION_MS } from './recorder.svelte';
 import { takeChunkLookup } from './trektelRecorder.svelte';
 import { trektelLookup } from './trektelPosition';
+import { STORAGE_KEYS } from './storageKeys';
 
 // Opnemen met het scherm uit (docs/archief/roadmap-android.md stap 3; keuze
 // `schermUit` bij Instellingen, tot v0.7 een ontwikkeloptie). Met het scherm uit start en stopt de
@@ -58,8 +59,8 @@ export const screenOff = $state<{
  * scherm uit (v0.7) en de knop op de oortjes (10 dec)
  */
 const OLD_DEV_OPTIONS = {
-  schermUit: 'fluistervink.dev.schermUit',
-  oortjesKnop: 'fluistervink.dev.oortjesKnop',
+  schermUit: STORAGE_KEYS.oldDevSchermUit,
+  oortjesKnop: STORAGE_KEYS.oldDevOortjesKnop,
 } as const;
 for (const [preference, key] of Object.entries(OLD_DEV_OPTIONS)) {
   try {

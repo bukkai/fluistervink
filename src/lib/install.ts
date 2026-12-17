@@ -1,6 +1,7 @@
 import { language, t } from './i18n';
 import { logEvent } from './log';
 import { isAndroidApp, playIntegrityToken } from './native';
+import { STORAGE_KEYS } from './storageKeys';
 
 // Aanmelden zonder toegangscode (docs/proxy.md). Bij de eerste
 // keer openen maakt de app een id voor deze installatie en vraagt de proxy om
@@ -9,8 +10,8 @@ import { isAndroidApp, playIntegrityToken } from './native';
 // Turnstile (Cloudflare), een controle die je meestal niet ziet. Id en token
 // staan daarna in localStorage, net als een toegangscode.
 
-const ID_KEY = 'fluistervink.installId';
-const TOKEN_KEY = 'fluistervink.installToken';
+const ID_KEY = STORAGE_KEYS.installId;
+const TOKEN_KEY = STORAGE_KEYS.installToken;
 
 const TURNSTILE_SCRIPT = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
 /** Zolang wacht de app op Turnstile; een vraag aan de gebruiker telt mee. */

@@ -1,5 +1,6 @@
 import { db, type Observation, type Session } from './db';
 import { BIRDS, activityName, getSpecies, groupOf, speciesLabel } from './vocab';
+import { tuintelNoticeKey } from './storageKeys';
 
 // Tuintelling voor de Nationale Tuinvogeltelling van Vogelbescherming
 // (docs/plan-tuintelling.md). Een gewone sessie met een vlag: je telt een half
@@ -55,7 +56,7 @@ export function isTelweekend(at: number): boolean {
   return at >= TELWEEKEND.from && at < TELWEEKEND.until;
 }
 
-const NOTICE_KEY = `fluistervink.tuintelMelding.${new Date(TELWEEKEND.from).getFullYear()}`;
+const NOTICE_KEY = tuintelNoticeKey(new Date(TELWEEKEND.from).getFullYear());
 
 /**
  * De melding "Dit weekend is de tuintelling" op het startscherm: in het
