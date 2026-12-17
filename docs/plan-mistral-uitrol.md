@@ -44,11 +44,30 @@ Zoals nu: de eigen top 100, met wat ontbreekt aangevuld uit de startlijst (nu ui
 
 ### 4. Wat mee moet in de code
 
-- **Terugval:** als Mistral stilvalt (5xx of geweigerde sleutel), de uitspraak met `gpt-transcribe` opnieuw proberen in plaats van wachten. Dit raakt de wachtrij (`src/lib/queue.ts`): eerst overleggen, met een test over `STORINGEN`.
+- **Terugval:** bij storing van Mistral gaat de uitspraak toch door, via `gpt-transcribe`. Voorstel in het kopje "Terugval bij storing" hieronder (nog niet gebouwd; eerst beoordelen).
 - **Tweede kans** (`secondChance.ts`) blijft `gpt-transcribe` (Mistral koos daar één keer fout). OpenAI blijft dus een aanbieder; `OPENAI_API_KEY` en de proxyregels blijven.
 - **Worker:** `MISTRAL_API_KEY` ook in stable. Plafonds per installatie en het dagbudget nakijken op de prijs ($0,0035 per minuut, dat is lager dan nu); melding bij een geweigerde sleutel staat in `worker/alert.ts`.
 - **Omzetten:** `transcribeModel()` geeft standaard Mistral; de ontwikkeloptie `mistral` wordt een terugvaloptie "OpenAI" tot de proef af is.
 - **Teksten:** `Privacy.svelte` en `Privacy.en.svelte` (de opnames gaan ook naar Mistral, een Europees bedrijf), de uitleg als die OpenAI noemt, Gegevensveiligheid in Google Play, een regel in de changelog.
+
+#### Terugval bij storing (voorstel, 17 dec)
+
+**Nu:** valt Mistral uit, dan hangt het af van de fout. Een 502, 503 of 504 (waaronder een geweigerde sleutel of een leeg tegoed, die de Worker als 502 doorgeeft) laat de uitspraak wachten en elke paar minuten opnieuw proberen (`TEMPORARY_STATUS` in `src/lib/queue.ts`). Een 500 of 429 van Mistral laat hem mislukken ("Opnieuw"). Niets gaat verloren (local-first), maar tijdens een storing komt er niets binnen, en een lege sleutel of tegoed merkt de gebruiker pas als hij ziet dat het niet verwerkt wordt. De eigenaar krijgt wel een melding (`mistral_sleutel` in `worker/alert.ts`).
+
+**Voorstel: de terugval in de Worker, niet in de wachtrij.** De Worker (`transcribeMistral` in `worker/index.ts`) probeert bij een mislukte aanvraag aan Mistral dezelfde opname meteen bij `gpt-transcribe`, binnen hetzelfde verzoek. Voor de app is het één geslaagd antwoord.
+
+- **Wanneer:** Mistral antwoordt met 5xx, 401, 402, 403 of 429, of binnen 10 seconden niet (normaal 0,6 s; langzaamste tiende 1 s). Een 400 (ons verzoek is fout) niet: dat zou bij OpenAI hetzelfde zijn.
+- **Welke prompt:** de app stuurt bij Mistral naast de woordenlijst (`context_bias`) ook de gewone prompt van `gpt-transcribe` mee (een paar kilobyte, alleen gebruikt als terugval). De terugval geeft dan precies wat de gebruiker nu krijgt (81%, zelfde als voor Mistral), zonder dat de Worker zelf een prompt moet bedenken. Oudere app-versies zonder die prompt: geen terugval, zoals nu.
+- **Eerlijk vastleggen:** het antwoord zegt welk model het deed (`model` in het antwoord staat er al); de app bewaart dat in `transcription.model` in plaats van het gevraagde model, zodat Developer en de testset kloppen. Een gebeurtenis `stt_terugval` met de reden (statuscode of time-out), zonder opname of tekst.
+- **Melding:** een bericht aan de eigenaar per dag (`mistral_terugval` in `worker/alert.ts`, zoals `mistral_sleutel`), zodat een stille overstap niet onopgemerkt blijft.
+- **Kosten en plafonds:** de terugval telt als `gpt-transcribe` ($0,0045 per minuut, tegen $0,0035) en valt onder dezelfde plafonds per installatie en het dagbudget.
+- **Faalt OpenAI ook:** dan de fout zoals nu, en wacht de wachtrij.
+
+**Waarom niet in de wachtrij:** de terugval in `queue.ts` (na N mislukte pogingen op `gpt-transcribe` overschakelen) raakt de wachtrij en de offline-logica, werkt alleen met de nieuwste app-versie, en moet "Mistral is stuk" onthouden over uitspraken heen. In de Worker is het één plek, zonder nieuwe toestanden in de wachtrij, en werkt hij ook voor app-versies die de prompt wel meesturen. De `STORINGEN`-test van de wachtrij verandert niet; wel komen er Worker-tests (`worker/index.test.ts`) voor elke reden hierboven, en voor "beide stuk".
+
+**Niet doen:** niet bij elke twijfel naar twee diensten (dat is stap 5, de tweede kans); en niet automatisch terug naar Mistral meten of de storing voorbij is (de volgende aanvraag probeert Mistral gewoon weer eerst). Is een time-out van 10 s per uitspraak tijdens een trage storing te veel, dan kan er later een korte "Mistral ligt eruit"-vlag in KV bij (twee minuten); nu niet nodig.
+
+**Beslissingen voor de eigenaar:** (1) terugval in de Worker (aanbevolen), in de wachtrij, of niets doen en vertrouwen op wachten; (2) 10 seconden als grens; (3) een melding per dag.
 
 ### 5. Volgorde
 
