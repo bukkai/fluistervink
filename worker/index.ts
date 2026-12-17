@@ -1,7 +1,7 @@
 import Anthropic from '@anthropic-ai/sdk';
 import { bill, type BillingKeys } from './billing';
-import { declaredTooLarge, json, MAX_AUDIO_BYTES, OWNER, readBody, tooLarge } from './common';
-import { feedback, testerUsage } from './feedback';
+import { json, keyOrCreditProblem, OWNER, upstreamStatus, type Meter } from './common';
+import { feedback, share, testerUsage } from './feedback';
 import { alert } from './alert';
 import { guard, guardAi, guardNewInstall, pruneGuardCounts, withinDailyCount } from './guard';
 import {
@@ -20,25 +20,19 @@ import {
   verifyTurnstile,
   type InstallSecrets,
 } from './install';
+import { messages } from './messages';
 import { activeAfter, hasActivity, isLeftover, isUnused } from '../src/lib/unusedInstalls';
-import {
-  AREA_LOOKUPS_PER_INSTALL_PER_DAY,
-  AUDIO_SECONDS_PER_DAY,
-  MESSAGES_PER_DAY,
-  SUMMARIES_PER_INSTALL_PER_DAY,
-} from '../src/lib/limits';
+import { AREA_LOOKUPS_PER_INSTALL_PER_DAY, SUMMARIES_PER_INSTALL_PER_DAY } from '../src/lib/limits';
 import { checkSummary, storeSummary, summariesSince } from './summaries';
+import { transcribe } from './transcribe';
 import {
   activitySince,
-  audioSecondsToday,
-  messagesToday,
   lastUsedPerTester,
   pruneUsage,
   recordUsage,
   labelsFrom,
   sessionFrom,
   usageSince,
-  type Usage,
 } from './usage';
 
 // Proxy tussen de app en de API's van OpenAI (spraak naar tekst), Anthropic
@@ -68,57 +62,89 @@ interface Secrets {
 
 type WorkerEnv = Env & Secrets & BillingKeys & InstallSecrets;
 
-// Alleen deze modellen mogen via de proxy worden aangeroepen. Meerdere, zodat
-// we ze met de testset kunnen vergelijken.
-const TRANSCRIBE_MODELS = [
-  'gpt-transcribe',
-  'gpt-4o-transcribe',
-  'gpt-4o-mini-transcribe',
-  'whisper-1',
-  'voxtral-mini-transcribe-3-0',
+/** Wat een route krijgt: het verzoek, de omgeving en wie het stuurt. */
+interface RouteContext {
+  request: Request;
+  env: WorkerEnv;
+  ctx: ExecutionContext;
+  tester: string;
+}
+
+export interface Route {
+  /** Precies dit pad, of met een `/` aan het eind: alles wat zo begint */
+  path: string;
+  /** Zonder methode: elke methode, de handler kiest zelf */
+  method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
+  /** Alleen de eigenaar (ACCESS_CODE); anderen krijgen 403 vóór de handler */
+  ownerOnly: boolean;
+  handle: (route: RouteContext) => Promise<Response> | Response;
+}
+
+/**
+ * Alle routes achter het aanmelden (behalve /api/install, die juist zonder
+ * aanmelden kan). De eerste die past wint; geen route: 404. De eigenaarscontrole
+ * zit hier, en alleen hier: een nieuwe route moet `ownerOnly` kiezen, en
+ * index.test.ts loopt alle routes met `ownerOnly` langs met een gewone installatie.
+ */
+const ROUTES: readonly Route[] = [
+  {
+    path: '/api/ping',
+    method: 'GET',
+    ownerOnly: false,
+    handle: ({ tester }) => json({ ok: true, tester }),
+  },
+  { path: '/api/area', method: 'GET', ownerOnly: false, handle: areaWithinLimits },
+  {
+    path: '/api/transcribe',
+    method: 'POST',
+    ownerOnly: false,
+    handle: ({ request, env, ctx, tester }) =>
+      transcribe(request, env, tester, meter(request, env, ctx, tester)),
+  },
+  {
+    path: '/api/messages',
+    method: 'POST',
+    ownerOnly: false,
+    handle: ({ request, env, ctx, tester }) =>
+      messages(request, env, tester, meter(request, env, ctx, tester)),
+  },
+  { path: '/api/usage', method: 'GET', ownerOnly: true, handle: usage },
+  { path: '/api/stats', method: 'GET', ownerOnly: true, handle: stats },
+  // Anonieme cijfers: insturen elke installatie, inzien alleen de eigenaar
+  { path: '/api/summaries', method: 'GET', ownerOnly: true, handle: summariesSinceRoute },
+  { path: '/api/summaries', method: 'POST', ownerOnly: false, handle: storeSummaryRoute },
+  { path: '/api/billing', method: 'GET', ownerOnly: true, handle: ({ env }) => billing(env) },
+  // Delen doet elke installatie; ophalen, verwerken en wissen alleen de eigenaar
+  {
+    path: '/api/feedback/sessions/',
+    method: 'PUT',
+    ownerOnly: false,
+    handle: ({ request, env, tester }) => share(request, env, tester),
+  },
+  {
+    path: '/api/feedback/audio/',
+    method: 'PUT',
+    ownerOnly: false,
+    handle: ({ request, env, tester }) => share(request, env, tester),
+  },
+  { path: '/api/feedback/', ownerOnly: true, handle: ({ request, env }) => feedback(request, env) },
+  { path: '/api/testers', ownerOnly: true, handle: ({ request, env }) => testers(request, env) },
+  { path: '/api/guard', ownerOnly: true, handle: ({ request, env }) => guard(request, env) },
 ];
 
-/**
- * Spraakherkenning van Mistral (docs/plan-spraakherkenning.md, stap 4): in
- * plaats van een prompt een lijst woorden met voorrang (`context_bias`).
- */
-const MISTRAL_MODEL = 'voxtral-mini-transcribe-3-0';
-/** Langer dan dit wachten we niet op Mistral; normaal 0,6 s, het langzaamste tiende 1 s */
-const MISTRAL_TIMEOUT_MS = 10_000;
-/** Grenzen aan die lijst: de app stuurt ±500 soortnamen en bijnamen */
-const MAX_BIAS_TERMS = 1000;
-const MAX_BIAS_TERM_LENGTH = 60;
-/**
- * Voor iedereen behalve de eigenaar (die met de testset ook de andere
- * vergelijkt): de modellen die per seconde audio rekenen, want alleen daarvan
- * kent de proxy de duur voor het plafond per dag. De app gebruikt gpt-transcribe.
- */
-const PER_SECOND_MODELS = ['gpt-transcribe', 'whisper-1', MISTRAL_MODEL];
+/** De routetabel, voor de test (een functie: de Workers-runtime kent alleen functies en klassen als export) */
+export function routes(): readonly Route[] {
+  return ROUTES;
+}
 
-/**
- * Talen voor de spraakherkenning: Nederlands, en Engels voor de ontwikkeloptie
- * "English" (docs/plan-engels.md). De app geeft de taal mee; een andere taal
- * weigert de proxy, net als een ander model.
- */
-const TRANSCRIBE_LANGUAGES = ['nl', 'en'];
+function findRoute(pathname: string, method: string): Route | undefined {
+  return ROUTES.find(
+    (route) =>
+      (route.path.endsWith('/') ? pathname.startsWith(route.path) : pathname === route.path) &&
+      (!route.method || route.method === method),
+  );
+}
 
-// Plafonds per installatie per dag: src/lib/limits.ts
-
-const CLAUDE_MODELS = ['claude-haiku-5-5', 'claude-sonnet-5-5', 'claude-opus-5-5'];
-/**
- * Het model van de app (`MODEL` in src/lib/interpret.ts). De andere modellen
- * alleen voor de eigenaar (testset): met Sonnet of Opus kost een installatie
- * die de proxy als gratis LLM gebruikt per dag honderden euro's.
- */
-const APP_CLAUDE_MODEL = 'claude-haiku-5-5';
-
-/** Bovengrens voor uitvoer: een uitspraak levert maar een paar tool calls op. */
-const MAX_OUTPUT_TOKENS = 8192;
-/**
- * Een verzoek van de app (systeemprompt met soortenlijst, tools, uitspraak) is
- * ~30 kB; dit is ruim, maar houdt enorme invoer op ons tegoed tegen.
- */
-const MAX_MESSAGE_BYTES = 256 * 1024;
 export default {
   async fetch(request, env, ctx): Promise<Response> {
     const { pathname } = new URL(request.url);
@@ -142,19 +168,6 @@ export default {
     if (pathname !== '/api/summaries') console.log({ tester, path: pathname });
 
     try {
-      if (pathname === '/api/ping' && request.method === 'GET') {
-        return json({ ok: true, tester });
-      }
-      if (pathname === '/api/area' && request.method === 'GET') {
-        // De proxy is hier een doorgeefluik naar waarneming.nl: per minuut en per dag begrensd
-        if (
-          !(await withinLimit(env, tester, 'area')) ||
-          !(await withinDailyCount(env.USAGE, 'area', tester, AREA_LOOKUPS_PER_INSTALL_PER_DAY))
-        ) {
-          return json({ error: 'Te veel gebieden opgezocht; probeer het later opnieuw' }, 429);
-        }
-        return await area(request);
-      }
       if (
         (pathname === '/api/transcribe' || pathname === '/api/messages') &&
         !(await withinLimit(env, tester))
@@ -172,34 +185,12 @@ export default {
       if (request.method === 'PUT' && !(await withinLimit(env, tester, 'share'))) {
         return json({ error: 'Te veel verzoeken achter elkaar; probeer het zo opnieuw' }, 429);
       }
-      if (pathname === '/api/transcribe' && request.method === 'POST') {
-        return await transcribe(request, env, tester, meter(request, env, ctx, tester));
+      const route = findRoute(pathname, request.method);
+      if (!route) return json({ error: 'Niet gevonden' }, 404);
+      if (route.ownerOnly && tester !== OWNER) {
+        return json({ error: 'Alleen voor de eigenaar' }, 403);
       }
-      if (pathname === '/api/messages' && request.method === 'POST') {
-        return await messages(request, env, tester, meter(request, env, ctx, tester));
-      }
-      if (pathname === '/api/usage' && request.method === 'GET') {
-        return await usage(request, env, tester);
-      }
-      if (pathname === '/api/stats' && request.method === 'GET') {
-        return await stats(request, env, tester);
-      }
-      if (pathname === '/api/summaries') {
-        return await summaries(request, env, tester);
-      }
-      if (pathname === '/api/billing' && request.method === 'GET') {
-        return await billing(env, tester);
-      }
-      if (pathname.startsWith('/api/feedback/')) {
-        return await feedback(request, env, tester);
-      }
-      if (pathname === '/api/testers') {
-        return await testers(request, env, tester);
-      }
-      if (pathname === '/api/guard') {
-        return await guard(request, env, tester);
-      }
-      return json({ error: 'Niet gevonden' }, 404);
+      return await route.handle({ request, env, ctx, tester });
     } catch (error) {
       if (error instanceof Anthropic.APIError) {
         if (keyOrCreditProblem(error.status, error.message)) {
@@ -310,9 +301,6 @@ async function install(request: Request, env: WorkerEnv): Promise<Response> {
   return json({ token: await signInstallToken(id, env.INSTALL_SECRET), tester: name });
 }
 
-/** Telt het verbruik van één verzoek aan OpenAI of Anthropic. */
-type Meter = (model: string, usage: Partial<Usage>) => void;
-
 /**
  * Telt in D1 (worker/usage.ts) na het antwoord, zodat de app er niet op
  * wacht; lukt het niet, dan mislukt de uitspraak daar niet door. De app stuurt
@@ -335,401 +323,10 @@ function meter(request: Request, env: WorkerEnv, ctx: ExecutionContext, tester: 
 }
 
 /**
- * Spraak naar tekst via OpenAI.
- * Verwacht multipart/form-data met `audio` (bestand), optioneel `model` en
- * `prompt` (bv. soortnamen, om de herkenning te sturen).
- */
-async function transcribe(
-  request: Request,
-  env: WorkerEnv,
-  tester: string,
-  meter: Meter,
-): Promise<Response> {
-  // Ruimte voor de andere velden (model, prompt met soortnamen) naast de audio
-  if (declaredTooLarge(request, MAX_AUDIO_BYTES + 256 * 1024)) return tooLarge();
-  const form = await request.formData();
-  const audio = form.get('audio');
-  const model = String(form.get('model') ?? TRANSCRIBE_MODELS[0]);
-  const prompt = form.get('prompt');
-  // Taal van de uitspraak (ontwikkeloptie "English"); zonder: Nederlands
-  const language = String(form.get('language') ?? 'nl');
-
-  if (!(audio instanceof File)) return json({ error: 'Geen audio meegestuurd' }, 400);
-  if (audio.size > MAX_AUDIO_BYTES) return json({ error: 'Audio te groot' }, 413);
-  if (!TRANSCRIBE_MODELS.includes(model)) {
-    return json({ error: `Model niet toegestaan: ${model}` }, 400);
-  }
-  if (!TRANSCRIBE_LANGUAGES.includes(language)) {
-    return json({ error: `Taal niet toegestaan: ${language}` }, 400);
-  }
-  if (tester !== OWNER) {
-    if (!PER_SECOND_MODELS.includes(model)) {
-      return json({ error: `Model alleen voor de testset: ${model}` }, 400);
-    }
-    if (await overDailyAudio(env, tester)) {
-      // Eigen code, zodat de app een lopende trektelling stopt met uitleg
-      return json(
-        {
-          error: 'Daglimiet bereikt: vandaag is er al 5 uur ingesproken. Morgen kan het weer.',
-          code: 'audio_limit',
-        },
-        429,
-      );
-    }
-  }
-
-  if (model === MISTRAL_MODEL) {
-    const mistral = await transcribeMistral(
-      audio,
-      form.getAll('context_bias'),
-      language,
-      env,
-      meter,
-    );
-    // Storing bij Mistral en de app stuurde de gewone prompt mee: dezelfde opname meteen
-    // bij gpt-transcribe, binnen dit verzoek (docs/plan-mistral-uitrol.md, "Terugval")
-    if (!mistral.failure || typeof prompt !== 'string' || !prompt || !env.OPENAI_API_KEY) {
-      return mistral.response;
-    }
-    let fallback: Response | undefined;
-    try {
-      fallback = await transcribeOpenAI(audio, 'gpt-transcribe', prompt, language, env, meter);
-    } catch (error) {
-      console.error('Terugval naar OpenAI mislukt', error);
-    }
-    if (!fallback?.ok) return mistral.response;
-    await alert(
-      env,
-      'mistral_terugval',
-      `Mistral viel uit (${mistral.failure}): uitspraken gaan nu via gpt-transcribe, zonder woordenlijst met voorrang.`,
-    );
-    return fallback;
-  }
-
-  return await transcribeOpenAI(audio, model, prompt, language, env, meter);
-}
-
-/** Spraak naar tekst via OpenAI, voor het gekozen model en als terugval voor Mistral. */
-async function transcribeOpenAI(
-  audio: File,
-  model: string,
-  prompt: string | File | null,
-  language: string,
-  env: WorkerEnv,
-  meter: Meter,
-): Promise<Response> {
-  const upstream = new FormData();
-  upstream.set('file', audio);
-  upstream.set('model', model);
-  // gpt-transcribe kent meerdere talen (`languages`) in plaats van `language`
-  if (model === 'gpt-transcribe') upstream.append('languages[]', language);
-  else upstream.set('language', language);
-  upstream.set('response_format', 'json');
-  if (typeof prompt === 'string' && prompt) upstream.set('prompt', prompt);
-  // Zekerheid per stukje tekst; whisper-1 en gpt-transcribe geven die niet
-  if (model.startsWith('gpt-4o')) upstream.append('include[]', 'logprobs');
-
-  const start = Date.now();
-  const response = await fetch('https://api.openai.com/v1/audio/transcriptions', {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${env.OPENAI_API_KEY}` },
-    body: upstream,
-  });
-
-  const result = (await response.json()) as {
-    text?: string;
-    logprobs?: { logprob: number }[];
-    usage?: TranscriptionUsage;
-    error?: { message: string; code?: string };
-  };
-  if (!response.ok) {
-    if (keyOrCreditProblem(response.status, result.error?.code)) {
-      await alert(
-        env,
-        'openai_sleutel',
-        `OpenAI weigert de sleutel of het tegoed is op (${response.status}${result.error?.code ? `, ${result.error.code}` : ''}). Spraakherkenning werkt nu voor niemand.`,
-      );
-    }
-    return json(
-      { error: result.error?.message ?? 'Fout bij OpenAI' },
-      upstreamStatus(response.status),
-    );
-  }
-  meter(model, transcriptionUsage(result.usage));
-  return json(
-    { text: result.text ?? '', model, confidence: confidence(result.logprobs) },
-    200,
-    Date.now() - start,
-  );
-}
-
-/**
- * Spraak naar tekst via Mistral. Dezelfde controles als bij OpenAI zijn al
- * gedaan (model, taal, grootte, plafond); hier nog de woordenlijst.
- */
-async function transcribeMistral(
-  audio: File,
-  bias: (string | File)[],
-  language: string,
-  env: WorkerEnv,
-  meter: Meter,
-): Promise<{ response: Response; failure?: string }> {
-  if (
-    bias.length > MAX_BIAS_TERMS ||
-    bias.some((term) => typeof term !== 'string' || term.length > MAX_BIAS_TERM_LENGTH)
-  ) {
-    return { response: json({ error: 'Woordenlijst te lang' }, 400) };
-  }
-  if (!env.MISTRAL_API_KEY) {
-    return {
-      response: json({ error: 'Mistral is niet ingesteld' }, 502),
-      failure: 'niet ingesteld',
-    };
-  }
-
-  const upstream = new FormData();
-  upstream.set('file', audio);
-  upstream.set('model', MISTRAL_MODEL);
-  upstream.set('language', language);
-  for (const term of bias) upstream.append('context_bias', term as string);
-
-  const start = Date.now();
-  let response: Response;
-  let result: {
-    text?: string;
-    usage?: { prompt_audio_seconds?: number };
-    message?: string;
-    type?: string;
-  };
-  try {
-    response = await fetch('https://api.mistral.ai/v1/audio/transcriptions', {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${env.MISTRAL_API_KEY}` },
-      body: upstream,
-      signal: AbortSignal.timeout(MISTRAL_TIMEOUT_MS),
-    });
-    result = (await response.json().catch(() => ({}))) as typeof result;
-  } catch (error) {
-    const timedOut = error instanceof Error && error.name === 'TimeoutError';
-    return {
-      response: json({ error: 'Mistral reageert niet' }, 504),
-      failure: timedOut ? 'te traag' : 'geen verbinding',
-    };
-  }
-  if (!response.ok) {
-    // 402: geen tegoed of geen betaalmethode op het account
-    if (keyOrCreditProblem(response.status) || response.status === 402) {
-      await alert(
-        env,
-        'mistral_sleutel',
-        `Mistral weigert de sleutel of het tegoed is op (${response.status}${result.type ? `, ${result.type}` : ''}). Spraakherkenning met Mistral werkt nu niet.`,
-      );
-    }
-    return {
-      response: json(
-        { error: result.message ?? 'Fout bij Mistral' },
-        response.status === 402 ? 502 : upstreamStatus(response.status),
-      ),
-      failure: mistralFallbackWorthy(response.status) ? String(response.status) : undefined,
-    };
-  }
-  if (typeof result.text !== 'string') {
-    return {
-      response: json({ error: 'Leeg antwoord van Mistral' }, 502),
-      failure: 'leeg antwoord',
-    };
-  }
-  const seconds = result.usage?.prompt_audio_seconds;
-  meter(MISTRAL_MODEL, seconds !== undefined ? { audioSeconds: seconds } : {});
-  return {
-    response: json({ text: result.text, model: MISTRAL_MODEL }, 200, Date.now() - start),
-  };
-}
-
-/**
- * Bij welke antwoorden van Mistral probeert de proxy gpt-transcribe: een storing (5xx), een
- * geweigerde sleutel of leeg tegoed (401, 402, 403) of te druk (429). Een 400 niet: dan klopt
- * ons verzoek niet en zou OpenAI hetzelfde zeggen.
- */
-export function mistralFallbackWorthy(status: number): boolean {
-  return status >= 500 || status === 401 || status === 402 || status === 403 || status === 429;
-}
-
-/**
- * Zit de tester vandaag aan het plafond voor het model? Kan D1 het niet zeggen, dan niet:
- * een uitspraak mag niet mislukken omdat het tellen hapert (net als bij het
- * opslaan van het verbruik).
- */
-async function overDailyMessages(env: WorkerEnv, tester: string): Promise<boolean> {
-  try {
-    return (await messagesToday(env.USAGE, tester)) >= MESSAGES_PER_DAY;
-  } catch (error) {
-    console.error('Plafond niet na te gaan', error);
-    return false;
-  }
-}
-
-/** Net zo, voor de spraak: 5 uur audio per dag. */
-async function overDailyAudio(env: WorkerEnv, tester: string): Promise<boolean> {
-  try {
-    return (await audioSecondsToday(env.USAGE, tester)) >= AUDIO_SECONDS_PER_DAY;
-  } catch (error) {
-    console.error('Plafond niet na te gaan', error);
-    return false;
-  }
-}
-
-/** De gpt-4o-modellen rekenen per token, whisper-1 en gpt-transcribe per seconde audio. */
-type TranscriptionUsage =
-  | { type: 'tokens'; input_tokens: number; output_tokens: number }
-  | { type: 'duration'; seconds: number };
-
-function transcriptionUsage(usage: TranscriptionUsage | undefined): Partial<Usage> {
-  if (usage?.type === 'duration') return { audioSeconds: usage.seconds };
-  if (usage?.type === 'tokens') {
-    return { inputTokens: usage.input_tokens, outputTokens: usage.output_tokens };
-  }
-  return {};
-}
-
-/**
- * Hoe zeker de spraakherkenning was, tussen 0 en 1: het meetkundig gemiddelde
- * van de kansen per stukje tekst. Echte uitspraken scoren 0,8–1; geritsel in
- * een broekzak (waar het model dan een vogel bij verzint) onder 0,3.
- */
-function confidence(logprobs: { logprob: number }[] | undefined): number | undefined {
-  if (!logprobs?.length) return undefined;
-  const mean = logprobs.reduce((sum, token) => sum + token.logprob, 0) / logprobs.length;
-  return Math.round(Math.exp(mean) * 1000) / 1000;
-}
-
-/**
- * Doorgeefluik naar de Messages API van Anthropic. De app stelt de prompt en
- * tools samen; de proxy laat alleen door wat de app zelf gebruikt (zie
- * checkMessage), zodat een toegangscode geen vrije toegang tot ons tegoed is.
- */
-async function messages(
-  request: Request,
-  env: WorkerEnv,
-  tester: string,
-  meter: Meter,
-): Promise<Response> {
-  if (tester !== OWNER && (await overDailyMessages(env, tester))) {
-    return json(
-      {
-        error:
-          'Daglimiet bereikt: vandaag zijn er al heel veel uitspraken verwerkt. Morgen kan het weer.',
-        code: 'message_limit',
-      },
-      429,
-    );
-  }
-  const raw = await readBody(request, MAX_MESSAGE_BYTES);
-  if (raw instanceof Response) return raw;
-  let parsed: Record<string, unknown>;
-  try {
-    parsed = JSON.parse(new TextDecoder().decode(raw));
-  } catch {
-    return json({ error: 'Ongeldige JSON' }, 400);
-  }
-
-  if (!CLAUDE_MODELS.includes(parsed.model as string)) {
-    return json({ error: `Model niet toegestaan: ${parsed.model}` }, 400);
-  }
-  if (tester !== OWNER && parsed.model !== APP_CLAUDE_MODEL) {
-    return json({ error: `Model alleen voor de testset: ${parsed.model}` }, 400);
-  }
-  const problem = checkMessage(parsed);
-  if (problem) return json({ error: problem }, 400);
-  const body = parsed as unknown as Anthropic.MessageCreateParamsNonStreaming;
-
-  const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY });
-  const start = Date.now();
-  const message = await client.messages.create({
-    ...body,
-    stream: false,
-    max_tokens: Math.min(body.max_tokens ?? MAX_OUTPUT_TOKENS, MAX_OUTPUT_TOKENS),
-  });
-  // Op de naam zoals de app hem stuurt, die ook in de prijstabel staat
-  meter(body.model, {
-    inputTokens: message.usage.input_tokens,
-    outputTokens: message.usage.output_tokens,
-    cacheWriteTokens: message.usage.cache_creation_input_tokens ?? 0,
-    cacheReadTokens: message.usage.cache_read_input_tokens ?? 0,
-  });
-  return json(message, 200, Date.now() - start);
-}
-
-/** Velden die de app meestuurt (src/lib/interpret.ts); andere worden geweigerd. */
-const MESSAGE_FIELDS = new Set([
-  'model',
-  'max_tokens',
-  'system',
-  'messages',
-  'tools',
-  'tool_choice',
-  'temperature',
-  'output_config',
-  'stream',
-]);
-/** Inhoud van een bericht: geen documenten of afbeeldingen (die kunnen een URL laten ophalen). */
-const CONTENT_TYPES = new Set(['text', 'tool_use', 'tool_result']);
-
-/**
- * Waarom dit verzoek niet door mag, of undefined. Alleen eigen tools (met een
- * input_schema): tools van Anthropic zelf, zoals web search, kosten per
- * gebruik en heeft de app niet nodig.
- */
-/**
- * Elk `cache_control` in het verzoek is precies `{ type: 'ephemeral' }`, zoals
- * de app het stuurt. Een langere `ttl` maakt het schrijven naar de cache twee
- * keer zo duur.
- */
-function plainCacheControl(value: unknown): boolean {
-  if (Array.isArray(value)) return value.every(plainCacheControl);
-  if (!value || typeof value !== 'object') return true;
-  for (const [key, inner] of Object.entries(value)) {
-    if (key === 'cache_control') {
-      const keys = inner && typeof inner === 'object' ? Object.keys(inner) : [];
-      if (keys.length !== 1 || (inner as { type?: unknown }).type !== 'ephemeral') return false;
-    } else if (!plainCacheControl(inner)) return false;
-  }
-  return true;
-}
-
-function checkMessage(body: Record<string, unknown>): string | undefined {
-  const extra = Object.keys(body).filter((key) => !MESSAGE_FIELDS.has(key));
-  if (extra.length) return `Velden niet toegestaan: ${extra.join(', ')}`;
-  if (!plainCacheControl(body)) return 'Alleen cache_control zonder ttl toegestaan';
-
-  const tools = body.tools ?? [];
-  if (!Array.isArray(tools)) return 'Ongeldige tools';
-  for (const tool of tools as { type?: unknown; input_schema?: unknown }[]) {
-    if ((tool.type !== undefined && tool.type !== 'custom') || !tool.input_schema) {
-      return 'Alleen eigen tools toegestaan';
-    }
-  }
-
-  if (!Array.isArray(body.messages)) return 'Ongeldige messages';
-  for (const message of body.messages as { content?: unknown }[]) {
-    if (typeof message.content === 'string') continue;
-    if (!Array.isArray(message.content)) return 'Ongeldige inhoud';
-    for (const block of message.content as { type?: unknown; content?: unknown }[]) {
-      if (!CONTENT_TYPES.has(String(block?.type))) return 'Inhoud niet toegestaan';
-      // Een tool-resultaat kan zelf ook blokken bevatten; daar alleen tekst
-      const inner = Array.isArray(block.content) ? (block.content as { type?: unknown }[]) : [];
-      if (inner.some((part) => part?.type !== 'text')) return 'Inhoud niet toegestaan';
-    }
-  }
-  return undefined;
-}
-
-/**
  * Verbruik per dag, tester, sessie en model (worker/usage.ts), alleen voor
  * de eigenaar: `GET /api/usage?from=2026-09-01`.
  */
-async function usage(request: Request, env: WorkerEnv, tester: string): Promise<Response> {
-  if (tester !== OWNER) return json({ error: 'Alleen voor de eigenaar' }, 403);
+async function usage({ request, env }: RouteContext): Promise<Response> {
   const from = new URL(request.url).searchParams.get('from') ?? '';
   if (!/^\d{4}-\d{2}-\d{2}$/.test(from)) return json({ error: 'Ongeldige datum' }, 400);
   // Bewaartermijn: wat ouder is dan 13 maanden alleen nog per week, zonder installatie
@@ -738,18 +335,21 @@ async function usage(request: Request, env: WorkerEnv, tester: string): Promise<
 }
 
 /**
- * Anonieme cijfers per sessie (worker/summaries.ts). `POST` voor elke
- * installatie: bewaard zonder installatie, alleen met de week waarin die
- * begon; van de eigenaar niet (die test). `GET ?from=…` alleen de eigenaar.
+ * Anonieme cijfers per sessie (worker/summaries.ts), inzien: `GET ?from=…`,
+ * alleen de eigenaar.
  */
-async function summaries(request: Request, env: WorkerEnv, tester: string): Promise<Response> {
-  if (request.method === 'GET') {
-    if (tester !== OWNER) return json({ error: 'Alleen voor de eigenaar' }, 403);
-    const from = new URL(request.url).searchParams.get('from') ?? '';
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(from)) return json({ error: 'Ongeldige datum' }, 400);
-    return json({ rows: await summariesSince(env.USAGE, from) });
-  }
-  if (request.method !== 'POST') return json({ error: 'Niet gevonden' }, 404);
+async function summariesSinceRoute({ request, env }: RouteContext): Promise<Response> {
+  const from = new URL(request.url).searchParams.get('from') ?? '';
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(from)) return json({ error: 'Ongeldige datum' }, 400);
+  return json({ rows: await summariesSince(env.USAGE, from) });
+}
+
+/**
+ * Anonieme cijfers per sessie insturen: `POST` voor elke installatie, bewaard
+ * zonder installatie, alleen met de week waarin die begon; van de eigenaar
+ * niet (die test).
+ */
+async function storeSummaryRoute({ request, env, tester }: RouteContext): Promise<Response> {
   if (!(await withinLimit(env, tester, 'summary'))) {
     return json({ error: 'Te veel verzoeken achter elkaar; probeer het zo opnieuw' }, 429);
   }
@@ -770,16 +370,14 @@ async function summaries(request: Request, env: WorkerEnv, tester: string): Prom
  * Gebruik per dag en tester (worker/usage.ts), voor de statistieken, alleen
  * voor de eigenaar: `GET /api/stats?from=2026-09-01`.
  */
-async function stats(request: Request, env: WorkerEnv, tester: string): Promise<Response> {
-  if (tester !== OWNER) return json({ error: 'Alleen voor de eigenaar' }, 403);
+async function stats({ request, env }: RouteContext): Promise<Response> {
   const from = new URL(request.url).searchParams.get('from') ?? '';
   if (!/^\d{4}-\d{2}-\d{2}$/.test(from)) return json({ error: 'Ongeldige datum' }, 400);
   return json({ rows: await activitySince(env.USAGE, from) });
 }
 
 /** De echte rekening van deze maand per aanbieder (worker/billing.ts), alleen voor de eigenaar. */
-async function billing(env: WorkerEnv, tester: string): Promise<Response> {
-  if (tester !== OWNER) return json({ error: 'Alleen voor de eigenaar' }, 403);
+async function billing(env: WorkerEnv): Promise<Response> {
   const [openai, anthropic] = await Promise.all([
     bill(env.TESTERS, 'openai', env.OPENAI_ADMIN_KEY, env.OPENAI_PROJECT_ID),
     bill(env.TESTERS, 'anthropic', env.ANTHROPIC_ADMIN_KEY, env.ANTHROPIC_WORKSPACE_ID),
@@ -855,9 +453,7 @@ function cleanLabel(raw: string): string | undefined {
  * - POST /api/testers?cleanup=1     ongebruikte installaties uit de lijst (`isUnused`)
  * - POST /api/testers?cleanup=testfase&since=2026-12-03  testfase uit de lijst (`isLeftover`)
  */
-async function testers(request: Request, env: WorkerEnv, tester: string): Promise<Response> {
-  if (tester !== OWNER) return json({ error: 'Alleen voor de eigenaar' }, 403);
-
+async function testers(request: Request, env: WorkerEnv): Promise<Response> {
   if (request.method === 'GET') {
     // Opgeruimd en sindsdien iets gedaan: weer in de lijst
     const shown = (await installList(env)).filter(
@@ -930,6 +526,17 @@ async function testers(request: Request, env: WorkerEnv, tester: string): Promis
     return json({ ok: true, owner });
   }
   return json({ error: 'Niet gevonden' }, 404);
+}
+
+/** De proxy is bij /api/area een doorgeefluik naar waarneming.nl: per minuut en per dag begrensd */
+async function areaWithinLimits({ request, env, tester }: RouteContext): Promise<Response> {
+  if (
+    !(await withinLimit(env, tester, 'area')) ||
+    !(await withinDailyCount(env.USAGE, 'area', tester, AREA_LOOKUPS_PER_INSTALL_PER_DAY))
+  ) {
+    return json({ error: 'Te veel gebieden opgezocht; probeer het later opnieuw' }, 429);
+  }
+  return await area(request);
 }
 
 /**
@@ -1022,24 +629,4 @@ async function authorize(
   const ownerCode = env.ACCESS_CODE;
   if (!ownerCode) return null;
   return crypto.subtle.timingSafeEqual(given, await hash(ownerCode)) ? OWNER : null;
-}
-
-/**
- * Ligt het aan onze sleutel of ons tegoed bij OpenAI of Anthropic, en dus voor
- * iedereen? 401/403, OpenAI's `insufficient_quota` (429), en Anthropic's
- * "credit balance is too low" (400). Gewone drukte (429, 529) niet: daarvoor
- * wacht de wachtrij vanzelf.
- */
-export function keyOrCreditProblem(status: number | undefined, detail = ''): boolean {
-  if (status === 401 || status === 403) return true;
-  return /insufficient_quota|credit balance/i.test(detail);
-}
-
-/**
- * Een 401/403 van OpenAI of Anthropic betekent een probleem met onze eigen
- * API-sleutel, niet met de toegangscode van de app. Geef dat door als 502.
- */
-function upstreamStatus(status: number | undefined): number {
-  if (!status || status === 401 || status === 403) return 502;
-  return status;
 }

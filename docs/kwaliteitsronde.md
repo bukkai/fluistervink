@@ -24,7 +24,7 @@ Daarnaast een ronde, ook als de vorige nog niet zo lang geleden is:
 
 In deze volgorde, op een eigen branch vanaf `main`. De skill `audit` (`/audit`) voert de ronde uit en ruimt daarna op. Elke stap levert bevindingen op; repareer wat duidelijk is in kleine PR's, de rest gaat naar het logboek hieronder (en zo nodig naar de open punten in `NOTES.md`).
 
-1. **Veiligheid:** `/security-review` over de hele codebase, niet alleen de laatste wijziging. Let vooral op de proxy (`worker/index.ts`: toegangscodes, wat het doorgeeft aan Anthropic en OpenAI, limieten), de JSON-import (`checkImport`), de CSP in `public/_headers` en `innerHTML`. Daarnaast `npm audit` (ook ontwikkelpakketten) en de open Dependabot-meldingen.
+1. **Veiligheid:** `/security-review` over de hele codebase, niet alleen de laatste wijziging. Let vooral op de proxy (`worker/`: toegangscodes en de routetabel in `index.ts`, wat het doorgeeft aan Anthropic en OpenAI, limieten), de JSON-import (`checkImport`), de CSP in `public/_headers` en `innerHTML`. Daarnaast `npm audit` (ook ontwikkelpakketten) en de open Dependabot-meldingen.
 2. **Code:** `/code-review` en `/simplify` over de hele codebase: fouten, dubbele code, wat overbodig is geworden.
 3. **Toegankelijkheid en UX:** de schermen langs met de browser (sessie, nalopen, sessies, instellingen): contrast, knopgroottes, labels voor schermlezers, toetsenbord, foutmeldingen in gewone taal.
 4. **In het veld:** de skill `veldtest-review` (één hand, handschoenen, zon, slecht bereik).

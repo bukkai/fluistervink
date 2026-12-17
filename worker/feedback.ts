@@ -1,5 +1,5 @@
 import { devNoteText } from '../src/lib/devNotePrefix';
-import { json, MAX_AUDIO_BYTES, OWNER, readBody } from './common';
+import { json, MAX_AUDIO_BYTES, readBody } from './common';
 import { guardShare } from './guard';
 
 // Wat testers delen (sessies, feedback, eventueel opnames), in KV: de route
@@ -23,8 +23,9 @@ const MAX_PROCESSED_IDS = 1000;
 /**
  * Gedeelde gegevens van testers, in KV onder `<tester>/sessions/<id>` (JSON)
  * en `<tester>/audio/<id>` (opname van een uitspraak). Een tester kan alleen
- * schrijven, en alleen onder zijn eigen naam; de eigenaar kan ook lezen
- * (scripts/feedback.mjs).
+ * schrijven (`share`), en alleen onder zijn eigen naam; de eigenaar kan ook
+ * lezen (`feedback`, scripts/feedback.mjs). Wie wat mag: de routetabel in
+ * worker/index.ts.
  *
  * - PUT /api/feedback/sessions/<id>  sessie als JSON
  * - PUT /api/feedback/audio/<id>     opname
@@ -35,34 +36,36 @@ const MAX_PROCESSED_IDS = 1000;
  * - POST /api/feedback/delete { ids }  feedback van de lijst wissen (eigenaar)
  * - DELETE /api/feedback/tester?name=…  alles van één tester wissen (eigenaar)
  */
-export async function feedback(request: Request, env: Env, tester: string): Promise<Response> {
+export async function share(request: Request, env: Env, tester: string): Promise<Response> {
+  const [, , , kind, id] = new URL(request.url).pathname.split('/');
+  // Alleen via de routes voor sessions/ en audio/ (worker/index.ts)
+  if (kind !== 'sessions' && kind !== 'audio') return json({ error: 'Niet gevonden' }, 404);
+  if (!id || !/^[\w-]{1,64}$/.test(id)) return json({ error: 'Ongeldige id' }, 400);
+  const body = await readBody(request, kind === 'sessions' ? MAX_SESSION_BYTES : MAX_AUDIO_BYTES);
+  if (body instanceof Response) return body;
+  if (body.byteLength === 0) return json({ error: 'Leeg' }, 400);
+  // Noodrem, en een grens op wat er per dag gedeeld wordt (guard.ts)
+  const refused = await guardShare(env, tester, body.byteLength);
+  if (refused) return refused;
+  // Alleen de typen die de app stuurt: de eigenaar haalt het later op, en
+  // een tester mag niet bepalen hoe dat geopend wordt (bv. als HTML)
+  const sent = request.headers.get('Content-Type') ?? '';
+  const contentType = /^(application\/json|audio\/[\w.+-]+)(;.*)?$/.test(sent)
+    ? sent
+    : 'application/octet-stream';
+  // Bij een sessie meteen de telling voor de lijst met installaties
+  // (testerUsage), zodat die het bestand niet hoeft te lezen
+  const usage = kind === 'sessions' ? sharedUsage(parseShared(parseJson(body))) : undefined;
+  await env.FEEDBACK.put(`${tester}/${kind}/${id}`, body, {
+    metadata: { contentType, uploadedAt: Date.now(), bytes: body.byteLength, usage },
+  });
+  return json({ ok: true });
+}
+
+/** Gedeelde gegevens ophalen, verwerken en wissen; alleen de eigenaar (de routetabel in worker/index.ts controleert dat). */
+export async function feedback(request: Request, env: Env): Promise<Response> {
   const url = new URL(request.url);
-  const [, , , kind, id] = url.pathname.split('/');
-
-  if (request.method === 'PUT' && (kind === 'sessions' || kind === 'audio')) {
-    if (!id || !/^[\w-]{1,64}$/.test(id)) return json({ error: 'Ongeldige id' }, 400);
-    const body = await readBody(request, kind === 'sessions' ? MAX_SESSION_BYTES : MAX_AUDIO_BYTES);
-    if (body instanceof Response) return body;
-    if (body.byteLength === 0) return json({ error: 'Leeg' }, 400);
-    // Noodrem, en een grens op wat er per dag gedeeld wordt (guard.ts)
-    const refused = await guardShare(env, tester, body.byteLength);
-    if (refused) return refused;
-    // Alleen de typen die de app stuurt: de eigenaar haalt het later op, en
-    // een tester mag niet bepalen hoe dat geopend wordt (bv. als HTML)
-    const sent = request.headers.get('Content-Type') ?? '';
-    const contentType = /^(application\/json|audio\/[\w.+-]+)(;.*)?$/.test(sent)
-      ? sent
-      : 'application/octet-stream';
-    // Bij een sessie meteen de telling voor de lijst met installaties
-    // (testerUsage), zodat die het bestand niet hoeft te lezen
-    const usage = kind === 'sessions' ? sharedUsage(parseShared(parseJson(body))) : undefined;
-    await env.FEEDBACK.put(`${tester}/${kind}/${id}`, body, {
-      metadata: { contentType, uploadedAt: Date.now(), bytes: body.byteLength, usage },
-    });
-    return json({ ok: true });
-  }
-
-  if (tester !== OWNER) return json({ error: 'Alleen voor de eigenaar' }, 403);
+  const [, , , kind] = url.pathname.split('/');
 
   if (request.method === 'GET' && kind === 'list') {
     const result = await env.FEEDBACK.list({ cursor: url.searchParams.get('cursor') ?? undefined });

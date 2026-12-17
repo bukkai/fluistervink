@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { DatabaseSync } from 'node:sqlite';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import worker from './index';
+import worker, { routes } from './index';
 import {
   deviceOf,
   getInstall,
@@ -264,6 +264,50 @@ describe('toegangscode', () => {
 
   it('geeft 404 bij een onbekend adres', async () => {
     expect((await call('/api/bestaat-niet')).status).toBe(404);
+  });
+});
+
+describe('routes alleen voor de eigenaar', () => {
+  // Uit de routetabel zelf: een nieuwe route met ownerOnly valt hier vanzelf onder
+  const ownerOnly = routes().filter((route) => route.ownerOnly);
+  /** Een adres en methode die bij de route passen (bij een voorvoegsel een stukje erachter) */
+  const sample = (route: (typeof ownerOnly)[number]) => ({
+    path: route.path.endsWith('/') ? `${route.path}list` : route.path,
+    method: route.method ?? 'GET',
+  });
+
+  it('heeft zulke routes', () => {
+    expect(ownerOnly.map(sample)).toEqual(
+      expect.arrayContaining([
+        { path: '/api/usage', method: 'GET' },
+        { path: '/api/summaries', method: 'GET' },
+        { path: '/api/feedback/list', method: 'GET' },
+        { path: '/api/testers', method: 'GET' },
+        { path: '/api/guard', method: 'GET' },
+      ]),
+    );
+  });
+
+  it.each(ownerOnly.map((route) => [`${route.method ?? 'elke'} ${route.path}`, route] as const))(
+    'weigert een gewone installatie bij %s, de eigenaar niet',
+    async (_, route) => {
+      const { path, method } = sample(route);
+      const anna = await call(path, { method });
+      expect(anna.status).toBe(403);
+      expect(await anna.json()).toEqual({ error: 'Alleen voor de eigenaar' });
+      expect((await call(path, { code: OWNER_CODE, method })).status).not.toBe(403);
+    },
+  );
+
+  it('laat installaties wel delen en anonieme cijfers insturen', async () => {
+    const put = await call('/api/feedback/audio/abc', { method: 'PUT', body: 'geluid' });
+    expect(put.status).toBe(200);
+    // Een lege samenvatting: niet 403, maar afgekeurd op de inhoud
+    expect((await call('/api/summaries', { method: 'POST', body: '{}' })).status).toBe(400);
+  });
+
+  it('geeft 403 bij andere feedback-adressen, ook met PUT', async () => {
+    expect((await call('/api/feedback/list', { method: 'PUT', body: 'x' })).status).toBe(403);
   });
 });
 
