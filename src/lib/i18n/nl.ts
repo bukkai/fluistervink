@@ -61,10 +61,14 @@ export const nl = {
   'home.toSessions': 'Naar de sessies',
   'home.shareTitle': 'Delen met de ontwikkelaar?',
   'home.shareText':
-    'Fluistervink is nieuw en wordt beter van wat je inspreekt. Mag de app na elke sessie je uitspraken (als tekst), wat de app ervan maakte, je correcties, notities en feedback, een logboek van wat de app deed, en de locaties van je waarnemingen naar de ontwikkelaar sturen? Opnames niet, tenzij je dat bij Instellingen aanzet. Alleen de ontwikkelaar kan het lezen; je kunt het altijd weer uitzetten.',
+    'Fluistervink is nieuw en wordt beter van wat je inspreekt. Mag de app na elke sessie je uitspraken (als tekst), wat de app ervan maakte, je correcties, notities en feedback, een logboek van wat de app deed, en de locaties van je waarnemingen naar de ontwikkelaar sturen? Opnames niet, tenzij je dat later zelf kiest. Alleen de ontwikkelaar kan het lezen; je kunt het altijd weer uitzetten.',
   'home.privacyLink': 'Meer over privacy',
   'home.shareYes': 'Ja, delen',
   'home.shareNo': 'Liever niet',
+  'home.audioTitle': 'Ook je opnames delen?',
+  'home.audioText':
+    'Je deelt al wat je inspreekt, als tekst. Mag de app ook de opnames zelf meesturen? Dan kan de ontwikkelaar horen wat de stemherkenning niet goed verstaat en haar beter maken. Alleen de ontwikkelaar kan ze beluisteren. Opnames met een cijferreeks of e-mailadres erin gaan niet mee. Je kunt het altijd veranderen bij Instellingen.',
+  'home.audioYes': 'Ja, opnames delen',
   'home.start': 'Begin met vogelen',
   'home.startTuintel': 'Tuintelling: een half uur tellen',
   'home.telweekendTitle': 'Dit weekend is de Tuinvogeltelling',
@@ -119,7 +123,7 @@ export const nl = {
   'welcome.shareLead':
     'Fluistervink is nieuw, en het werk van één ontwikkelaar, Stephan. Wat jij inspreekt en verbetert, laat zien waar de app nog misgaat.',
   'welcome.shareText':
-    'Mag de app na elke sessie je uitspraken (als tekst), wat de app ervan maakte, je correcties, notities en feedback, een logboek van wat de app deed, en de locaties van je waarnemingen naar de ontwikkelaar sturen? Opnames niet, tenzij je dat bij Instellingen aanzet. Alleen de ontwikkelaar kan het lezen, en je kunt het altijd weer uitzetten.',
+    'Mag de app na elke sessie je uitspraken (als tekst), wat de app ervan maakte, je correcties, notities en feedback, een logboek van wat de app deed, en de locaties van je waarnemingen naar de ontwikkelaar sturen? Opnames niet, tenzij je dat later zelf kiest. Alleen de ontwikkelaar kan het lezen, en je kunt het altijd weer uitzetten.',
   'welcome.asking': 'Even wachten…',
   'welcome.allow': 'Toestemming geven',
   'welcome.start': 'Aan de slag',

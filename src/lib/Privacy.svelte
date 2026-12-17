@@ -88,8 +88,9 @@
       maakte, je correcties, opmerkingen en notities, de naam van het gebied, je feedback, het
       logboek (met het type toestel en de versie van Android of iOS), welke keuzes bij Instellingen
       je anders had gezet en de locaties van je waarnemingen naar de ontwikkelaar. Opnames alleen
-      als je dat bij <a href="{app}#instellingen"> Instellingen </a> apart aanzet. Feedback die je buiten
-      een sessie typt, gaat meteen, met het logboek van het half uur ervoor.
+      als je dat zelf kiest: de app vraagt het één keer op het hoofdscherm, en bij
+      <a href="{app}#instellingen"> Instellingen </a> verander je het altijd. Feedback die je buiten een
+      sessie typt, gaat meteen, met het logboek van het half uur ervoor.
     </p>
     <p>
       Zeg je per ongeluk een lang getal (zoals een telefoon- of rekeningnummer) of een e-mailadres,

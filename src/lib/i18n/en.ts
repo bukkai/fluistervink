@@ -65,10 +65,14 @@ export const en: Dictionary = {
   'home.toSessions': 'Go to sessions',
   'home.shareTitle': 'Share with the developer?',
   'home.shareText':
-    'Fluistervink is new and gets better from what you say. After each session, may the app send the developer what you said (as text), what the app made of it, your corrections, notes and feedback, a log of what the app did, and the locations of your observations? Not the recordings, unless you switch that on in Settings. Only the developer can read it; you can switch it off at any time.',
+    'Fluistervink is new and gets better from what you say. After each session, may the app send the developer what you said (as text), what the app made of it, your corrections, notes and feedback, a log of what the app did, and the locations of your observations? Not the recordings, unless you choose that later yourself. Only the developer can read it; you can switch it off at any time.',
   'home.privacyLink': 'More about privacy',
   'home.shareYes': 'Yes, share',
   'home.shareNo': 'Rather not',
+  'home.audioTitle': 'Share your recordings too?',
+  'home.audioText':
+    'You already share what you say, as text. May the app send the recordings themselves too? Then the developer can hear what the speech recognition gets wrong and make it better. Only the developer can listen to them. Recordings that contain a number sequence or an email address are not sent. You can always change this in Settings.',
+  'home.audioYes': 'Yes, share recordings',
   'home.start': 'Start birding',
   'home.startTuintel': 'Garden count: half an hour',
   'home.telweekendTitle': 'This weekend is the Garden Bird Count',
@@ -125,7 +129,7 @@ export const en: Dictionary = {
   'welcome.shareLead':
     'Fluistervink is new, and the work of a single developer, Stephan. What you say and correct shows where the app still gets things wrong.',
   'welcome.shareText':
-    'After each session, may the app send the developer what you said (as text), what the app made of it, your corrections, notes and feedback, a log of what the app did, and the locations of your observations? Not the recordings, unless you switch that on in Settings. Only the developer can read it, and you can switch it off at any time.',
+    'After each session, may the app send the developer what you said (as text), what the app made of it, your corrections, notes and feedback, a log of what the app did, and the locations of your observations? Not the recordings, unless you choose that later yourself. Only the developer can read it, and you can switch it off at any time.',
   'welcome.asking': 'One moment…',
   'welcome.allow': 'Allow',
   'welcome.start': 'Let’s go',

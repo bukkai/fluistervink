@@ -42,9 +42,12 @@
     scheduleShare,
     sentNoteIds,
     setShareEnabled,
+    shareAudioChoiceMade,
     shareChoiceMade,
+    setShareAudio,
     shareEnabled,
   } from './lib/share';
+  import { db } from './lib/db';
   import { scheduleSummaries } from './lib/summaries';
   import DevNotes from './lib/DevNotes.svelte';
   import Developer from './lib/Developer.svelte';
@@ -210,6 +213,18 @@
   function chooseShare(on: boolean) {
     setShareEnabled(on);
     askShare = false;
+  }
+
+  // Opnames delen: wie deelt en al iets heeft ingesproken, krijgt één keer de
+  // vraag of de opnames ook mee mogen (share.ts); ja of nee, daarna niet meer.
+  let askShareAudio = $state(!shareAudioChoiceMade());
+  const spoken = liveQuery(() => db.utterances.filter((u) => u.kind !== 'dev_note').count());
+  let showShareAudio = $derived(
+    askShareAudio && !askShare && sharing && ($spoken ?? 0) > 0 && !installProblem,
+  );
+  function chooseShareAudio(on: boolean) {
+    setShareAudio(on);
+    askShareAudio = false;
   }
 
   // Klok voor de looptijd van de lopende sessie en de herinnering op het startscherm
@@ -482,6 +497,8 @@
       ondismissstale={() => (stale = undefined)}
       {askShare}
       onshare={chooseShare}
+      askShareAudio={showShareAudio}
+      onshareaudio={chooseShareAudio}
       onstart={() => start()}
       onstarttuintel={tuintelCan ? () => start({ tuintelling: true }) : undefined}
     />

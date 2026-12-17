@@ -22,6 +22,8 @@
     ondismissstale: () => void;
     askShare: boolean;
     onshare: (on: boolean) => void;
+    askShareAudio: boolean;
+    onshareaudio: (on: boolean) => void;
     onstart: () => void;
     /** Tuintelling starten (ontwikkeloptie of rond het telweekend, tuintelling.ts) */
     onstarttuintel?: () => void;
@@ -35,6 +37,8 @@
     ondismissstale,
     askShare,
     onshare,
+    askShareAudio,
+    onshareaudio,
     onstart,
     onstarttuintel,
   }: Props = $props();
@@ -113,6 +117,21 @@
       <div class="consent-buttons">
         <button class="btn" onclick={() => onshare(true)}>{t('home.shareYes')}</button>
         <button class="btn secondary" onclick={() => onshare(false)}>{t('home.shareNo')}</button>
+      </div>
+    </div>
+  {/if}
+  {#if askShareAudio && !askShare && !installProblem}
+    <div class="consent card">
+      <strong>{t('home.audioTitle')}</strong>
+      <p>
+        {t('home.audioText')}
+        <a href="#privacy">{t('home.privacyLink')}</a>
+      </p>
+      <div class="consent-buttons">
+        <button class="btn" onclick={() => onshareaudio(true)}>{t('home.audioYes')}</button>
+        <button class="btn secondary" onclick={() => onshareaudio(false)}>
+          {t('home.shareNo')}
+        </button>
       </div>
     </div>
   {/if}

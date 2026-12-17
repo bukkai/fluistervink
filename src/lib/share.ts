@@ -98,9 +98,17 @@ export function setShareEnabled(on: boolean): void {
   if (on) scheduleShare();
 }
 
-/** Opnames meesturen staat standaard uit. */
+/**
+ * Opnames meesturen staat standaard uit. Wie deelt en al iets heeft ingesproken,
+ * krijgt één keer de vraag op het hoofdscherm (shareAudioChoiceMade).
+ */
 export function shareAudio(): boolean {
   return read(AUDIO_KEY, false);
+}
+
+/** Heeft de gebruiker al gekozen of de opnames ook mogen mee? (de vraag op het hoofdscherm) */
+export function shareAudioChoiceMade(): boolean {
+  return read<boolean | undefined>(AUDIO_KEY, undefined) !== undefined;
 }
 
 export function setShareAudio(on: boolean): void {
