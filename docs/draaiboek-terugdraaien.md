@@ -18,10 +18,10 @@ De berichten in Discord komen van de proxy (`worker/alert.ts`, één per dag per
 
 Een versie van de Worker bevat de proxy én de bestanden van de app. Terugzetten zet dus beide terug, zonder te bouwen.
 
-**Eerst nagaan (belangrijk):** heeft de release die je terugdraait een nieuwe `db.version(n)` in `src/lib/db.ts`? Dan niet terugzetten. Oude code kan een database met een hoger versienummer niet openen, en wie de nieuwe versie al opende, zit dan met een app die niet start. Repareer dan vooruit (B), eventueel met de noodrem erbij (C).
+**Eerst nagaan (belangrijk):** heeft de release die je terugdraait een nieuwe `db.version(n)` in `src/lib/store/db.ts`? Dan niet terugzetten. Oude code kan een database met een hoger versienummer niet openen, en wie de nieuwe versie al opende, zit dan met een app die niet start. Repareer dan vooruit (B), eventueel met de noodrem erbij (C).
 
 ```bash
-git diff <vorige-release>..origin/stable -- src/lib/db.ts | grep "db.version("
+git diff <vorige-release>..origin/stable -- src/lib/store/db.ts | grep "db.version("
 ```
 
 In het dashboard: **Workers & Pages → fluistervink-stable → Deployments**. Bij de versie van vóór de release: **⋯ → Rollback**, met een korte reden.
@@ -46,7 +46,7 @@ Daarna `npx wrangler secret list --name fluistervink-stable`: staan alle geheime
 
 **Let op:** loopt er nog een build in Workers Builds (net gemerged), dan zet die zijn versie gewoon over jouw teruggezette heen. Wacht tot hij klaar is (Cloudflare-dashboard, Builds), of zet hem stop, voordat je terugzet.
 
-**Wanneer gebruikers het krijgen:** een nieuwe (ook een oudere) versie komt alleen bij het opstarten binnen, en wacht tot er geen sessie loopt (`src/lib/update.ts`). Wie de app open heeft, krijgt hem pas na helemaal afsluiten en opnieuw openen. De proxy is meteen terug.
+**Wanneer gebruikers het krijgen:** een nieuwe (ook een oudere) versie komt alleen bij het opstarten binnen, en wacht tot er geen sessie loopt (`src/lib/pages/update.ts`). Wie de app open heeft, krijgt hem pas na helemaal afsluiten en opnieuw openen. De proxy is meteen terug.
 
 ## B. Repareren op `stable`
 

@@ -1,4 +1,4 @@
-// Anonieme cijfers per sessie (src/lib/summaries.ts): de proxy bewaart ze in
+// Anonieme cijfers per sessie (src/lib/share/summaries.ts): de proxy bewaart ze in
 // D1 zonder installatie, sessie of tijdstip, alleen met de week waarin ze
 // binnenkwamen en de week waarin de installatie begon (om groepen te
 // vergelijken). Alleen bekende velden en waarden; al het andere wordt
@@ -7,9 +7,9 @@
 // NULL = een oudere app die ze niet meestuurde. Onderweg of op een plek (sinds
 // 11 dec) in `spread`, NULL bij een oudere app.
 
-import { dayOf } from '../src/lib/costs';
-import type { SessionSpread, SessionSummary, SummarySetting } from '../src/lib/stats';
-import { SESSION_SPREADS, SUMMARY_SETTINGS, weekOf } from '../src/lib/stats';
+import { dayOf } from '../src/lib/owner/costs';
+import type { SessionSpread, SessionSummary, SummarySetting } from '../src/lib/owner/stats';
+import { SESSION_SPREADS, SUMMARY_SETTINGS, weekOf } from '../src/lib/owner/stats';
 
 const SCHEMA = `CREATE TABLE IF NOT EXISTS session_summaries (
   week TEXT NOT NULL,

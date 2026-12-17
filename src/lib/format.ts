@@ -1,4 +1,4 @@
-import type { Observation } from './db';
+import type { Observation } from './store/db';
 import { LOCALE, t } from './i18n';
 
 /**

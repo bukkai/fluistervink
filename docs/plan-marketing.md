@@ -21,7 +21,7 @@ Recreatieve vogelaars in Nederland en België die waarneming.nl of waarnemingen.
 - **Het herkenbare probleem:** de verrekijker loslaten om te typen en de vogel kwijt zijn, of thuis niet meer weten hoeveel het er waren en waar.
 - **De naam:** "luistervink", maar dan fluisteren; de vink is de vogel die je het vaakst inspreekt. Eén keer uitleggen, dan blijft hij hangen.
 - **Laten zien, niet vertellen:** een filmpje van 20 à 30 seconden (verrekijker voor de ogen, "Fluistervink, drie putters", trillen, de waarneming in de lijst). Spraak doet het ook goed op de radio.
-- **De easter eggs** (#tocheenbuizerd, lifer; `src/lib/eastereggs.svelte.ts`) zijn grappen onder vogelaars en worden gedeeld. Laten ontdekken, niet aankondigen.
+- **De easter eggs** (#tocheenbuizerd, lifer; `src/lib/fun/eastereggs.svelte.ts`) zijn grappen onder vogelaars en worden gedeeld. Laten ontdekken, niet aankondigen.
 - **Eerlijk over de grenzen:** Android-app, op de iPhone als webapp in Safari (zonder trillen); geen account nodig.
 
 ## Instagram-filmpjes (ideeën, 11 dec)

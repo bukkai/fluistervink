@@ -2,7 +2,7 @@ package nl.hegmus.fluistervink;
 
 /**
  * Wanneer een trektelling knipt, en of er spraak in een stuk zit: dezelfde
- * regels als `createChunker` in src/lib/trektel.ts, voor de trektelling in de
+ * regels als `createChunker` in src/lib/trektel/trektel.ts, voor de trektelling in de
  * service (TrektelOpname). De getallen komen van de webcode (CHUNK_OPTIONS),
  * zodat ze maar op één plek staan. Houd de twee gelijk; KnipperTest loopt
  * dezelfde gevallen na als trektel.test.ts.

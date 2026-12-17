@@ -29,7 +29,7 @@ Volg de stappen 1–6 van `docs/kwaliteitsronde.md`, in die volgorde. Aanvullend
 | --- | --- |
 | Lokale branches | gemerged in `origin/main` en niet in een worktree: `git branch -d` (nooit `-D`) |
 | Worktrees | gemerged, schoon en niet in gebruik door een lopende sessie: weghalen |
-| Changelog | inkorten volgens de regel bovenin `src/lib/changelog.ts` |
+| Changelog | inkorten volgens de regel bovenin `src/lib/pages/changelog.ts` |
 | `NOTES.md` | alleen wat nu speelt; wat af is weg (mag direct op `main`) |
 | Documenten | afgeronde plannen naar `docs/archief/`, `docs/README.md` bijwerken; punten die werken uit `docs/draaiboek-testen.md` |
 | Kwaliteitslogboek | alleen de laatste drie regels houden, oudere naar `docs/archief/kwaliteitsronde-logboek.md` |

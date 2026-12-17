@@ -7,7 +7,7 @@
 # server kan sturen. Kaarttegels alleen van
 # OpenStreetMap; opnames afspelen via blob:. Geen inline stijlen: geen
 # <style> in index.html (zie src/splash.css) en geen style-attributen in HTML
-# (kleuren via classes, zie src/lib/rarity.ts). Svelte en Leaflet zetten
+# (kleuren via classes, zie src/lib/species/rarity.ts). Svelte en Leaflet zetten
 # stijlen via element.style, en dat mag wel.
 #
 # Uitzondering: Cloudflare Turnstile (script en iframe van

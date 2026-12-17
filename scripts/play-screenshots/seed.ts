@@ -3,7 +3,7 @@
 // in de duinen in november: geen echte plekken van gebruikers. Draait in de
 // browser, in de dev-server van de app, met de eigen database van de app.
 
-import { db, type Observation, type Session, type Utterance } from '../../src/lib/db';
+import { db, type Observation, type Session, type Utterance } from '../../src/lib/store/db';
 
 const MINUTE = 60_000;
 const DAY = 24 * 60 * MINUTE;

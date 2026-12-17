@@ -1,7 +1,7 @@
 import Dexie from 'dexie';
-import { db } from './db';
+import { db } from './store/db';
 import { language } from './i18n';
-import { INSTANCE_ID, claimInstance } from './instance.svelte';
+import { INSTANCE_ID, claimInstance } from './store/instance.svelte';
 import { nativeAppVersion } from './native';
 
 // Gebeurtenissenlog voor de ontwikkelfase: alles wat helpt om later te

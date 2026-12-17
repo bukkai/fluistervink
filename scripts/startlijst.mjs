@@ -1,4 +1,4 @@
-// Maakt de startlijst voor de woordenlijst van Mistral (src/lib/startList.ts) uit de
+// Maakt de startlijst voor de woordenlijst van Mistral (src/lib/species/startList.ts) uit de
 // gedeelde exports in testset/feedback/ (na `npm run feedback -- pull`). Soorten
 // gerangschikt op het aantal testers dat ze noemde, daarna op het aantal waarnemingen.
 // De export van de eigenaar telt niet mee. Gebruik: node scripts/startlijst.mjs

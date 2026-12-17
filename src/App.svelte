@@ -1,53 +1,53 @@
 <script lang="ts">
   import { language, t } from './lib/i18n';
   import { formatCountdown, timeFormat } from './lib/format';
-  import StillBirding from './lib/StillBirding.svelte';
+  import StillBirding from './lib/session/StillBirding.svelte';
   import { liveQuery } from 'dexie';
   import { onDestroy } from 'svelte';
-  import { createShareVragen } from './lib/shareVragen.svelte';
-  import { createTuintelKlok } from './lib/tuintelKlok.svelte';
-  import { createVergetenSessie } from './lib/vergetenSessie.svelte';
-  import { guardTrektelScreens } from './lib/trektelBescherming.svelte';
+  import { createShareVragen } from './lib/share/shareVragen.svelte';
+  import { createTuintelKlok } from './lib/session/tuintelKlok.svelte';
+  import { createVergetenSessie } from './lib/session/vergetenSessie.svelte';
+  import { guardTrektelScreens } from './lib/trektel/trektelBescherming.svelte';
   import {
     formatDuration,
     listSessions,
     requestPersistentStorage,
     startSession,
     stopSession,
-  } from './lib/sessions';
-  import ActiveSession from './lib/ActiveSession.svelte';
+  } from './lib/store/sessions';
+  import ActiveSession from './lib/session/ActiveSession.svelte';
   import { ApiError, claimOwnInstall, getAccessCode, getTester, OWNER, ping } from './lib/api';
   import { getInstallToken } from './lib/install';
-  import { listDevNotes } from './lib/devNotes';
-  import { exportContent, openActions } from './lib/exportReminder';
-  import { preferenceOn } from './lib/preferences';
+  import { listDevNotes } from './lib/share/devNotes';
+  import { exportContent, openActions } from './lib/export/exportReminder';
+  import { preferenceOn } from './lib/settings/preferences';
   import { CHANNEL } from './lib/log';
-  import { vibrate } from './lib/feedback';
-  import { instance } from './lib/instance.svelte';
-  import { processQueue } from './lib/queue';
-  import { collectPendingScreenOffRecordings } from './lib/screenOff.svelte';
-  import { syncSessionService } from './lib/sessionService';
+  import { vibrate } from './lib/recording/feedback';
+  import { instance } from './lib/store/instance.svelte';
+  import { processQueue } from './lib/processing/queue';
+  import { collectPendingScreenOffRecordings } from './lib/recording/screenOff.svelte';
+  import { syncSessionService } from './lib/recording/sessionService';
   import { listenShortcut, setShortcut } from './lib/native';
-  import { scheduleShare } from './lib/share';
-  import { scheduleSummaries } from './lib/summaries';
-  import DevNotes from './lib/DevNotes.svelte';
-  import Developer from './lib/Developer.svelte';
-  import Changelog from './lib/Changelog.svelte';
+  import { scheduleShare } from './lib/share/share';
+  import { scheduleSummaries } from './lib/share/summaries';
+  import DevNotes from './lib/share/DevNotes.svelte';
+  import Developer from './lib/owner/Developer.svelte';
+  import Changelog from './lib/pages/Changelog.svelte';
   import Home from './lib/Home.svelte';
-  import HowItWorksEn from './lib/HowItWorks.en.svelte';
-  import HowItWorksNl from './lib/HowItWorks.svelte';
-  import PastSession from './lib/PastSession.svelte';
-  import PastSessions from './lib/PastSessions.svelte';
-  import PrivacyEn from './lib/Privacy.en.svelte';
-  import PrivacyNl from './lib/Privacy.svelte';
-  import Settings from './lib/Settings.svelte';
-  import Statistics from './lib/Statistics.svelte';
-  import Welcome from './lib/Welcome.svelte';
-  import { setWelcomeDone, welcomeDone } from './lib/welcome';
-  import Zeemeeuwen from './lib/Zeemeeuwen.svelte';
-  import TochEenBuizerd from './lib/TochEenBuizerd.svelte';
-  import Lifer from './lib/Lifer.svelte';
-  import UpdateStatus from './lib/UpdateStatus.svelte';
+  import HowItWorksEn from './lib/pages/HowItWorks.en.svelte';
+  import HowItWorksNl from './lib/pages/HowItWorks.svelte';
+  import PastSession from './lib/session/PastSession.svelte';
+  import PastSessions from './lib/session/PastSessions.svelte';
+  import PrivacyEn from './lib/pages/Privacy.en.svelte';
+  import PrivacyNl from './lib/pages/Privacy.svelte';
+  import Settings from './lib/settings/Settings.svelte';
+  import Statistics from './lib/owner/Statistics.svelte';
+  import Welcome from './lib/pages/Welcome.svelte';
+  import { setWelcomeDone, welcomeDone } from './lib/pages/welcome';
+  import Zeemeeuwen from './lib/fun/Zeemeeuwen.svelte';
+  import TochEenBuizerd from './lib/fun/TochEenBuizerd.svelte';
+  import Lifer from './lib/fun/Lifer.svelte';
+  import UpdateStatus from './lib/pages/UpdateStatus.svelte';
 
   // Uitspraken die bij het afsluiten nog niet verwerkt waren, alsnog verwerken.
   // Dit exemplaar neemt de wachtrij over van een eventueel ander (tabblad).

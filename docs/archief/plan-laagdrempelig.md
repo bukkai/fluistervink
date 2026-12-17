@@ -18,7 +18,7 @@ Wat er al is en blijft:
 
 - **Vooraf betaald tegoed met auto-reload uit**, bij beide aanbieders. Dat is de harde grens: meer dan het tegoed kan het nooit kosten.
 - **Snelheidslimiet** per tester (`AI_LIMIT`, 60 verzoeken per minuut, de eigenaar uitgezonderd).
-- **Verbruik per dag, tester, omgeving, wandeling en model** in D1 (`worker/usage.ts`), omgerekend naar dollars met `src/lib/costs.ts`.
+- **Verbruik per dag, tester, omgeving, wandeling en model** in D1 (`worker/usage.ts`), omgerekend naar dollars met `src/lib/owner/costs.ts`.
 
 ## Wat niet verandert
 

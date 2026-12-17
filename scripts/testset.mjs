@@ -167,13 +167,14 @@ const loader = await createServer({
   optimizeDeps: { noDiscovery: true },
   server: { middlewareMode: true, hmr: false, ws: false },
 });
-const { MODEL, CONTEXT_SIZE, countKind, interpret, parseResponse } =
-  await loader.ssrLoadModule('/src/lib/interpret.ts');
-const { promptVersionFor } = await loader.ssrLoadModule('/src/lib/prompt.ts');
-const { transcribe } = await loader.ssrLoadModule('/src/lib/transcribe.ts');
-const { devNoteText } = await loader.ssrLoadModule('/src/lib/devNotePrefix.ts');
+const { MODEL, CONTEXT_SIZE, countKind, interpret, parseResponse } = await loader.ssrLoadModule(
+  '/src/lib/processing/interpret.ts',
+);
+const { promptVersionFor } = await loader.ssrLoadModule('/src/lib/processing/prompt.ts');
+const { transcribe } = await loader.ssrLoadModule('/src/lib/processing/transcribe.ts');
+const { devNoteText } = await loader.ssrLoadModule('/src/lib/processing/devNotePrefix.ts');
 const { mentions } = await loader.ssrLoadModule('/scripts/verstaan.ts');
-const vocab = await loader.ssrLoadModule('/src/lib/vocab.ts');
+const vocab = await loader.ssrLoadModule('/src/lib/species/vocab.ts');
 // Insecten (ontwikkeloptie): de lijst laden en aanzetten, zoals insects.ts in de app
 if (opts.insecten && opts.soortgroepen) {
   vocab.registerInsects(JSON.parse(readFileSync(join(ROOT, 'data/soorten-insecten.json'), 'utf8')));

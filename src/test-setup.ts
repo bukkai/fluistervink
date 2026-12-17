@@ -3,7 +3,7 @@
 import 'fake-indexeddb/auto';
 import { atob, btoa } from 'node:buffer';
 import { afterEach } from 'vitest';
-import { db } from './lib/db';
+import { db } from './lib/store/db';
 
 // De ingebouwde base64 van Node in plaats van die van happy-dom: die plakt de
 // uitkomst teken voor teken aan elkaar (1,5 MB terug in ruim 0,4 s), een

@@ -10,7 +10,7 @@ De eigenaar typt `/af` als het werk klaar is. Doe het volgende zonder tussenvrag
 
 1. **Stand ophalen.** `git fetch`, `git status`, en de PR's van deze sessie (`gh pr view`): open, gemerged of dicht, en de stand van de CI. Vraag niet om te mergen en bied het niet aan.
 2. **Losse eindjes.** Niet-gecommitte of niet-gepushte wijzigingen, nog draaiende servers of taken die jij startte, tijdelijke worktrees en testbestanden. Ruim op wat duidelijk van deze sessie en overbodig is; meld de rest. Gooi nooit niet-gecommit werk weg.
-3. **Changelog.** Verandert een PR van deze sessie iets zichtbaars voor gebruikers en mist de regel in `src/lib/changelog.ts`? Is die PR nog open, voeg de regel daar toe. Is hij al gemerged, meld het.
+3. **Changelog.** Verandert een PR van deze sessie iets zichtbaars voor gebruikers en mist de regel in `src/lib/pages/changelog.ts`? Is die PR nog open, voeg de regel daar toe. Is hij al gemerged, meld het.
 4. **NOTES.md.** Lees hem van `origin/main`. Alleen wat nu speelt en nog moet, per punt de volgende stap. Haal weg wat af is. Niets nieuws te melden: niet aanraken.
    - Op `main` en schoon: `git merge --ff-only origin/main`, aanpassen, committen, meteen pushen.
    - Anders: een tijdelijke worktree op `main`, en die daarna weghalen. Niet uitchecken in een map waar ander werk loopt.

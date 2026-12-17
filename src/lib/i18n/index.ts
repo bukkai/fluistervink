@@ -1,4 +1,4 @@
-import { devOptionOn } from '../devOptions';
+import { devOptionOn } from '../settings/devOptions';
 import { en } from './en';
 import { nl } from './nl';
 

@@ -11,7 +11,7 @@ Lees eerst `CLAUDE.md` (werkwijze, MVP-scope, vormgeving) en `NOTES.md` (wat nu 
 
 ## De vier veldomstandigheden
 
-Bekijk elk scherm dat in het veld gebruikt wordt — vooral de actieve sessie (`src/lib/ActiveSession.svelte`), de opnameknop, "stop sessie" en de lijst met waarnemingen tijdens het lopen — vanuit elk van deze situaties. Het nalopen thuis (review, export, Developer) is minder kritisch; noem daar alleen echte problemen.
+Bekijk elk scherm dat in het veld gebruikt wordt — vooral de actieve sessie (`src/lib/session/ActiveSession.svelte`), de opnameknop, "stop sessie" en de lijst met waarnemingen tijdens het lopen — vanuit elk van deze situaties. Het nalopen thuis (review, export, Developer) is minder kritisch; noem daar alleen echte problemen.
 
 ### 1. Eén hand, duim
 
@@ -28,7 +28,7 @@ Een handschoen maakt de vingertop groter en minder precies, en sommige touchscre
 
 - **Primaire knoppen ruimer:** de opnameknop en "stop sessie" minstens 56–64 px; de opnameknop mag gerust veel groter.
 - **Push-to-talk** (`onpointerdown`/`onpointerup`): wat gebeurt er als de vinger tijdens het inspreken een stukje verschuift of de aanraking even wegvalt? Stopt de opname dan halverwege? Kijk naar `pointercancel`, `pointerleave` en `setPointerCapture`.
-- **Per ongeluk drukken:** een te korte of lege opname moet stil worden genegeerd (`isAccidental` in `src/lib/applyActions.ts`), niet als fout trillen.
+- **Per ongeluk drukken:** een te korte of lege opname moet stil worden genegeerd (`isAccidental` in `src/lib/processing/applyActions.ts`), niet als fout trillen.
 
 ### 3. Fel zonlicht
 
@@ -42,7 +42,7 @@ In de zon valt contrast weg en zie je kleurverschil slecht. De gebruiker kijkt h
 
 ### 4. Zwak of wegvallend netwerk
 
-Dit is het belangrijkste scenario: een uitspraak die verloren gaat, kost een waarneming die je niet terugkrijgt. De app is local-first: elke uitspraak wordt eerst lokaal bewaard (audio, tijd, GPS) en daarna één voor één verwerkt (`src/lib/queue.ts`: transcriberen via `/api/transcribe`, interpreteren via `/api/messages`). Zonder bereik wacht de wachtrij en gaat hij vanzelf door (`docs/archief/plan-offline.md`).
+Dit is het belangrijkste scenario: een uitspraak die verloren gaat, kost een waarneming die je niet terugkrijgt. De app is local-first: elke uitspraak wordt eerst lokaal bewaard (audio, tijd, GPS) en daarna één voor één verwerkt (`src/lib/processing/queue.ts`: transcriberen via `/api/transcribe`, interpreteren via `/api/messages`). Zonder bereik wacht de wachtrij en gaat hij vanzelf door (`docs/archief/plan-offline.md`).
 
 Loop deze momenten na, en wat de gebruiker merkt **zonder naar het scherm te kijken**:
 
@@ -54,7 +54,7 @@ Loop deze momenten na, en wat de gebruiker merkt **zonder naar het scherm te kij
 | Weg tussen transcriberen en interpreteren | Gaat het transcript verloren, of wordt het bewaard voor een nieuwe poging? |
 | Heel traag (2G, één streepje) | Time-out is 30 s (`src/lib/api.ts`). Blokkeert één hangende uitspraak de rest van de wachtrij? Hoe lang wacht de gebruiker op een tril? |
 | Netwerk komt terug | Gaan de wachtende uitspraken vanzelf en op volgorde door? Na lang wachten één tril in plaats van een tril per uitspraak? Mislukte uitspraken (plafond, 401): na de sessie nog terug te vinden en opnieuw te verwerken ("Opnieuw" in `SessionLog.svelte`)? |
-| GPS zonder netwerk | Komt de positie nog binnen? (`src/lib/location.svelte.ts`) |
+| GPS zonder netwerk | Komt de positie nog binnen? (`src/lib/recording/location.svelte.ts`) |
 | Opstarten zonder netwerk | Werkt de app (PWA-cache), of is een netwerkverzoek (toegangscode, gebied) vereist om te beginnen? |
 
 Een uitspraak die bewaard blijft en wacht, of later met "Opnieuw" te verwerken is, is goed. Een uitspraak die stil verdwijnt, of een fout zonder tril, is een echt probleem. Elke nieuwe test over de wachtrij loopt alle storingen in `STORINGEN` (`src/test-helpers.ts`) langs.
@@ -74,7 +74,7 @@ Wat in de browser en in Vitest niet echt na te bootsen is (`docs/plan-robuusthei
 
 ### Feedback zonder te kijken
 
-De trilpatronen staan in `src/lib/feedback.ts` en worden uitgelegd in `src/lib/HowItWorks.svelte`. Controleer dat elke uitkomst (opgeslagen, onzeker, niet begrepen, fout) een eigen patroon heeft, dat de uitleg klopt met de code, en dat er geen uitkomst is die helemaal niet trilt. Chrome trilt niet als de app op de achtergrond staat; ga na of dat in het log komt (`vibrate_blocked`).
+De trilpatronen staan in `src/lib/recording/feedback.ts` en worden uitgelegd in `src/lib/pages/HowItWorks.svelte`. Controleer dat elke uitkomst (opgeslagen, onzeker, niet begrepen, fout) een eigen patroon heeft, dat de uitleg klopt met de code, en dat er geen uitkomst is die helemaal niet trilt. Chrome trilt niet als de app op de achtergrond staat; ga na of dat in het log komt (`vibrate_blocked`).
 
 ## Werkwijze
 
@@ -91,7 +91,7 @@ De trilpatronen staan in `src/lib/feedback.ts` en worden uitgelegd in `src/lib/H
 
 3. **Netwerk nabootsen.** De microfoon is in de testbrowser meestal niet te gebruiken, dus test de wachtrij op twee manieren:
    - In de browser met `scripts/netwerk.js` (laden zoals `meet.js`): dat vervangt `fetch` voor `/api/` door een versie die faalt, traag is of halverwege wegvalt; de uitleg staat bovenin het script. Zet daarna een uitspraak in de database (zoals de app dat doet na een opname) en kijk wat de wachtrij ermee doet. Lokaal werkt `/api/` alleen met een `.dev.vars` en een toegangscode in Instellingen; zonder krijg je 401, wat voor het nabootsen van storingen niet uitmaakt.
-   - In Vitest, in de stijl van `src/lib/observations.test.ts` (nagebootst model, fake-indexeddb): daarmee test je "weg tussen transcriberen en interpreteren" precies. Een test die een echt probleem laat zien, mag blijven als regressietest.
+   - In Vitest, in de stijl van `src/lib/store/observations.test.ts` (nagebootst model, fake-indexeddb): daarmee test je "weg tussen transcriberen en interpreteren" precies. Een test die een echt probleem laat zien, mag blijven als regressietest.
 
 4. **Opruimen.** Haal testsessies weer uit de database en zet `fetch` terug (`window.__netwerk.herstel()` of herladen).
 

@@ -1,5 +1,5 @@
 // Maakt bij het bouwen een losse privacypagina (/privacy) uit
-// src/lib/Privacy.svelte, dezelfde tekst als #privacy in de app. Google Play
+// src/lib/pages/Privacy.svelte, dezelfde tekst als #privacy in de app. Google Play
 // wil een openbaar adres voor het privacybeleid dat zonder de app te lezen is;
 // #privacy bestaat alleen in de app (JavaScript, en een # gaat niet naar de
 // server). Eén bron, zodat de twee niet uit elkaar lopen.
@@ -77,7 +77,7 @@ const PAGES: Record<
 /** De losse pagina: HTML en de stylesheet (algemene stijl van de app plus die van de pagina). */
 export async function renderPrivacyPage(language: Language = 'nl'): Promise<PrivacyPage> {
   const page = PAGES[language];
-  const source = readFileSync(join(root, 'src/lib', page.component), 'utf8');
+  const source = readFileSync(join(root, 'src/lib/pages', page.component), 'utf8');
   const compiled = compile(source, {
     filename: page.component,
     generate: 'server',

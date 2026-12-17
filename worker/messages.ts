@@ -11,7 +11,7 @@ export type MessagesEnv = Env & { ANTHROPIC_API_KEY: string };
 
 const CLAUDE_MODELS = ['claude-haiku-5-5', 'claude-sonnet-5-5', 'claude-opus-5-5'];
 /**
- * Het model van de app (`MODEL` in src/lib/interpret.ts). De andere modellen
+ * Het model van de app (`MODEL` in src/lib/processing/interpret.ts). De andere modellen
  * alleen voor de eigenaar (testset): met Sonnet of Opus kost een installatie
  * die de proxy als gratis LLM gebruikt per dag honderden euro's.
  */
@@ -96,7 +96,7 @@ export async function messages(
   return json(message, 200, Date.now() - start);
 }
 
-/** Velden die de app meestuurt (src/lib/interpret.ts); andere worden geweigerd. */
+/** Velden die de app meestuurt (src/lib/processing/interpret.ts); andere worden geweigerd. */
 const MESSAGE_FIELDS = new Set([
   'model',
   'max_tokens',

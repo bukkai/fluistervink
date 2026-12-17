@@ -50,7 +50,7 @@ Na het bouwen een proefimport met één afgeschermde waarneming en één met emb
 - `obscurity?: 0 | 1 | 5 | 9`: het waarneming.nl-ID, net als soort en gedrag. Leeg = openbaar.
 - `embargoUntil?: string`: datum `YYYY-mm-dd`.
 
-Ook in `checkImport` (`src/lib/export.ts`) en in de back-up.
+Ook in `checkImport` (`src/lib/export/export.ts`) en in de back-up.
 
 ### Inspreken
 

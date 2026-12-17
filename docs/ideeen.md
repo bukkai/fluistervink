@@ -12,7 +12,7 @@ Nog niet gepland; eerst overleggen. Wat gepland is, staat in `docs/roadmap.md`; 
 - **Geen verzonnen soort bij een onverstaanbare opname** ("Roepje vink." uit de soortenlijst in de prompt van de spraakherkenning): meten met de testset.
 - **Plausibiliteit per seizoen:** een gierzwaluw in december is net zo verdacht als een zeldzame soort; onzeker maken. Vraagt een bron voor het voorkomen per maand.
 - **Kaartje in het welkom:** bij de toestemming voor locatie meteen de plek tonen. OpenStreetMap staat al in de CSP.
-- **Easter eggs** (`src/lib/eastereggs.svelte.ts`):
+- **Easter eggs** (`src/lib/fun/eastereggs.svelte.ts`):
   - Een emoji in plaats van een zin (🦢 wordt nu genegeerd) krijgt een grapje terug.
 
 ## Export
@@ -27,7 +27,7 @@ Nog niet gepland; eerst overleggen. Wat gepland is, staat in `docs/roadmap.md`; 
 
 ## Opruimen in de code
 
-- **Omzetten van oude opnames weghalen:** `src/lib/audioMigration.ts` zet opnames van vóór 28 okt om van Blob naar bytes. Weghalen als de telefoon en de PWA van de eigenaar omgezet zijn (vlag `fluistervink.audioMigrated`), met de aanroep in `queue.ts` en de tests; daarna kan `audio` alleen nog `StoredAudio` zijn. Geen haast.
+- **Omzetten van oude opnames weghalen:** `src/lib/store/audioMigration.ts` zet opnames van vóór 28 okt om van Blob naar bytes. Weghalen als de telefoon en de PWA van de eigenaar omgezet zijn (vlag `fluistervink.audioMigrated`), met de aanroep in `queue.ts` en de tests; daarna kan `audio` alleen nog `StoredAudio` zijn. Geen haast.
 
 ## Laten liggen
 

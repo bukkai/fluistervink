@@ -260,7 +260,7 @@ h2 {
   font-size: 0.95rem;
 }
 
-/* Zeldzaamheid: vulkleur van de vormpjes (src/lib/rarity.ts); 0 = onbekend */
+/* Zeldzaamheid: vulkleur van de vormpjes (src/lib/species/rarity.ts); 0 = onbekend */
 .rarity-0 {
   fill: var(--brand);
 }

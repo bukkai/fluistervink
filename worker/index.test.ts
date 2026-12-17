@@ -19,7 +19,7 @@ import {
   SHARED_BYTES_PER_INSTALL_PER_DAY,
   SUMMARIES_PER_INSTALL_PER_DAY,
 } from '../src/lib/limits';
-import { dayOf } from '../src/lib/costs';
+import { dayOf } from '../src/lib/owner/costs';
 
 // De proxy in Node, met een nep-KV in het geheugen, D1 als SQLite in het
 // geheugen (zodat de echte SQL getest wordt) en een nagebootste fetch

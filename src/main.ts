@@ -2,11 +2,11 @@ import { mount } from 'svelte';
 import './app.css';
 import App from './App.svelte';
 import { logEvent, startLogging } from './lib/log';
-import './lib/update';
+import './lib/pages/update';
 import { language } from './lib/i18n';
-import { insectsWanted, loadInsects, syncInsects } from './lib/insects';
-import { devOptionOn } from './lib/devOptions';
-import { setBreedingEnabled } from './lib/vocab';
+import { insectsWanted, loadInsects, syncInsects } from './lib/species/insects';
+import { devOptionOn } from './lib/settings/devOptions';
+import { setBreedingEnabled } from './lib/species/vocab';
 
 // Taal van de pagina (index.html zegt nl), voor schermlezers en afbreken
 document.documentElement.lang = language;

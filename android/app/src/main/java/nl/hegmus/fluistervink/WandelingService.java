@@ -69,7 +69,7 @@ public class WandelingService extends Service {
 
     /**
      * Vangnet als de webcode het stoppen mist: net als een vergeten sessie
-     * (checkStaleSession in src/lib/sessions.ts) 8 uur na de laatste opname.
+     * (checkStaleSession in src/lib/store/sessions.ts) 8 uur na de laatste opname.
      * Elke opname start de service opnieuw, en zet deze klok terug.
      */
     private static final long MAX_DURATION_MS = 8 * 60 * 60_000L;
@@ -106,7 +106,7 @@ public class WandelingService extends Service {
     /** Lengte van het stille stuk dat tijdens een opname rondgaat (recordingSilence) */
     private static final int LOOP_SILENCE_MS = 1_000;
 
-    /** Zoals "failed" in src/lib/feedback.ts: drie korte */
+    /** Zoals "failed" in src/lib/recording/feedback.ts: drie korte */
     private static final long[] TRIL_MISLUKT = { 0, 120, 150, 120, 150, 120 };
 
     /** Of de service draait, en waarom hij als laatste niet kon starten. */

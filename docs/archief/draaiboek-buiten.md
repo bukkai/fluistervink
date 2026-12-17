@@ -105,7 +105,7 @@ Op 22 nov werkte het in drie korte tellingen (stukken meteen verwerkt, met tril)
 
 Thuis in het log: `trektel_native_end` (`accuBegin`, `accuEind`, `stukken`, `stil`), `trektel_native_paused` en `screen_off_trektel_microfoon` bij het bellen en Merlin, `trektel_stuk` (`hidden: false`, geen grote gaten tussen de stukken), geen `page_frozen` met `frozenMs`. Accu per uur uitrekenen.
 
-**Daarna, een tweede keer:** dezelfde telling, even lang, met `KEEP_WEBVIEW_VISIBLE` uit (`src/lib/screenOff.svelte.ts`; webcode, dus na de merge meteen in de beta, geen nieuwe app-versie). Het verschil in accu is wat de zichtbare WebView kost. Daarna weer aanzetten: zonder bevriest de webcode, en is er geen tril met het scherm uit.
+**Daarna, een tweede keer:** dezelfde telling, even lang, met `KEEP_WEBVIEW_VISIBLE` uit (`src/lib/recording/screenOff.svelte.ts`; webcode, dus na de merge meteen in de beta, geen nieuwe app-versie). Het verschil in accu is wat de zichtbare WebView kost. Daarna weer aanzetten: zonder bevriest de webcode, en is er geen tril met het scherm uit.
 
 ## Afsluiten
 

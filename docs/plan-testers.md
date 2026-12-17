@@ -37,7 +37,7 @@ Hergebruik "Stabiel" en "Stabiel – Sovon" **niet** voor de nieuwe testers: wie
 
 ## Stap 3: wat testers op de beta te zien krijgen
 
-Nieuwe functies staan nu achter ontwikkelopties (`src/lib/devOptions.ts`) die alleen de eigenaar ziet. Dan is de beta voor een tester bijna hetzelfde als stabiel, en valt er weinig te testen.
+Nieuwe functies staan nu achter ontwikkelopties (`src/lib/settings/devOptions.ts`) die alleen de eigenaar ziet. Dan is de beta voor een tester bijna hetzelfde als stabiel, en valt er weinig te testen.
 
 Voorstel: een ontwikkeloptie kan "voor testers" zijn. Op de beta ziet een tester (niet de eigenaar) die opties bij Instellingen, onder een eigen kopje, standaard uit. De eigenaar kiest per optie of die al zo ver is. Zo blijft een halve proef bij de eigenaar en kan iets dat bijna af is naar de testers, nog voordat het naar stabiel gaat.
 
@@ -67,7 +67,7 @@ Dat telt de app zelf uit de eigen database; er gaat niets naar de proxy. Een iPh
 
 Eerst nagaan op het tweede account (zie Besloten): werkt Play de stabiele app gewoon bij naar de beta (hoger `versionCode`, zelfde sleutel), of moet je hem eerst verwijderen? Dat bepaalt stap 4 van de kaart.
 
-**Aanzetten:** de kaart eerst als ontwikkeloptie voor de eigenaar (die is zelf op de beta, dus de voorwaarde `CHANNEL === 'stable'` geldt dan niet), om tekst en uiterlijk te bekijken. Daarna aan voor stabiel met een PR naar `main` en `npm run release`. De webcode komt live van de site, dus er is geen nieuwe app-versie nodig. Een regel in `src/lib/changelog.ts` is niet nodig: de kaart is zelf de mededeling.
+**Aanzetten:** de kaart eerst als ontwikkeloptie voor de eigenaar (die is zelf op de beta, dus de voorwaarde `CHANNEL === 'stable'` geldt dan niet), om tekst en uiterlijk te bekijken. Daarna aan voor stabiel met een PR naar `main` en `npm run release`. De webcode komt live van de site, dus er is geen nieuwe app-versie nodig. Een regel in `src/lib/pages/changelog.ts` is niet nodig: de kaart is zelf de mededeling.
 
 **Tests:** de voorwaarde (aantal sessies, eerste sessie, kanaal, eigenaar, weggeklikt) als losse functie met een test, zoals `exportReminder.ts`.
 

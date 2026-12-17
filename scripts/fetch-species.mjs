@@ -66,7 +66,7 @@ const GROUPS = [
       'Chileense Flamingo',
     ],
     // Bonte Kraai (sinds nov 2026 een ondersoort van de Zwarte Kraai, type I;
-    // vroeger soort 67, zie REPLACED in src/lib/vocab.ts), verzamelsoorten voor
+    // vroeger soort 67, zie REPLACED in src/lib/species/vocab.ts), verzamelsoorten voor
     // "een vogel" en "KBV" (klein bruin vogeltje), die zeldzaamheid 0 hebben, en
     // Vale Pijlstormvogel ("vaaltje"; in de bron een ondersoort, zeer zeldzaam,
     // maar jaarlijks langs de kust). Duif, Specht, Mees en Mus onbekend: de
@@ -106,7 +106,7 @@ const GROUPS = [
 /**
  * Insectengroepen (docs/plan-insecten.md, laag 1). `catchAll`: verzamelsoorten
  * in de prompt, waar het model een insect onder zet; de gezegde naam zoekt de
- * app op in de volledige lijst van die groep (`findInsect` in src/lib/vocab.ts).
+ * app op in de volledige lijst van die groep (`findInsect` in src/lib/species/vocab.ts).
  * `only`: welke soorten van de groep (zweefvliegen uit "Vliegen en muggen").
  */
 const HOVERFLY_GENERA = [
@@ -343,7 +343,7 @@ for (const group of INSECT_GROUPS) {
 }
 
 // Telmethode staat niet bij de attributen maar in /lookups/; de Nederlandse
-// namen staan vast in src/lib/vocab.ts.
+// namen staan vast in src/lib/species/vocab.ts.
 const lookupsEn = await get('/lookups/', 'en');
 const englishCountingMethods = byId(pick(lookupsEn.counting_method));
 
@@ -378,7 +378,7 @@ for (const s of previous)
 
 // Bijnamen die naar een soort verwijzen die niet meer in de prompt staat. Een
 // dwaalgast staat er bewust niet in: zijn bijnaam ("korenwolf") is alleen om
-// hem op te zoeken (findVagrant in src/lib/vocab.ts, zelfde regel als daar).
+// hem op te zoeken (findVagrant in src/lib/species/vocab.ts, zelfde regel als daar).
 const aliases = JSON.parse(await readFile('data/bijnamen.json', 'utf8'));
 const promptIds = new Set(species.map((s) => s.id));
 const isVagrant = (id) => {
@@ -398,7 +398,7 @@ await writeFile(
   'data/soorten-nl-alle.json',
   '[\n' + allSpecies.map((s) => JSON.stringify(s)).join(',\n') + '\n]\n',
 );
-// Compact, net als soorten-nl-alle.json; los geladen door src/lib/insects.ts
+// Compact, net als soorten-nl-alle.json; los geladen door src/lib/species/insects.ts
 await writeFile(
   'data/soorten-insecten.json',
   '[\n' + insects.map((s) => JSON.stringify(s)).join(',\n') + '\n]\n',

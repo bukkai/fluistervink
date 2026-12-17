@@ -2,7 +2,7 @@
 
 **Gearchiveerd op 13 dec 2026: gebouwd. Export naar trektellen.nl staat in `docs/ideeen.md`.**
 
-Voorstel van 8 nov 2026, dezelfde dag goedgekeurd. Fase 1 gebouwd (8 nov), met al het harde maximum van 4 uur uit punt 3 en een eigen trilpatroon als de telling vanzelf stopt. Aanleiding: tester Maarten doet vaak trektellen en wil langer achter elkaar kunnen inspreken. Nu stopt een opname vanzelf na 3 minuten (`MAX_RECORDING_MS` in `src/lib/ActiveSession.svelte`, op 28 okt verhoogd van 1 minuut).
+Voorstel van 8 nov 2026, dezelfde dag goedgekeurd. Fase 1 gebouwd (8 nov), met al het harde maximum van 4 uur uit punt 3 en een eigen trilpatroon als de telling vanzelf stopt. Aanleiding: tester Maarten doet vaak trektellen en wil langer achter elkaar kunnen inspreken. Nu stopt een opname vanzelf na 3 minuten (`MAX_RECORDING_MS` in `src/lib/session/ActiveSession.svelte`, op 28 okt verhoogd van 1 minuut).
 
 ## Doel
 
@@ -11,7 +11,7 @@ Bij een trektelling blijft de app luisteren zonder dat je steeds de knop indrukt
 ## Waarom niet gewoon de limiet verhogen
 
 - **Tijd en plek:** een opname krijgt de tijd en GPS-positie van het begin. Bij een opname van twintig minuten staat alles op hetzelfde moment, en bij trektellen telt juist het tijdstip.
-- **Alles of niets:** een opname staat tot het stoppen alleen in het geheugen (`chunks` in `src/lib/recorder.svelte.ts`). Valt de app weg, dan is het hele stuk weg.
+- **Alles of niets:** een opname staat tot het stoppen alleen in het geheugen (`chunks` in `src/lib/recording/recorder.svelte.ts`). Valt de app weg, dan is het hele stuk weg.
 - **Feedback pas achteraf:** de tril komt na het stoppen, dus je weet lang niet of iets is begrepen.
 - **Model en spraakherkenning:** een lang transcript met tientallen waarnemingen geeft meer fouten. Ook spraakherkenning kort lange audio soms in (niet zelf getest).
 - **Grootte:** de proxy neemt hooguit 10 MB aan (`MAX_AUDIO_BYTES`, bij 32 kbit/s ongeveer 40 minuten). Delen met de ontwikkelaar heeft dezelfde grens.
@@ -84,7 +84,7 @@ De microfoon blijft in deze modus continu bezet. Merlin kan er dan niet tussendo
 
 ## Kosten
 
-De spraakherkenning rekent per minuut audio. Bij `gpt-4o-transcribe` is dat in de orde van een halve cent per minuut, dus rond de $0,35 per uur ononderbroken spraak (vóór de bouw nagaan in de prijstabel van `src/lib/costs.ts`). Doordat stilte niet wordt verstuurd, kost een rustige telling veel minder. Het model (Haiku) kost per stuk weinig. Een telling van een ochtend komt waarschijnlijk uit op tientallen centen.
+De spraakherkenning rekent per minuut audio. Bij `gpt-4o-transcribe` is dat in de orde van een halve cent per minuut, dus rond de $0,35 per uur ononderbroken spraak (vóór de bouw nagaan in de prijstabel van `src/lib/owner/costs.ts`). Doordat stilte niet wordt verstuurd, kost een rustige telling veel minder. Het model (Haiku) kost per stuk weinig. Een telling van een ochtend komt waarschijnlijk uit op tientallen centen.
 
 ## Fasen
 

@@ -1,10 +1,28 @@
 # Ontwerp in detail
 
-Naslag bij `CLAUDE.md`: daar staan de keuzes kort, hier hoe ze werken en waar ze in de code staan. Lees alleen het kopje dat je nodig hebt. Een bestandsnaam zonder map staat in `src/lib/`. Houd het gelijk met de code. Geschiedenis en meetuitslagen horen in de plannen (`docs/plan-*.md`, `docs/archief/`), niet hier.
+Naslag bij `CLAUDE.md`: daar staan de keuzes kort, hier hoe ze werken en waar ze in de code staan. Lees alleen het kopje dat je nodig hebt. Een bestandsnaam zonder map staat in een van de mappen van `src/lib/` (zie Mappen hieronder). Houd het gelijk met de code. Geschiedenis en meetuitslagen horen in de plannen (`docs/plan-*.md`, `docs/archief/`), niet hier.
+
+## Mappen
+
+`src/lib/` is ingedeeld per onderwerp; een test staat naast zijn bestand. Een nieuw bestand gaat in de map van zijn onderwerp; alleen wat overal gebruikt wordt, staat los in `src/lib/`.
+
+- **los in `src/lib/`:** `api.ts`, `install.ts`, `limits.ts`, `native.ts`, `log.ts`, `format.ts`, `base64.ts`, `Home.svelte`, `i18n/`
+- **`store/`:** database (`db.ts`), waarnemingen, sessies, back-up, opnames
+- **`processing/`:** wachtrij, spraak naar tekst, model en prompts, acties toepassen
+- **`recording/`:** opnemen, microfoon, knoppen, scherm uit, GPS en plek, trillen en gesproken bevestiging
+- **`trektel/`:** Doorluisteren
+- **`session/`:** sessiescherm, log, nalopen, kaart, tuintelling
+- **`species/`:** soortenlijst, zeldzaamheid, insecten, gebieden
+- **`export/`:** waarneming.nl, eBird, Excel, herinnering
+- **`settings/`:** instellingen, ontwikkelopties, opgeslagen sleutels
+- **`share/`:** delen met de ontwikkelaar, feedback, anonieme cijfers
+- **`owner/`:** Developer, Statistieken, kosten, testers
+- **`pages/`:** welkom, uitleg, privacy, changelog, proberen, updates
+- **`fun/`:** easter eggs
 
 ## Sessie, nalopen en export
 
-- **Vergeten te stoppen:** na een uur zonder uitspraken vraagt de app bij het openen of je nog vogelt; na 8 uur stopt hij vanzelf, met de laatste uitspraak als eindtijd (`checkStaleSession` in `src/lib/sessions.ts`).
+- **Vergeten te stoppen:** na een uur zonder uitspraken vraagt de app bij het openen of je nog vogelt; na 8 uur stopt hij vanzelf, met de laatste uitspraak als eindtijd (`checkStaleSession` in `src/lib/store/sessions.ts`).
 - **Snel nalopen:** eerst de onzekere één voor één (Klopt, Weg, Aanpassen, Overslaan; `UncertainReview.svelte`), dan "Alles klopt" (`approveSession`): de rest geldt als nagelopen en de sessie staat klaar. Nog onzekere krijgen eerst een waarschuwing en blijven onzeker (waarneming.nl neemt ze aan als "niet zeker"). De nalooptijd (`reviewTime.ts`, `Session.reviewMs`) telt de tijd met het scherm in beeld, met elk gat zonder aanraking hooguit 2 minuten.
 - **Niet begrepen:** bij een gestopte, niet geëxporteerde sessie een kaart met uitspraken zonder waarneming (`notUnderstood` in `observations.ts`; zonder lege trektelstukken en feedback). "Maak er een waarneming van" (`rescueUtterance`) maakt Vogel onbekend, onzeker tot Opslaan, en opent het formulier met Onzeker uit; Annuleren haalt hem weg (`forgetRescue`). "Geen waarneming" (`dismissUtterance`). Beide in `Utterance.handled`.
 - **Met de stem aangepast:** een waarneming die een latere uitspraak veranderde, toont "Met de stem aangepast, was: …" tot hij nagelopen is (`voiceOriginals` in `observations.ts`, uit de `before` van de wijzigingen voor undo). Alleen als soort, aantal, telmethode, gedrag, methode, leeftijd of geslacht anders is.
@@ -14,7 +32,7 @@ Naslag bij `CLAUDE.md`: daar staan de keuzes kort, hier hoe ze werken en waar ze
 
 ## Spraak en interpretatie
 
-- **Spraakherkenning** (`src/lib/transcribe.ts`): `gpt-transcribe`; voor de testset ook `gpt-4o-transcribe`, `gpt-4o-mini-transcribe` en `whisper-1` (verdwijnen op 26 feb 2027). Elke testset-run meet ook "Verstaan" (staat de soortnaam in het transcript, `scripts/verstaan.ts`; `--verstaan` alleen dat). Ontwikkeloptie `mistral`: `voxtral-mini-transcribe-3-0` (`MISTRAL_MODEL`) zonder prompt, met een woordenlijst (`context_bias`) van de 100 eigen meest waargenomen vogels, aangevuld tot 100 met de startlijst (`src/lib/startList.ts`, wat testers het vaakst noemden; `scripts/startlijst.mjs`) en de gewone vogels (`mistralBias`, 10 minuten bewaard in `queue.ts`). Valt Mistral uit, dan doet de proxy de opname met `gpt-transcribe` en de prompt die de app daarvoor meestuurt (`transcribeMistral` in `worker/transcribe.ts`, `docs/proxy.md`); de uitspraak bewaart het model dat het echt deed (`stt_terugval`). Plan en uitslagen: `docs/plan-spraakherkenning.md`.
+- **Spraakherkenning** (`src/lib/processing/transcribe.ts`): `gpt-transcribe`; voor de testset ook `gpt-4o-transcribe`, `gpt-4o-mini-transcribe` en `whisper-1` (verdwijnen op 26 feb 2027). Elke testset-run meet ook "Verstaan" (staat de soortnaam in het transcript, `scripts/verstaan.ts`; `--verstaan` alleen dat). Ontwikkeloptie `mistral`: `voxtral-mini-transcribe-3-0` (`MISTRAL_MODEL`) zonder prompt, met een woordenlijst (`context_bias`) van de 100 eigen meest waargenomen vogels, aangevuld tot 100 met de startlijst (`src/lib/species/startList.ts`, wat testers het vaakst noemden; `scripts/startlijst.mjs`) en de gewone vogels (`mistralBias`, 10 minuten bewaard in `queue.ts`). Valt Mistral uit, dan doet de proxy de opname met `gpt-transcribe` en de prompt die de app daarvoor meestuurt (`transcribeMistral` in `worker/transcribe.ts`, `docs/proxy.md`); de uitspraak bewaart het model dat het echt deed (`stt_terugval`). Plan en uitslagen: `docs/plan-spraakherkenning.md`.
 - **Vooropname** (ontwikkeloptie `vooropname`, `preRoll.ts`): met het sessiescherm in beeld en zonder trektelling blijft de microfoon aan via een `DelayNode` van 0,5 s; `startRecording({ preRoll })` begint dan een halve seconde vóór de druk (`Utterance.preRollMs`) en loopt na Stop een halve seconde door. Lukt opwarmen niet, dan gewoon opnemen.
 - **Welke microfoon** (`microphone.ts`): standaard die van de telefoon, ook met oortjes in (Bluetooth is belkwaliteit en vangt wind). `pickMicrophone` kiest hem aan de naam; koos de browser toch de oortjes, dan opent `openMicrophone` opnieuw met `exact` (log `mic_telefoon_gekozen`). Alleen de ontwikkeloptie `oortjesMicrofoon` kiest de oortjes. De service neemt altijd met de telefoon op.
 - **Teruggegeven prompt:** bij weinig spraak geeft de spraakherkenning soms een stuk van de prompt terug. `stripPromptEcho` haalt een reeks van minstens acht delen die in dezelfde volgorde in de prompt staan eruit; blijft er niets over, dan is het een uitspraak zonder spraak (`transcription.promptEcho`, log `transcribe_prompt_echo`).
@@ -74,7 +92,7 @@ Op het scherm **Doorluisteren**, in code en log `trektel`. Bewust achter een ins
 - **Proxy** (`worker/index.ts` met de routetabel en de eigenaarscontrole, `worker/transcribe.ts`, `worker/messages.ts`, `docs/proxy.md`): `/api/transcribe` laat voor installaties alleen modellen toe die per seconde rekenen (`gpt-transcribe`, `whisper-1`, Mistral met eigen sleutel `MISTRAL_API_KEY` en hooguit 1000 woorden in de lijst); de `gpt-4o`-modellen alleen voor de testset van de eigenaar. `/api/messages` laat alleen toegestane modellen, velden, tools en soorten inhoud door, hooguit 256 kB.
 - **Toegang** (`docs/proxy.md`): de app meldt zich aan als installatie (`/api/install`, `worker/install.ts`, `install.ts`) met Play Integrity of Turnstile en krijgt een ondertekend token; installaties zijn op Developer af te sluiten. Alleen de eigenaar heeft een code (`ACCESS_CODE`): Developer, Statistieken, kosten, feedback ophalen, geen snelheidslimiet.
 - **Meten:** per uitspraak appversie, model, promptversie, context en tijden per stap, en of de app op de achtergrond stond. Het gebeurtenissenlog (tabel `events`) houdt fouten, netwerk, voor-/achtergrond en GPS bij. Alles in de JSON-export op Developer (`#developer`, alleen de eigenaar) en bij het delen.
-- **Kosten:** verbruik per verzoek in D1 (`worker/usage.ts`); Developer rekent om met `src/lib/costs.ts` en zet de echte rekening ernaast (`worker/billing.ts`). De testset telt mee (`FLUISTERVINK_USAGE_ONLINE`).
+- **Kosten:** verbruik per verzoek in D1 (`worker/usage.ts`); Developer rekent om met `src/lib/owner/costs.ts` en zet de echte rekening ernaast (`worker/billing.ts`). De testset telt mee (`FLUISTERVINK_USAGE_ONLINE`).
 - **Statistieken** (`#statistieken`, `stats.ts`, `/api/stats`, `/api/testers`): alleen totalen, percentages vanaf 5 mensen; installaties van de eigenaar tellen als de eigenaar, die van vóór `LAUNCH_DAY` standaard niet mee. Kosten per functie, versie en taal via `usageHeaders` in `api.ts`. Verbruik per installatie blijft 13 maanden (`pruneUsage`). De anonieme samenvatting per sessie (`summaries.ts`) bevat de afwijkende keuzes (`changedSettings.ts`, `Session.settings`) en of de sessie onderweg was of op één plek (`spreadOf`, 250 m; alleen dat woord gaat mee); Statistieken toont per soort sessie (`perSessionKind`).
 - **Delen met de ontwikkelaar** (`share.ts`, `/api/feedback`, `worker/feedback.ts`, KV `FEEDBACK`): gestopte sessies na toestemming, opnames alleen apart aangezet (wie deelt en al iets heeft ingesproken, krijgt één keer de vraag op het hoofdscherm: `shareAudioChoiceMade`, kaart in `Home.svelte`; ja of nee, daarna niet meer). Cijferreeksen en e-mailadressen gaan niet mee, hun opname ook niet (`personalData.ts`). Ophalen: `npm run feedback -- pull | notes | verwerkt | wipe`.
 
@@ -96,4 +114,4 @@ Zie `docs/omgevingen.md`. Beta = branch `main` (`fluistervink.stephanmullernl.wo
 
 ## Changelog
 
-`src/lib/changelog.ts`, onder de datum van de merge, bij het passende onderwerp (`TOPICS`). Te zien op `#nieuw`, ook na een update (`UpdateStatus.svelte`). Geen ontwikkelopties of schermen van de eigenaar. Bij elke release naar stable de oudere dagen inkorten tot één lijst zonder onderwerpen (`items` in plaats van `topics`).
+`src/lib/pages/changelog.ts`, onder de datum van de merge, bij het passende onderwerp (`TOPICS`). Te zien op `#nieuw`, ook na een update (`UpdateStatus.svelte`). Geen ontwikkelopties of schermen van de eigenaar. Bij elke release naar stable de oudere dagen inkorten tot één lijst zonder onderwerpen (`items` in plaats van `topics`).

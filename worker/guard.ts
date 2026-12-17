@@ -13,7 +13,7 @@
 // het later opnieuw (share.ts). Er gaat dus niets verloren. Bij een grens voor
 // iedereen krijgt de eigenaar een waarschuwing (alert.ts).
 
-import { dayOf, rowCost, type UsageRow } from '../src/lib/costs';
+import { dayOf, rowCost, type UsageRow } from '../src/lib/owner/costs';
 import {
   DAILY_BUDGET_USD,
   NEW_INSTALLS_PER_DAY,

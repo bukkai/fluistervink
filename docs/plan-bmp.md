@@ -47,7 +47,7 @@ Uit de [Handleiding BMP en kolonievogels 2024](https://pub.sovon.nl/static/publi
 | 15 nest met eieren | bezet nest met eieren (3114) | nee |
 | 16 nest met jongen | bezet nest met jongen (3115) | nee |
 
-Codes 4 en 8 gebruik je in het veld niet. De ID's komen uit `data/attributen-vogels.json`, de kolom rechts uit `FIELD_ACTIVITIES` in `src/lib/vocab.ts`. Dat de vertaling echt één op één is, nog nagaan bij Sovon (vraag 3).
+Codes 4 en 8 gebruik je in het veld niet. De ID's komen uit `data/attributen-vogels.json`, de kolom rechts uit `FIELD_ACTIVITIES` in `src/lib/species/vocab.ts`. Dat de vertaling echt één op één is, nog nagaan bij Sovon (vraag 3).
 
 ## Hoe Sovon de gegevens wil
 
@@ -70,7 +70,7 @@ Een import van een bestand noemt de handleiding niet, en we hebben er online ook
 
 ## Wat ontbreekt
 
-1. **Alle broedcodes.** De acht codes die het model nu niet kan kiezen (tabel; 28 niet, die heet in het Engels "territorial") in de prompt, met de regels uit de handleiding: twijfel tussen 2 en 3 wordt 2, van één paar alleen de hoogste code. Alleen in een BMP-modus, want meer opties in de prompt geven bij gewoon vogelen meer kans op een verkeerde keuze (opmerking bij `FIELD_ACTIVITIES`). Ook in de Engelse prompt (`src/lib/promptEn.ts`).
+1. **Alle broedcodes.** De acht codes die het model nu niet kan kiezen (tabel; 28 niet, die heet in het Engels "territorial") in de prompt, met de regels uit de handleiding: twijfel tussen 2 en 3 wordt 2, van één paar alleen de hoogste code. Alleen in een BMP-modus, want meer opties in de prompt geven bij gewoon vogelen meer kans op een verkeerde keuze (opmerking bij `FIELD_ACTIVITIES`). Ook in de Engelse prompt (`src/lib/processing/promptEn.ts`).
 2. **De plek van de vogel, precies genoeg.** De GPS geeft de plek van de teller, met een paar meter afwijking. Autocluster rekent met afstanden tussen stippen, dus een fout van tientallen meters kan twee territoria samenvoegen of er één splitsen. Opties: richting en afstand in de uitspraak (kan al), de richting van de telefoon (kompas) gebruiken bij "voor me", of thuis per waarneming een speld zetten. Dat laatste is nauwkeurig maar kost tijd, en die tijdwinst ten opzichte van Avimap is juist het doel.
 3. **Uitsluitend of dezelfde.** "Nog een tjiftjaf" is een nieuw territorium, "de tjiftjaf zit nu verderop" een extra waarneming. Het model heeft daar al `add_observation` en `update_observation` voor, maar niet het begrip "extra waarneming", die bewaard moet blijven en niet meetelt.
 4. **Plot en bezoek.** Een sessie hoort bij een plot (naam, en eventueel de grens als lijn op de kaart) en heeft een type bezoek (zonsopgang, dag, avond, nacht). Datumgrenzen en territoria zijn het werk van Autocluster, niet van ons.
