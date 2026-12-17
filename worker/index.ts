@@ -442,6 +442,18 @@ function cleanLabel(raw: string): string | undefined {
   return label || undefined;
 }
 
+type InstallListItem = Awaited<ReturnType<typeof installList>>[number];
+
+/**
+ * Staat in de lijst op Developer: niet opgeruimd, of opgeruimd en sindsdien
+ * iets gedaan. Dezelfde regel voor het tonen en het opruimen.
+ */
+function isListed({ hidden, hiddenAt, ...t }: InstallListItem): boolean {
+  return (
+    !hidden || (!t.blocked && (hiddenAt === undefined ? hasActivity(t) : activeAfter(t, hiddenAt)))
+  );
+}
+
 /**
  * Installaties beheren vanuit de app (alleen de eigenaar).
  *
@@ -455,12 +467,7 @@ function cleanLabel(raw: string): string | undefined {
  */
 async function testers(request: Request, env: WorkerEnv): Promise<Response> {
   if (request.method === 'GET') {
-    // Opgeruimd en sindsdien iets gedaan: weer in de lijst
-    const shown = (await installList(env)).filter(
-      ({ hidden, hiddenAt, ...t }) =>
-        !hidden ||
-        (!t.blocked && (hiddenAt === undefined ? hasActivity(t) : activeAfter(t, hiddenAt))),
-    );
+    const shown = (await installList(env)).filter(isListed);
     return json({ testers: shown.map(({ hidden: _, hiddenAt: __, ...t }) => t) });
   }
   const params = new URL(request.url).searchParams;
@@ -475,7 +482,9 @@ async function testers(request: Request, env: WorkerEnv): Promise<Response> {
     }
     const now = Date.now();
     const unused = (await installList(env, { strict: true })).filter(
-      (t) => !t.hidden && (cleanup === '1' ? isUnused(t) : isLeftover(t, since)),
+      // Wat in de lijst staat, ook als het eerder opgeruimd was en terugkwam;
+      // anders blijft zo'n installatie op Developer staan als op te ruimen
+      (t) => isListed(t) && (cleanup === '1' ? isUnused(t) : isLeftover(t, since)),
     );
     const cleaned: string[] = [];
     for (const { name } of unused) {
