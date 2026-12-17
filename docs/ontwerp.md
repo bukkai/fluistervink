@@ -80,7 +80,7 @@ Op het scherm **Doorluisteren**, in code en log `trektel`. Bewust achter een ins
 
 ## Privacy, uitleg en welkom
 
-- **Privacy** (`Privacy.svelte` en `Privacy.en.svelte`, ook `/privacy` en `/privacy-en` zonder JavaScript via `build/privacyPage.ts`, voor Google Play): wat waarheen gaat (OpenAI, Anthropic, waarneming.nl, OpenStreetMap, Play Integrity en Turnstile, gedeelde gegevens) en wat de gebruiker zelf kan, met het beleid van de aanbieders met bron en datum. Workers Logs zonder invocation logs (die bevatten het adres, bij `/api/area` met coördinaten).
+- **Privacy** (`Privacy.svelte` en `Privacy.en.svelte`, ook `/privacy` en `/privacy-en` zonder JavaScript via `build/privacyPage.ts`, voor Google Play): wat waarheen gaat (Mistral, OpenAI, Anthropic, waarneming.nl, OpenStreetMap, Play Integrity en Turnstile, gedeelde gegevens) en wat de gebruiker zelf kan, met het beleid van de aanbieders met bron en datum. Workers Logs zonder invocation logs (die bevatten het adres, bij `/api/area` met coördinaten).
 - **Uitleg** (`HowItWorks.svelte`, `HowItWorks.en.svelte`): inspreken, verbeteren, trilpatronen, nalopen, feedback, en eerlijk over wat AI kan.
 - **Welkom** voor wie nog geen sessie had (`Welcome.svelte`, `welcome.ts`): wat de app doet, alvast toestemming voor microfoon en locatie, "Probeer het eens" (`TryOut.svelte`, `tryout.ts`: echte verwerking, niets bewaard, alleen `tryout` in het log), en de vraag over delen. Na Overslaan stelt het hoofdscherm die vraag.
 

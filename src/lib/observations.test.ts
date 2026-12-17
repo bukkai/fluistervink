@@ -49,7 +49,6 @@ import {
   waitingFor,
 } from './queue';
 import { gps } from './location.svelte';
-import { setDevOption } from './devOptions';
 import { setPreference } from './preferences';
 import { UNKNOWN_PLACE_ACCURACY } from './spokenPlace';
 import { distanceMeters } from './geo';
@@ -2384,12 +2383,10 @@ describe('terugval bij Mistral', () => {
         return answer();
       }),
     );
-    setDevOption('mistral', true);
     model.respond = () => toolResponse(['add_observation', { species_id: VINK, count: 1 }]);
   });
 
   afterEach(() => {
-    setDevOption('mistral', false);
     stopWaiting();
     vi.unstubAllGlobals();
   });

@@ -26,9 +26,9 @@
  *   (preRoll.ts; docs/plan-spraakherkenning.md, stap 2a). Met het scherm uit
  *   doet de service hetzelfde (Vooropname.java), in een app die de optie
  *   `vooropname` kent; niet samen met `wekwoord`
- * - `mistral`: spraakherkenning door Mistral (Voxtral) in plaats van OpenAI,
- *   met de eigen top 100 vogels als woordenlijst (transcribe.ts, `mistralBias`;
- *   docs/plan-spraakherkenning.md, stap 4)
+ * - `openai`: spraakherkenning door OpenAI (`gpt-transcribe`) in plaats van
+ *   Mistral, dat sinds de uitrol de standaard is (transcribe.ts,
+ *   `transcribeModel`; docs/plan-mistral-uitrol.md). Voor vergelijken en als noodgreep
  */
 export type DevOption =
   | 'oortjesMicrofoon'
@@ -38,7 +38,7 @@ export type DevOption =
   | 'broedcodes'
   | 'wekwoord'
   | 'vooropname'
-  | 'mistral';
+  | 'openai';
 
 const PREFIX = 'fluistervink.dev.';
 

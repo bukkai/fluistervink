@@ -35,6 +35,9 @@ export const CHANGELOG: ChangelogEntry[] = [
   {
     date: '2026-12-17',
     topics: {
+      Inspreken: [
+        'De app verstaat je nu met Mistral, een Frans bedrijf, in plaats van OpenAI, en kent de vogels die jij zelf het vaakst noemt. Alleen als Mistral even niet bereikbaar is, of als de app twijfelt tussen een paar soorten en nog eens naar je opname luistert, gaat de opname nog naar OpenAI. Bij Privacy staat wat waarheen gaat.',
+      ],
       'Over de app': [
         'Deel je al wat je inspreekt met de ontwikkelaar, dan vraagt het startscherm één keer of de opnames zelf ook mee mogen, zodat de stemherkenning beter kan worden. Je kiest ja of nee en ziet de vraag daarna niet meer; bij Instellingen verander je het altijd.',
       ],

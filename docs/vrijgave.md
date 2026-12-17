@@ -47,14 +47,13 @@ Elke opname begint een halve seconde vóór de druk op de knop, zodat het eerste
 - **Nagaan:** in Developer `preroll_warm` (met `state: "running"`; `suspended` = de browser hield hem tegen) en bij elke uitspraak `preRollMs`. Met de testset (Verstaan) vergelijken: minder "begin weg" in Niet verstaan. En of een podcast via Bluetooth blijft spelen met de microfoon steeds aan.
 - **Lanceren:** als het helpt, een keuze voor iedereen of gewoon aan; dan `#privacy` (de microfoon staat aan zolang de sessie open is) en een regel in de changelog.
 
-### Spraakherkenning door Mistral (`mistral`)
+### Spraakherkenning door Mistral (voor iedereen)
 
-Uitspraken gaan naar Mistral (Voxtral Mini Transcribe 3) in plaats van OpenAI, met als woordenlijst de 100 vogels die je zelf het vaakst waarnam (met weinig eigen waarnemingen aangevuld met de startlijst van wat testers het vaakst noemden, `src/lib/startList.ts`). Op 170 opnames van 12 dec 82% van de soortnamen verstaan tegen 81% voor `gpt-transcribe`; voor iemand zonder eigen waarnemingen 81% (de startlijst, gemeten 17 dec; de gewone vogels gaven 77%), dus evenveel; $0,0035 tegen $0,0045 per minuut; een Europees bedrijf. Plan: `docs/plan-spraakherkenning.md`, stap 4.
+Sinds de uitrol (17 dec 2026, `docs/plan-mistral-uitrol.md`) gaan uitspraken naar Mistral (Voxtral Mini Transcribe 3) in plaats van OpenAI, met als woordenlijst de 100 vogels die je zelf het vaakst waarnam (de laatste weken zwaarder), aangevuld met een startlijst van wat testers het vaakst noemden (`src/lib/startList.ts`). Voor een nieuwe gebruiker 81% van de soortnamen verstaan, evenveel als `gpt-transcribe`; met eigen waarnemingen 83%; $0,0035 tegen $0,0045 per minuut; een Europees bedrijf. Valt Mistral uit, dan doet de proxy de opname met `gpt-transcribe`. De ontwikkeloptie `openai` zet het voor één toestel terug.
 
-- **Soort:** web en proxy; geen nieuwe app-versie nodig. In de Worker het geheim `MISTRAL_API_KEY` (beta en stable).
-- **Prijs:** een tweede aanbieder voor de opnames. Een uitspraak die eerder door OpenAI ging, gaat met "Opnieuw" door Mistral.
-- **Nagaan:** in Developer per uitspraak `transcription.model`; met de testset (`--stt voxtral-mini-transcribe-3-0 --verstaan`; die geeft geen eigen tellingen mee, dus meet de lijst voor een nieuwe gebruiker). In het veld: verhaspelde gewone namen ("Dank u wel" voor "een ooievaar").
-- **Lanceren:** pas als het ook voor nieuwe gebruikers niet slechter is (bijvoorbeeld OpenAI tot iemand genoeg eigen waarnemingen heeft); dan gewoon aan (geen keuze), dan `#privacy` en `Privacy.en.svelte` (de opnames gaan naar Mistral in plaats van OpenAI), de Gegevensveiligheid in Play, de uitleg als die OpenAI noemt, `TRANSCRIBE_MODEL` omzetten en een regel in de changelog.
+- **Soort:** web en proxy; geen nieuwe app-versie nodig. In de Worker het geheim `MISTRAL_API_KEY` (beta en stable); zonder dat gaat elke uitspraak via de terugval naar `gpt-transcribe`.
+- **Vóór stable:** `MISTRAL_API_KEY` in de stable-omgeving, `Privacy.svelte` en `Privacy.en.svelte` (staan klaar), de Gegevensveiligheid in Play (`docs/play-store/README.md`), en `npm run release`. Nakijken bij Mistral: of de dertig dagen bewaren ook voor spraak geldt en of een Zero Data Retention-verzoek de moeite waard is.
+- **Nagaan:** in Developer per uitspraak `transcription.model` (bij een terugval `gpt-transcribe`, met de gebeurtenis `stt_terugval`); een melding `mistral_terugval` per dag. In het veld: verhaspelde gewone namen ("Dank u wel" voor "een ooievaar").
 
 ### Zelf de plek kiezen (`plekKiezen`)
 
