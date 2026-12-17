@@ -132,7 +132,7 @@ const ROUTES: readonly Route[] = [
   { path: '/api/guard', ownerOnly: true, handle: ({ request, env }) => guard(request, env) },
 ];
 
-/** De routetabel, voor de test (een functie: de Workers-runtime kent alleen functies en klassen als export) */
+/** De routetabel, voor de test (als functie: een losse functie als export werkt al in de Worker, zie cleanUp) */
 export function routes(): readonly Route[] {
   return ROUTES;
 }
