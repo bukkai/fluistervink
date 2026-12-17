@@ -32,9 +32,11 @@ Meting: `--stt voxtral-mini-transcribe-3-0 --verstaan` op de 170 opnames (`tests
 
 Daarna: een lijst die met het seizoen meebeweegt (zomergasten in zomer), zoals gepland bij `plan-insecten.md`; voor de eerste uitrol volstaat een vaste lijst met de najaarssoorten en de gewone zomervogels erbij.
 
-### 2. Eigen waarnemingen blijven voorgaan
+### 2. Eigen waarnemingen blijven voorgaan, de laatste weken zwaarder
 
-Zoals nu: de eigen top 100, met wat ontbreekt aangevuld uit de startlijst (nu uit de gewone vogels, `mistralBias` in `src/lib/transcribe.ts`). Eigen soorten tellen pas mee als er genoeg zijn; dat wordt in de meting van stap 1 uitgeprobeerd (bijvoorbeeld de eigen top 30 plus de startlijst).
+Zoals nu: de eigen top 100, met wat ontbreekt aangevuld uit de startlijst en daarna uit de gewone vogels (`mistralBias` in `src/lib/transcribe.ts`). Sinds 17 dec tellen eigen waarnemingen naar leeftijd mee (`src/lib/recency.ts`): elke 60 dagen half zo zwaar, nooit nul. Zo beweegt de lijst met het seizoen van de gebruiker mee, zonder dat er iets gedeeld wordt. Niet gemeten op de testset (geen gebruiker met een jaar aan waarnemingen); te volgen in het veld. Hoeveel eigen soorten genoeg zijn om de startlijst te laten vallen, is ook nog niet gemeten (bijvoorbeeld de eigen top 30 plus de startlijst).
+
+Voor het voorjaar: een vaste lijst per seizoen (twee- of vierwekelijks) als startlijst, zie "Daarna" bij stap 1.
 
 ### 3. Wat nog gemeten moet worden voor het voor iedereen gaat
 

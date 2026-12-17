@@ -34,6 +34,7 @@ import {
   transcribePromptVersionFor,
 } from './transcribe';
 import { needsSecondChance, secondChance } from './secondChance';
+import { recencyWeight } from './recency';
 import { attachPosition } from './utterancePosition';
 import { noteTrektelChunk } from './trektelGepraat';
 import { checkZeemeeuw } from './zeemeeuw.svelte';
@@ -794,10 +795,14 @@ export function usageKind(utterance: Utterance, session: Session | undefined): U
 let countsCache: { at: number; counts: Map<number, number> } | undefined;
 const COUNTS_MAX_AGE_MS = 10 * 60 * 1000;
 
+/** Eigen soorten voor de woordenlijst van Mistral, de laatste weken zwaarder (`recencyWeight`) */
 async function speciesCounts(): Promise<Map<number, number>> {
   if (countsCache && Date.now() - countsCache.at < COUNTS_MAX_AGE_MS) return countsCache.counts;
   const counts = new Map<number, number>();
-  await db.observations.each((o) => counts.set(o.speciesId, (counts.get(o.speciesId) ?? 0) + 1));
+  const now = Date.now();
+  await db.observations.each((o) =>
+    counts.set(o.speciesId, (counts.get(o.speciesId) ?? 0) + recencyWeight(o.observedAt, now)),
+  );
   countsCache = { at: Date.now(), counts };
   return counts;
 }
