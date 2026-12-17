@@ -49,7 +49,7 @@ Elke opname begint een halve seconde vóór de druk op de knop, zodat het eerste
 
 ### Spraakherkenning door Mistral (`mistral`)
 
-Uitspraken gaan naar Mistral (Voxtral Mini Transcribe 3) in plaats van OpenAI, met als woordenlijst de 100 vogels die je zelf het vaakst waarnam (met weinig eigen waarnemingen aangevuld met de gewone). Op 170 opnames van 12 dec 82% van de soortnamen verstaan tegen 81% voor `gpt-transcribe`; voor iemand zonder eigen waarnemingen 77% (de gewone vogels), dus slechter; $0,0035 tegen $0,0045 per minuut; een Europees bedrijf. Plan: `docs/plan-spraakherkenning.md`, stap 4.
+Uitspraken gaan naar Mistral (Voxtral Mini Transcribe 3) in plaats van OpenAI, met als woordenlijst de 100 vogels die je zelf het vaakst waarnam (met weinig eigen waarnemingen aangevuld met de startlijst van wat testers het vaakst noemden, `src/lib/startList.ts`). Op 170 opnames van 12 dec 82% van de soortnamen verstaan tegen 81% voor `gpt-transcribe`; voor iemand zonder eigen waarnemingen 81% (de startlijst, gemeten 17 dec; de gewone vogels gaven 77%), dus evenveel; $0,0035 tegen $0,0045 per minuut; een Europees bedrijf. Plan: `docs/plan-spraakherkenning.md`, stap 4.
 
 - **Soort:** web en proxy; geen nieuwe app-versie nodig. In de Worker het geheim `MISTRAL_API_KEY` (beta en stable).
 - **Prijs:** een tweede aanbieder voor de opnames. Een uitspraak die eerder door OpenAI ging, gaat met "Opnieuw" door Mistral.

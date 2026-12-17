@@ -77,15 +77,16 @@ describe('Mistral (ontwikkeloptie mistral)', () => {
     const { model, prompt, bias } = sent();
     expect(model).toBe(MISTRAL_MODEL);
     expect(prompt).toBeUndefined();
-    // Met maar twee eigen soorten aangevuld met de gewone, tot 118
-    expect(bias).toHaveLength(118);
-    expect(new Set(bias).size).toBe(118);
+    // Met maar twee eigen soorten aangevuld met de startlijst, tot 100
+    expect(bias).toHaveLength(MISTRAL_BIAS_SIZE);
+    expect(new Set(bias).size).toBe(MISTRAL_BIAS_SIZE);
     expect(bias!.slice(0, 2)).toEqual(['Koolmees', 'IJsvogel']);
   });
 
-  it('zonder eigen waarnemingen de gewoonste vogels; in het Engels Engelse namen', () => {
+  it('zonder eigen waarnemingen de startlijst; in het Engels Engelse namen', () => {
     const common = mistralBias(new Map(), 'nl');
-    expect(common).toHaveLength(118);
+    expect(common).toHaveLength(MISTRAL_BIAS_SIZE);
+    expect(common.slice(0, 3)).toEqual(['Merel', 'Houtduif', 'Zwarte Kraai']);
     expect(common).toContain('Vink');
     expect(common).not.toContain('tova');
     expect(mistralBias(new Map(), 'en')).toContain('Eurasian Chaffinch');
