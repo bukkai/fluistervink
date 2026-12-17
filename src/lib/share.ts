@@ -20,6 +20,8 @@ import { hasPersonalData, redactDeep } from './personalData';
 
 const ENABLED_KEY = 'fluistervink.share';
 const AUDIO_KEY = 'fluistervink.shareAudio';
+/** Gezet zodra de keuze over opnames bewust gemaakt is (kaart of Instellingen) */
+const AUDIO_ASKED_KEY = 'fluistervink.shareAudioAsked';
 const SENT_KEY = 'fluistervink.shared';
 /** Willekeurige id van dit apparaat (deze database), voor de losse feedback. */
 const DEVICE_KEY = 'fluistervink.device';
@@ -108,11 +110,14 @@ export function shareAudio(): boolean {
 
 /** Heeft de gebruiker al gekozen of de opnames ook mogen mee? (de vraag op het hoofdscherm) */
 export function shareAudioChoiceMade(): boolean {
-  return read<boolean | undefined>(AUDIO_KEY, undefined) !== undefined;
+  // Een "uit" van vóór de vraag (zonder dit vlag) telt niet: die stond er ook bij wie het vinkje
+  // ooit even aan- en uitzette, zonder dat de app iets gevraagd had.
+  return read(AUDIO_ASKED_KEY, false) || shareAudio();
 }
 
 export function setShareAudio(on: boolean): void {
   write(AUDIO_KEY, on);
+  write(AUDIO_ASKED_KEY, true);
   if (on) scheduleShare();
 }
 
