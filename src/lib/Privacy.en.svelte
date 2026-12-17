@@ -23,8 +23,10 @@
         been.
       </li>
       <li>
-        To turn your voice into an observation, the recording goes to OpenAI and the text to
-        Anthropic. They don’t train their models on it.
+        To turn your voice into an observation, the recording goes to Mistral and the text to
+        Anthropic. They don’t train their models on it. Only if Mistral is briefly unreachable, or
+        if the app is torn between a few species and listens to the recording once more, does the
+        recording go to OpenAI.
       </li>
       <li>
         You only share with the developer if you say yes to that. Otherwise the developer only sees
@@ -48,14 +50,22 @@
   <div class="card-body">
     <h3>Processing your voice</h3>
     <p>
-      Two services turn what you say into an observation. This goes through Fluistervink’s own
+      Three services turn what you say into an observation. This goes through Fluistervink’s own
       server, so without your IP address or name.
     </p>
     <dl>
+      <dt>Mistral</dt>
+      <dd>
+        The recording of a voice note, with a list of bird names (the species you saw most often
+        yourself, filled up with common birds), to turn it into text. Mistral is a French company.
+        According to Mistral not used for training and stored for at most thirty days to detect
+        misuse.
+      </dd>
       <dt>OpenAI</dt>
       <dd>
-        The recording of a voice note, with a list of bird names, to turn it into text. According to
-        OpenAI not stored and not used for training.
+        The same recording, but only if Mistral is briefly unreachable, and if the app is torn
+        between a few species and has the recording understood once more. With a list of bird names.
+        According to OpenAI not stored and not used for training.
       </dd>
       <dt>Anthropic</dt>
       <dd>
@@ -68,7 +78,7 @@
     <p>
       With Continuous listening or during a garden count the microphone stays on until you stop, and
       the app cuts the recording into pieces of about a minute. Pieces without speech are thrown
-      away right away; the rest goes to OpenAI and Anthropic like any voice note, also if someone
+      away right away; the rest goes to Mistral and Anthropic like any voice note, also if someone
       else nearby is talking.
     </p>
   </div>
@@ -252,7 +262,10 @@
 </section>
 
 <p class="sources">
-  Updated on 13 December 2026. Sources, checked on 25 November 2026:
+  Updated on 17 December 2026. Sources, checked on 25 November 2026 (Mistral on 17 December):
+  <a href="https://legal.mistral.ai/terms/privacy-policy/" target="_blank" rel="noopener">
+    Mistral
+  </a>,
   <a href="https://developers.openai.com/api/docs/guides/your-data" target="_blank" rel="noopener">
     OpenAI
   </a>,

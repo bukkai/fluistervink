@@ -29,8 +29,10 @@
         van waar je geweest bent.
       </li>
       <li>
-        Om je stem om te zetten in een waarneming gaat de opname naar OpenAI en de tekst naar
-        Anthropic. Die trainen er hun modellen niet mee.
+        Om je stem om te zetten in een waarneming gaat de opname naar Mistral en de tekst naar
+        Anthropic. Die trainen er hun modellen niet mee. Alleen als Mistral even niet bereikbaar is,
+        of als de app twijfelt tussen een paar soorten en nog eens naar de opname luistert, gaat de
+        opname naar OpenAI.
       </li>
       <li>
         Met de ontwikkelaar deel je alleen als je daar ja op zegt. Anders ziet de ontwikkelaar
@@ -54,14 +56,22 @@
   <div class="card-body">
     <h3>Je stem verwerken</h3>
     <p>
-      Twee diensten zetten om wat je zegt. Dat gaat via de eigen server van Fluistervink, dus zonder
+      Drie diensten zetten om wat je zegt. Dat gaat via de eigen server van Fluistervink, dus zonder
       je IP-adres of naam.
     </p>
     <dl>
+      <dt>Mistral</dt>
+      <dd>
+        De opname van een uitspraak, met een lijst vogelnamen (de soorten die je zelf het vaakst
+        waarnam, aangevuld met gewone vogels), om er tekst van te maken. Mistral is een Frans
+        bedrijf. Volgens Mistral niet gebruikt voor training en hooguit dertig dagen bewaard om
+        misbruik op te sporen.
+      </dd>
       <dt>OpenAI</dt>
       <dd>
-        De opname van een uitspraak, met een lijst vogelnamen, om er tekst van te maken. Volgens
-        OpenAI niet bewaard en niet gebruikt voor training.
+        Dezelfde opname, maar alleen als Mistral even niet bereikbaar is, en als de app twijfelt
+        tussen een paar soorten en de opname nog eens laat verstaan. Met een lijst vogelnamen.
+        Volgens OpenAI niet bewaard en niet gebruikt voor training.
       </dd>
       <dt>Anthropic</dt>
       <dd>
@@ -74,7 +84,7 @@
     <p>
       Met Doorluisteren of bij een tuintelling blijft de microfoon aan tot je stopt, en knipt de app
       de opname in stukken van ongeveer een minuut. Stukken zonder spraak gooit de app meteen weg;
-      de rest gaat zoals elke uitspraak naar OpenAI en Anthropic, ook als iemand anders in de buurt
+      de rest gaat zoals elke uitspraak naar Mistral en Anthropic, ook als iemand anders in de buurt
       praat.
     </p>
   </div>
@@ -257,7 +267,10 @@
 </section>
 
 <p class="sources">
-  Bijgewerkt op 13 december 2026. Bronnen, nagekeken op 25 november 2026:
+  Bijgewerkt op 17 december 2026. Bronnen, nagekeken op 25 november 2026 (Mistral op 17 december):
+  <a href="https://legal.mistral.ai/terms/privacy-policy/" target="_blank" rel="noopener">
+    Mistral
+  </a>,
   <a href="https://developers.openai.com/api/docs/guides/your-data" target="_blank" rel="noopener">
     OpenAI
   </a>,

@@ -21,7 +21,7 @@ Education (daar staan Merlin, eBird, BirdNET en iNaturalist), met tags over voge
 
 ## Gegevensveiligheid
 
-Overal alleen **Collected**, nergens **Shared**: OpenAI, Anthropic, Cloudflare, Google (Play Integrity), waarneming.nl (gebiedsnaam) en OpenStreetMap (kaarttegels) verwerken namens ons (service providers); export en back-up doet de gebruiker zelf. "Processed ephemerally" overal **No**: elk type wordt ook ergens bewaard (delen, verbruik).
+Overal alleen **Collected**, nergens **Shared**: Mistral, OpenAI, Anthropic, Cloudflare, Google (Play Integrity), waarneming.nl (gebiedsnaam) en OpenStreetMap (kaarttegels) verwerken namens ons (service providers); export en back-up doet de gebruiker zelf. "Processed ephemerally" overal **No**: elk type wordt ook ergens bewaard (delen, verbruik).
 
 | Gegevenstype | Required / optional | Purposes |
 | --- | --- | --- |
@@ -143,7 +143,7 @@ GEEN ACCOUNT, GEEN ADVERTENTIES
 Fluistervink is gratis, zonder account en zonder advertenties. Alles wat je inspreekt staat eerst op je eigen telefoon. Bij Instellingen maak je een back-up.
 
 OPEN OVER AI
-Om je stem te verstaan gaat je opname naar OpenAI, en om er een waarneming van te maken gaat de tekst naar Anthropic. Die gebruiken het niet om hun modellen te trainen. De app kiest alleen soorten uit de soortenlijst van waarneming.nl en verzint geen vogels, maar kan je wel verkeerd verstaan, vooral in de wind. Daarom loop je thuis na.
+Om je stem te verstaan gaat je opname naar Mistral (alleen bij een storing of twijfel tussen soorten naar OpenAI), en om er een waarneming van te maken gaat de tekst naar Anthropic. Die gebruiken het niet om hun modellen te trainen. De app kiest alleen soorten uit de soortenlijst van waarneming.nl en verzint geen vogels, maar kan je wel verkeerd verstaan, vooral in de wind. Daarom loop je thuis na.
 
 Fluistervink is een persoonlijk project en staat los van waarneming.nl en Observation.org.
 

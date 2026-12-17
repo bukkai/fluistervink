@@ -205,10 +205,10 @@
   <div class="card-body">
     <h3>What AI does</h3>
     <p>
-      A program from OpenAI (the makers of ChatGPT) turns your recording into text. Then Claude, the
-      AI from Anthropic, works out what you mean. It only picks from a fixed list of species found
-      in the Netherlands (birds, and other animals if you have that switched on), so it can’t make
-      up species. If the app is torn between a few species, it first listens to your recording once
+      A program from Mistral (a French company) turns your recording into text. Then Claude, the AI
+      from Anthropic, works out what you mean. It only picks from a fixed list of species found in
+      the Netherlands (birds, and other animals if you have that switched on), so it can’t make up
+      species. If the app is torn between a few species, it first listens to your recording once
       more by itself. When in doubt, for a very rare species, or for a recording with hardly any
       words, the observation becomes uncertain.
     </p>

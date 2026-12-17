@@ -56,17 +56,16 @@ describe('transcribe', () => {
   });
 });
 
-describe('Mistral (ontwikkeloptie mistral)', () => {
-  afterEach(() => setDevOption('mistral', false));
+describe('Mistral (standaard)', () => {
+  afterEach(() => setDevOption('openai', false));
 
-  it('kiest Mistral alleen met de ontwikkeloptie', () => {
-    expect(transcribeModel()).toBe('gpt-transcribe');
-    setDevOption('mistral', true);
+  it('kiest Mistral, behalve met de ontwikkeloptie openai', () => {
     expect(transcribeModel()).toBe(MISTRAL_MODEL);
+    setDevOption('openai', true);
+    expect(transcribeModel()).toBe('gpt-transcribe');
   });
 
   it('stuurt de eigen top 100 als woordenlijst, met de prompt voor de terugval', async () => {
-    setDevOption('mistral', true);
     // Koolmees (vaak), ijsvogel (één keer); de rest aangevuld met de gewoonste
     await transcribe(audio, {
       speciesCounts: new Map([
