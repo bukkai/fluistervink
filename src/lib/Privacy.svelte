@@ -110,8 +110,10 @@
     <p>
       Alleen de ontwikkelaar leest het, bij Cloudflare en op de eigen computer van de ontwikkelaar,
       om de app te verbeteren. Soms gaat het opnieuw door de spraakherkenning en het model, om een
-      verbetering te testen. Verder gaat het nergens heen. Het staat onder de naam van je
-      installatie en blijft tot je vraagt het te wissen: mail naar
+      verbetering te testen. Gedeelde opnames kunnen ook dienen om te testen en te trainen of de app
+      het woord "Fluistervink" herkent, zodat je later zonder knop kunt beginnen. Een herkenner die
+      daaruit volgt, kan in de app komen; de opnames zelf niet. Verder gaat het nergens heen. Het
+      staat onder de naam van je installatie en blijft tot je vraagt het te wissen: mail naar
       <a href="mailto:{CONTACT}">{CONTACT}</a>, of stuur feedback zolang delen aan staat.
     </p>
   </div>
