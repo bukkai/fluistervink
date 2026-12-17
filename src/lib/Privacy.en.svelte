@@ -107,8 +107,11 @@
     <p>
       Only the developer reads it, at Cloudflare and on the developer’s own computer, to improve the
       app. Sometimes it goes through the speech recognition and the model again, to test an
-      improvement. Beyond that it goes nowhere. It is stored under the name of your installation and
-      kept until you ask for it to be erased: email
+      improvement. Shared recordings may also be used to test and train whether the app recognises
+      the word “Fluistervink”, so that you can start without a button later. A recogniser that comes
+      out of that may go into the app; the recordings themselves will not. Beyond that it goes
+      nowhere. It is stored under the name of your installation and kept until you ask for it to be
+      erased: email
       <a href="mailto:{CONTACT}">{CONTACT}</a>, or send feedback while sharing is on.
     </p>
   </div>
