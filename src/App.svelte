@@ -3,16 +3,17 @@
   import { formatCountdown, timeFormat } from './lib/format';
   import StillBirding from './lib/StillBirding.svelte';
   import { liveQuery } from 'dexie';
-  import { onDestroy, untrack } from 'svelte';
+  import { onDestroy } from 'svelte';
+  import { createShareVragen } from './lib/shareVragen.svelte';
+  import { createTuintelKlok } from './lib/tuintelKlok.svelte';
+  import { createVergetenSessie } from './lib/vergetenSessie.svelte';
+  import { guardTrektelScreens } from './lib/trektelBescherming.svelte';
   import {
-    checkStaleSession,
     formatDuration,
-    keepSession,
     listSessions,
     requestPersistentStorage,
     startSession,
     stopSession,
-    type StaleCheck,
   } from './lib/sessions';
   import ActiveSession from './lib/ActiveSession.svelte';
   import { ApiError, claimOwnInstall, getAccessCode, getTester, OWNER, ping } from './lib/api';
@@ -22,32 +23,12 @@
   import { preferenceOn } from './lib/preferences';
   import { CHANNEL } from './lib/log';
   import { vibrate } from './lib/feedback';
-  import { DEV_OPTION_EVENT, devOptionOn } from './lib/devOptions';
-  import {
-    TUINTEL_WARN_MS,
-    tuintelAvailable,
-    tuintelLeftMs,
-    tuintelPhase,
-  } from './lib/tuintelling';
   import { instance } from './lib/instance.svelte';
   import { processQueue } from './lib/queue';
   import { collectPendingScreenOffRecordings } from './lib/screenOff.svelte';
   import { syncSessionService } from './lib/sessionService';
-  import { LEAVE_TREKTEL_TEXT, leavesSessionScreen } from './lib/trektel';
-  import { stopTrektel, trektel } from './lib/trektelRecorder.svelte';
-  import { trektelBackGuard } from './lib/trektelBack';
   import { listenShortcut, setShortcut } from './lib/native';
-  import {
-    SHARE_CHANGED,
-    scheduleShare,
-    sentNoteIds,
-    setShareEnabled,
-    shareAudioChoiceMade,
-    shareChoiceMade,
-    setShareAudio,
-    shareEnabled,
-  } from './lib/share';
-  import { db } from './lib/db';
+  import { scheduleShare } from './lib/share';
   import { scheduleSummaries } from './lib/summaries';
   import DevNotes from './lib/DevNotes.svelte';
   import Developer from './lib/Developer.svelte';
@@ -88,19 +69,10 @@
   const sessions = liveQuery(listSessions);
   const devNotes = liveQuery(listDevNotes);
 
-  // Teller bij Feedback: alleen wat nog niet verstuurd is (zoals het
-  // Feedback-scherm). Opnieuw lezen na elke ronde en bij delen aan/uit.
-  let sharing = $state(shareEnabled());
-  let sentNotes = $state(sentNoteIds());
-  const onShareChanged = () => {
-    sharing = shareEnabled();
-    sentNotes = sentNoteIds();
-  };
-  window.addEventListener(SHARE_CHANGED, onShareChanged);
-  onDestroy(() => window.removeEventListener(SHARE_CHANGED, onShareChanged));
+  const shareVragen = createShareVragen(() => installProblem);
   let unsentNotes = $derived(
-    sharing
-      ? ($devNotes ?? []).filter((n) => !sentNotes.has(n.id)).length
+    shareVragen.sharing
+      ? ($devNotes ?? []).filter((n) => !shareVragen.sentNotes.has(n.id)).length
       : ($devNotes?.length ?? 0),
   );
 
@@ -147,31 +119,7 @@
   window.addEventListener('hashchange', onHashChange);
   onDestroy(() => window.removeEventListener('hashchange', onHashChange));
 
-  // Een trektelling loopt alleen op het hoofdscherm: elk ander scherm zet de
-  // microfoon uit (feedback 17 nov: naar Instellingen en de telling was weg).
-  // Daarom eerst vragen, bij elke link in de app (menu, kaartjes, tips).
-  const guardTrektel = (event: MouseEvent) => {
-    if (trektel.status === 'idle') return;
-    const link = event.target instanceof Element ? event.target.closest('a') : null;
-    if (!link || !leavesSessionScreen(link.getAttribute('href'))) return;
-    if (confirm(LEAVE_TREKTEL_TEXT)) return;
-    event.preventDefault();
-    menuOpen = false;
-  };
-  document.addEventListener('click', guardTrektel, true);
-  onDestroy(() => document.removeEventListener('click', guardTrektel, true));
-
-  // Hetzelfde voor de terugknop van Android en de browser (trektelBack.ts)
-  const backGuard = trektelBackGuard({
-    active: () => trektel.status !== 'idle',
-    ask: () => confirm(LEAVE_TREKTEL_TEXT),
-    stop: () => stopTrektel(),
-  });
-  $effect(() => {
-    if (trektel.status === 'idle') backGuard.disarm();
-    else backGuard.arm();
-  });
-  onDestroy(() => backGuard.dispose());
+  guardTrektelScreens(() => (menuOpen = false));
 
   let opened = $derived(
     route.startsWith('sessie/')
@@ -207,26 +155,6 @@
     return getTester() === OWNER;
   });
 
-  // Delen met de ontwikkelaar pas na toestemming (share.ts). Zolang er niet
-  // gekozen is, vraagt het hoofdscherm het; ook aan wie de app al had.
-  let askShare = $state(!shareChoiceMade());
-  function chooseShare(on: boolean) {
-    setShareEnabled(on);
-    askShare = false;
-  }
-
-  // Opnames delen: wie deelt en al iets heeft ingesproken, krijgt één keer de
-  // vraag of de opnames ook mee mogen (share.ts); ja of nee, daarna niet meer.
-  let askShareAudio = $state(!shareAudioChoiceMade());
-  const spoken = liveQuery(() => db.utterances.filter((u) => u.kind !== 'dev_note').count());
-  let showShareAudio = $derived(
-    askShareAudio && !askShare && sharing && ($spoken ?? 0) > 0 && !installProblem,
-  );
-  function chooseShareAudio(on: boolean) {
-    setShareAudio(on);
-    askShareAudio = false;
-  }
-
   // Klok voor de looptijd van de lopende sessie en de herinnering op het startscherm
   let now = $state(Date.now());
   const timer = setInterval(() => (now = Date.now()), 1000);
@@ -255,102 +183,26 @@
     start();
   });
 
-  // Vergeten sessie (sessions.ts): bij het openen van de app, en bij
-  // terugkomen uit de achtergrond (Android sluit de app niet altijd)
-  let stale = $state<StaleCheck>();
-  async function checkStale() {
-    const result = await checkStaleSession();
-    if (result) stale = result;
-    // Gestopt = klaar om te delen
-    if (result?.kind === 'stopped') scheduleShare();
-  }
-  checkStale();
-  const onVisible = () => {
-    if (document.hidden) return;
-    checkStale();
-    // Android kan de service intussen gestopt hebben
-    if (activeId) syncSessionService(activeId);
-  };
-  document.addEventListener('visibilitychange', onVisible);
-  onDestroy(() => document.removeEventListener('visibilitychange', onVisible));
-
-  let askStillBirding = $derived(
-    stale?.kind === 'ask' && stale.session.id === active?.id ? stale : undefined,
-  );
-
-  async function keepBirding() {
-    if (!askStillBirding) return;
-    await keepSession(askStillBirding.session.id);
-    stale = undefined;
-  }
-
-  /** Vergeten te stoppen: eindtijd is de laatste uitspraak, niet nu */
-  async function stopForgotten() {
-    if (!askStillBirding) return;
-    const { session, lastActivityAt } = askStillBirding;
-    stale = undefined;
-    await stopSession(session.id, lastActivityAt);
-    justStopped = session.id;
-    location.hash = `sessie/${session.id}`;
-  }
+  const vergeten = createVergetenSessie({
+    active: () => active,
+    activeId: () => activeId,
+    onstopped: (id) => {
+      justStopped = id;
+      location.hash = `sessie/${id}`;
+    },
+  });
 
   /** Net gestopte sessie, voor de bevestiging "opgeslagen" */
   let justStopped = $state<string>();
 
-  // Tuintelling (ontwikkeloptie, tuintelling.ts): een half uur vanaf het
-  // begin van het tellen, met een tril bij nog vijf minuten; daarna stopt de
-  // telling en de sessie vanzelf. Staat de app op de achtergrond en loopt de
-  // klok niet, dan gebeurt het bij terugkomen, met als eindtijd het eind van
-  // het half uur. Wie na afloop nog iets inspreekt ("nog iets vergeten?"),
-  // zet de sessie voort: dan geen klok en niet opnieuw stoppen.
-  let tuintelOn = $state(devOptionOn('tuintelling'));
-  $effect(() => {
-    const update = () => (tuintelOn = devOptionOn('tuintelling'));
-    window.addEventListener(DEV_OPTION_EVENT, update);
-    return () => window.removeEventListener(DEV_OPTION_EVENT, update);
+  const tuintel = createTuintelKlok({
+    active: () => active,
+    now: () => now,
+    onfinished: (id) => {
+      justStopped = id;
+      location.hash = `sessie/${id}`;
+    },
   });
-  // Met de ontwikkeloptie altijd, voor iedereen alleen rond het telweekend
-  let tuintelCan = $derived(tuintelAvailable(now, tuintelOn));
-  let tuintelPhaseNow = $derived(active ? tuintelPhase(active, now) : undefined);
-  let tuintelLeftRaw = $derived(active ? tuintelLeftMs(active, now) : undefined);
-  let tuintelOver = $derived(
-    active !== undefined &&
-      tuintelLeftRaw !== undefined &&
-      tuintelLeftRaw <= 0 &&
-      now + tuintelLeftRaw > (active.resumedAt ?? active.startedAt),
-  );
-  /** Klok in de kop, alleen zolang het half uur loopt */
-  let tuintelLeft = $derived(
-    tuintelLeftRaw !== undefined && tuintelLeftRaw > 0 ? tuintelLeftRaw : undefined,
-  );
-  /** Voor welke sessie al getrild/gestopt is, zodat het één keer gebeurt */
-  let tuintelWarned = '';
-  let tuintelStopped = '';
-  $effect(() => {
-    if (!active || tuintelLeftRaw === undefined) return;
-    const id = active.id;
-    if (tuintelOver && tuintelStopped !== id) {
-      tuintelStopped = id;
-      const endedAt = now + tuintelLeftRaw;
-      untrack(() => finishTuintel(id, endedAt));
-    } else if (
-      tuintelLeft !== undefined &&
-      tuintelLeft <= TUINTEL_WARN_MS &&
-      tuintelWarned !== id
-    ) {
-      tuintelWarned = id;
-      vibrate('tuintelBijna');
-    }
-  });
-
-  async function finishTuintel(id: string, endedAt: number) {
-    // Eerst de microfoon uit: het laatste stuk gaat nog gewoon de wachtrij in
-    stopTrektel();
-    await stopSession(id, endedAt);
-    justStopped = id;
-    vibrate('tuintelKlaar');
-    location.hash = `sessie/${id}`;
-  }
 
   /**
    * Na het stoppen meteen naar het nalopen van de sessie. `confirmed`: de
@@ -358,7 +210,7 @@
    */
   async function stop(confirmed = false) {
     // Na een tuintelling nog iets ingesproken: "Klaar" zonder vraag, terug naar het resultaat
-    if (!active || (!confirmed && tuintelPhaseNow !== 'after' && !confirm(t('app.confirmStop'))))
+    if (!active || (!confirmed && tuintel.phase !== 'after' && !confirm(t('app.confirmStop'))))
       return;
     const id = active.id;
     await stopSession(id);
@@ -457,11 +309,11 @@
       <div class="session-info">
         <h1>{active.place?.name ?? t('common.defaultSessionName')}</h1>
         <p class="muted">
-          {#if tuintelLeft !== undefined}
-            {t('app.tuintelLeft', { time: formatCountdown(tuintelLeft) })}
-          {:else if tuintelPhaseNow === 'before'}
+          {#if tuintel.left !== undefined}
+            {t('app.tuintelLeft', { time: formatCountdown(tuintel.left) })}
+          {:else if tuintel.phase === 'before'}
             {t('app.tuintelBefore')}
-          {:else if tuintelPhaseNow === 'after'}
+          {:else if tuintel.phase === 'after'}
             {t('app.tuintelAfter')}
           {:else}
             {t('app.since', { time: timeFormat.format(active.startedAt) })} ·
@@ -470,37 +322,37 @@
         </p>
       </div>
       <button class="stop" onclick={() => stop()}>
-        {tuintelPhaseNow === 'after' ? t('app.tuintelDone') : t('app.stop')}
+        {tuintel.phase === 'after' ? t('app.tuintelDone') : t('app.stop')}
       </button>
     </section>
-    {#if askStillBirding}
+    {#if vergeten.askStillBirding}
       <StillBirding
-        lastActivityAt={askStillBirding.lastActivityAt}
-        onkeep={keepBirding}
-        onstop={stopForgotten}
+        lastActivityAt={vergeten.askStillBirding.lastActivityAt}
+        onkeep={() => vergeten.keepBirding()}
+        onstop={() => vergeten.stopForgotten()}
       />
     {/if}
     <ActiveSession session={active} onstop={() => stop(true)} />
   {:else if showWelcome}
     <Welcome
-      askShare={askShare && !installProblem}
-      onshare={chooseShare}
+      askShare={shareVragen.askShare && !installProblem}
+      onshare={(on) => shareVragen.chooseShare(on)}
       onclose={() => (welcomeClosed = true)}
-      ontuintel={tuintelCan ? () => start({ tuintelling: true }) : undefined}
+      ontuintel={tuintel.can ? () => start({ tuintelling: true }) : undefined}
     />
   {:else}
     <Home
       sessions={$sessions}
       {now}
       {installProblem}
-      {stale}
-      ondismissstale={() => (stale = undefined)}
-      {askShare}
-      onshare={chooseShare}
-      askShareAudio={showShareAudio}
-      onshareaudio={chooseShareAudio}
+      stale={vergeten.stale}
+      ondismissstale={() => vergeten.dismiss()}
+      askShare={shareVragen.askShare}
+      onshare={(on) => shareVragen.chooseShare(on)}
+      askShareAudio={shareVragen.showShareAudio}
+      onshareaudio={(on) => shareVragen.chooseShareAudio(on)}
       onstart={() => start()}
-      onstarttuintel={tuintelCan ? () => start({ tuintelling: true }) : undefined}
+      onstarttuintel={tuintel.can ? () => start({ tuintelling: true }) : undefined}
     />
   {/if}
 </main>
