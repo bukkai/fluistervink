@@ -1,6 +1,6 @@
 # Plan: Mistral voor iedereen
 
-17 dec 2026. Status: voorstel. Aanleiding: de ontwikkeloptie `mistral` (#488) is in het veld bevestigd; wat nog ontbreekt is een goede lijst voor wie nog geen eigen waarnemingen heeft. Achtergrond en de proeven: `docs/plan-spraakherkenning.md`, stap 4.
+17 dec 2026. Status: voorstel; de startlijst is gemeten (zie stap 1). Aanleiding: de ontwikkeloptie `mistral` (#488) is in het veld bevestigd; wat nog ontbreekt is een goede lijst voor wie nog geen eigen waarnemingen heeft. Achtergrond en de proeven: `docs/plan-spraakherkenning.md`, stap 4.
 
 ## Wat we weten
 
@@ -28,13 +28,25 @@ In plaats van de 118 gewone vogels een lijst van 100 die uit gebruik komt:
 - **a. Samen:** de soorten gerangschikt op het aantal testers dat ze noemde (elke tester even zwaar, zodat één vogelaar niet de lijst bepaalt), aangevuld met de gewone vogels.
 - **b. Alleen de anderen** (zonder de eigenaar), aangevuld met de gewone vogels. Dit is de eerlijke meting op de 170 opnames van de eigenaar: de lijst heeft die opnames dan niet gezien.
 
-Meting: `--stt voxtral-mini-transcribe-3-0 --verstaan` op de 170 opnames (`testset/proef-stt-alle.json`), twee varianten, samen ± $0,40. Eerst vragen. Winst als variant b boven de 77% (gewone vogels) komt en dicht bij 81% (`gpt-transcribe`).
+**Gemeten 17 dec** (170 opnames, 232 soortnamen, 52 minuten; `testset/proef-diensten.mjs --variant land-anderen` en `land-samen`, buiten git; samen ± $0,36). Soortnaam verstaan:
+
+| Woordenlijst bij Mistral | Verstaan |
+| --- | --- |
+| 118 gewone vogels (nu voor een nieuwe gebruiker) | 178 (77%) |
+| **b. Alleen de anderen** (31 testers, zonder de eigenaar), aangevuld met de gewone vogels | **187 (81%)** |
+| a. Samen (alle testers, de eigenaar telt als één) | 192 (83%) |
+| Eigen top 100 van de eigenaar | 192 (83%) |
+| *`gpt-transcribe` met de prompt* | *189 (81%)* |
+
+Variant b is de eerlijke meting: die lijst heeft de opnames niet gezien, en zit op het niveau van `gpt-transcribe` (81%). Daarmee is het criterium gehaald: een nieuwe gebruiker is met Mistral niet slechter dan nu. Variant a is hier niet eerlijk (de lijst bevat de eigen waarnemingen van de eigenaar) en haalt hetzelfde als de eigen lijst. De gewone-vogelslijst van nu (77%) vervalt dus als startlijst.
+
+Gebouwd in de app wordt: de lijst van de anderen (ranglijst naar het aantal testers dat de soort noemde, daarna naar het aantal waarnemingen) als vaste startlijst in de code, bijgewerkt als er meer testers zijn; eigen soorten gaan voor zodra er genoeg zijn.
 
 Daarna: een lijst die met het seizoen meebeweegt (zomergasten in zomer), zoals gepland bij `plan-insecten.md`; voor de eerste uitrol volstaat een vaste lijst met de najaarssoorten en de gewone zomervogels erbij.
 
 ### 2. Eigen waarnemingen blijven voorgaan
 
-Zoals nu: de eigen top 100, met wat ontbreekt aangevuld uit de startlijst (nu uit de gewone vogels, `mistralBias` in `src/lib/transcribe.ts`). Eigen soorten tellen pas mee als er genoeg zijn; dat wordt in de meting van stap 1 uitgeprobeerd (bijvoorbeeld de eigen top 30 plus de startlijst).
+Zoals nu: de eigen top 100, met wat ontbreekt aangevuld uit de startlijst (nu uit de gewone vogels, `mistralBias` in `src/lib/transcribe.ts`). Eigen soorten tellen pas mee als er genoeg zijn; hoeveel precies is nog niet gemeten (bijvoorbeeld de eigen top 30 plus de startlijst).
 
 ### 3. Wat nog gemeten moet worden voor het voor iedereen gaat
 
@@ -71,7 +83,7 @@ Zoals nu: de eigen top 100, met wat ontbreekt aangevuld uit de startlijst (nu ui
 
 ### 5. Volgorde
 
-1. Startlijst en meting (stap 1), met jouw ja op de kosten.
+1. Startlijst gemeten (17 dec, 81%); nog in de code zetten.
 2. Code, tests en teksten in één PR per onderdeel: lijst, terugval, teksten.
 3. Beta voor iedereen. Een week kijken naar `transcription.model`, correcties en verwijderingen per uitspraak, aanvraagtijd en mislukte pogingen in Developer en de gedeelde exports.
 4. Stable met `npm run release` (changelog inkorten, Play-verklaring vooraf).
