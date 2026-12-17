@@ -63,6 +63,21 @@ body {
 
 /* Gedeelde bouwstenen voor alle schermen */
 
+/* Knoppen en andere dingen om op te tikken: een lange tik selecteert geen
+   tekst en opent geen contextmenu, hij blijft gewoon een tik. Gewone tekst en
+   invoervelden blijven selecteerbaar. */
+button,
+summary,
+label,
+[role='button'],
+[role='tab'],
+a.back {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
 input:not([type='checkbox'], [type='radio'], [type='file']),
 select,
 textarea {
