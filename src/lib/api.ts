@@ -8,12 +8,13 @@ import { language, t } from './i18n';
 import type { Billing, UsageRow } from './costs';
 import { existingInstallName, forgetInstallToken, getInstallToken, register } from './install';
 import type { ActivityRow } from './stats';
+import { STORAGE_KEYS } from './storageKeys';
 
 /** Naam die de proxy geeft bij de toegangscode van de eigenaar. */
 export const OWNER = 'eigenaar';
 
-const ACCESS_CODE_KEY = 'fluistervink.accessCode';
-const TESTER_KEY = 'fluistervink.tester';
+const ACCESS_CODE_KEY = STORAGE_KEYS.accessCode;
+const TESTER_KEY = STORAGE_KEYS.tester;
 
 export function getAccessCode(): string {
   return localStorage.getItem(ACCESS_CODE_KEY) ?? '';
@@ -35,7 +36,7 @@ export function getTester(): string | undefined {
   return localStorage.getItem(TESTER_KEY) ?? undefined;
 }
 
-const DISPLAY_NAME_KEY = 'fluistervink.displayName';
+const DISPLAY_NAME_KEY = STORAGE_KEYS.displayName;
 
 /**
  * Naam die de gebruiker zelf opgaf, of ''. Het veld bij Instellingen is op
@@ -211,7 +212,7 @@ export async function ping(): Promise<string | undefined> {
   return tester;
 }
 
-const CLAIMED_KEY = 'fluistervink.installClaimed';
+const CLAIMED_KEY = STORAGE_KEYS.installClaimed;
 
 /**
  * De eigenaar op een toestel dat zich eerst zonder code aanmeldde (elke nieuwe

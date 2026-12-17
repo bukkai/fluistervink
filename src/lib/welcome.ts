@@ -5,8 +5,9 @@
 
 import { t } from './i18n';
 import { geolocation, isAndroidApp, isIosApp } from './native';
+import { STORAGE_KEYS } from './storageKeys';
 
-const WELCOME_DONE_KEY = 'fluistervink.welcomeDone';
+const WELCOME_DONE_KEY = STORAGE_KEYS.welcomeDone;
 
 /** Of het welkom al is weggeklikt op dit apparaat */
 export function welcomeDone(): boolean {

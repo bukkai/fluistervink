@@ -21,6 +21,7 @@
   import { approveSession, exportForWaarneming, markReady } from './waarnemingExport';
   import { canChoosePlace } from './export';
   import WaarnemingSteps from './WaarnemingSteps.svelte';
+  import { STORAGE_KEYS } from './storageKeys';
 
   // Een afgelopen sessie nalopen en klaarzetten voor waarneming.nl (de
   // export zelf gaat voor alle klaarstaande sessies tegelijk, op het
@@ -140,7 +141,7 @@
   // niet naar waarneming.nl of eBird, maar zo zien ze wel dat het kan. Open
   // voor wie al exporteert (eBird aan, ooit een sessie geëxporteerd, of hier
   // eerder opengeklapt) en voor een tuintelling die al klaarstaat of weg is.
-  const EXPORT_OPEN_KEY = 'fluistervink.tuintelExportOpen';
+  const EXPORT_OPEN_KEY = STORAGE_KEYS.tuintelExportOpen;
   function openedBefore(): boolean {
     try {
       return localStorage.getItem(EXPORT_OPEN_KEY) === '1';

@@ -10,6 +10,7 @@
 import { db, type Session } from './db';
 import { t } from './i18n';
 import { notForExport } from './sessions';
+import { STORAGE_KEYS } from './storageKeys';
 
 /** Welke sessies iets hebben om te exporteren */
 export interface ExportContent {
@@ -62,7 +63,7 @@ export const REMIND_AFTER_MS = 7 * 24 * 60 * 60_000;
 /** "Later": zo lang geen melding */
 export const SNOOZE_MS = 3 * 24 * 60 * 60_000;
 
-const SNOOZE_KEY = 'fluistervink.exportReminderSnoozedAt';
+const SNOOZE_KEY = STORAGE_KEYS.exportReminderSnoozedAt;
 
 export interface Reminder {
   /** Klaargezet, niet geëxporteerd, al een week */
