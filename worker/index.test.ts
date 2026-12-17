@@ -1631,6 +1631,38 @@ describe('/api/feedback/notes (feedback inzien)', () => {
     expect(await names()).toContain(installName(GESTOPT));
   });
 
+  it('ruimt de testfase ook op als hij eerder als ongebruikt opgeruimd was', async () => {
+    const id = 'c0000000-0000-4000-8000-00000000000c';
+    await putInstall(testersKv as never, id, {
+      name: installName(id),
+      registeredAt: Date.parse('2026-10-20T12:00:00Z'),
+      via: 'play',
+    });
+    const names = async () =>
+      (
+        (await (await call('/api/testers', { code: OWNER_CODE })).json()) as {
+          testers: { name: string }[];
+        }
+      ).testers.map((t) => t.name);
+    await names(); // maakt de tabel aan
+    // Ongebruikt opgeruimd, daarna vóór de release toch ingesproken: weer in de lijst
+    await call('/api/testers?cleanup=1', { code: OWNER_CODE, method: 'POST' });
+    await (env.USAGE as ReturnType<typeof memoryD1>)
+      .prepare(
+        `INSERT INTO usage (day, tester, channel, session, model) VALUES ('2026-10-25', ?, 'stable', 's1', 'm')`,
+      )
+      .bind(installName(id))
+      .run();
+    expect(await names()).toEqual([installName(id)]);
+
+    const response = await call('/api/testers?cleanup=testfase&since=2026-11-01', {
+      code: OWNER_CODE,
+      method: 'POST',
+    });
+    expect(await response.json()).toEqual({ cleaned: [installName(id)] });
+    expect(await names()).toEqual([]);
+  });
+
   it('ruimt niets op als het verbruik niet te lezen is', async () => {
     await putInstall(testersKv as never, ANNA_ID, {
       name: ANNA,
