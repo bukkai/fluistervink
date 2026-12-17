@@ -1,6 +1,6 @@
 # Plan: Mistral voor iedereen
 
-17 dec 2026. Status: voorstel. Aanleiding: de ontwikkeloptie `mistral` (#488) is in het veld bevestigd; wat nog ontbreekt is een goede lijst voor wie nog geen eigen waarnemingen heeft. Achtergrond en de proeven: `docs/plan-spraakherkenning.md`, stap 4.
+17 dec 2026. Status: startlijst gemeten (81%) en gebouwd (#517), eigen waarnemingen naar leeftijd (#518), terugval bij storing gebouwd (#520). Nog te doen: de teksten (privacy, Play), `MISTRAL_API_KEY` in stable en de omzetting zelf. Aanleiding: de ontwikkeloptie `mistral` (#488) is in het veld bevestigd; wat nog ontbreekt is een goede lijst voor wie nog geen eigen waarnemingen heeft. Achtergrond en de proeven: `docs/plan-spraakherkenning.md`, stap 4.
 
 ## Wat we weten
 
@@ -28,7 +28,19 @@ In plaats van de 118 gewone vogels een lijst van 100 die uit gebruik komt:
 - **a. Samen:** de soorten gerangschikt op het aantal testers dat ze noemde (elke tester even zwaar, zodat één vogelaar niet de lijst bepaalt), aangevuld met de gewone vogels.
 - **b. Alleen de anderen** (zonder de eigenaar), aangevuld met de gewone vogels. Dit is de eerlijke meting op de 170 opnames van de eigenaar: de lijst heeft die opnames dan niet gezien.
 
-Meting: `--stt voxtral-mini-transcribe-3-0 --verstaan` op de 170 opnames (`testset/proef-stt-alle.json`), twee varianten, samen ± $0,40. Eerst vragen. Winst als variant b boven de 77% (gewone vogels) komt en dicht bij 81% (`gpt-transcribe`).
+**Gemeten 17 dec** (170 opnames, 232 soortnamen, 52 minuten; `testset/proef-diensten.mjs --variant land-anderen` en `land-samen`, buiten git; samen ± $0,36). Soortnaam verstaan:
+
+| Woordenlijst bij Mistral | Verstaan |
+| --- | --- |
+| 118 gewone vogels (nu voor een nieuwe gebruiker) | 178 (77%) |
+| **b. Alleen de anderen** (31 testers, zonder de eigenaar), aangevuld met de gewone vogels | **187 (81%)** |
+| a. Samen (alle testers, de eigenaar telt als één) | 192 (83%) |
+| Eigen top 100 van de eigenaar | 192 (83%) |
+| *`gpt-transcribe` met de prompt* | *189 (81%)* |
+
+Variant b is de eerlijke meting: die lijst heeft de opnames niet gezien, en zit op het niveau van `gpt-transcribe` (81%). Daarmee is het criterium gehaald: een nieuwe gebruiker is met Mistral niet slechter dan nu. Variant a is hier niet eerlijk (de lijst bevat de eigen waarnemingen van de eigenaar) en haalt hetzelfde als de eigen lijst. De gewone-vogelslijst van nu (77%) vervalt dus als startlijst.
+
+Gebouwd in de app wordt: de lijst van de anderen (ranglijst naar het aantal testers dat de soort noemde, daarna naar het aantal waarnemingen) als vaste startlijst in de code, bijgewerkt als er meer testers zijn; eigen soorten gaan voor zodra er genoeg zijn.
 
 Daarna: een lijst die met het seizoen meebeweegt (zomergasten in zomer), zoals gepland bij `plan-insecten.md`; voor de eerste uitrol volstaat een vaste lijst met de najaarssoorten en de gewone zomervogels erbij.
 
@@ -46,15 +58,34 @@ Voor het voorjaar: een vaste lijst per seizoen (twee- of vierwekelijks) als star
 
 ### 4. Wat mee moet in de code
 
-- **Terugval:** als Mistral stilvalt (5xx of geweigerde sleutel), de uitspraak met `gpt-transcribe` opnieuw proberen in plaats van wachten. Dit raakt de wachtrij (`src/lib/queue.ts`): eerst overleggen, met een test over `STORINGEN`.
+- **Terugval:** bij storing van Mistral gaat de uitspraak toch door, via `gpt-transcribe`. Gebouwd in #520, zie "Terugval bij storing" hieronder.
 - **Tweede kans** (`secondChance.ts`) blijft `gpt-transcribe` (Mistral koos daar één keer fout). OpenAI blijft dus een aanbieder; `OPENAI_API_KEY` en de proxyregels blijven.
 - **Worker:** `MISTRAL_API_KEY` ook in stable. Plafonds per installatie en het dagbudget nakijken op de prijs ($0,0035 per minuut, dat is lager dan nu); melding bij een geweigerde sleutel staat in `worker/alert.ts`.
 - **Omzetten:** `transcribeModel()` geeft standaard Mistral; de ontwikkeloptie `mistral` wordt een terugvaloptie "OpenAI" tot de proef af is.
 - **Teksten:** `Privacy.svelte` en `Privacy.en.svelte` (de opnames gaan ook naar Mistral, een Europees bedrijf), de uitleg als die OpenAI noemt, Gegevensveiligheid in Google Play, een regel in de changelog.
 
+#### Terugval bij storing (gebouwd in #520, 17 dec)
+
+**Nu:** valt Mistral uit, dan hangt het af van de fout. Een 502, 503 of 504 (waaronder een geweigerde sleutel of een leeg tegoed, die de Worker als 502 doorgeeft) laat de uitspraak wachten en elke paar minuten opnieuw proberen (`TEMPORARY_STATUS` in `src/lib/queue.ts`). Een 500 of 429 van Mistral laat hem mislukken ("Opnieuw"). Niets gaat verloren (local-first), maar tijdens een storing komt er niets binnen, en een lege sleutel of tegoed merkt de gebruiker pas als hij ziet dat het niet verwerkt wordt. De eigenaar krijgt wel een melding (`mistral_sleutel` in `worker/alert.ts`).
+
+**Gekozen en gebouwd: de terugval in de Worker, niet in de wachtrij.** De Worker (`transcribeMistral` in `worker/index.ts`) probeert bij een mislukte aanvraag aan Mistral dezelfde opname meteen bij `gpt-transcribe`, binnen hetzelfde verzoek. Voor de app is het één geslaagd antwoord.
+
+- **Wanneer:** Mistral antwoordt met 5xx, 401, 402, 403 of 429, of binnen 10 seconden niet (normaal 0,6 s; langzaamste tiende 1 s). Een 400 (ons verzoek is fout) niet: dat zou bij OpenAI hetzelfde zijn.
+- **Welke prompt:** de app stuurt bij Mistral naast de woordenlijst (`context_bias`) ook de gewone prompt van `gpt-transcribe` mee (een paar kilobyte, alleen gebruikt als terugval). De terugval geeft dan precies wat de gebruiker nu krijgt (81%, zelfde als voor Mistral), zonder dat de Worker zelf een prompt moet bedenken. Oudere app-versies zonder die prompt: geen terugval, zoals nu.
+- **Eerlijk vastleggen:** het antwoord zegt welk model het deed (`model` in het antwoord staat er al); de app bewaart dat in `transcription.model` in plaats van het gevraagde model, zodat Developer en de testset kloppen. Een gebeurtenis `stt_terugval` met de reden (statuscode of time-out), zonder opname of tekst.
+- **Melding:** een bericht aan de eigenaar per dag (`mistral_terugval` in `worker/alert.ts`, zoals `mistral_sleutel`), zodat een stille overstap niet onopgemerkt blijft.
+- **Kosten en plafonds:** de terugval telt als `gpt-transcribe` ($0,0045 per minuut, tegen $0,0035) en valt onder dezelfde plafonds per installatie en het dagbudget.
+- **Faalt OpenAI ook:** dan de fout zoals nu, en wacht de wachtrij.
+
+**Waarom niet in de wachtrij:** de terugval in `queue.ts` (na N mislukte pogingen op `gpt-transcribe` overschakelen) raakt de wachtrij en de offline-logica, werkt alleen met de nieuwste app-versie, en moet "Mistral is stuk" onthouden over uitspraken heen. In de Worker is het één plek, zonder nieuwe toestanden in de wachtrij, en werkt hij ook voor app-versies die de prompt wel meesturen. De `STORINGEN`-test van de wachtrij verandert niet; wel komen er Worker-tests (`worker/index.test.ts`) voor elke reden hierboven, en voor "beide stuk".
+
+**Niet doen:** niet bij elke twijfel naar twee diensten (dat is stap 5, de tweede kans); en niet automatisch terug naar Mistral meten of de storing voorbij is (de volgende aanvraag probeert Mistral gewoon weer eerst). Is een time-out van 10 s per uitspraak tijdens een trage storing te veel, dan kan er later een korte "Mistral ligt eruit"-vlag in KV bij (twee minuten); nu niet nodig.
+
+**Besloten 17 dec:** de terugval in de Worker, 10 seconden als grens, een melding per dag. Nog niet gemeten met een echte storing of een echte time-out (alleen nagebootst in de tests).
+
 ### 5. Volgorde
 
-1. Startlijst en meting (stap 1), met jouw ja op de kosten.
+1. Startlijst gemeten (17 dec, 81%); nog in de code zetten.
 2. Code, tests en teksten in één PR per onderdeel: lijst, terugval, teksten.
 3. Beta voor iedereen. Een week kijken naar `transcription.model`, correcties en verwijderingen per uitspraak, aanvraagtijd en mislukte pogingen in Developer en de gedeelde exports.
 4. Stable met `npm run release` (changelog inkorten, Play-verklaring vooraf).
