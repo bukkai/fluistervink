@@ -12,7 +12,8 @@ vi.mock('./api', async (importOriginal) => ({
   getTester: () => undefined,
 }));
 
-const { setShareAudio, setShareEnabled, shareNow } = await import('./share');
+const { setShareAudio, setShareEnabled, shareAudio, shareAudioChoiceMade, shareNow } =
+  await import('./share');
 
 const BSN = '123456782';
 const opname = () => ({ data: new Uint8Array([1, 2, 3]).buffer, type: 'audio/webm' });
@@ -111,5 +112,19 @@ describe('delen zonder persoonsgegevens', () => {
     expect(sent.size).toBe(0);
     await shareNow();
     expect(JSON.stringify(await sentSession('s1'))).not.toContain(BSN);
+  });
+});
+
+describe('vraag over opnames delen', () => {
+  it('is pas gekozen na ja of nee, en een nee blijft nee', () => {
+    localStorage.clear();
+    expect(shareAudioChoiceMade()).toBe(false);
+    expect(shareAudio()).toBe(false);
+    setShareAudio(false);
+    expect(shareAudioChoiceMade()).toBe(true);
+    expect(shareAudio()).toBe(false);
+    setShareAudio(true);
+    expect(shareAudioChoiceMade()).toBe(true);
+    expect(shareAudio()).toBe(true);
   });
 });

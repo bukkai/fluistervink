@@ -33,6 +33,14 @@ export interface ChangelogEntry {
 // staat in git (vóór de PR "Lanceringsdag").
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: '2026-12-17',
+    topics: {
+      'Over de app': [
+        'Deel je al wat je inspreekt met de ontwikkelaar, dan vraagt het startscherm één keer of de opnames zelf ook mee mogen, zodat de stemherkenning beter kan worden. Je kiest ja of nee en ziet de vraag daarna niet meer; bij Instellingen verander je het altijd.',
+      ],
+    },
+  },
+  {
     date: '2026-12-16',
     topics: {
       Doorluisteren: [
