@@ -83,9 +83,9 @@ const TRANSCRIBE_MODELS = [
  * plaats van een prompt een lijst woorden met voorrang (`context_bias`).
  */
 const MISTRAL_MODEL = 'voxtral-mini-transcribe-3-0';
-/** Grenzen aan die lijst: de app stuurt ±500 soortnamen en bijnamen */
 /** Langer dan dit wachten we niet op Mistral; normaal 0,6 s, het langzaamste tiende 1 s */
 const MISTRAL_TIMEOUT_MS = 10_000;
+/** Grenzen aan die lijst: de app stuurt ±500 soortnamen en bijnamen */
 const MAX_BIAS_TERMS = 1000;
 const MAX_BIAS_TERM_LENGTH = 60;
 /**
