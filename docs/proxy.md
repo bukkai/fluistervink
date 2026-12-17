@@ -48,6 +48,7 @@ Sinds 25 nov, vóór de productierelease. Als de proxy iets tegenhoudt voor iede
 - `install_limit`: de grens voor nieuwe installaties per uur of per dag;
 - `share_limit`: de grens voor delen van alle installaties samen (die van één installatie alleen in het log);
 - `openai_sleutel`, `anthropic_sleutel`, `mistral_sleutel`: de aanbieder weigert onze sleutel (401, 403) of het tegoed is op (OpenAI `insufficient_quota`, Anthropic "credit balance", Mistral 402). Gewone drukte (429, 529) niet.
+- `mistral_terugval`: Mistral viel uit (5xx, geweigerde sleutel of leeg tegoed, 429, geen antwoord binnen 10 s) en de proxy deed de opname met `gpt-transcribe` (`transcribe` in `worker/index.ts`; alleen als de app de gewone prompt meestuurde en `OPENAI_API_KEY` er is). Het antwoord noemt het gebruikte model; de app bewaart dat bij de uitspraak en logt `stt_terugval`. Mislukt ook OpenAI, dan de fout van Mistral. Een 400 van Mistral krijgt geen terugval.
 
 Eén bericht per dag per soort, over beide omgevingen samen (KV-sleutel `alert/<dag>/<soort>` in `TESTERS`, twee dagen bewaard); de omgeving staat in het bericht. Alleen de soort en getallen, nooit een installatie, plek of tekst van een gebruiker. Een webhook die niet antwoordt (3 s) of faalt, laat het verzoek niet mislukken. Zonder `ALERT_WEBHOOK` alleen `console.error` in Workers Logs. De noodrem geeft geen bericht: die zet de eigenaar zelf.
 

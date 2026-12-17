@@ -1122,6 +1122,102 @@ describe('/api/transcribe (Mistral)', () => {
   });
 });
 
+describe('/api/transcribe: terugval van Mistral naar gpt-transcribe', () => {
+  const MODEL = 'voxtral-mini-transcribe-3-0';
+  const OPENAI = 'https://api.openai.com/v1/audio/transcriptions';
+  function post(fields: Record<string, string> = { prompt: 'Vogelnamen: Vink.' }) {
+    const form = new FormData();
+    form.set('audio', new File([new Uint8Array(100)], 'opname.webm', { type: 'audio/webm' }));
+    form.set('model', MODEL);
+    form.append('context_bias', 'Vink');
+    for (const [key, value] of Object.entries(fields)) form.set(key, value);
+    return call('/api/transcribe', { method: 'POST', body: form, code: ANNA_CODE });
+  }
+  const openAiOk = () =>
+    Response.json({ text: 'Roepje vink.', usage: { type: 'duration', seconds: 3 } });
+
+  it.each([
+    ['een storing (500)', () => Response.json({ message: 'stuk' }, { status: 500 })],
+    ['een storing (503)', () => Response.json({ message: 'stuk' }, { status: 503 })],
+    ['een geweigerde sleutel (401)', () => Response.json({ message: 'nee' }, { status: 401 })],
+    ['geen tegoed (402)', () => Response.json({ message: 'nee' }, { status: 402 })],
+    ['te druk (429)', () => Response.json({ message: 'druk' }, { status: 429 })],
+    [
+      'geen verbinding',
+      () => {
+        throw new TypeError('fetch failed');
+      },
+    ],
+    [
+      'te traag',
+      () => {
+        throw new DOMException('timed out', 'TimeoutError');
+      },
+    ],
+    ['een leeg antwoord', () => Response.json({})],
+  ])('bij %s: dezelfde opname bij gpt-transcribe, met de prompt', async (_naam, mistral) => {
+    upstream.mockImplementation(async (url: string | URL | Request) => {
+      if (String(url) === OPENAI) return openAiOk();
+      return mistral();
+    });
+    const response = await post();
+    expect(response.status).toBe(200);
+    expect(await response.json()).toMatchObject({ text: 'Roepje vink.', model: 'gpt-transcribe' });
+    const [, init] = upstream.mock.calls[1];
+    const sent = init?.body as FormData;
+    expect(sent.get('model')).toBe('gpt-transcribe');
+    expect(sent.get('prompt')).toBe('Vogelnamen: Vink.');
+    expect(sent.has('context_bias')).toBe(false);
+  });
+
+  it('zonder sleutel voor Mistral in de Worker: meteen gpt-transcribe', async () => {
+    delete env.MISTRAL_API_KEY;
+    upstream.mockResolvedValue(openAiOk());
+    expect(await (await post()).json()).toMatchObject({ model: 'gpt-transcribe' });
+    expect(upstream).toHaveBeenCalledTimes(1);
+    expect(upstream.mock.calls[0][0]).toBe(OPENAI);
+  });
+
+  it('telt de terugval als gpt-transcribe', async () => {
+    upstream.mockImplementation(async (url: string | URL | Request) =>
+      String(url) === OPENAI ? openAiOk() : Response.json({}, { status: 503 }),
+    );
+    await post();
+    const response = await call('/api/usage?from=2000-01-01', { code: OWNER_CODE });
+    const { rows } = (await response.json()) as { rows: Record<string, unknown>[] };
+    expect(rows).toEqual([expect.objectContaining({ model: 'gpt-transcribe', audioSeconds: 3 })]);
+  });
+
+  it('een fout in ons verzoek (400) krijgt geen terugval', async () => {
+    upstream.mockResolvedValue(Response.json({ message: 'slecht' }, { status: 400 }));
+    expect((await post()).status).toBe(400);
+    expect(upstream).toHaveBeenCalledTimes(1);
+  });
+
+  it('zonder prompt van de app (oudere versie) geen terugval, zoals voorheen', async () => {
+    upstream.mockResolvedValue(Response.json({ message: 'stuk' }, { status: 503 }));
+    expect((await post({})).status).toBe(503);
+    expect(upstream).toHaveBeenCalledTimes(1);
+  });
+
+  it('als OpenAI ook faalt: de fout van Mistral, zoals voorheen', async () => {
+    upstream.mockImplementation(async (url: string | URL | Request) =>
+      String(url) === OPENAI
+        ? Response.json({ error: { message: 'stuk' } }, { status: 500 })
+        : Response.json({ message: 'stuk' }, { status: 503 }),
+    );
+    const response = await post();
+    expect(response.status).toBe(503);
+    expect(await response.json()).toMatchObject({ error: 'stuk' });
+  });
+
+  it('vraagt Mistral met een time-out', async () => {
+    upstream.mockResolvedValue(Response.json({ text: 'ok' }));
+    await post();
+    expect(upstream.mock.calls[0][1]?.signal).toBeInstanceOf(AbortSignal);
+  });
+});
+
 describe('/api/area (waarneming.nl)', () => {
   it('weigert ongeldige coördinaten', async () => {
     expect((await call('/api/area?lat=abc&lon=5')).status).toBe(400);
