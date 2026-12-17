@@ -57,4 +57,4 @@ Een gewone sessie zoals een tester hem gebruikt: wandeling of fietsrit, knop of 
 
 ## Niet nodig voor deze release
 
-Achter een ontwikkeloptie of alleen in de beta-build, dus testers merken er niets van: oortjesmicrofoon (`draaiboek-buiten.md`, A), kinderstem (`draaiboek-thuis.md`, G, begin december), tuintelling, de iOS-proef.
+Achter een ontwikkeloptie of alleen in de beta-build, dus testers merken er niets van: oortjesmicrofoon (`draaiboek-buiten.md`, A), tuintelling, de iOS-proef.
