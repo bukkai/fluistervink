@@ -127,4 +127,12 @@ describe('vraag over opnames delen', () => {
     expect(shareAudioChoiceMade()).toBe(true);
     expect(shareAudio()).toBe(true);
   });
+
+  it('een "uit" van vóór de vraag telt niet als keuze, een "aan" wel', () => {
+    localStorage.clear();
+    localStorage.setItem('fluistervink.shareAudio', 'false');
+    expect(shareAudioChoiceMade()).toBe(false);
+    localStorage.setItem('fluistervink.shareAudio', 'true');
+    expect(shareAudioChoiceMade()).toBe(true);
+  });
 });
