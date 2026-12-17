@@ -46,7 +46,7 @@ Daarna: een lijst die met het seizoen meebeweegt (zomergasten in zomer), zoals g
 
 ### 2. Eigen waarnemingen blijven voorgaan
 
-Zoals nu: de eigen top 100, met wat ontbreekt aangevuld uit de startlijst (nu uit de gewone vogels, `mistralBias` in `src/lib/transcribe.ts`). Eigen soorten tellen pas mee als er genoeg zijn; dat wordt in de meting van stap 1 uitgeprobeerd (bijvoorbeeld de eigen top 30 plus de startlijst).
+Zoals nu: de eigen top 100, met wat ontbreekt aangevuld uit de startlijst (nu uit de gewone vogels, `mistralBias` in `src/lib/transcribe.ts`). Eigen soorten tellen pas mee als er genoeg zijn; hoeveel precies is nog niet gemeten (bijvoorbeeld de eigen top 30 plus de startlijst).
 
 ### 3. Wat nog gemeten moet worden voor het voor iedereen gaat
 
