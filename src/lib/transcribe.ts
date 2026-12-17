@@ -1,5 +1,6 @@
 import { transcribe as transcribeAudio, type Timing, type UsageKind } from './api';
 import { devOptionOn } from './devOptions';
+import { START_LIST } from './startList';
 import { translate, type Language } from './i18n';
 import {
   aliases,
@@ -134,11 +135,12 @@ export const MISTRAL_BIAS_SIZE = 100;
 /**
  * De woorden met voorrang voor Mistral: de 100 vogels die de gebruiker zelf
  * het vaakst waarnam (`counts`, soort-ID → aantal waarnemingen), aangevuld
- * met de gewoonste. Gemeten op 12 dec (170 opnames, 232 soortnamen): eigen
- * top 100 (alleen uit waarnemingen van vóór die opnames) 82%, de 118
- * gewone vogels (zeldzaamheid 1) voor iedereen 77%, de hele lijst van de prompt (±500
- * namen) 75%, geen lijst 53%; `gpt-transcribe` 81%. Een lange lijst trekt
- * dus naar verkeerde namen; geen bijnamen of codes.
+ * met de startlijst (`START_LIST`, wat testers het vaakst noemden) en
+ * daarna de gewone vogels, tot 100. Gemeten op 12 en 17 dec (170 opnames,
+ * 232 soortnamen): eigen top 100 83%, de startlijst alleen 81%, de 118 gewone
+ * vogels (zeldzaamheid 1) 77%, de hele lijst van de prompt (±500 namen) 75%,
+ * geen lijst 53%; `gpt-transcribe` 81%. Een lange lijst trekt dus naar
+ * verkeerde namen; geen bijnamen of codes.
  */
 export function mistralBias(counts: ReadonlyMap<number, number>, language: Language): string[] {
   const birds = commonSpecies(species);
@@ -147,11 +149,14 @@ export function mistralBias(counts: ReadonlyMap<number, number>, language: Langu
     .sort((a, b) => counts.get(b.id)! - counts.get(a.id)!)
     .slice(0, MISTRAL_BIAS_SIZE);
   if (own.length === MISTRAL_BIAS_SIZE) return own.map((s) => nameOf(s, language));
-  // Met minder eigen soorten aanvullen met de gewone vogels (zeldzaamheid 1,
-  // 118 soorten), tot zoveel als die lijst lang is
-  const common = birds.filter((s) => s.rarity === 1);
-  const fill = common.filter((s) => !own.includes(s)).slice(0, common.length - own.length);
-  return [...own, ...fill].map((s) => nameOf(s, language));
+  // Aanvullen met de startlijst, daarna met de gewone vogels (zeldzaamheid 1)
+  const byId = new Map(birds.map((s) => [s.id, s]));
+  const chosen = new Set(own);
+  const fill = [
+    ...START_LIST.map((id) => byId.get(id)).filter((s): s is Species => !!s),
+    ...birds.filter((s) => s.rarity === 1),
+  ].filter((s) => !chosen.has(s) && chosen.add(s));
+  return [...own, ...fill].slice(0, MISTRAL_BIAS_SIZE).map((s) => nameOf(s, language));
 }
 
 const nameOf = (s: Species, language: Language) =>
