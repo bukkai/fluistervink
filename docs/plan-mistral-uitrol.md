@@ -8,16 +8,16 @@
 
 **De woordenlijst is het verschil:** met de eigen top 100 83%, met de 118 gewone vogels voor iedereen 77%, zonder lijst 53%, `gpt-transcribe` 81%. Voor een nieuwe gebruiker is Mistral nu dus slechter.
 
-**Hoe landelijk is een eigen top 100?** Alle waarnemingen in de feedbackexports (de eigenaar 1491 waarnemingen in 210 soorten; alle anderen samen 778 waarnemingen in 104 soorten, van 32 testers):
+**Hoe landelijk is een eigen top 100?** Alle waarnemingen in de feedbackexports, alleen de gewone soorten (zeldzaamheid 1–2, zoals in de lijst voor Mistral). De eigenaar heeft veel zeldzame soorten verzonnen om te testen; die tellen niet mee. Eigenaar: 1405 waarnemingen in 159 soorten; alle anderen samen 768 waarnemingen in 98 soorten (31 testers).
 
-| | Getal |
-| --- | --- |
-| Overlap tussen de top 100 van de eigenaar en die van de anderen | 66 van 100 (top 50: 35 van 50) |
-| Waarnemingen van de anderen die in de top 100 van de eigenaar staan | 91,5% |
-| Waarnemingen van de eigenaar die in de top 100 van de anderen staan | 81,0% |
-| Waarnemingen van de eigenaar in de eigen top 100 | 90,3% |
+| Top | Overlap met de top van de anderen | Waarnemingen van de anderen erin | Waarnemingen van de eigenaar in de top van de anderen |
+| --- | --- | --- | --- |
+| 18 | 13 van 18 | 48,8% | 52,4% |
+| 30 | 22 van 30 | 66,9% | 63,4% |
+| 50 | 36 van 50 | 82,0% | 72,7% |
+| 100 | 72 van 100 | 93,8% | 86,1% |
 
-De top 100 van de eigenaar is dus een redelijke start voor een ander (91,5% gedekt), maar niet landelijk: er staan steltlopers en doortrekkers in (regenwulp, kraanvogel, goudplevier) die een tuinvogelaar niet nodig heeft, en er missen gewone soorten als fuut, fazant, witte kwikstaart en stadsduif. De steekproef van de anderen is klein en komt uit dezelfde weken (najaar), dus een lijst daaruit is voorlopig en seizoensgebonden.
+De eerste 18 van de eigenaar zijn realistisch (alleen boomkruiper en holenduif staan niet in de eerste 30 van de anderen); daarna wordt het persoonlijker. De top 100 van de eigenaar is wel een redelijke start voor een ander (93,8% gedekt), maar mist gewone soorten die de anderen vaker noemen, zoals kokmeeuw, blauwe reiger, meerkoet, grauwe gans en winterkoning. De steekproef van de anderen is klein en komt uit dezelfde weken (najaar), dus een lijst daaruit is voorlopig en seizoensgebonden.
 
 ## Voorstel
 
