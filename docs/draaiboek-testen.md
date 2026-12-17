@@ -4,7 +4,7 @@ Eén lijst met alle proeven die nog openstaan, samengevoegd op 25 nov uit de dra
 
 Op de beta, met de Android-app, tenzij er iets anders staat. Vink af wat werkt; schrijf bij een afwijking op wat je zag en spreek het in als feedback ("feedback, …"). Na elke ronde de sessie stoppen en delen (met opnames), thuis `npm run feedback -- pull` en `npm run testset`. Een punt dat werkt, gaat hier en uit `NOTES.md` weg; als alles af is, gaat dit draaiboek naar `docs/archief/`.
 
-**Volgorde:** deel 1 aan tafel (een uur), deel 2 op één wandeling of fietsrit (een uur tot anderhalf), deel 3 met een kind (begin december), deel 4 met de iPhone (een geleende iPhone; de rest van deel 4).
+**Volgorde:** deel 1 aan tafel (een uur), deel 2 op één wandeling of fietsrit (een uur tot anderhalf), deel 3 met de iPhone (een geleende iPhone).
 
 ## Voorbereiding
 
@@ -41,17 +41,7 @@ Met "Opnemen met het scherm uit" aan en de ontwikkeloptie aan, scherm op slot.
 - [ ] Een paar keer "Fluistervink" zeggen zonder knop, en de tijd onthouden: staat er rond die tijd een `screen_off_wekwoord_melding`?
 - [ ] Vrienden met de gewone knop "Fluistervink, een merel" laten inspreken (andere stemmen); noteren wie wanneer.
 
-## 3. Met een kind (begin december; #327)
-
-Voor de regel "Leuk met kinderen" op de tuintellingpagina. Liefst een jong en een ouder kind, elk een eigen sessie ("Kind 6 jaar", "Kind 10 jaar").
-
-- [ ] "twee pimpelmeesjes" → 2 Pimpelmezen.
-- [ ] "een roodborstje" → Roodborst.
-- [ ] "nu vijf koolmezen" → 5 Koolmezen (of een correctie als er al koolmezen waren).
-- [ ] Een paar soorten naar eigen keuze. Stoppen en delen, met opnames.
-- [ ] Gaat het grotendeels goed, dan blijft de regel staan; anders eruit.
-
-## 4. iPhone (#360, `docs/plan-ios.md` fase 1)
+## 3. iPhone (#360, `docs/plan-ios.md` fase 1)
 
 Op 12 dec op een geleende iPhone 13 mini (iOS 27.2) gezet, met een gratis Apple-account. Een sessie aan tafel (sessie `d9f10439`, tester `app-109e1723`): zes uitspraken goed verwerkt (ook "Twee koeien" genegeerd, "Feedback, …" als feedback, "Drie koudjes" → kauw), plek bij elke waarneming (5–11 m), vliegtuigmodus wachtte en kwam daarna binnen, app wegvegen en weer openen: de sessie liep door. Daarna opgelost: statusbalk en versieregel (#489) en export en back-up via het deelmenu (#492), beide op de iPhone nagekeken; eigen icoon en opstartscherm (#494, nog open) staan erop maar zijn nog niet bekeken.
 

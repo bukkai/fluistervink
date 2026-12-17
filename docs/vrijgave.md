@@ -101,7 +101,7 @@ Opnemen met de microfoon van Bluetooth-oortjes in plaats van die van de telefoon
 Een half uur tellen met een resultaat per soort (`docs/plan-tuintelling.md`).
 
 - **Soort:** web. Gebruikt de trektelmodus (die is voor iedereen); met het scherm uit alleen met de keuze "Opnemen met het scherm uit".
-- **Nog testen:** de kinderstem (`draaiboek-testen.md`, deel 3, begin december) en de fixes van 22 nov bij een volgende telling.
+- **Nog testen:** de fixes van 22 nov bij een volgende telling.
 - **Open:** de beslissingen onderaan het plan, na het gesprek met Vogelbescherming.
 - **Gelanceerd in de webcode (11 dec):** `TUINTEL_FOR_EVERYONE` staat aan; de knop verschijnt voor iedereen van 22 t/m 31 jan, met changelog en de pagina `/tuintelling` zonder `noindex`. Meegaan naar stable met `npm run release` vóór 22 jan. De ontwikkeloptie blijft, zodat de eigenaar ook buiten die dagen kan tellen.
 
