@@ -369,7 +369,7 @@ export async function interpret(
     {
       model: options.model ?? MODEL,
       // Met nadenken mee; een opname van 100 s met negen soorten gebruikte al
-      // ±4000. De proxy laat niet meer door (worker/index.ts)
+      // ±4000. De proxy laat niet meer door (worker/messages.ts)
       max_tokens: 8192,
       // Weinig nadenken: snelheid telt in het veld, en de taak is eenvoudig
       output_config: { effort: 'low' },

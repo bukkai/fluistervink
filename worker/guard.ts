@@ -305,13 +305,13 @@ export async function withinDailyCount(
 }
 
 /**
- * Stand en noodrem voor Developer (alleen de eigenaar).
+ * Stand en noodrem voor Developer (alleen de eigenaar; de routetabel in
+ * worker/index.ts controleert dat).
  *
  * - GET /api/guard                    { paused, costToday, budget, installsToday, … }
  * - PUT /api/guard { paused: bool }   noodrem aan of uit
  */
-export async function guard(request: Request, env: GuardEnv, tester: string): Promise<Response> {
-  if (tester !== OWNER) return json({ error: 'Alleen voor de eigenaar' }, 403);
+export async function guard(request: Request, env: GuardEnv): Promise<Response> {
   if (request.method === 'PUT') {
     const { paused } = (await request.json().catch(() => ({}))) as { paused?: unknown };
     if (typeof paused !== 'boolean') return json({ error: 'paused ontbreekt' }, 400);

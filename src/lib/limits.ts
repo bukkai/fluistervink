@@ -1,4 +1,4 @@
-// Plafonds per installatie per dag in de proxy (worker/index.ts), hier zodat
+// Plafonds per installatie per dag in de proxy (worker/transcribe.ts, worker/messages.ts), hier zodat
 // Developer kan laten zien hoe dicht gebruikers erbij komen. De eigenaar valt
 // erbuiten (testset).
 
