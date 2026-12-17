@@ -65,7 +65,7 @@ describe('Mistral (ontwikkeloptie mistral)', () => {
     expect(transcribeModel()).toBe(MISTRAL_MODEL);
   });
 
-  it('stuurt de eigen top 100 als woordenlijst in plaats van de prompt', async () => {
+  it('stuurt de eigen top 100 als woordenlijst, met de prompt voor de terugval', async () => {
     setDevOption('mistral', true);
     // Koolmees (vaak), ijsvogel (één keer); de rest aangevuld met de gewoonste
     await transcribe(audio, {
@@ -76,7 +76,8 @@ describe('Mistral (ontwikkeloptie mistral)', () => {
     });
     const { model, prompt, bias } = sent();
     expect(model).toBe(MISTRAL_MODEL);
-    expect(prompt).toBeUndefined();
+    // De prompt gaat mee voor de terugval naar gpt-transcribe als Mistral uitvalt
+    expect(prompt).toContain('Vogelnamen');
     // Met maar twee eigen soorten aangevuld met de gewone, tot 118
     expect(bias).toHaveLength(118);
     expect(new Set(bias).size).toBe(118);

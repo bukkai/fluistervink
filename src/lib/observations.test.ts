@@ -49,6 +49,7 @@ import {
   waitingFor,
 } from './queue';
 import { gps } from './location.svelte';
+import { setDevOption } from './devOptions';
 import { setPreference } from './preferences';
 import { UNKNOWN_PLACE_ACCURACY } from './spokenPlace';
 import { distanceMeters } from './geo';
@@ -2360,4 +2361,73 @@ describe('tweede kans bij twijfel', () => {
       expect((await db.utterances.get(id))?.metrics?.secondChance).toBeUndefined();
     },
   );
+});
+
+describe('terugval bij Mistral', () => {
+  const audio = new Blob(['opus'], { type: 'audio/webm' });
+  let sentForms: FormData[];
+  let answer: () => Response;
+
+  beforeEach(() => {
+    localStorage.setItem('fluistervink.installToken', 'i1.token-van-anna');
+    sentForms = [];
+    vi.stubGlobal('navigator', {
+      ...navigator,
+      onLine: true,
+      locks: undefined,
+      vibrate: () => true,
+    });
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (_url: string, init?: RequestInit) => {
+        sentForms.push(init?.body as FormData);
+        return answer();
+      }),
+    );
+    setDevOption('mistral', true);
+    model.respond = () => toolResponse(['add_observation', { species_id: VINK, count: 1 }]);
+  });
+
+  afterEach(() => {
+    setDevOption('mistral', false);
+    stopWaiting();
+    vi.unstubAllGlobals();
+  });
+
+  async function record(): Promise<string> {
+    const id = crypto.randomUUID();
+    clock += 60_000;
+    await db.utterances.add({
+      id,
+      sessionId: SESSION,
+      recordedAt: clock,
+      audio: await storeAudio(audio),
+      audioDurationMs: 2_000,
+      status: 'pending',
+    });
+    await processQueue();
+    return id;
+  }
+
+  it('stuurt de woordenlijst én de prompt mee, en bewaart Mistral als het model', async () => {
+    answer = () => Response.json({ text: 'Roepje vink.', model: 'voxtral-mini-transcribe-3-0' });
+    const id = await record();
+    expect(sentForms[0].getAll('context_bias').length).toBeGreaterThan(0);
+    expect(String(sentForms[0].get('prompt'))).toContain('Vogelnamen');
+    expect((await db.utterances.get(id))?.transcription?.model).toBe('voxtral-mini-transcribe-3-0');
+    expect(await db.events.where('type').equals('stt_terugval').count()).toBe(0);
+  });
+
+  it('bewaart het model dat de proxy echt gebruikte als Mistral uitviel, en logt het', async () => {
+    answer = () => Response.json({ text: 'Roepje vink.', model: 'gpt-transcribe' });
+    const id = await record();
+    const u = await db.utterances.get(id);
+    expect(u?.status).toBe('done');
+    expect(u?.transcription?.model).toBe('gpt-transcribe');
+    const [event] = await db.events.where('type').equals('stt_terugval').toArray();
+    expect(event).toMatchObject({
+      utteranceId: id,
+      data: { asked: 'voxtral-mini-transcribe-3-0', used: 'gpt-transcribe' },
+    });
+  });
 });

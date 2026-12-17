@@ -815,7 +815,7 @@ async function transcribeUtterance(
   const language = utterance.language ?? 'nl';
   const session = await db.sessions.get(utterance.sessionId);
   const model = transcribeModel();
-  const { text, confidence, timing, promptEcho } = await transcribe(audioBlob(utterance.audio!), {
+  const result = await transcribe(audioBlob(utterance.audio!), {
     model,
     ...(model === MISTRAL_MODEL ? { speciesCounts: await speciesCounts() } : {}),
     sessionId: utterance.sessionId,
@@ -823,11 +823,21 @@ async function transcribeUtterance(
     language,
     kind: usageKind(utterance, session),
   });
+  const { text, confidence, timing, promptEcho } = result;
+  // Viel Mistral uit, dan deed de proxy de opname met een ander model: dat bewaren
+  const usedModel = result.model;
+  if (usedModel !== model) {
+    logEvent(
+      'stt_terugval',
+      { asked: model, used: usedModel },
+      { sessionId: utterance.sessionId, utteranceId: utterance.id },
+    );
+  }
   const changes = {
     transcript: text,
     transcription: {
-      model,
-      promptVersion: await transcribePromptVersionFor(groups, language, model),
+      model: usedModel,
+      promptVersion: await transcribePromptVersionFor(groups, language, usedModel),
       ...timing,
       confidence,
       ...(promptEcho ? { promptEcho } : {}),

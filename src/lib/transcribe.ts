@@ -274,14 +274,22 @@ export async function transcribe(
     kind?: UsageKind;
     speciesCounts?: ReadonlyMap<number, number>;
   } = {},
-): Promise<{ text: string; confidence?: number; timing: Timing; promptEcho?: number }> {
+): Promise<{
+  text: string;
+  /** Het model dat de proxy echt gebruikte: `gpt-transcribe` als Mistral uitviel */
+  model: string;
+  confidence?: number;
+  timing: Timing;
+  promptEcho?: number;
+}> {
   const prompt = promptFor(groups, language);
   const { data, timing } = await transcribeAudio(audio, {
     model,
-    // Mistral kent geen prompt, wel een woordenlijst; de prompt blijft nodig
-    // om een teruggegeven stuk eruit te halen
+    // Mistral kent geen prompt, wel een woordenlijst. De prompt gaat toch mee: valt Mistral
+    // uit, dan doet de proxy de opname met gpt-transcribe en die prompt (en de prompt blijft
+    // nodig om een teruggegeven stuk eruit te halen)
     ...(model === MISTRAL_MODEL
-      ? { bias: mistralBias(speciesCounts ?? new Map(), language) }
+      ? { bias: mistralBias(speciesCounts ?? new Map(), language), prompt }
       : { prompt }),
     sessionId,
     language,
@@ -290,6 +298,7 @@ export async function transcribe(
   const { text, removed } = stripPromptEcho(data.text.trim(), prompt);
   return {
     text,
+    model: data.model || model,
     confidence: data.confidence,
     timing,
     ...(removed ? { promptEcho: removed } : {}),
