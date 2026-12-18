@@ -53,12 +53,14 @@ export const screenOff = $state<{
    */
   ready?: boolean;
   /**
-   * De vooropname van de service wil de microfoon (het scherm is uit), maar
-   * die van de webcode heeft hem nog: met de keuze scherm uit blijft de pagina
-   * zich "in beeld" melden (ZichtbareWebView), dus laat de webcode hem niet
-   * vanzelf los. De service ziet dat als een andere app en probeert het elke
-   * 10 s opnieuw (`vooropname_niet_gestart`, gemeten 18 dec). Weer uit bij een
-   * tik op het scherm (ActiveSession.svelte).
+   * Het scherm is uit, dus de microfoon is voor de service: de vooropname van
+   * de webcode (ActiveSession.svelte) laat hem dan los. Met de keuze scherm uit
+   * blijft de pagina zich "in beeld" melden (ZichtbareWebView), dus dat gaat
+   * niet vanzelf. Aan bij `knop_aan` met het scherm uit, uit bij `knop_uit`
+   * (het scherm is weer aan) of een tik op het scherm. Alleen op
+   * `vooropname_niet_gestart` letten is niet genoeg: de service meldt dezelfde
+   * reden maar één keer, en wie alleen de volumeknop gebruikt, tikt niet
+   * (18 dec: 14 van 52 opnames zonder vooropname).
    */
   serviceWantsMic?: boolean;
 }>({});
@@ -311,6 +313,10 @@ export function startScreenOff(
         if (type === 'vooropname_niet_gestart' && data.reden === 'andere app') {
           screenOff.serviceWantsMic = true;
         }
+        if (type === 'knop_aan' && data.schermUit === true && data.microfoon === true) {
+          screenOff.serviceWantsMic = true;
+        }
+        if (type === 'knop_uit') screenOff.serviceWantsMic = false;
         // De service kreeg het type microfoon later (startte pas na het aanzetten)
         // Of de service startte pas na het aanzetten (`service draait niet`)
         if ((type === 'knop_aan' || type === 'service_klaar') && data.microfoon === true) {
@@ -343,6 +349,8 @@ export function startScreenOff(
       );
     screenOff.startedAt = undefined;
     screenOff.ready = undefined;
+    // Anders begint de volgende sessie zonder vooropname
+    screenOff.serviceWantsMic = undefined;
   };
 }
 

@@ -278,6 +278,32 @@ describe('opnemen met het scherm uit', () => {
     expect(screenOff.serviceWantsMic).toBe(true);
   });
 
+  it('laat de microfoon los met het scherm uit en pakt hem terug zonder tik', () => {
+    startScreenOff('s1', 180_000, onPress);
+    // Twee keer vergrendelen: de service meldt `niet_gestart` maar één keer
+    for (let i = 0; i < 2; i++) {
+      handlers.onLog('knop_aan', { schermUit: true, microfoon: true });
+      expect(screenOff.serviceWantsMic).toBe(true);
+      handlers.onLog('knop_uit', {});
+      expect(screenOff.serviceWantsMic).toBe(false);
+    }
+  });
+
+  it('begint de volgende sessie met de microfoon bij de webcode', () => {
+    const stopScreenOff = startScreenOff('s1', 180_000, onPress);
+    handlers.onLog('knop_aan', { schermUit: true, microfoon: true });
+    stopScreenOff();
+    expect(screenOff.serviceWantsMic).toBeUndefined();
+  });
+
+  it('houdt de microfoon als het scherm aan is of de service niet mag opnemen', () => {
+    startScreenOff('s1', 180_000, onPress);
+    handlers.onLog('knop_aan', { schermUit: false, microfoon: true });
+    expect(screenOff.serviceWantsMic).toBeUndefined();
+    handlers.onLog('knop_aan', { schermUit: true, microfoon: false });
+    expect(screenOff.serviceWantsMic).toBeUndefined();
+  });
+
   it('is klaar voor doorlopende opnames zodra de service het type microfoon heeft', async () => {
     native.listenScreenOff.mockImplementation((_options, h: ScreenOffHandlers) => {
       handlers = h;
