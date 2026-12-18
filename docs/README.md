@@ -31,6 +31,11 @@ Elk plan begint met datum en status. Een afgerond plan gaat naar `archief/`; de 
 | `plan-robuustheid.md` | edge cases die een tester zou proberen; code klaar, nog een paar gevallen op de telefoon en in de testset |
 | `plan-engels.md` | de app in het Engels; stap 1–3 en de schermen van stap 5 gedaan (ontwikkeloptie "English"); volgende: Engelse testset, na de betaalde laag |
 | `plan-wakeword.md` | wake word "Fluistervink" met openWakeWord; eerste model ±73% herkend; proef in de app die alleen logt, alleen voor de eigenaar (10 dec); licentie van de kenmerken nog uitzoeken |
+| `plan-verdienmodel.md` | SWOT, de rekensom en de richting: kosten omlaag, supporters via Petje af, partners later; voorstel 18 dec |
+| `plan-kosten-en-aanbieders.md` | de kosten per uitspraak naar onder $0,50 per gebruiker per maand, en een terugval voor het begrijpen (nu alleen Anthropic); voorstel 18 dec |
+| `plan-export-meten.md` | waar sessies afhaken op weg naar waarneming.nl, en het hoofdgetal "waarnemingen in waarneming.nl per maand"; voorstel 18 dec |
+| `plan-bijdrage.md` | Jouw bijdrage (cijfers, geen soortenlijsten) en wat Fluistervink samen oplevert, met datakwaliteit; voorstel 18 dec |
+| `plan-continuiteit.md` | wat blijft werken en wat omvalt als de eigenaar er even niet is, en wat we nu kunnen regelen; voorstel 18 dec |
 
 **Voor later:**
 
