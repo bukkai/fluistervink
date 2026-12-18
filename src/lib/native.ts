@@ -409,7 +409,24 @@ interface SprekenPlugin {
    * Nederlandse of Engelse stem; SprekenPlugin.java (Android) kiest nog altijd
    * nl-NL en negeert dit veld (ontwikkeloptie "English").
    */
-  zeg(options: { tekst: string; taal: string }): Promise<{ gesproken: boolean; reden?: string }>;
+  zeg(options: { tekst: string; taal: string }): Promise<SpeechResult>;
+}
+
+/**
+ * `gesproken`: de stem begon echt (Android antwoordt pas als hij klaar is).
+ * De rest is meting voor het log (SprekenPlugin.java): hoe lang tot de stem begon,
+ * welke uitvoer er was (A2DP = muziek, SCO = bellen) en de audiomodus (0 gewoon, 3 bellen).
+ */
+export interface SpeechResult {
+  gesproken: boolean;
+  reden?: string;
+  startMs?: number;
+  totaalMs?: number;
+  apparatenVooraf?: string;
+  apparatenBijStart?: string;
+  modusVooraf?: number;
+  modusBijStart?: number;
+  scoBijStart?: boolean;
 }
 
 const Spreken = registerPlugin<SprekenPlugin>('Spreken');
@@ -421,7 +438,7 @@ export const speechSupported = isNativeApp && Capacitor.isPluginAvailable('Sprek
  * Zegt de tekst in de oortjes, met de spraak van het toestel. Zonder oortjes
  * zegt hij niets (nooit via de luidspreker): `gesproken` is dan false.
  */
-export async function speakNative(text: string): Promise<{ gesproken: boolean; reden?: string }> {
+export async function speakNative(text: string): Promise<SpeechResult> {
   if (!speechSupported) return { gesproken: false, reden: 'web' };
   try {
     return await Spreken.zeg({ tekst: text, taal: language });

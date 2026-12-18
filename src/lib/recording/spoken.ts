@@ -151,8 +151,8 @@ async function speakAndLog(
   ids: { sessionId?: string; utteranceId?: string } = {},
 ): Promise<void> {
   const start = Date.now();
-  const { gesproken, reden } = await speakNative(text);
-  logEvent('speak', { gesproken, reden, ms: Date.now() - start, zichtbaar: !document.hidden }, ids);
+  const result = await speakNative(text);
+  logEvent('speak', { ...result, ms: Date.now() - start, zichtbaar: !document.hidden }, ids);
 }
 
 /** Na de ene tril van het inhalen, als de instelling aan staat */
