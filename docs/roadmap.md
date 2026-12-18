@@ -75,7 +75,7 @@ Per stap staat wie hem doet:
 
 ### Later, nog zonder datum
 
-De betaalde laag (richting oktober), Engels stap 4 (`docs/plannen/plan-engels.md`), het wake word (`docs/plannen/plan-wakeword.md`), vogels van andere landen (`docs/plannen/plan-andere-landen.md`). Zie Daarna, hieronder.
+De betaalde laag (richting oktober), Engels stap 4 (`docs/plannen/plan-engels.md`), het wake word (`docs/plannen/plan-wakeword.md`), vogels van andere landen (`docs/plannen/plan-andere-landen.md`), foto's bij een waarneming. Zie Daarna, hieronder.
 
 ### Steeds, als het zich voordoet
 
@@ -95,6 +95,7 @@ Alles eerst achter een ontwikkeloptie op `main`.
 
 - **Betaalde laag:** Play Billing, aankoop aan het Google-account, de proxy koppelt hem aan het installatietoken (geen eigen accounts). Denkrichting: gratis met een dagplafond, betaald ruimer plus Doorluisteren. Niet nodig vóór de grote lancering zolang de kosten per gebruiker onder de grens blijven. Native, dus een nieuwe app-versie, met voorwaarden en `#privacy`.
 - **Andere exports:** observation.org is dezelfde database als waarneming.nl, dus de import werkt al; alleen Engelse codes nodig. Daarna trektellen.nl, iNaturalist als laatste. Inzenden via de API van waarneming.nl pas bij meer gebruikers.
+- **Foto's bij een waarneming:** bij het nalopen zelf foto's kiezen, en de app koppelt ze op datum en tijd aan de waarneming; de gebruiker bevestigt. Niet de hele galerij lezen. Reden: bewijs voor de valideerders, want wie inspreekt, maakt bijna geen foto (`docs/plannen/plan-bijdrage.md`, Eerste blik). Eerst nagaan of de import van waarneming.nl foto's aankan; zo niet, dan na de export een lijstje om ze daar zelf toe te voegen.
 - **Vogels van andere landen**, in het Nederlands (`docs/plannen/plan-andere-landen.md`): eerst West-Europa, het land hoort bij de sessie. De tropen niet.
 - **Engels** (`docs/plannen/plan-engels.md`): één app met taalkeuze. Het meeste werk is een Engelse testset met Engelstalige sprekers. Eerst voor Engelstaligen in Nederland en België.
 

@@ -5,7 +5,6 @@ Nog niet gepland; eerst overleggen. Wat gepland is, staat in `docs/roadmap.md`; 
 ## Functies
 
 - **Automatische back-up:** via de proxy (met een optioneel account) of naar Drive via het deelmenu (native).
-- **Foto koppelen** aan een waarneming via tijd en locatie.
 - **Weer bij een sessie:** temperatuur, wind, bewolking en neerslag bij start en stop (trektellen.nl vraagt het, past bij eBird). Nieuwe externe bron, dus `#privacy` en CSP erbij.
 - **Vragen stellen met de stem:** "hoeveel vinken heb ik al?", "tussenstand". Een tool die alleen leest, antwoord via de gesproken bevestiging (`docs/archief/roadmap-android.md`, stap 2).
 - **Ringgegevens:** "kokmeeuw met gele kleurring, A2K7, linkerpoot" bewaren om thuis te melden. Letters en cijfers zijn lastig te verstaan, dus altijd onzeker. Nagaan: waar je meldt (Vogeltrekstation, cr-birding.org), of daar een import is, en of waarneming.nl een veld heeft.
