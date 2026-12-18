@@ -39,10 +39,30 @@ De drempel van 5 blijft: geen getal over een kleine groep. Privacypagina's bijwe
 
 Wat we niet zien: hoe de valideerders van waarneming.nl de waarnemingen beoordelen. Twee manieren om dat te benaderen:
 
-1. **De eigen waarnemingen van de eigenaar** op waarneming.nl als steekproef: hoeveel goedgekeurd, afgewezen of onzeker, vóór en na Fluistervink. Een eerste blik in dec 2026.
+1. **De eigen waarnemingen van de eigenaar** op waarneming.nl als steekproef: hoeveel goedgekeurd, afgewezen of onzeker, vóór en na Fluistervink. Eerste blik hieronder.
 2. **Twijfel eerlijk doorgeven:** een waarneming met `uncertain` krijgt bij de export standaard een opmerking voor de valideerder. Nagaan wat er nu meegaat (`src/lib/export/waarnemingExport.ts`).
 
 Later, in overleg met waarneming.nl (`docs/plannen/plan-verdienmodel.md`): of zij kunnen zien hoeveel waarnemingen via Fluistervink binnenkomen en hoe die gevalideerd worden.
+
+### Eerste blik (18 dec 2026)
+
+Export van de eigen vogelwaarnemingen van de eigenaar op waarneming.nl, jan 2025 t/m 18 dec 2026. Via Fluistervink = bron "Bulk import" (sinds 10 okt 2026, 723 waarnemingen); daarvoor met de hand of de app van waarneming.nl.
+
+| Vogels | Vóór (jan 2025 – 9 okt 2026) | Met Fluistervink (10 okt – 18 dec) |
+| --- | --- | --- |
+| Dagen op pad (≥ 5 waarnemingen) | 95 | 23 |
+| Waarnemingen per dag op pad (mediaan) | 17 | 22 |
+| Soorten per dag op pad (mediaan) | 17 | 16 |
+| Waarnemingen per soort per dag | 1,09 | 1,44 |
+| Goedgekeurd / nog niet beoordeeld | 79% / 21% | 67% / 33% |
+| Afgewezen | 0 (van 2.346) | 0 (van 723) |
+| Overvliegend | 3% | 11% |
+| Met foto of geluid | 16% | 0% (1) |
+
+- **Meer en fijner:** evenveel soorten per dag, maar meer losse waarnemingen per soort: elke groep met een eigen plek en tijd. Oktober (373) en november (285) waren de drukste maanden van de twee jaar.
+- **Overvliegend blijft open:** de automatische validatie van waarneming.nl neemt geen enkele overvliegende waarneming van Fluistervink aan (0 van de 80); ter plaatse en roepend wel. Daar zit het grootste deel van het verschil in "nog niet beoordeeld". Zonder overvliegend: 76% goedgekeurd tegen 81% vóór, en de waarnemingen van november en december hebben nog minder tijd gehad om beoordeeld te worden. Geen fout van de app, wel werk voor de valideerders: een punt voor het gesprek met waarneming.nl.
+- **Plek even precies:** mediaan 5 m tegen 6 m.
+- **Zonder bewijs:** wie inspreekt, maakt geen foto. Het vertrouwen moet dus uit de app komen (alleen soorten uit de lijst, twijfel doorgeven).
 
 ## Volgorde
 
