@@ -345,6 +345,7 @@
           id="obs-{obs.id}"
           class:uncertain={obs.uncertain}
           class:skipped={obs.skipExport}
+          class:editing={editing === obs.id}
           class:flash={flashing.includes(obs.id)}
         >
           {#if editing === obs.id}
@@ -592,6 +593,14 @@
   .obs-list > li.uncertain {
     background: var(--amber-soft);
     box-shadow: inset 3px 0 0 var(--amber);
+  }
+
+  /* Open om te wijzigen: rand en tint om alles wat bij deze waarneming hoort,
+     want het formulier is langer dan het scherm (feedback 18 dec) */
+  .obs-list > li.editing {
+    --editor-surface: color-mix(in srgb, var(--brand) 10%, var(--surface));
+    background: var(--editor-surface);
+    box-shadow: inset 0 0 0 2px var(--brand);
   }
 
   button.row {
