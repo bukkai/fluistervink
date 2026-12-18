@@ -361,6 +361,7 @@ export const en: Dictionary = {
   // Microfoon
   'mic.headset': 'Listening through your earbuds',
   'mic.phone': 'Listening through the phone, not your earbuds',
+  'mic.headsetLost': 'Earbuds disconnected. The phone is listening now.',
 
   // Lijst met waarnemingen en uitspraken
   'log.waiting': {
