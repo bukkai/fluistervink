@@ -14,7 +14,7 @@
     recordedPlace,
     type Place,
   } from '../store/observations';
-  import { untrack } from 'svelte';
+  import { onMount, untrack } from 'svelte';
   import { preferenceOn } from '../settings/preferences';
   import type { Code } from '../species/vocab';
   import {
@@ -43,6 +43,7 @@
     onclose,
     oncopy,
     reviewing = false,
+    copied = false,
   }: {
     observation: Observation;
     utterance?: Utterance;
@@ -55,13 +56,18 @@
      * nagelopen, dus Onzeker staat uit (weer aan te vinken bij twijfel)
      */
     reviewing?: boolean;
+    /** Net gekopieerd: de soort is wat je wilt aanpassen, dus leeg en met de cursor erin */
+    copied?: boolean;
   } = $props();
 
   // Kopie van de waarneming bij het openen; pas bij "Opslaan" naar de database
   // svelte-ignore state_referenced_locally
   const original = observation;
   // In de taal van de app; een soort die niet (meer) in de lijst staat, blijft leeg
-  let speciesName = $state(getSpecies(original.speciesId) ? speciesLabel(original.speciesId) : '');
+  // svelte-ignore state_referenced_locally
+  let speciesName = $state(
+    !copied && getSpecies(original.speciesId) ? speciesLabel(original.speciesId) : '',
+  );
   let count = $state(original.count);
   let countingMethodId = $state(original.countingMethodId);
   let activityId = $state(original.activityId);
@@ -129,6 +135,11 @@
   });
 
   let speciesInput = $state<HTMLInputElement>();
+  onMount(() => {
+    if (!copied) return;
+    speciesInput?.focus({ preventScroll: true });
+    speciesInput?.scrollIntoView({ block: 'center' });
+  });
 
   function choose(name: string) {
     speciesName = name;
@@ -464,7 +475,8 @@
   </label>
 
   <div class="more">
-    {#if oncopy}
+    <!-- Een kopie heeft nog geen soort: eerst opslaan -->
+    {#if oncopy && !copied}
       <button type="button" class="link" onclick={copy}>{t('editor.copy')}</button>
     {/if}
     <button type="button" class="link danger" onclick={remove}>{t('editor.delete')}</button>

@@ -24,7 +24,9 @@ import {
   chooseCandidate,
   confirmObservation,
   copyObservation,
+  forgetCopy,
   editObservation,
+  listDeleted,
   listObservations,
   placeByHand,
   placeUnplaced,
@@ -662,6 +664,21 @@ describe('kopiëren in de review', () => {
     expect(copy.skipExport).toBeUndefined();
     // Het origineel blijft zoals het was
     expect(again).toMatchObject({ id: original.id, status: 'reviewed', skipExport: true });
+  });
+
+  it('haalt een geannuleerde kopie weg, maar niet een opgeslagen kopie', async () => {
+    await say('een vink', ['add_observation', { species_id: VINK, count: 1 }]);
+    const [original] = await listObservations(SESSION);
+
+    const cancelled = await copyObservation(original.id);
+    await forgetCopy(cancelled!);
+    expect((await listObservations(SESSION)).map((o) => o.id)).toEqual([original.id]);
+    expect(await listDeleted(SESSION)).toEqual([]);
+
+    const saved = await copyObservation(original.id);
+    await editObservation(saved!, { count: 3 });
+    await forgetCopy(saved!);
+    expect((await listObservations(SESSION)).map((o) => o.id)).toContain(saved);
   });
 
   it('doet niets bij een onbekend id', async () => {
