@@ -52,6 +52,15 @@ export const screenOff = $state<{
    * achtergrond anders alleen stilte)
    */
   ready?: boolean;
+  /**
+   * De vooropname van de service wil de microfoon (het scherm is uit), maar
+   * die van de webcode heeft hem nog: met de keuze scherm uit blijft de pagina
+   * zich "in beeld" melden (ZichtbareWebView), dus laat de webcode hem niet
+   * vanzelf los. De service ziet dat als een andere app en probeert het elke
+   * 10 s opnieuw (`vooropname_niet_gestart`, gemeten 18 dec). Weer uit bij een
+   * tik op het scherm (ActiveSession.svelte).
+   */
+  serviceWantsMic?: boolean;
 }>({});
 
 /**
@@ -299,6 +308,9 @@ export function startScreenOff(
       },
       onLog: (type, data) => {
         if (type === 'weggegooid' || type === 'niet_gestart') screenOff.startedAt = undefined;
+        if (type === 'vooropname_niet_gestart' && data.reden === 'andere app') {
+          screenOff.serviceWantsMic = true;
+        }
         // De service kreeg het type microfoon later (startte pas na het aanzetten)
         // Of de service startte pas na het aanzetten (`service draait niet`)
         if ((type === 'knop_aan' || type === 'service_klaar') && data.microfoon === true) {
