@@ -65,12 +65,17 @@ a {
   background: var(--breast);
 }
 
+.or {
+  margin: 0.75rem 0 0;
+  color: var(--muted);
+}
+
 .stores {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.75rem;
-  margin-top: 1rem;
+  margin-top: 0.5rem;
 }
 
 .store {
