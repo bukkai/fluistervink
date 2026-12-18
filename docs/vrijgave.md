@@ -30,9 +30,9 @@ Alles wat op `main` staat zonder schakelaar. Testers krijgen het met de volgende
 
 **Met v0.7 (#374), de nieuwe app-versie voor productie:** opnemen met het scherm uit, als keuze bij Instellingen (standaard uit): de volumeknop werkt dan ook met het scherm uit, en een trektelling telt door in de service. Getest: een lange telling (24 nov, ~10% accu per uur, geen gaten), bellen en Merlin met de service (dezelfde pauze bij een andere app, met het scherm aan of uit). De knop op de oortjes gaat niet mee (hieronder).
 
-Gedaan op 9 dec (#433, de dag van de productierelease): #362 ("nieuw" in plaats van "nog in ontwikkeling") en #363 (link naar Google Play op de voorpagina). Ze stonden op `main`, maar zijn voor de release van 4 dec teruggedraaid; op de lanceringsdag weer terugzetten met draft #433 (`docs/lancering.md`, punt 5, stap 2), daarna `npm run release`.
+Gedaan op 9 dec (#433, de dag van de productierelease): #362 ("nieuw" in plaats van "nog in ontwikkeling") en #363 (link naar Google Play op de voorpagina). Ze stonden op `main`, maar zijn voor de release van 4 dec teruggedraaid; op de lanceringsdag weer terugzetten met draft #433 (`docs/plannen/lancering.md`, punt 5, stap 2), daarna `npm run release`.
 
-Aangezet op 13 dec: de tweede kans bij twijfel tussen soorten (`docs/plan-spraakherkenning.md`, stap 5), met de volgende `npm run release` naar stable.
+Aangezet op 13 dec: de tweede kans bij twijfel tussen soorten (`docs/plannen/plan-spraakherkenning.md`, stap 5), met de volgende `npm run release` naar stable.
 
 ## Wacht nog
 
@@ -40,7 +40,7 @@ Elk met een eigen schakelaar. De volgorde na de lancering staat in `docs/roadmap
 
 ### Halve seconde vooropname (`vooropname`)
 
-Elke opname begint een halve seconde vóór de druk op de knop, zodat het eerste woord er altijd bij is: de microfoon openen kost na een druk 0,2 s (mediaan) tot 0,7 s (1 op 10), met de oortjes soms seconden (log tot 11 dec). Plan: `docs/plan-spraakherkenning.md`, stap 2a.
+Elke opname begint een halve seconde vóór de druk op de knop, zodat het eerste woord er altijd bij is: de microfoon openen kost na een druk 0,2 s (mediaan) tot 0,7 s (1 op 10), met de oortjes soms seconden (log tot 11 dec). Plan: `docs/plannen/plan-spraakherkenning.md`, stap 2a.
 
 - **Soort:** alleen web (`preRoll.ts`): zolang het sessiescherm in beeld is, blijft de microfoon aan en loopt het geluid via een vertraging van een halve seconde naar het spoor waar de opname op neemt. Niet op de achtergrond, niet tijdens een trektelling, niet in de service met het scherm uit (die neemt op zoals altijd; dat is native werk voor later).
 - **Prijs:** het microfoonicoon van Android staat er de hele sessie; Merlin krijgt de microfoon wel, wij dan stilte. Het geluid blijft een halve seconde in het geheugen en gaat nergens heen zonder opname.
@@ -49,7 +49,7 @@ Elke opname begint een halve seconde vóór de druk op de knop, zodat het eerste
 
 ### Spraakherkenning door Mistral (voor iedereen)
 
-Sinds de uitrol (17 dec 2026, `docs/plan-mistral-uitrol.md`) gaan uitspraken naar Mistral (Voxtral Mini Transcribe 3) in plaats van OpenAI, met als woordenlijst de 100 vogels die je zelf het vaakst waarnam (de laatste weken zwaarder), aangevuld met een startlijst van wat testers het vaakst noemden (`src/lib/species/startList.ts`). Voor een nieuwe gebruiker 81% van de soortnamen verstaan, evenveel als `gpt-transcribe`; met eigen waarnemingen 83%; $0,0035 tegen $0,0045 per minuut; een Europees bedrijf. Valt Mistral uit, dan doet de proxy de opname met `gpt-transcribe`. De ontwikkeloptie `openai` zet het voor één toestel terug.
+Sinds de uitrol (17 dec 2026, `docs/plannen/plan-mistral-uitrol.md`) gaan uitspraken naar Mistral (Voxtral Mini Transcribe 3) in plaats van OpenAI, met als woordenlijst de 100 vogels die je zelf het vaakst waarnam (de laatste weken zwaarder), aangevuld met een startlijst van wat testers het vaakst noemden (`src/lib/species/startList.ts`). Voor een nieuwe gebruiker 81% van de soortnamen verstaan, evenveel als `gpt-transcribe`; met eigen waarnemingen 83%; $0,0035 tegen $0,0045 per minuut; een Europees bedrijf. Valt Mistral uit, dan doet de proxy de opname met `gpt-transcribe`. De ontwikkeloptie `openai` zet het voor één toestel terug.
 
 - **Soort:** web en proxy; geen nieuwe app-versie nodig. In de Worker het geheim `MISTRAL_API_KEY` (beta en stable); zonder dat gaat elke uitspraak via de terugval naar `gpt-transcribe`.
 - **Vóór stable:** `MISTRAL_API_KEY` in de stable-omgeving, `Privacy.svelte` en `Privacy.en.svelte` (staan klaar), de Gegevensveiligheid in Play (`docs/play-store/README.md`), en `npm run release`. Nakijken bij Mistral: of de dertig dagen bewaren ook voor spraak geldt en of een Zero Data Retention-verzoek de moeite waard is.
@@ -68,7 +68,7 @@ Een back-up vraagt waar hij heen moet (Drive, een SD-kaart, een andere map); bij
 Met "scherm uit" aan start en stopt ook de knop op de oortjes een opname. Daarvoor claimt de app de mediaknop met een kort stil geluid.
 
 - **Soort:** native (vanaf v0.7) en web. Hangt af van de keuze "Opnemen met het scherm uit" (v0.7).
-- **Getest 25 nov** (`draaiboek-testen.md`, 1.5 en 1.9, Sony XM5, Speak-to-Chat uit):
+- **Getest 25 nov** (`docs/plannen/draaiboek-testen.md`, 1.5 en 1.9, Sony XM5, Speak-to-Chat uit):
   - Met `oortjesKnop` uit claimt de app niets (geen `screen_off_knop_claim`), de muziek op de laptop blijft spelen, de volumeknop werkt met het scherm uit, en de gesproken bevestiging is te horen (de laptopmuziek pauzeert 2–3 s, acceptabel). Het wegvallen van de stem op 24 nov kwam dus door het claimen.
   - Met `oortjesKnop` aan werkt de knop alleen als geen andere app de mediaknop heeft: muziek op de laptop, of een muziek- of podcastapp die op de telefoon nog open staat (ook als hij niet speelt), pakt de druk.
   - De spookdrukken blijven met Speak-to-Chat uit: telkens een `KEYCODE_MEDIA_PAUSE` 4,5–4,7 s na het claimen (`sindsClaimMs`), en een druk als je de muziek op de laptop pauzeert of start. De koptelefoon geeft de toestand van het andere apparaat door als toets. Speak-to-Chat was het dus niet.
@@ -92,13 +92,13 @@ Opnemen met de microfoon van Bluetooth-oortjes in plaats van die van de telefoon
 - **Soort:** web en native (de toestemming "Apparaten in de buurt"). De plugin zit sinds v0.7 in beide builds, maar de stabiele build haalt de toestemming sinds v0.8 uit het manifest (`android/app/src/stable/AndroidManifest.xml`), zodat Play hem niet aan iedereen vraagt. Bij de lancering: die twee regels weghalen, een nieuwe app-versie, en de rubriek Gegevensveiligheid in Play nalopen.
 - **12 dec, Hatertse Vennen (draaiboek 2.3):** de twaalf zinnen met de oortjes, telefoon in de zak, scherm aan: 12/12, net als met de telefoonmicrofoon op 24 nov. Over de hele wandeling (vier sessies, deels via de service) 88% van de soortnamen verstaan, gelijk aan het beginpunt; de missers zaten vooral aan het begin of eind van een opname.
 - **13 dec, testset op de twee rondes van 21 nov:** geen soortnaam door de microfoon gemist; wat als fout telt in ronde 1 komt door niet nagelopen proefcorrecties. Ronde 2 is één opname van 102 s: alle 9 namen verstaan, maar het model wisselde (1, 6, 9 en 9 van de 9). Welke microfoon gebruikt is, staat niet in die logs.
-- **11 dec, Hatertse Hei:** in de wind slecht verstaan ("Eén meer" voor "één merel"); uitgezet, daarna met de telefoon goed. Buiten blijft de telefoon de standaard (`docs/plan-spraakherkenning.md`, stap 2b); de oortjes alleen als bewuste keuze.
+- **11 dec, Hatertse Hei:** in de wind slecht verstaan ("Eén meer" voor "één merel"); uitgezet, daarna met de telefoon goed. Buiten blijft de telefoon de standaard (`docs/plannen/plan-spraakherkenning.md`, stap 2b); de oortjes alleen als bewuste keuze.
 - **Open vraag:** moet de trektelling in de service ook de oortjes gebruiken (`setPreferredDevice` in `TrektelOpname`, native)?
 - **Lanceren:** pas als de testset laat zien dat het binnen en zonder wind niet slechter verstaat; plugin in de stabiele build, nieuwe tag, keuze bij Instellingen, standaard uit, met in de uitleg dat hij het beste werkt binnen en zonder wind (buiten de telefoon).
 
 ### Tuintelling (`tuintelling`, #323–#349)
 
-Een half uur tellen met een resultaat per soort (`docs/plan-tuintelling.md`).
+Een half uur tellen met een resultaat per soort (`docs/plannen/plan-tuintelling.md`).
 
 - **Soort:** web. Gebruikt de trektelmodus (die is voor iedereen); met het scherm uit alleen met de keuze "Opnemen met het scherm uit".
 - **Getest 18 dec:** een eigen telling van een half uur; de fixes van 22 nov (ter plaatse, volumeknop, "Nog iets vergeten?", de zin over radio en tv) werken.
@@ -107,7 +107,7 @@ Een half uur tellen met een resultaat per soort (`docs/plan-tuintelling.md`).
 
 ### Insecten (`insecten`, #334)
 
-Ook kevers, wantsen, hommels, bijen, wespen, nachtvlinders, sprinkhanen en zweefvliegen (`docs/plan-insecten.md`).
+Ook kevers, wantsen, hommels, bijen, wespen, nachtvlinders, sprinkhanen en zweefvliegen (`docs/plannen/plan-insecten.md`).
 
 - **Soort:** web, verandert de prompt. Hangt af van de keuze "Ook andere dieren inspreken".
 - **Nog testen:** de testset met `--insecten` op echte opnames.
@@ -115,15 +115,15 @@ Ook kevers, wantsen, hommels, bijen, wespen, nachtvlinders, sprinkhanen en zweef
 
 ### Broedcodes (`broedcodes`)
 
-Alle broedcodes van Sovon als gedrag, voor een broedvogelkartering (`docs/plan-bmp.md`).
+Alle broedcodes van Sovon als gedrag, voor een broedvogelkartering (`docs/plannen/plan-bmp.md`).
 
 - **Soort:** web, verandert de prompt (alleen met de optie).
 - **Nog testen:** echte opnames van een BMP-bezoek in het broedseizoen 2027; "extra waarneming" ontbreekt nog.
-- **Lanceren:** pas als de route naar Sovon duidelijk is (`docs/plan-bmp.md`, Routes); misschien eerder als keuze voor wie losse broedmeldingen op waarneming.nl doet (route D).
+- **Lanceren:** pas als de route naar Sovon duidelijk is (`docs/plannen/plan-bmp.md`, Routes); misschien eerder als keuze voor wie losse broedmeldingen op waarneming.nl doet (route D).
 
 ### English (`english`)
 
-Schermen en inspreken in het Engels (`docs/plan-engels.md`).
+Schermen en inspreken in het Engels (`docs/plannen/plan-engels.md`).
 
 - **Soort:** web, eigen prompt; de Engelse stem van de gesproken bevestiging is native.
 - **Nog testen:** stap 4, een Engelse testset met Engelstalige sprekers.
@@ -131,5 +131,5 @@ Schermen en inspreken in het Engels (`docs/plan-engels.md`).
 
 ### Elders, niet in deze app-versie
 
-- **Wake word** (`wekwoord`): een proef die alleen logt, alleen in de debug-APK van de eigenaar (`docs/plan-wakeword.md`).
-- **iPhone-app:** eigen schil in `ios/` (#360), eigen lancering in de App Store (`docs/plan-ios.md`).
+- **Wake word** (`wekwoord`): een proef die alleen logt, alleen in de debug-APK van de eigenaar (`docs/plannen/plan-wakeword.md`).
+- **iPhone-app:** eigen schil in `ios/` (#360), eigen lancering in de App Store (`docs/plannen/plan-ios.md`).

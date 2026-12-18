@@ -131,11 +131,11 @@ De eigenaar stuurt hem zelf, als het zover is; het plot nog invullen.
    **Broedcodes gebouwd (11 dec):** ontwikkeloptie `broedcodes` (bij Instellingen, Verstaan): de acht codes in de prompt (NL en EN, regels onder "Broedgedrag") en bovenaan bij gedrag in het formulier; een verplaatste vogel wordt een update met de plek, "nog een zingende …" een nieuwe waarneming. Zonder de optie blijven prompt en tools gelijk. Zestien zinnen (`testset/maak-promptgevallen-broedcodes.mjs`, buiten git; `npm run testset -- … --broedcodes`): 15, 16 en 16 van de 16 goed; één keer telde "nog een zingende tjiftjaf" op bij de vorige. Nog: "extra waarneming" (een verplaatste vogel die bewaard blijft maar niet meetelt), en echte opnames uit een bezoek.
 3. **Eigen proef in het broedseizoen 2027:** de eigenaar telt een of twee bezoeken van zijn eigen plot met Fluistervink en zet ze daarna in Avimap of op het portal. Meten: tijd in het veld en thuis tegenover Avimap alleen, hoe ver de plekken afwijken, en wat het model met de broedcodes doet. Daarna besluiten of punt 2 van Wat ontbreekt (de plek) genoeg is.
 4. **Afhankelijk van Sovon:** route B bouwen, of bij geen import route A als noodweg, of stoppen bij route D.
-5. **Pas daarna:** een BMP-modus voor andere tellers, met vogelwerkgroepen en districtscoördinatoren als kanaal (`docs/plan-marketing.md`).
+5. **Pas daarna:** een BMP-modus voor andere tellers, met vogelwerkgroepen en districtscoördinatoren als kanaal (`docs/plannen/plan-marketing.md`).
 
 ## Kosten
 
-Een bezoek van twee à drie uur met de knop geeft al snel honderd uitspraken, dus ongeveer $0,50 per bezoek (een halve cent per uitspraak, `docs/plan-marketing.md`). Bij 5 tot 12 bezoeken is dat een paar euro per plot per seizoen, ruim binnen de kostengrens. Voor iedereen pas met de betaalde laag in zicht.
+Een bezoek van twee à drie uur met de knop geeft al snel honderd uitspraken, dus ongeveer $0,50 per bezoek (een halve cent per uitspraak, `docs/plannen/plan-marketing.md`). Bij 5 tot 12 bezoeken is dat een paar euro per plot per seizoen, ruim binnen de kostengrens. Voor iedereen pas met de betaalde laag in zicht.
 
 ## Bewust niet
 

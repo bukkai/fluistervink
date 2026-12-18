@@ -17,7 +17,7 @@ export const AUDIO_SECONDS_PER_DAY = 5 * 60 * 60;
  * alleen de grens van 60 per minuut een misbruikte installatie tegen, en dat kon
  * honderden dollars per dag kosten; nu hooguit zo'n $3,30 (500 × 256 kB aan
  * invoer). Was 1500 tijdens de gesloten test; verlaagd voor de openbare app
- * (`docs/plan-marketing.md`, Kostengrens per stap).
+ * (`docs/plannen/plan-marketing.md`, Kostengrens per stap).
  */
 export const MESSAGES_PER_DAY = 500;
 

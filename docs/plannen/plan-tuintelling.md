@@ -22,7 +22,7 @@ Eerdere bronnen: RODI over de telling van [2026](https://www.rodi.nl/dijkenwaard
 
 ## Tijdlijn
 
-Krap, want de telling valt vlak na de lancering in Play (`docs/lancering.md`, productietoegang aanvragen rond 1 dec).
+Krap, want de telling valt vlak na de lancering in Play (`docs/plannen/lancering.md`, productietoegang aanvragen rond 1 dec).
 
 | Wanneer | Wat |
 | --- | --- |
@@ -82,7 +82,7 @@ Liefst staat Fluistervink half januari openbaar in Play. Lukt dat niet, dan gaat
 
 **Bijgesteld op 17 dec: niet actief gepromoot dit jaar.** De modus blijft stilletjes aan voor wie de app toevallig al gebruikt; geen filmpje, geen zin of schermafbeelding in Play, geen bericht op de Discord of Instagram. Wat hieronder over de pagina, Play en berichten staat, is daarmee vervallen tot de telling van 2028.
 
-**Bijgesteld op 10 dec** (`docs/plan-marketing.md`, Besloten 10 dec): geen grote push rond de telling. De tuintelmodus gaat wel voor iedereen aan, maar bekendheid alleen via de Discord van Vogelspotcast en de eigen Instagram. Wat hieronder staat over kanalen en pers bewaren we voor de grote lancering (voorjaar) of de telling van 2028.
+**Bijgesteld op 10 dec** (`docs/plannen/plan-marketing.md`, Besloten 10 dec): geen grote push rond de telling. De tuintelmodus gaat wel voor iedereen aan, maar bekendheid alleen via de Discord van Vogelspotcast en de eigen Instagram. Wat hieronder staat over kanalen en pers bewaren we voor de grote lancering (voorjaar) of de telling van 2028.
 
 ### Het verhaal
 
@@ -105,7 +105,7 @@ Liefst staat Fluistervink half januari openbaar in Play. Lukt dat niet, dan gaat
 ### Na de telling
 
 - Een terugblik: hoeveel tellers met Fluistervink, de meest getelde soort, iets opvallends; alleen totalen (punt 15).
-- Een uitnodiging in de app na de telling: "Probeer het ook eens op een wandeling", of: blijf tellen in je tuin met de Jaarrond Tuintelling (`docs/plan-jaarrond-tuintelling.md`). Zo wordt de tuintelling een instap en geen eenmalig gebruik.
+- Een uitnodiging in de app na de telling: "Probeer het ook eens op een wandeling", of: blijf tellen in je tuin met de Jaarrond Tuintelling (`docs/plannen/plan-jaarrond-tuintelling.md`). Zo wordt de tuintelling een instap en geen eenmalig gebruik.
 - Meten wat bleef hangen: hoeveel installaties van het telweekend in februari nog een sessie starten (Statistieken, alleen totalen).
 
 ## Wat niet

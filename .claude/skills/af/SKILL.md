@@ -15,7 +15,8 @@ De eigenaar typt `/af` als het werk klaar is. Doe het volgende zonder tussenvrag
    - Op `main` en schoon: `git merge --ff-only origin/main`, aanpassen, committen, meteen pushen.
    - Anders: een tijdelijke worktree op `main`, en die daarna weghalen. Niet uitchecken in een map waar ander werk loopt.
    - De repo is publiek: kijk vóór de commit of er niets in staat dat daar niet hoort.
-5. **Geheugen.** Alleen als de eigenaar in deze sessie iets besliste of corrigeerde dat niet uit de code of notities blijkt.
+5. **Wachtrij.** Is in deze sessie een stap uit `docs/roadmap.md` (Volgende stappen) afgerond of verschoven, werk de wachtrij dan in dezelfde commit bij (skill `volgende`, punt 4).
+6. **Geheugen.** Alleen als de eigenaar in deze sessie iets besliste of corrigeerde dat niet uit de code of notities blijkt.
 
 ## Verslag
 

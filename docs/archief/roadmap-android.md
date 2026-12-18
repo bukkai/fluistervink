@@ -1,8 +1,8 @@
 # Roadmap: de Android-app na Terschelling
 
-**Gearchiveerd op 13 dec 2026: grotendeels gebouwd. Wat openstaat: de proeven (`docs/draaiboek-testen.md`), de knop op de oortjes (`docs/vrijgave.md`) en het wake word (`docs/plan-wakeword.md`).**
+**Gearchiveerd op 13 dec 2026: grotendeels gebouwd. Wat openstaat: de proeven (`docs/plannen/draaiboek-testen.md`), de knop op de oortjes (`docs/vrijgave.md`) en het wake word (`docs/plannen/plan-wakeword.md`).**
 
-Voorstel van 11 nov 2026, dezelfde dag goedgekeurd (besluiten onderaan). Bundelt de ideeën voor de native laag die sinds oktober op verschillende plekken staan (`docs/archief/plan-capacitor.md` fase 3, `docs/archief/plan-trektelmodus.md`, de lijst "Voorstellen van Claude" en de roadmap naar v1.0 (nu `docs/roadmap.md`)) en zet ze in een volgorde. Loopt naast de lancering in Play (`docs/lancering.md`), en houdt die niet op.
+Voorstel van 11 nov 2026, dezelfde dag goedgekeurd (besluiten onderaan). Bundelt de ideeën voor de native laag die sinds oktober op verschillende plekken staan (`docs/archief/plan-capacitor.md` fase 3, `docs/archief/plan-trektelmodus.md`, de lijst "Voorstellen van Claude" en de roadmap naar v1.0 (nu `docs/roadmap.md`)) en zet ze in een volgorde. Loopt naast de lancering in Play (`docs/plannen/lancering.md`), en houdt die niet op.
 
 ## Rode draad
 
@@ -109,13 +109,13 @@ Zodra de microfoon lang open staat (trektelmodus nu al, het wake word straks), b
 
 **Stand (18 nov):** de trektelling in de service (stap 3) gebruikt hem: wil een andere app de microfoon, dan zet Android ons op stilte (`isClientSilenced`, Android 10+; als terugval een seconde lang alleen nullen). De telling pauzeert dan met de bestaande lange tril en gaat vanzelf verder als het geluid terug is, ook zonder terug te gaan naar Fluistervink. De microfoon zelf houdt de service vast: Android deelt hem vanaf versie 10, en zo hoeft hij niet vanaf de achtergrond opnieuw aan (dat staat Android niet toe). Log `screen_off_trektel_microfoon` (stil of niet, aantal opnames).
 
-**Stand (10 dec): ook de losse opname met het scherm uit.** Het herkennen staat nu in een eigen klasse (`MicrofoonBezet.java`), die de trektelling, de losse opname en straks het wake word delen; hij kijkt ook bij het begin of een andere app de microfoon al had. Een opname met de volumeknop (of de oortjes) met het scherm uit telt hoe lang Android ons stil zette en hoe lang er alleen nullen kwamen. Blijft er minder dan het minimum (0,5 s) echt geluid over, of was het helemaal stil, dan gooit de service hem weg met drie korte trillen (mislukt), in plaats van stilte naar de spraakherkenning te sturen, die er soms een soort bij verzint. Log `screen_off_weggegooid` met `reden: "stil"`; bij een opname die wel doorgaat `silencedMs` en `zeroMs` in `screen_off_recording`. Wat nog openstaat is de proef in het veld: gebeld worden en Merlin openen, tijdens een telling en tijdens een losse opname (`docs/draaiboek-testen.md`).
+**Stand (10 dec): ook de losse opname met het scherm uit.** Het herkennen staat nu in een eigen klasse (`MicrofoonBezet.java`), die de trektelling, de losse opname en straks het wake word delen; hij kijkt ook bij het begin of een andere app de microfoon al had. Een opname met de volumeknop (of de oortjes) met het scherm uit telt hoe lang Android ons stil zette en hoe lang er alleen nullen kwamen. Blijft er minder dan het minimum (0,5 s) echt geluid over, of was het helemaal stil, dan gooit de service hem weg met drie korte trillen (mislukt), in plaats van stilte naar de spraakherkenning te sturen, die er soms een soort bij verzint. Log `screen_off_weggegooid` met `reden: "stil"`; bij een opname die wel doorgaat `silencedMs` en `zeroMs` in `screen_off_recording`. Wat nog openstaat is de proef in het veld: gebeld worden en Merlin openen, tijdens een telling en tijdens een losse opname (`docs/plannen/draaiboek-testen.md`).
 
 ## Stap 5: het wake word "Fluistervink"
 
 Pas na stap 3 en 4: de app moet dan continu luisteren, met het scherm uit, en de microfoon kunnen delen.
 
-**Stand (10 dec): proef die alleen logt, alleen voor de eigenaar** (ontwikkeloptie `wekwoord`, `docs/plan-wakeword.md`, Proef in de app). Met het scherm uit luistert de service en logt hij elke melding; een opname met het scherm uit krijgt de hoogste score. Het model staat (nog) niet in git, dus alleen een debug-APK van de eigenaar heeft het.
+**Stand (10 dec): proef die alleen logt, alleen voor de eigenaar** (ontwikkeloptie `wekwoord`, `docs/plannen/plan-wakeword.md`, Proef in de app). Met het scherm uit luistert de service en logt hij elke melding; een opname met het scherm uit krijgt de hoogste score. Het model staat (nog) niet in git, dus alleen een debug-APK van de eigenaar heeft het.
 
 - **Herkenning op de telefoon zelf**, nooit continu audio naar een server. Pas na het wake word begint een gewone opname.
 - Twee kandidaten:
@@ -145,7 +145,7 @@ Uit de voorstellen van 8 nov, nog open; kunnen tussen de stappen door, want ze v
 | 3 | Opnemen met het scherm uit, knop op de oortjes, microfoonkeuze | ja, groot | proef in de beta-build sinds 18 nov; scherm uit naar iedereen met v0.7 (keuze, standaard uit), knop op de oortjes nog een ontwikkeloptie |
 | 4 | Microfoon delen met Merlin | ja | in de trektelling met het scherm uit sinds 18 nov, in de losse opname met het scherm uit sinds 10 dec; nog een proef in het veld |
 | 5 | Wake word | ja, groot | na de lancering, eerst een proef |
-| – | iPhone-app | – | na de lancering, `docs/plan-ios.md` |
+| – | iPhone-app | – | na de lancering, `docs/plannen/plan-ios.md` |
 
 Elke stap is één à twee PR's en gaat eerst op een wandeling mee voordat de volgende begint. Bij native wijzigingen: een debug-APK in `apk/`, daarna een tag voor Play.
 

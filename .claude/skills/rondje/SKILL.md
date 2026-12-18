@@ -36,5 +36,5 @@ Een volledige testset-run of meerdere modellen: eerst vragen, met aantal en kost
 Sluit af met één vraag: welke punten oppakken. Na het antwoord:
 
 - Elk punt een eigen branch en PR. Raken punten elkaar niet, stel dan voor ze in aparte sessies naast elkaar te doen.
-- Wat werkte en in `docs/draaiboek-testen.md` of `NOTES.md` als open stond, daar weghalen.
+- Wat werkte en in `docs/plannen/draaiboek-testen.md` of `NOTES.md` als open stond, daar weghalen.
 - Verwerkte feedback markeren met `npm run feedback -- verwerkt`.

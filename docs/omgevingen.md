@@ -1,6 +1,6 @@
 # Twee omgevingen: beta en stabiel
 
-Besloten 24 okt. Nieuwe versies komen eerst op de **beta**, waar de eigenaar ze uitprobeert (na de lancering ook testers die daarvoor kiezen, `docs/plan-testers.md`); wie gewoon wil vogelen, gebruikt de **stabiele** versie op `fluistervink.nl` en de app uit de Play Store.
+Besloten 24 okt. Nieuwe versies komen eerst op de **beta**, waar de eigenaar ze uitprobeert (na de lancering ook testers die daarvoor kiezen, `docs/plannen/plan-testers.md`); wie gewoon wil vogelen, gebruikt de **stabiele** versie op `fluistervink.nl` en de app uit de Play Store.
 
 | | Beta | Stabiel |
 | --- | --- | --- |
@@ -108,10 +108,10 @@ Daarna `https://fluistervink.nl` openen, bij Instellingen je code invullen en ee
 
 ### 5. Google Play
 
-Zie `docs/google-play.md`. Kort: één app, twee tracks. De beta-AAB naar de **interne test**, de stabiele naar **productie** (openbaar in de Play Store sinds 9 dec 2026; de weg ernaartoe in `docs/lancering.md`).
+Zie `docs/google-play.md`. Kort: één app, twee tracks. De beta-AAB naar de **interne test**, de stabiele naar **productie** (openbaar in de Play Store sinds 9 dec 2026; de weg ernaartoe in `docs/plannen/lancering.md`).
 
 ## Waar staat wie
 
 - De eigenaar op de beta (workers.dev, en de interne test in Play); zijn gegevens staan daar.
 - Iedereen die gewoon wil vogelen: de stabiele versie (`fluistervink.nl`, of de app uit Play; tot de lancering de gesloten test). Een code is niet nodig.
-- Na de lancering: testers die er zelf voor kiezen, op de beta via de gesloten track "Flierefluiters" in Play en de groep `fluistervink-testers` (`docs/plan-testers.md`).
+- Na de lancering: testers die er zelf voor kiezen, op de beta via de gesloten track "Flierefluiters" in Play en de groep `fluistervink-testers` (`docs/plannen/plan-testers.md`).

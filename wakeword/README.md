@@ -1,6 +1,6 @@
 # Wake word "Fluistervink"
 
-Trainen en meten van het wake word, los van de app. Het plan, de keuzes en de uitslagen staan in `docs/plan-wakeword.md`.
+Trainen en meten van het wake word, los van de app. Het plan, de keuzes en de uitslagen staan in `docs/plannen/plan-wakeword.md`.
 
 Het model is een kleine classifier op de vaste kenmerken van [openWakeWord](https://github.com/dscripka/openWakeWord) (melspectrogram en embedding, 96 getallen per 80 ms). Hij kijkt naar 1,28 s en geeft een score van 0 tot 1. Alleen die classifier trainen we zelf; in de app draaien straks drie kleine ONNX-modellen (melspectrogram, embedding, deze classifier), samen ongeveer 2,5 MB.
 
@@ -57,7 +57,7 @@ for f in ../testset/feedback/*/audio/*; do p=$(basename $(dirname $(dirname $f))
 
 ## Naar de app
 
-Voor de proef in de app (`docs/plan-wakeword.md`, Proef in de app) zet `naar_app.py` het model klaar in de app-repo, samen met een proefopname en de scores van Python voor de tests (alles niet in git):
+Voor de proef in de app (`docs/plannen/plan-wakeword.md`, Proef in de app) zet `naar_app.py` het model klaar in de app-repo, samen met een proefopname en de scores van Python voor de tests (alles niet in git):
 
 ```bash
 .venv/bin/python naar_app.py --model modellen/meer_positief.onnx --app ..

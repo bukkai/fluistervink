@@ -34,7 +34,7 @@ const TRANSCRIBE_MODELS = [
 ];
 
 /**
- * Spraakherkenning van Mistral (docs/plan-spraakherkenning.md, stap 4): in
+ * Spraakherkenning van Mistral (docs/plannen/plan-spraakherkenning.md, stap 4): in
  * plaats van een prompt een lijst woorden met voorrang (`context_bias`).
  */
 const MISTRAL_MODEL = 'voxtral-mini-transcribe-3-0';
@@ -52,7 +52,7 @@ const PER_SECOND_MODELS = ['gpt-transcribe', 'whisper-1', MISTRAL_MODEL];
 
 /**
  * Talen voor de spraakherkenning: Nederlands, en Engels voor de ontwikkeloptie
- * "English" (docs/plan-engels.md). De app geeft de taal mee; een andere taal
+ * "English" (docs/plannen/plan-engels.md). De app geeft de taal mee; een andere taal
  * weigert de proxy, net als een ander model.
  */
 const TRANSCRIBE_LANGUAGES = ['nl', 'en'];
@@ -110,7 +110,7 @@ export async function transcribe(
       meter,
     );
     // Storing bij Mistral en de app stuurde de gewone prompt mee: dezelfde opname meteen
-    // bij gpt-transcribe, binnen dit verzoek (docs/plan-mistral-uitrol.md, "Terugval")
+    // bij gpt-transcribe, binnen dit verzoek (docs/plannen/plan-mistral-uitrol.md, "Terugval")
     if (!mistral.failure || typeof prompt !== 'string' || !prompt || !env.OPENAI_API_KEY) {
       return mistral.response;
     }

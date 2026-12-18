@@ -28,10 +28,10 @@ Opgesteld op 18 dec 2026. Status: voorstel. Wat blijft er werken als de eigenaar
 ## Wat we nu kunnen regelen
 
 1. **Tegoed automatisch aanvullen**, met een maximum per maand, bij Anthropic, Mistral en OpenAI. Dan valt de app niet om op een leeg tegoed, en blijft het plafond van de proxy de rem.
-2. **Een kalender met vervaldatums** (sleutels, domein, Apple, de eis van Google, kaarten), met een herinnering een maand vooraf. Eventueel als geplande taak die elke maand `docs/plan-continuiteit.md` naloopt.
+2. **Een kalender met vervaldatums** (sleutels, domein, Apple, de eis van Google, kaarten), met een herinnering een maand vooraf. Eventueel als geplande taak die elke maand `docs/plannen/plan-continuiteit.md` naloopt.
 3. **Een tweede persoon met toegang**, een vertrouwenspersoon die bij nood kan inloggen: lid van het Cloudflare-account, van de Anthropic-organisatie en van de Play Console (met beperkte rechten), en de Discord-waarschuwingen ziet. Geen code nodig: alleen de noodrem, het dagbudget en tegoed bijvullen. Hoe, in een kort draaiboek (`docs/draaiboek-terugdraaien.md` uitbreiden).
 4. **Een melding in de app als de proxy langer stilligt**, zodat gebruikers weten dat hun uitspraken veilig wachten en ze ze desnoods onverwerkt kunnen exporteren. De app wacht nu stil, zoals bij geen bereik. Raakt de wachtrij: eerst overleggen.
-5. **Een terugval voor het begrijpen van de uitspraak** (`docs/plan-kosten-en-aanbieders.md`, stap 4): dan is Anthropic niet meer de enige.
+5. **Een terugval voor het begrijpen van de uitspraak** (`docs/plannen/plan-kosten-en-aanbieders.md`, stap 4): dan is Anthropic niet meer de enige.
 6. **Overdraagbaar maken.** De code is openbaar (AGPL) en de documentatie is uitgebreid. Ontbreekt nog: een lijst van alle accounts en wie er de eigenaar van is, in een privé-document (niet in deze repo).
 
 ## Volgorde

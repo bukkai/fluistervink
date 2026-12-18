@@ -66,7 +66,7 @@ Wat met de lancering meegaat en wat achter een schakelaar wacht: `docs/vrijgave.
 
 ## 5. Productie
 
-Op volgorde (25 nov). Wat de proxy en Play al hebben: daglimiet van het model per installatie op 500 (22 nov, `docs/plan-marketing.md`, Kostengrens per stap) en de naam "Fluistervink: vogels inspreken" in de winkelvermelding (25 nov).
+Op volgorde (25 nov). Wat de proxy en Play al hebben: daglimiet van het model per installatie op 500 (22 nov, `docs/plannen/plan-marketing.md`, Kostengrens per stap) en de naam "Fluistervink: vogels inspreken" in de winkelvermelding (25 nov).
 
 **Vóór de aanvraag**
 
@@ -92,13 +92,13 @@ Op volgorde (25 nov). Wat de proxy en Play al hebben: daglimiet van het model pe
 - [x] (9 dec) Testers een bedankmail, en de gesloten tests "Stabiel" en "Stabiel – Sovon" uitfaseren (punt 6).
 - [ ] Kwaliteitsronde op de beta (`docs/kwaliteitsronde.md`), direct na de release naar stable.
 - [ ] De eerste weken Statistieken en Kosten op Developer volgen; bij 80% van het dagbudget komt er een bericht in Discord (`docs/draaiboek-terugdraaien.md`, C).
-- [ ] Bekendheid geven in stappen, eerst in eigen kring: `docs/plan-marketing.md`.
+- [ ] Bekendheid geven in stappen, eerst in eigen kring: `docs/plannen/plan-marketing.md`.
 - [ ] Een paar weken na de release: `legacyIntegrityNonce` in de proxy weghalen (#404).
 - [ ] Een week na de release (sinds 16 dec): op Developer "Testfase opruimen" (testers die sindsdien niets meer deden; ze blijven werken).
 
 ## 6. Na de productierelease: testers die er zelf voor kiezen
 
-Plan: `docs/plan-testers.md`.
+Plan: `docs/plannen/plan-testers.md`.
 
 - [x] (9 dec) De gesloten tests "Stabiel" en "Stabiel – Sovon" uitfaseren: geen nieuwe releases meer, lijst leeg en groep `fluistervink-sovon` opheffen, de testers een bedankmail (stap 1 van het plan).
 - [x] (9 dec) Google Group `fluistervink-testers` (`https://groups.google.com/g/fluistervink-testers`), alleen mededelingen, en een nieuwe gesloten track "Flierefluiters" met die groep (stap 2).

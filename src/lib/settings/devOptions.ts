@@ -6,17 +6,17 @@ import { DEV_OPTION_PREFIX } from './storageKeys';
 
 /**
  * - `oortjesMicrofoon`: de microfoon van Bluetooth-oortjes (microphone.ts)
- * - `english`: de app in het Engels, scherm én inspreken (docs/plan-engels.md,
+ * - `english`: de app in het Engels, scherm én inspreken (docs/plannen/plan-engels.md,
  *   stap 3); aan- of uitzetten laadt de app opnieuw (i18n/index.ts)
  * - `tuintelling`: een knop "Tuintelling" op het startscherm: een half uur
  *   tellen, daarna per soort het hoogste aantal (tuintelling.ts,
- *   docs/plan-tuintelling.md)
+ *   docs/plannen/plan-tuintelling.md)
  * - `insecten`: met "Ook andere dieren inspreken" ook insecten (kevers,
  *   wantsen, hommels, bijen, wespen, nachtvlinders, sprinkhanen, zweefvliegen;
- *   insects.ts, docs/plan-insecten.md, laag 1)
+ *   insects.ts, docs/plannen/plan-insecten.md, laag 1)
  * - `broedcodes`: alle broedcodes van Sovon als gedrag ("paartje", "nest met
  *   jongen", "afleidingsgedrag"), in de prompt en bovenaan in het formulier
- *   (vocab.ts, `setBreedingEnabled`; docs/plan-bmp.md, stap 2)
+ *   (vocab.ts, `setBreedingEnabled`; docs/plannen/plan-bmp.md, stap 2)
  * - `wekwoord`: proef wake word (docs/archief/roadmap-android.md, stap 5): met
  *   "Opnemen met het scherm uit" luistert de service met het scherm uit naar
  *   "Fluistervink" en logt alleen (WekwoordLuisteraar.java); een opname met
@@ -24,12 +24,12 @@ import { DEV_OPTION_PREFIX } from './storageKeys';
  *   build met het model (debug-APK, wakeword/naar_app.py)
  * - `vooropname`: zolang het sessiescherm open is, blijft de microfoon aan
  *   en begint elke opname een halve seconde vóór de druk op de knop
- *   (preRoll.ts; docs/plan-spraakherkenning.md, stap 2a). Met het scherm uit
+ *   (preRoll.ts; docs/plannen/plan-spraakherkenning.md, stap 2a). Met het scherm uit
  *   doet de service hetzelfde (Vooropname.java), in een app die de optie
  *   `vooropname` kent; niet samen met `wekwoord`
  * - `openai`: spraakherkenning door OpenAI (`gpt-transcribe`) in plaats van
  *   Mistral, dat sinds de uitrol de standaard is (transcribe.ts,
- *   `transcribeModel`; docs/plan-mistral-uitrol.md). Voor vergelijken en als noodgreep
+ *   `transcribeModel`; docs/plannen/plan-mistral-uitrol.md). Voor vergelijken en als noodgreep
  */
 export type DevOption =
   | 'oortjesMicrofoon'

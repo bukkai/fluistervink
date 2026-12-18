@@ -85,7 +85,7 @@ Ontwikkeloptie `tuintelling` aan. Bij het raam of in de tuin.
 - [ ] "Kopiëren" geeft een tekst met datum, begintijd en de soorten.
 - [ ] "Naar het telformulier" opent de site van de telling.
 
-**Met huisgenoten of de tv aan** (`docs/plan-tuintelling.md`, punt 9)
+**Met huisgenoten of de tv aan** (`docs/plannen/plan-tuintelling.md`, punt 9)
 
 - [ ] Een tweede telling met praten of de tv op de achtergrond.
 - [ ] Komen er vogels binnen die niemand zag (uit de tv, uit een gesprek)?

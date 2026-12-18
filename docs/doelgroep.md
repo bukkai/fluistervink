@@ -1,12 +1,12 @@
 # Doelgroep en persona's
 
-Opgesteld op 11 dec 2026, twee dagen na de lancering in Play. Wie Fluistervink gebruikt of zou kunnen gebruiken, op wie we ons richten en hoe we dat volgen. Het gaat om een hypothese, gebaseerd op de testers, de plannen en de kosten. Er zijn nog geen cijfers per type gebruiker (zie Meten). De kanalen en fasen staan in `docs/plan-marketing.md`, de kosten per stap ook daar.
+Opgesteld op 11 dec 2026, twee dagen na de lancering in Play. Wie Fluistervink gebruikt of zou kunnen gebruiken, op wie we ons richten en hoe we dat volgen. Het gaat om een hypothese, gebaseerd op de testers, de plannen en de kosten. Er zijn nog geen cijfers per type gebruiker (zie Meten). De kanalen en fasen staan in `docs/plannen/plan-marketing.md`, de kosten per stap ook daar.
 
 ## Kort
 
 - **Focus: Inez, de wekelijkse wandelvogelaar.** Zij is de maatstaf voor elke keuze.
 - **Ambassadeur: Anne, die met zijn handen vol vogelt.** Hij is de scherpste tester van de kern.
-- **Tweede spoor: Tjeerd, de BMP-teller,** met een vaste deadline: het broedseizoen (`docs/plan-bmp.md`).
+- **Tweede spoor: Tjeerd, de BMP-teller,** met een vaste deadline: het broedseizoen (`docs/plannen/plan-bmp.md`).
 - **Later betalend: Kas, de trekteller.** Hij hoort achter de betaalde laag.
 - **Instap: Joyce, de tuinteller.** Een kans om binnen te komen, geen groep om de app omheen te bouwen.
 
@@ -37,7 +37,7 @@ Anne vogelt onderweg: op de fiets, met handschoenen, de telefoon in zijn zak. Te
 Tjeerd is vrijwilliger bij Sovon en telt een vast plot, 5 tot 12 bezoeken per broedseizoen en elk jaar opnieuw. De eigenaar telt zelf zo'n plot. Tjeerd gebruikt Avimap, met de telefoon of tablet in de hand. Bij elke vogel tikt hij een stip op de kaart en kiest hij een broedcode.
 
 - **Wil:** met de verrekijker aan zijn ogen kunnen blijven terwijl hij noteert, en de gegevens zonder overtypen bij Sovon krijgen.
-- **Nodig:** alle broedcodes, de plek van de vogel precies genoeg, en het verschil tussen een nieuwe vogel en dezelfde vogel. Het aanleveren bij Sovon is nog open (`docs/plan-bmp.md`).
+- **Nodig:** alle broedcodes, de plek van de vogel precies genoeg, en het verschil tussen een nieuwe vogel en dezelfde vogel. Het aanleveren bij Sovon is nog open (`docs/plannen/plan-bmp.md`).
 - **Haakt af als:** het thuis meer werk kost dan Avimap alleen.
 - **Kosten:** ongeveer $0,50 per bezoek, dus een paar euro per plot per seizoen.
 - **Te bereiken via:** districtscoördinatoren en vogelwerkgroepen. Klein en betrokken: wie het goed vindt, vertelt het door.
@@ -58,10 +58,10 @@ Kas zit een ochtend op een dijk, de telefoon naast zich, en telt honderden vinke
 Joyce is geen vogelaar. Ze telt één weekend per jaar mee met de Nationale Tuinvogeltelling en zegt "duif", "mus" of "mees".
 
 - **Wil:** dat het makkelijk is en goed afloopt, met een lijst die ze kan overtypen.
-- **Gebruikt:** de tuintelmodus (`docs/plan-tuintelling.md`) en de woorden voor beginners.
+- **Gebruikt:** de tuintelmodus (`docs/plannen/plan-tuintelling.md`) en de woorden voor beginners.
 - **Haakt af als:** de app een vogelnaam van haar verwacht die ze niet kent. Daarna gebruikt ze hem meestal niet meer.
 - **Kosten:** laag per persoon, maar ze komt in een piek. Daarom komt er geen campagne in januari.
-- **Waarde:** een klein deel groeit door naar Inez of naar de Jaarrond Tuintelling (`docs/plan-jaarrond-tuintelling.md`).
+- **Waarde:** een klein deel groeit door naar Inez of naar de Jaarrond Tuintelling (`docs/plannen/plan-jaarrond-tuintelling.md`).
 
 ## Mooie bijvangst
 
@@ -69,9 +69,9 @@ We richten ons niet op deze groepen, maar het is goed als ze vanzelf komen. We g
 
 - **Vogelaars voor wie typen lastig is:** stijve of trillende handen, of slecht zien. Spraak en trillen zijn voor hen de manier die het meest werkt. Dit is het sterkste verhaal voor de radio en de pers.
 - **Ouders met een kind:** het kind spreekt in, de ouder hoeft niets te doen. Goed voor de naam van de app, maar er gaat weinig naar waarneming.nl.
-- **Nederlanders op vakantie:** dezelfde mensen als Inez, in ring 2 van de roadmap (`docs/plan-andere-landen.md`).
-- **Brede natuurliefhebbers van KNNV en IVN:** insecten en zoogdieren (`docs/plan-insecten.md`). Ze passen bij het voorjaar.
-- **Engelstaligen in Nederland en België:** pas als er vraag naar is (`docs/plan-engels.md`).
+- **Nederlanders op vakantie:** dezelfde mensen als Inez, in ring 2 van de roadmap (`docs/plannen/plan-andere-landen.md`).
+- **Brede natuurliefhebbers van KNNV en IVN:** insecten en zoogdieren (`docs/plannen/plan-insecten.md`). Ze passen bij het voorjaar.
+- **Engelstaligen in Nederland en België:** pas als er vraag naar is (`docs/plannen/plan-engels.md`).
 
 ## Bewust niet
 
@@ -93,7 +93,7 @@ Tjeerd krijgt een eigen spoor, omdat het broedseizoen een harde deadline is en d
 1. **Een vaste vraag bij elke keuze:** maakt dit de wandeling van Inez beter, of neemt het een reden weg waarom ze afhaakt? Zo niet, dan gaat het achter een ontwikkeloptie of naar `docs/ideeen.md`. Stel dezelfde vraag bij een vrijgave (`docs/vrijgave.md`).
 2. **Twee getallen voor Inez:** het deel van de gebruikers dat na acht weken nog wekelijks een sessie heeft (Statistieken, terugkeer per week), en het deel van de sessies dat naar waarneming.nl gaat ("geëxporteerd" in de anonieme cijfers, `src/lib/share/summaries.ts`).
 3. **Een brug van Joyce naar Inez:** na de tuintelling een uitnodiging in de app om hem ook eens mee te nemen op een wandeling. Alleen als januari goed gaat.
-4. **De bijvangst in het verhaal:** toegankelijkheid als onderwerp voor Vroege Vogels en de regionale pers (`docs/plan-marketing.md`, Kanalen).
+4. **De bijvangst in het verhaal:** toegankelijkheid als onderwerp voor Vroege Vogels en de regionale pers (`docs/plannen/plan-marketing.md`, Kanalen).
 
 ## Meten
 

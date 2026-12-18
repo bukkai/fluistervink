@@ -16,7 +16,7 @@ import {
   type Species,
 } from '../species/vocab';
 
-// De Engelse prompt en tools (ontwikkeloptie "English", docs/plan-engels.md,
+// De Engelse prompt en tools (ontwikkeloptie "English", docs/plannen/plan-engels.md,
 // stap 3). Zelfde regels en zelfde tools als de Nederlandse in prompt.ts, maar
 // vertaald en met Engelse voorbeelden; de ID's zijn dezelfde. Een verbetering
 // aan de ene prompt moet ook naar de andere, met een eigen testset-run (zodra
@@ -197,7 +197,7 @@ Besides birds, the user also records mammals, reptiles and amphibians, butterfli
 
 ${otherGroups.map(groupCodeLines).join('\n\n')}`;
 
-/** Insects (docs/plan-insecten.md, layer 1), as INSECT_RULES in prompt.ts */
+/** Insects (docs/plannen/plan-insecten.md, layer 1), as INSECT_RULES in prompt.ts */
 const INSECT_RULES = `
 
 ## Insects
@@ -216,7 +216,7 @@ The user sometimes records an insect too: a beetle, bug, bumblebee, bee, wasp, a
 
 ${insectGroups.map(groupCodeLines).join('\n\n')}`;
 
-/** Breeding behaviour (docs/plan-bmp.md), as BREEDING_RULES in prompt.ts */
+/** Breeding behaviour (docs/plannen/plan-bmp.md), as BREEDING_RULES in prompt.ts */
 const BREEDING_RULES = `
 
 ## Breeding behaviour

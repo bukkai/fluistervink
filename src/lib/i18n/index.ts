@@ -2,7 +2,7 @@ import { devOptionOn } from '../settings/devOptions';
 import { en } from './en';
 import { nl } from './nl';
 
-// Teksten van de schermen, per taal in een woordenboek (docs/plan-engels.md).
+// Teksten van de schermen, per taal in een woordenboek (docs/plannen/plan-engels.md).
 // `nl.ts` is de bron; `en.ts` heeft hetzelfde type (`Dictionary`), zodat
 // TypeScript een vergeten tekst meldt.
 //

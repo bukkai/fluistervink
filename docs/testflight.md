@@ -1,6 +1,6 @@
 # TestFlight: de iPhone-app bij testers
 
-Besloten op 13 dec 2026: de iPhone-app gaat naar testers via TestFlight (`docs/plan-ios.md`, fase 4). De App Store komt later.
+Besloten op 13 dec 2026: de iPhone-app gaat naar testers via TestFlight (`docs/plannen/plan-ios.md`, fase 4). De App Store komt later.
 
 Testers krijgen de **beta** (webcode van `main`). De iPhone-verbeteringen van na de proef staan nog niet in `stable`.
 

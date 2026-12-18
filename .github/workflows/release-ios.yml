@@ -1,6 +1,6 @@
 # Bij een tag (bv. v0.9): de beta van de iPhone-app bouwen, ondertekenen en naar
 # TestFlight uploaden (webcode van workers.dev, zie docs/omgevingen.md). De
-# stabiele app komt pas met de App Store (docs/plan-ios.md). Wat er vooraf moet
+# stabiele app komt pas met de App Store (docs/plannen/plan-ios.md). Wat er vooraf moet
 # (API-sleutel van App Store Connect, secrets): docs/testflight.md.
 # Handmatig starten kan ook (Actions → Release iOS → Run workflow), bv. na een
 # mislukte upload; het buildnummer is het aantal commits, dus een tweede upload

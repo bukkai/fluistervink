@@ -13,7 +13,7 @@ import java.io.IOException;
 
 /**
  * Vooropname in de service (ontwikkeloptie `vooropname`,
- * docs/plan-spraakherkenning.md stap 2a), zoals preRoll.ts in de webcode: met
+ * docs/plannen/plan-spraakherkenning.md stap 2a), zoals preRoll.ts in de webcode: met
  * het scherm uit blijft de microfoon aan en onthouden we steeds de laatste
  * halve seconde. Een opname met de volumeknop of de oortjes neemt de
  * microfoon over (`neem`) en begint met die halve seconde, zodat het eerste

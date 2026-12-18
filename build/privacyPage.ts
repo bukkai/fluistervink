@@ -55,7 +55,7 @@ export interface PrivacyPage {
 
 type Language = 'nl' | 'en';
 
-/** Per taal: bronbestand, naam van de pagina en de kop (Engels: docs/plan-engels.md) */
+/** Per taal: bronbestand, naam van de pagina en de kop (Engels: docs/plannen/plan-engels.md) */
 const PAGES: Record<
   Language,
   { component: string; name: string; title: string; description: string }

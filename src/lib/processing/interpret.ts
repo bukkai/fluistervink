@@ -284,7 +284,7 @@ export type CountKind = 'trektel' | 'tuintelling';
  * trektelstand, maar in de tuin zit een vogel meestal: daar blijft hij ter
  * plaatse (tuintelling 22 nov). Elke uitspraak van een tuintelling, ook met de
  * gewone knop, krijgt de regel van de tuintelling: een aantal is hoeveel er nu
- * zijn, minder is geen correctie (gemeten 24 nov, `docs/plan-tuintelling.md`).
+ * zijn, minder is geen correctie (gemeten 24 nov, `docs/plannen/plan-tuintelling.md`).
  */
 export function countKind(
   utterance: { trektel?: boolean },
@@ -652,7 +652,7 @@ function toAction(
   // twijfelreden ("Gezegd: wolf (niet in de lijst)", testset 18 nov): dan die.
   const said = modelText(input.unlisted_species);
   const named = said ?? saidInReason(fields.speciesId, input.uncertain_reason);
-  // Een insect met een soortnaam (docs/plan-insecten.md): het model kiest de
+  // Een insect met een soortnaam (docs/plannen/plan-insecten.md): het model kiest de
   // verzamelsoort van de groep ("Kever onbekend"), de app zoekt de gezegde
   // naam op in die groep. Niet bij de dwaalgasten: "goudhaantje" is daar geen kever.
   const insectGroup =

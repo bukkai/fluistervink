@@ -5,7 +5,7 @@
  * het najaar). Elke 60 dagen telt een waarneming half zo zwaar; nooit nul, zodat een
  * soort die de gebruiker ooit noemde wel een eigen soort blijft.
  * Niet gemeten op de testset (die heeft geen gebruiker met een jaar aan waarnemingen);
- * docs/plan-mistral-uitrol.md.
+ * docs/plannen/plan-mistral-uitrol.md.
  */
 export const RECENCY_HALF_LIFE_DAYS = 60;
 

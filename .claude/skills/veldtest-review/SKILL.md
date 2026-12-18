@@ -61,7 +61,7 @@ Een uitspraak die bewaard blijft en wacht, of later met "Opnieuw" te verwerken i
 
 ### 5. Op de telefoon proberen
 
-Wat in de browser en in Vitest niet echt na te bootsen is (`docs/plan-robuustheid.md`). Niet elke keer alles: kies wat bij de wijziging past, en zet in het rapport wat je niet kon proberen, zodat de eigenaar het in het veld doet.
+Wat in de browser en in Vitest niet echt na te bootsen is (`docs/plannen/plan-robuustheid.md`). Niet elke keer alles: kies wat bij de wijziging past, en zet in het rapport wat je niet kon proberen, zodat de eigenaar het in het veld doet.
 
 | Geval | Probeer | Goed als |
 |---|---|---|
@@ -70,7 +70,7 @@ Wat in de browser en in Vitest niet echt na te bootsen is (`docs/plan-robuusthei
 | Telefoon vol | Opslag bijna vol maken (grote video), dan inspreken | Drie korte trillen en "De telefoon is vol" op het scherm; een trektelling stopt met die uitleg |
 | Andermans stem | Laat iemand naast je een vogel noemen tijdens een trektelling, of zet een radio aan | Geen waarneming uit hun zin (anders: opname naar de testset) |
 | Wind | Trektelling in harde wind zonder iets te zeggen | Geen verzonnen waarnemingen (anders: opname naar de testset) |
-| Snel verplaatsen | Een stuk met de boot of de auto tijdens een sessie | Afstand voor eBird: varen en rijden tellen niet mee (`distanceStep` in `effort.ts`, `docs/plan-robuustheid.md` #9). Klopt de afstand achteraf? |
+| Snel verplaatsen | Een stuk met de boot of de auto tijdens een sessie | Afstand voor eBird: varen en rijden tellen niet mee (`distanceStep` in `effort.ts`, `docs/plannen/plan-robuustheid.md` #9). Klopt de afstand achteraf? |
 
 ### Feedback zonder te kijken
 

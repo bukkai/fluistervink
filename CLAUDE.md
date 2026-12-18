@@ -10,11 +10,11 @@ Sessie starten (een wandeling, een uur in de hut of de tuin) → knop indrukken 
 
 ## Ontwerpkeuzes
 
-- **Doelgroep:** recreatief vogelen voor persoonlijk gebruik; van de inventarisatieprotocollen alleen de BMP van Sovon, als ontwikkeloptie (`docs/plan-bmp.md`). Persona's: `docs/doelgroep.md`.
+- **Doelgroep:** recreatief vogelen voor persoonlijk gebruik; van de inventarisatieprotocollen alleen de BMP van Sovon, als ontwikkeloptie (`docs/plannen/plan-bmp.md`). Persona's: `docs/doelgroep.md`.
 - **Stack:** Vite, Svelte 5 met TypeScript, Dexie (IndexedDB), vite-plugin-pwa.
-- **Platform:** Android-app in Capacitor die de webcode live van de site laadt; alleen native wijzigingen vragen een nieuwe app-versie (tag `v0.*`, `docs/google-play.md`). Native functies alleen via `src/lib/native.ts`, met de web-API als terugval: de PWA (ook Safari op iPhone) blijft werken. Wat alleen over Android gaat, achter `isAndroidApp`, niet `isNativeApp` (iOS-proef: `docs/plan-ios.md`). Een toestemming waarvoor Google een verklaring wil, eerst alleen in de beta-build; de stabiele haalt hem eruit (`android/app/src/stable/AndroidManifest.xml`).
+- **Platform:** Android-app in Capacitor die de webcode live van de site laadt; alleen native wijzigingen vragen een nieuwe app-versie (tag `v0.*`, `docs/google-play.md`). Native functies alleen via `src/lib/native.ts`, met de web-API als terugval: de PWA (ook Safari op iPhone) blijft werken. Wat alleen over Android gaat, achter `isAndroidApp`, niet `isNativeApp` (iOS-proef: `docs/plannen/plan-ios.md`). Een toestemming waarvoor Google een verklaring wil, eerst alleen in de beta-build; de stabiele haalt hem eruit (`android/app/src/stable/AndroidManifest.xml`).
 - **Interpretatie:** spraak via OpenAI `gpt-transcribe` met soortenlijst in de prompt; daarna een klein LLM (Claude Haiku) met tools `add_observation`, `update_observation`, `delete_observation`, `undo`, `redo`, en de laatste waarnemingen van de sessie als context. Soorten alleen via ID's uit de vaste lijst; de app valideert elk ID. Bij twijfel een `uncertain`-vlag (met kandidaten), nooit terugvragen. Uitspraken zonder waarneming negeren; "feedback …" is een bevinding over de app.
-- **Taal:** Nederlands; Engels als ontwikkeloptie (`docs/plan-engels.md`, `src/lib/processing/promptEn.ts`). Een verbetering aan de ene prompt hoort ook in de andere. Uitleg en privacy hebben een Engelse pagina (`*.en.svelte`): wijzig beide in dezelfde PR.
+- **Taal:** Nederlands; Engels als ontwikkeloptie (`docs/plannen/plan-engels.md`, `src/lib/processing/promptEn.ts`). Een verbetering aan de ene prompt hoort ook in de andere. Uitleg en privacy hebben een Engelse pagina (`*.en.svelte`): wijzig beide in dezelfde PR.
 - **Tijd en locatie:** vastgelegd bij de start van de opname; de uitspraak wacht niet op de GPS. Geen GPS-track (ook later niet). Een plek in de uitspraak ("500 m zuid") rekent de app uit, niet het model.
 - **Doorluisteren** (trektelmodus, in code `trektel`, `docs/archief/plan-trektelmodus.md`): blijft achter een instelling (kosten).
 - **Instellingen en ontwikkelopties:** keuzes voor iedereen in `src/lib/settings/preferences.ts`; nieuwe functies eerst als ontwikkeloptie (`src/lib/settings/devOptions.ts`, standaard uit). Wat wanneer vrijkomt: `docs/vrijgave.md`.
@@ -39,7 +39,7 @@ Sessie starten (een wandeling, een uur in de hut of de tuin) → knop indrukken 
 - **Veldtest:** de skill `veldtest-review` na wijzigingen aan het sessiescherm.
 - **Testronde:** de skill `rondje` als de eigenaar een ronde heeft gelopen.
 - **Mappen:** `src/lib/` per onderwerp (`store/`, `processing/`, `recording/`, `session/`, …; overzicht in `docs/ontwerp.md`, kopje Mappen). Een nieuw bestand in de map van zijn onderwerp, de test ernaast.
-- **Documentatie:** een nieuw plan wordt `docs/plan-<onderwerp>.md` en komt in `docs/README.md`; afgerond werk naar `docs/archief/`. Houd dit bestand en `docs/ontwerp.md` actueel bij ontwerpkeuzes. `NOTES.md` is het werklog: lezen aan het begin van een sessie, bijwerken aan het eind (skill `af`).
+- **Documentatie:** `docs/` houdt de vaste documentatie (ontwerp, naslag, draaiboeken die steeds terugkomen); `docs/plannen/` wat je kunt oppakken en afronden. Een nieuw plan wordt `docs/plannen/plan-<onderwerp>.md`, komt in `docs/README.md` en krijgt zijn stappen in de volgorde van `docs/roadmap.md` (skill `volgende`); afgerond werk naar `docs/archief/`. Houd dit bestand en `docs/ontwerp.md` actueel bij ontwerpkeuzes. `NOTES.md` is het werklog: lezen aan het begin van een sessie, bijwerken aan het eind (skill `af`).
 
 ## Bewust niet (niet toevoegen zonder overleg)
 

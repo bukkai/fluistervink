@@ -19,7 +19,7 @@ import {
   type InsectSpecies,
 } from './vocab';
 
-// Insecten (docs/plan-insecten.md, laag 1): in de prompt alleen
+// Insecten (docs/plannen/plan-insecten.md, laag 1): in de prompt alleen
 // verzamelsoorten; een gezegde soortnaam zoekt de app op in de groep van de
 // verzamelsoort die het model koos. Alles alleen met de ontwikkeloptie.
 

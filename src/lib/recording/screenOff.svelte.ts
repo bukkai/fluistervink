@@ -274,7 +274,7 @@ export function startScreenOff(
       trilStop: vibrationPattern('screenOffStop'),
       // De WebView blijft zich in beeld melden (ZichtbareWebView.java), anders
       // zet Chromium de pagina na een minuut stil en komt er met het scherm uit
-      // niets verwerkt en geen tril (docs/plan-trektelmodus.md)
+      // niets verwerkt en geen tril (docs/plannen/plan-trektelmodus.md)
       zichtbaar: true,
       oortjesKnop: earbudButtonEnabled(),
       wekwoord: devOptionOn('wekwoord'),

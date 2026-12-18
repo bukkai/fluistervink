@@ -4,7 +4,7 @@ import CoreLocation
 /// GPS uit CoreLocation voor de webcode (`geolocation()` in src/lib/native.ts).
 /// De WebView vraagt bij navigator.geolocation na elke start van de app opnieuw
 /// om toestemming, met het adres van de site erin; zo vraagt alleen iOS het,
-/// één keer (docs/plan-ios.md). Fouten als bij de browser: code 1 = geen
+/// één keer (docs/plannen/plan-ios.md). Fouten als bij de browser: code 1 = geen
 /// toestemming, 2 = geen plek, 3 = te lang gewacht.
 @objc(LocatiePlugin)
 public class LocatiePlugin: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDelegate {

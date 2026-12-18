@@ -11,7 +11,7 @@
     type TuintelLine,
   } from './tuintelling';
 
-  // Het resultaat van een tuintelling (tuintelling.ts, docs/plan-tuintelling.md):
+  // Het resultaat van een tuintelling (tuintelling.ts, docs/plannen/plan-tuintelling.md):
   // per soort het hoogste aantal, in de volgorde van het formulier van
   // Vogelbescherming, om daar over te nemen. Bovenaan bij een tuintelsessie.
 

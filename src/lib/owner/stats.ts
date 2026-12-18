@@ -360,7 +360,7 @@ export function funnel(rows: ActivityRow[], installs: string[], now = new Date()
 }
 
 /**
- * Grenzen voor de kosten per actieve gebruiker per maand (docs/plan-marketing.md,
+ * Grenzen voor de kosten per actieve gebruiker per maand (docs/plannen/plan-marketing.md,
  * Kostengrens per stap): eronder mag de volgende stap, ertussen gaat de betaalde
  * laag voor, erboven eerst de kosten omlaag.
  */

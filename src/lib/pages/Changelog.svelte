@@ -1,6 +1,6 @@
 <script lang="ts">
   // Wat is er nieuw? De lijst staat in changelog.ts. De regels zelf zijn alleen
-  // Nederlands (docs/plan-engels.md); in het Engels staat dat erboven.
+  // Nederlands (docs/plannen/plan-engels.md); in het Engels staat dat erboven.
   import { CHANGELOG, TOPICS } from './changelog';
   import { language, LOCALE, t } from '../i18n';
   import { APP_VERSION } from '../log';

@@ -23,13 +23,13 @@ De afbeelding wordt op de telefoon gemaakt (canvas), zonder kaart of soorten, en
 
 Een openbare pagina op de site (en een afbeelding voor Instagram en de pers), uit de anonieme cijfers (`src/lib/share/summaries.ts`):
 
-- waarnemingen naar waarneming.nl, per maand (het hoofdgetal uit `docs/plan-export-meten.md`);
+- waarnemingen naar waarneming.nl, per maand (het hoofdgetal uit `docs/plannen/plan-export-meten.md`);
 - sessies, uren, aandeel onderweg of op één plek;
 - aandeel waarnemingen met een precieze plek, met twijfel, en met een correctie.
 
 **Wat er nog bij moet** in de anonieme cijfers, alleen als getal:
 
-- `exportedObservations` (ook nodig voor `docs/plan-export-meten.md`);
+- `exportedObservations` (ook nodig voor `docs/plannen/plan-export-meten.md`);
 - `precise`: hoeveel waarnemingen een plek binnen 50 m hadden;
 - `uncertainExported`: hoeveel er met twijfel naar waarneming.nl gingen.
 
@@ -42,11 +42,11 @@ Wat we niet zien: hoe de valideerders van waarneming.nl de waarnemingen beoordel
 1. **De eigen waarnemingen van de eigenaar** op waarneming.nl als steekproef: hoeveel goedgekeurd, afgewezen of onzeker, vóór en na Fluistervink. Een eerste blik in dec 2026.
 2. **Twijfel eerlijk doorgeven:** een waarneming met `uncertain` krijgt bij de export standaard een opmerking voor de valideerder. Nagaan wat er nu meegaat (`src/lib/export/waarnemingExport.ts`).
 
-Later, in overleg met waarneming.nl (`docs/plan-verdienmodel.md`): of zij kunnen zien hoeveel waarnemingen via Fluistervink binnenkomen en hoe die gevalideerd worden.
+Later, in overleg met waarneming.nl (`docs/plannen/plan-verdienmodel.md`): of zij kunnen zien hoeveel waarnemingen via Fluistervink binnenkomen en hoe die gevalideerd worden.
 
 ## Volgorde
 
-1. De velden in de anonieme cijfers, samen met deel A van `docs/plan-export-meten.md` (één PR).
+1. De velden in de anonieme cijfers, samen met deel A van `docs/plannen/plan-export-meten.md` (één PR).
 2. Het scherm Jouw bijdrage met de blijvende teller, achter een ontwikkeloptie.
 3. De afbeelding om te delen.
 4. De openbare pagina, als er genoeg sessies zijn.

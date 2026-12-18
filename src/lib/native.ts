@@ -4,7 +4,7 @@ import { language } from './i18n';
 // Het enige bestand dat weet of de app in de Android-app of de iOS-app draait
 // (Capacitor) of in de browser. Elke native functie heeft een terugval op de
 // web-API, zodat de PWA (ook op een iPhone) gewoon blijft werken. Zie
-// docs/archief/plan-capacitor.md en docs/plan-ios.md.
+// docs/archief/plan-capacitor.md en docs/plannen/plan-ios.md.
 
 /** In een app (Android of iOS), niet in de browser */
 export const isNativeApp = Capacitor.isNativePlatform();
@@ -12,7 +12,7 @@ export const isNativeApp = Capacitor.isNativePlatform();
 /** In de Android-app: voor wat alleen Android kan of alleen over Android gaat (Play, meldingen) */
 export const isAndroidApp = isNativeApp && Capacitor.getPlatform() === 'android';
 
-/** In de iOS-app (proef, docs/plan-ios.md) */
+/** In de iOS-app (proef, docs/plannen/plan-ios.md) */
 export const isIosApp = isNativeApp && Capacitor.getPlatform() === 'ios';
 
 /** Waar de app draait, voor het log en de export */

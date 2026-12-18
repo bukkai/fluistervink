@@ -586,7 +586,7 @@ describe('andere soortgroepen', () => {
   });
 });
 
-// Broedcodes van Sovon als gedrag (ontwikkeloptie, docs/plan-bmp.md)
+// Broedcodes van Sovon als gedrag (ontwikkeloptie, docs/plannen/plan-bmp.md)
 describe('broedcodes', () => {
   afterEach(() => setBreedingEnabled(false));
 

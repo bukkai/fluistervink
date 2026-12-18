@@ -1,6 +1,6 @@
 # Draaiboek 4: vóór de laatste release naar stable
 
-_Gearchiveerd op 25 nov: wat nog openstond, staat nu in `docs/draaiboek-testen.md`._
+_Gearchiveerd op 25 nov: wat nog openstond, staat nu in `docs/plannen/draaiboek-testen.md`._
 
 Wat er sinds de vorige release (21 nov, 0c31293) op `main` staat en straks bij de testers komt, één keer op de telefoon nalopen. Op de beta, met de Android-app. Vink af wat werkt; schrijf bij een afwijking op wat je zag en spreek het in als feedback. Daarna `npm run release`. Als alles af is, gaat dit draaiboek naar `docs/archief/`.
 
@@ -52,7 +52,7 @@ Een gewone sessie zoals een tester hem gebruikt: wandeling of fietsrit, knop of 
 
 ## Uitkomst
 
-- Alles groen: `npm run release`, daarbij de changelog inkorten (`docs/omgevingen.md`). Daarna de testers mailen (`docs/lancering.md`, punt 4) en de kwaliteitsronde op de beta.
+- Alles groen: `npm run release`, daarbij de changelog inkorten (`docs/omgevingen.md`). Daarna de testers mailen (`docs/plannen/lancering.md`, punt 4) en de kwaliteitsronde op de beta.
 - Gaat er iets mis met het model in S: kijken of de testset het ook laat zien; een fix in de prompt kan na de release met een volgende `npm run release`, de app hoeft er niet voor opnieuw naar Play.
 
 ## Niet nodig voor deze release

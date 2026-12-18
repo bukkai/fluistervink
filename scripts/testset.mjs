@@ -22,12 +22,12 @@
 //                     aan, uit te zetten bij Instellingen): andere prompt
 //                     voor model en spraakherkenning
 //   --insecten        ook insecten (ontwikkeloptie "Insecten",
-//                     docs/plan-insecten.md); alleen met de soortgroepen
+//                     docs/plannen/plan-insecten.md); alleen met de soortgroepen
 //   --broedcodes      alle broedcodes als gedrag (ontwikkeloptie "Broedcodes",
-//                     docs/plan-bmp.md)
+//                     docs/plannen/plan-bmp.md)
 //   --verstaan        alleen de spraakherkenning meten, zonder het model: met
 //                     --stt opgeslagen zonder API, met een ander --stt-model
-//                     alleen de kosten van de spraak (docs/plan-spraakherkenning.md)
+//                     alleen de kosten van de spraak (docs/plannen/plan-spraakherkenning.md)
 //   --laadtest        alleen de code van de app laden en stoppen (zonder
 //                     export of sleutels; draait in CI, zie check.yml)
 //

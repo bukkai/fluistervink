@@ -12,7 +12,7 @@ import { setBreedingEnabled } from './lib/species/vocab';
 document.documentElement.lang = language;
 
 startLogging();
-// Broedcodes (ontwikkeloptie, docs/plan-bmp.md) vóór de eerste uitspraak
+// Broedcodes (ontwikkeloptie, docs/plannen/plan-bmp.md) vóór de eerste uitspraak
 setBreedingEnabled(devOptionOn('broedcodes'));
 // De app-code laadde eerst niet en public/herstel.js heeft de cache gewist:
 // loggen, en de vlag weg zodat het een volgende keer weer kan

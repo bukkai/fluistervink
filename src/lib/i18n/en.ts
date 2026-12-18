@@ -3,7 +3,7 @@ import type { Dictionary } from './index';
 // Engelse teksten (Brits Engels), met dezelfde sleutels als nl.ts: het type
 // `Dictionary` meldt een vergeten of verkeerd gespelde sleutel. Geen letterlijke
 // vertaling: zoals een Engelse vogelaar het zegt. Eerst alleen achter de
-// ontwikkeloptie "English" (docs/plan-engels.md, stap 3).
+// ontwikkeloptie "English" (docs/plannen/plan-engels.md, stap 3).
 //
 // Woorden die steeds terugkomen: waarneming = observation, uitspraak = voice
 // note, opname = recording, nalopen = review, trektelling = migration count,

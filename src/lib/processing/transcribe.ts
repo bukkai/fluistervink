@@ -26,8 +26,8 @@ import {
 export const TRANSCRIBE_MODEL = 'gpt-transcribe';
 
 /**
- * Mistral, de spraakherkenning voor iedereen sinds de uitrol van docs/plan-mistral-uitrol.md
- * (stap 4 van docs/plan-spraakherkenning.md): op 170 opnames van 12 en 17 dec 81 tot 83% van de
+ * Mistral, de spraakherkenning voor iedereen sinds de uitrol van docs/plannen/plan-mistral-uitrol.md
+ * (stap 4 van docs/plannen/plan-spraakherkenning.md): op 170 opnames van 12 en 17 dec 81 tot 83% van de
  * soortnamen verstaan, evenveel als OpenAI of beter, goedkoper ($0,0035 tegen $0,0045 per
  * minuut) en een Europees bedrijf. Kent geen prompt, wel een lijst woorden met voorrang
  * (`mistralBias`). Valt Mistral uit, dan doet de proxy de opname met `gpt-transcribe`.
@@ -86,7 +86,7 @@ ${otherGroups
   .join('\n')}`;
 
 // ---------------------------------------------------------------------------
-// Engels (ontwikkeloptie "English", docs/plan-engels.md, stap 3): dezelfde
+// Engels (ontwikkeloptie "English", docs/plannen/plan-engels.md, stap 3): dezelfde
 // opzet, met Engelse voorbeeldzinnen, de Engelse namen van dezelfde selectie
 // soorten en de Engelse leeftijdscodes. Nog geen Engelse bijnamen: die komen
 // pas als de Engelse testset ze laat zien (data/bijnamen-en.json, stap 4).

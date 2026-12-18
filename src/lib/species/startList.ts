@@ -1,5 +1,5 @@
 /**
- * Startlijst voor de woordenlijst van Mistral (`mistralBias`, docs/plan-mistral-uitrol.md):
+ * Startlijst voor de woordenlijst van Mistral (`mistralBias`, docs/plannen/plan-mistral-uitrol.md):
  * soort-ID's van gewone vogels, gerangschikt op het aantal testers dat ze noemde
  * (daarna op het aantal waarnemingen), zonder de eigenaar zodat één vogelaar de lijst
  * niet bepaalt. Wie nog weinig eigen waarnemingen heeft, krijgt hiermee een lijst die

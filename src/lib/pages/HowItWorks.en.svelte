@@ -1,6 +1,6 @@
 <script lang="ts">
   // Engelse versie van HowItWorks.svelte (ontwikkeloptie "English",
-  // docs/plan-engels.md). Een wijziging aan de Nederlandse pagina hoort in
+  // docs/plannen/plan-engels.md). Een wijziging aan de Nederlandse pagina hoort in
   // dezelfde PR ook hier. Houd de trilpatronen gelijk met feedback.ts.
   import { devOptionOn } from '../settings/devOptions';
   import { isAndroidApp, isIosApp } from '../native';

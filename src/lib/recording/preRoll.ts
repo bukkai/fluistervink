@@ -1,4 +1,4 @@
-// Vooropname (ontwikkeloptie `vooropname`, docs/plan-spraakherkenning.md stap
+// Vooropname (ontwikkeloptie `vooropname`, docs/plannen/plan-spraakherkenning.md stap
 // 2a): zolang het sessiescherm open is, blijft de microfoon aan en loopt het
 // geluid met een halve seconde vertraging naar een eigen spoor. Een opname op
 // dat spoor begint dus met wat de microfoon een halve seconde vóór de druk op
