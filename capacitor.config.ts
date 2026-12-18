@@ -17,7 +17,7 @@ const config: CapacitorConfig = {
   server: {
     url: process.env.CAP_SERVER_URL || 'https://fluistervink.stephanmullernl.workers.dev',
   },
-  // iOS (docs/plan-ios.md): de WebView loopt anders door onder de statusbalk
+  // iOS (docs/plannen/plan-ios.md): de WebView loopt anders door onder de statusbalk
   // en het Dynamic Island; zo houdt iOS de veilige randen zelf vrij, zonder
   // viewport-fit=cover in de webcode (die ook Android en Safari raakt). De
   // randen krijgen de achtergrondkleur van de app (--bg).

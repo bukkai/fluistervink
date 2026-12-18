@@ -21,7 +21,7 @@ import { getSpecies } from '../species/vocab';
 import { HOUTDUIF, REE, VINK, observation } from '../../test-helpers';
 
 // Tuintelling: per soort het hoogste aantal, zonder overvliegers
-// (docs/plan-tuintelling.md)
+// (docs/plannen/plan-tuintelling.md)
 
 const KOOLMEES = 140;
 const MEREL = 150;

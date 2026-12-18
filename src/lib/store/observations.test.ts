@@ -1722,7 +1722,7 @@ describe('netwerk weg', () => {
   );
 
   // Ontwikkeloptie "English": de taal hoort bij de uitspraak, ook na wachten
-  // op bereik of "Opnieuw" (docs/plan-engels.md, stap 3)
+  // op bereik of "Opnieuw" (docs/plannen/plan-engels.md, stap 3)
   describe('Engelse uitspraak', () => {
     const brambling = () =>
       toolResponse(['add_observation', { species_name: 'Brambling', species_id: KEEP, count: 1 }]);

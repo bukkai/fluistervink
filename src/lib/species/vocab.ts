@@ -23,7 +23,7 @@ import { language as appLanguage, LOCALE, t, type Language } from '../i18n';
 
 /**
  * Soortgroep van waarneming.nl: 1 vogels, 2 zoogdieren, 3 reptielen en
- * amfibieën, 4 dagvlinders, 5 libellen. Insecten (docs/plan-insecten.md):
+ * amfibieën, 4 dagvlinders, 5 libellen. Insecten (docs/plannen/plan-insecten.md):
  * 16 kevers, 15 wantsen, 17 bijen, wespen en mieren, 8 nachtvlinders,
  * 14 sprinkhanen en krekels, 18 vliegen en muggen (alleen zweefvliegen).
  */
@@ -80,7 +80,7 @@ export function promptSpeciesOf(group: GroupId): Species[] {
 }
 
 // ---------------------------------------------------------------------------
-// Insecten (docs/plan-insecten.md, laag 1). In de prompt alleen verzamelsoorten
+// Insecten (docs/plannen/plan-insecten.md, laag 1). In de prompt alleen verzamelsoorten
 // per groep; de volledige lijsten (ruim 4000 soorten) staan in
 // data/soorten-insecten.json, die src/lib/species/insects.ts pas laadt als het nodig
 // is en hier aanmeldt. Aan voor het model met `setInsectsEnabled` (ontwikkeloptie
@@ -498,7 +498,7 @@ export const activities = pick(allActivities, FIELD_ACTIVITIES);
 export const methods = pick(allMethods, FIELD_METHODS);
 export const lifeStages = pick(allLifeStages, FIELD_LIFE_STAGES);
 
-// Broedcodes van Sovon (docs/plan-bmp.md): het gedrag van waarneming.nl dat bij
+// Broedcodes van Sovon (docs/plannen/plan-bmp.md): het gedrag van waarneming.nl dat bij
 // de broedcodes hoort en nog niet in FIELD_ACTIVITIES staat. Alleen met de
 // ontwikkeloptie `broedcodes` in de prompt en bovenaan in het formulier, want
 // meer opties geven bij gewoon vogelen meer kans op een verkeerde keuze. Zonder
@@ -681,7 +681,7 @@ const GROUPS: Record<GroupId, Group> = {
       { activity: 45, method: 198 },
     ),
   },
-  // Insecten (docs/plan-insecten.md): wat je zonder net of val ziet
+  // Insecten (docs/plannen/plan-insecten.md): wat je zonder net of val ziet
   16: {
     id: 16,
     name: 'Kevers',
@@ -817,9 +817,9 @@ export function lifeStageName(speciesId: number, id: number | undefined): string
 }
 
 // ---------------------------------------------------------------------------
-// Namen in een andere taal (docs/plan-engels.md, stap 2). De ID's blijven die
+// Namen in een andere taal (docs/plannen/plan-engels.md, stap 2). De ID's blijven die
 // van waarneming.nl; de taal is alleen weergave. De namen per taal staan apart
-// van de soortenlijst (data/namen-en.json, docs/plan-andere-landen.md, keuze 1).
+// van de soortenlijst (data/namen-en.json, docs/plannen/plan-andere-landen.md, keuze 1).
 // Op het scherm via de `…Label`-functies hieronder, in de taal van de app;
 // export naar waarneming.nl en de Nederlandse prompt blijven Nederlands.
 
@@ -924,7 +924,7 @@ export function countingMethodNameIn(
 }
 
 // Namen voor op het scherm, in de taal van de app (ontwikkeloptie "English",
-// stap 3 van docs/plan-engels.md). Niet voor de export naar waarneming.nl of de
+// stap 3 van docs/plannen/plan-engels.md). Niet voor de export naar waarneming.nl of de
 // prompt: die kiezen hun taal zelf.
 
 /** Naam van een soort op het scherm */

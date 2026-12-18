@@ -6,7 +6,7 @@ import UIKit
 /// (src/lib/native.ts). Android zet het in Downloads; iOS heeft geen map
 /// waar een app zomaar in mag schrijven, dus opent deze plugin het deelmenu:
 /// de gebruiker kiest zelf "Bewaar in Bestanden", Mail, AirDrop of een andere
-/// app (docs/plan-ios.md, fase 3). Sluit hij het menu zonder iets te kiezen,
+/// app (docs/plannen/plan-ios.md, fase 3). Sluit hij het menu zonder iets te kiezen,
 /// dan geldt het als geannuleerd (`opgeslagen: false`): een export blijft dan
 /// open staan.
 ///

@@ -148,7 +148,7 @@ export async function unzipStored(blob: Blob): Promise<Map<string, string>> {
 }
 
 /**
- * Storingen die in het veld voorkomen (docs/plan-robuustheid.md), als
+ * Storingen die in het veld voorkomen (docs/plannen/plan-robuustheid.md), als
  * nagebootste `fetch`. Een nieuwe test over de wachtrij of de proxy hoort ze
  * allemaal langs te lopen (`it.each(Object.entries(STORINGEN))`): de opname
  * mag bij geen enkele verloren gaan.

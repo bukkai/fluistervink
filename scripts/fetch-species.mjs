@@ -4,10 +4,10 @@
 // libellen (docs/archief/plan-soortgroepen.md).
 //
 // Daarnaast de Engelse namen van dezelfde soorten en codes (data/namen-en.json,
-// docs/plan-engels.md) en de namen van eBird voor de eBird-export
+// docs/plannen/plan-engels.md) en de namen van eBird voor de eBird-export
 // (data/ebird-namen.json, docs/archief/plan-ebird.md).
 //
-// Insecten (docs/plan-insecten.md, laag 1): per groep alleen een paar
+// Insecten (docs/plannen/plan-insecten.md, laag 1): per groep alleen een paar
 // verzamelsoorten in de prompt ("Kever onbekend", "Hommel onbekend"); de
 // volledige lijsten (soorten met een Nederlandse naam) in
 // data/soorten-insecten.json, die de app pas laadt als het nodig is.
@@ -104,7 +104,7 @@ const GROUPS = [
 ];
 
 /**
- * Insectengroepen (docs/plan-insecten.md, laag 1). `catchAll`: verzamelsoorten
+ * Insectengroepen (docs/plannen/plan-insecten.md, laag 1). `catchAll`: verzamelsoorten
  * in de prompt, waar het model een insect onder zet; de gezegde naam zoekt de
  * app op in de volledige lijst van die groep (`findInsect` in src/lib/species/vocab.ts).
  * `only`: welke soorten van de groep (zweefvliegen uit "Vliegen en muggen").
@@ -258,7 +258,7 @@ const allSpecies = [];
 const attributes = {};
 // Engels: per ID de naam. Lijst (welke soorten, zeldzaamheid) en namen apart,
 // zodat er later een taal bij kan zonder de lijst te herhalen
-// (docs/plan-andere-landen.md, keuze 1).
+// (docs/plannen/plan-andere-landen.md, keuze 1).
 const englishSpecies = new Map();
 const englishAttributes = {};
 for (const group of GROUPS) {

@@ -1,6 +1,6 @@
 # Plan: Mistral voor iedereen
 
-17 dec 2026. Status: startlijst gemeten (81%) en gebouwd (#517), eigen waarnemingen naar leeftijd (#518), terugval bij storing gebouwd (#520). Nog te doen: de teksten (privacy, Play), `MISTRAL_API_KEY` in stable en de omzetting zelf. Aanleiding: de ontwikkeloptie `mistral` (#488) is in het veld bevestigd; wat nog ontbreekt is een goede lijst voor wie nog geen eigen waarnemingen heeft. Achtergrond en de proeven: `docs/plan-spraakherkenning.md`, stap 4.
+17 dec 2026. Status: startlijst gemeten (81%) en gebouwd (#517), eigen waarnemingen naar leeftijd (#518), terugval bij storing gebouwd (#520). Nog te doen: de teksten (privacy, Play), `MISTRAL_API_KEY` in stable en de omzetting zelf. Aanleiding: de ontwikkeloptie `mistral` (#488) is in het veld bevestigd; wat nog ontbreekt is een goede lijst voor wie nog geen eigen waarnemingen heeft. Achtergrond en de proeven: `docs/plannen/plan-spraakherkenning.md`, stap 4.
 
 ## Wat we weten
 

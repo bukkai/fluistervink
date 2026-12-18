@@ -86,7 +86,7 @@ for (const [name, [w, h]] of Object.entries(SPLASH)) {
   await splash(`${RES}/drawable-land-${name}/splash.png`, h, w);
 }
 
-// iOS (docs/plan-ios.md): één icoon van 1024 px, zonder doorzichtigheid (iOS
+// iOS (docs/plannen/plan-ios.md): één icoon van 1024 px, zonder doorzichtigheid (iOS
 // rondt de hoeken zelf af), en het opstartscherm. Dat laatste is een vierkant
 // van 2732 px dat iOS het scherm laat vullen (LaunchScreen.storyboard,
 // scaleAspectFill): de tegel staat in het midden en is zo groot dat hij op een

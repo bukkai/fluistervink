@@ -1,6 +1,6 @@
 # Draaiboek 2: buiten wandelen
 
-_Gearchiveerd op 25 nov: wat nog openstond, staat nu in `docs/draaiboek-testen.md`._
+_Gearchiveerd op 25 nov: wat nog openstond, staat nu in `docs/plannen/draaiboek-testen.md`._
 
 Proeven die buiten moeten: de oortjesmicrofoon vergelijken, opnames voor de testset die nu ontbreken, en een lange trektelling met het scherm uit (C, mag ook thuis bij het raam). Het sluiterknopje (was B) is gedaan op 23 nov: met het scherm uit en een podcast aan kwam elke druk binnen als volume omhoog. Op de beta, met oortjes. Vink af wat werkt; schrijf bij een afwijking op wat je zag en spreek het in als feedback. Na afloop alles delen, `npm run feedback -- pull`, en pas dan de testset (per sessie). Een punt dat werkt, gaat uit `NOTES.md`; als alles af is, gaat dit draaiboek naar `docs/archief/`.
 
@@ -44,7 +44,7 @@ Ronde 1–3 van A (Arnhem, 11:14–11:50, koptelefoon Sony XM5) en C (Velp, 14:2
   - Volumeknop met het scherm aan: alleen volume, geen start of stop.
   - "Eén oortje in het doosje" kon niet (koptelefoon); "buiten bereik lopen" was onduidelijk: bedoeld is zonder mobiel internet.
   - Goed: een uitleg aan een omstander met vogelnamen erin ("ik ben mijn app aan het testen … roodborst … Corvus monedula") werd feedback, geen waarnemingen; "die drie houtduiven aan het begin vlogen naar het westen" paste de houtduiven van 11:30 aan; "Pica pica" werd ekster; feedback midden in een stuk werd apart gezet.
-- **C, lang met het scherm uit** (69 min, 57 stukken, alle met `hidden: false`, `bridgeMs` ≤ 72): accu 82 → 71%, ongeveer 10% per uur. Geen gaten. Bellen en Merlin niet gedaan. Een gesprek van anderen aan tafel liep het grootste deel mee: bijna alles genegeerd, maar uit één stuk kwamen vier soorten amfibieën met aantallen uit het gesprek (onzeker), uit een spelletje "noem een vogel" twee kauwen en verder een gewone pad. Zoals bij de podcast in de tuintelling (`docs/plan-tuintelling.md`, punt 9).
+- **C, lang met het scherm uit** (69 min, 57 stukken, alle met `hidden: false`, `bridgeMs` ≤ 72): accu 82 → 71%, ongeveer 10% per uur. Geen gaten. Bellen en Merlin niet gedaan. Een gesprek van anderen aan tafel liep het grootste deel mee: bijna alles genegeerd, maar uit één stuk kwamen vier soorten amfibieën met aantallen uit het gesprek (onzeker), uit een spelletje "noem een vogel" twee kauwen en verder een gewone pad. Zoals bij de podcast in de tuintelling (`docs/plannen/plan-tuintelling.md`, punt 9).
 
 ## A. Oortjesmicrofoon: drie rondes (#267)
 
@@ -85,7 +85,7 @@ Gevallen die de testset nog niet heeft. Eén sessie "Testset lastig". Achteraf b
 - [ ] **Verwijzing ver terug:** na minstens tien andere waarnemingen "die buizerd van een kwartier geleden vloog naar het oosten". Verwacht: de buizerd van toen krijgt overvliegend, er komt geen nieuwe bij.
 - [ ] **Latijnse namen:** "Fringilla coelebs", "Buteo buteo", "Erithacus rubecula", "Pica pica". Verwacht: vink, buizerd, roodborst, ekster.
 - [ ] **Uit de proef van 20 nov:** "drie houtduiven", dan "nee, het waren duiven". Verwacht: houtduif blijft of wordt een duif, niet Vogel onbekend.
-- [ ] **Beginnerswoorden (tuintelling):** "een duif", "twee mussen", "een mees", "een specht". Kijken wat het model ervan maakt; nodig voor `docs/plan-tuintelling.md`.
+- [ ] **Beginnerswoorden (tuintelling):** "een duif", "twee mussen", "een mees", "een specht". Kijken wat het model ervan maakt; nodig voor `docs/plannen/plan-tuintelling.md`.
 - [ ] Sessie stoppen en delen, met opnames.
 
 ## C. Trektelling met het scherm uit, lang

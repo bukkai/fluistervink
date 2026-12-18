@@ -6,7 +6,7 @@ import java.nio.ByteOrder;
 import java.nio.charset.StandardCharsets;
 
 /**
- * Onze eigen classifier voor het wake word (docs/plan-wakeword.md op de
+ * Onze eigen classifier voor het wake word (docs/plannen/plan-wakeword.md op de
  * branch `wakeword`): een klein netwerk dat 16 stappen kenmerken van
  * openWakeWord (elk 96 getallen, samen 1,28 s) omzet in een score van 0 tot 1.
  *

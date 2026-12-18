@@ -1,6 +1,6 @@
 # Kosten per uitspraak en de AI-aanbieders
 
-Opgesteld op 18 dec 2026. Status: voorstel. Doel: de wekelijkse wandelvogelaar kost **minder dan $0,50 per maand** (nu ruwweg $1–1,50, `docs/plan-verdienmodel.md`), en geen enkele aanbieder kan de app in zijn eentje stilleggen.
+Opgesteld op 18 dec 2026. Status: voorstel. Doel: de wekelijkse wandelvogelaar kost **minder dan $0,50 per maand** (nu ruwweg $1–1,50, `docs/plannen/plan-verdienmodel.md`), en geen enkele aanbieder kan de app in zijn eentje stilleggen.
 
 ## Hoe het nu zit
 

@@ -16,7 +16,7 @@ const MIN_STEP_M = 20;
 const MAX_SPEED_MS = 50;
 /**
  * Sneller dan dit (30 km/u) is varen of rijden: telt niet mee als afstand
- * (besloten 18 nov, docs/plan-robuustheid.md #9). Lopen en fietsen wel.
+ * (besloten 18 nov, docs/plannen/plan-robuustheid.md #9). Lopen en fietsen wel.
  */
 export const MAX_BIRDING_SPEED_MS = 30 / 3.6;
 /** Tot deze afstand telt een sessie als op één plek (eBird: Stationary) */

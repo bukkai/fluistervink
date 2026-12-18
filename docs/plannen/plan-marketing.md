@@ -1,6 +1,6 @@
 # Plan: Fluistervink bekend maken
 
-Voorstel van 22 nov 2026; titel, filmpje en december besloten op 22 nov, de kostengrens is een voorstel. **Bijgesteld op 10 dec:** geen grote push rond de tuintelling; onder de radar tot logo en redesign er zijn (zie Besloten, 10 dec). Hoe Fluistervink gebruikers vindt zodra de app openbaar in Google Play staat (`docs/lancering.md`). De promotie rond de tuintelling staat apart in `docs/plan-tuintelling.md` (Promotie); dit plan is het kader eromheen: wanneer, voor wie, via welke kanalen en wat we meten.
+Voorstel van 22 nov 2026; titel, filmpje en december besloten op 22 nov, de kostengrens is een voorstel. **Bijgesteld op 10 dec:** geen grote push rond de tuintelling; onder de radar tot logo en redesign er zijn (zie Besloten, 10 dec). Hoe Fluistervink gebruikers vindt zodra de app openbaar in Google Play staat (`docs/plannen/lancering.md`). De promotie rond de tuintelling staat apart in `docs/plannen/plan-tuintelling.md` (Promotie); dit plan is het kader eromheen: wanneer, voor wie, via welke kanalen en wat we meten.
 
 ## Uitgangspunt: elke gebruiker kost geld
 
@@ -37,7 +37,7 @@ Voor allebei: staand en 15–30 seconden lang, met grote ondertitels (de meeste 
 
 | Wanneer | Fase | Wat |
 | --- | --- | --- |
-| begin dec | zachte lancering | openbaar in Play; testers om een recensie vragen; voorpagina met de Play-link (`docs/lancering.md`, punt 5); bericht in eigen kring, Discord van de testers, een paar vogelgroepen |
+| begin dec | zachte lancering | openbaar in Play; testers om een recensie vragen; voorpagina met de Play-link (`docs/plannen/lancering.md`, punt 5); bericht in eigen kring, Discord van de testers, een paar vogelgroepen |
 | dec | meten | kosten per actieve gebruiker, terugkeer na een week; winkelpagina en filmpje afmaken |
 | dec–jan | onder de radar | alleen de Discord van Vogelspotcast en de eigen Instagram; de tuintelmodus gaat eind januari wel voor iedereen aan, maar zonder campagne |
 | feb | terugblik | wat de telling in kleine kring kostte en opleverde; stand van logo, redesign, betaalde laag en iOS |
@@ -48,7 +48,7 @@ Voor allebei: staand en 15–30 seconden lang, met grote ondertitels (de meeste 
 
 Op volgorde van wat ze waarschijnlijk opleveren tegen wat ze kosten. Tot de grote lancering alleen de Discord van Vogelspotcast en de eigen Instagram (10 dec); de rest is voor daarna.
 
-1. **Vogelbescherming:** de tuintelling, hun nieuwsbrief, sociale media en het blad *Vogels*. Uitkomst (25 nov, `docs/plan-tuintelling.md`, punt 4): dit jaar geen officiële samenwerking, niet aandringen; de lead merk & campagnes stuurt de app wel door aan collega's die hem misschien verspreiden. Komt er toch een repost, dan vooraf het dagbudget verhogen.
+1. **Vogelbescherming:** de tuintelling, hun nieuwsbrief, sociale media en het blad *Vogels*. Uitkomst (25 nov, `docs/plannen/plan-tuintelling.md`, punt 4): dit jaar geen officiële samenwerking, niet aandringen; de lead merk & campagnes stuurt de app wel door aan collega's die hem misschien verspreiden. Komt er toch een repost, dan vooraf het dagbudget verhogen.
 2. **Vroege Vogels** (BNNVARA, radio en tv): precies de doelgroep, en een app waarin je vogels influistert is een verhaal voor de radio. Een kort bericht met het filmpje.
 3. **waarneming.nl en waarnemingen.be:** de export naar hun bulkimport levert hun meer en betere meldingen op. Vragen of ze het willen noemen (nieuws of forum), zonder te suggereren dat het hun app is.
 4. **Natuurpunt** (België): beheert waarnemingen.be en het Grote Vogelweekend (30–31 jan 2027).
@@ -63,7 +63,7 @@ De teksten staan in `docs/play-store/README.md`; daar ook bijwerken als hier iet
 - **Titel** (max. 30 tekens): "Fluistervink: vogels inspreken" (besloten 22 nov). Op "Fluistervink" zoekt nog niemand.
 - **Korte beschrijving** (nu "Spreek je vogelwaarnemingen in en zet ze thuis op waarneming.nl."): "waarneming.nl" en "inspreken" staan er al in; eventueel "handen vrij" of "verrekijker" erbij.
 - **Lange beschrijving:** Google zoekt ook daarin. Woorden die vogelaars typen: vogels, vogelaar, waarnemingen, waarneming.nl, tellen, tuintelling, trektellen, spraak.
-- **Promotievideo** (YouTube-link in de winkelvermelding): het filmpje uit Het verhaal. Opnemen kan samen met de proeven buiten (`docs/draaiboek-testen.md`, deel 2).
+- **Promotievideo** (YouTube-link in de winkelvermelding): het filmpje uit Het verhaal. Opnemen kan samen met de proeven buiten (`docs/plannen/draaiboek-testen.md`, deel 2).
 - **Schermafbeeldingen:** opnieuw met het nieuwe logo (`npm run play-screenshots`); in januari een over de tuintelling.
 - **Recensies:** de testers bij de lancering vragen om een eerlijke recensie; de eerste paar bepalen de indruk. Nooit iets aanbieden in ruil voor een recensie (regel van Google). Later eventueel de in-app review van Google (native, nieuwe app-versie), alleen na een geslaagde sessie en hooguit eens per paar maanden.
 
@@ -88,20 +88,20 @@ De teksten staan in `docs/play-store/README.md`; daar ook bijwerken als hier iet
 
 ## Besloten (10 dec)
 
-1. **Geen grote push rond de tuintelling.** Vogelbescherming werkt dit jaar niet mee en het nieuwe logo is er in januari waarschijnlijk nog niet. Een eerste indruk maak je maar één keer, en een piek in het telweekend zonder betaalde laag is een gok met de kosten. De tuintelmodus gaat eind januari wel voor iedereen aan (`docs/plan-tuintelling.md`, Naar iedereen): een echte telling in kleine kring is een goede proef voor kosten en herkenning bij beginners.
+1. **Geen grote push rond de tuintelling.** Vogelbescherming werkt dit jaar niet mee en het nieuwe logo is er in januari waarschijnlijk nog niet. Een eerste indruk maak je maar één keer, en een piek in het telweekend zonder betaalde laag is een gok met de kosten. De tuintelmodus gaat eind januari wel voor iedereen aan (`docs/plannen/plan-tuintelling.md`, Naar iedereen): een echte telling in kleine kring is een goede proef voor kosten en herkenning bij beginners.
 2. **Tot de grote lancering onder de radar:** alleen de Discord van Vogelspotcast en de eigen Instagram. De app staat wel openbaar in Play.
 3. **De grote lancering hangt aan voorwaarden, niet aan een datum**, zodat hij niet steeds doorschuift:
-   - logo en redesign zijn klaar (native release `v1.0`, `docs/lancering.md`, Logo);
+   - logo en redesign zijn klaar (native release `v1.0`, `docs/plannen/lancering.md`, Logo);
    - de betaalde laag werkt (`docs/roadmap.md`, Betaalde laag), of de kosten per actieve gebruiker zijn bekend en het budget kan een piek aan (Kostengrens per stap);
-   - over de iPhone-app is beslist: mee met de lancering, of bewust later (`docs/plan-ios.md`).
+   - over de iPhone-app is beslist: mee met de lancering, of bewust later (`docs/plannen/plan-ios.md`).
 
-   Richting: het voorjaar (maart, april), als de trek op gang komt; dat valt samen met de insecten (`docs/plan-insecten.md`).
+   Richting: het voorjaar (maart, april), als de trek op gang komt; dat valt samen met de insecten (`docs/plannen/plan-insecten.md`).
 
 ## Kostengrens per stap
 
 Voorstel van 22 nov, getallen nog te toetsen aan Developer na de proef (tot 1 dec).
 
-**Wat we weten:** met de knop kost een uitspraak ongeveer een halve cent (feedback van 6 nov, `docs/archief/werklog-2026.md`). Een wandeling van 50 à 70 uitspraken kost dus zo'n $0,25–0,35; een tuintelling van een half uur doorlopend luisteren $0,15–0,20 en een ochtend trektellen tientallen centen (`docs/plan-tuintelling.md`, punt 13; `docs/archief/plan-trektelmodus.md`). Een vogelaar die elke week een keer wandelt, kost dan ruwweg **$1–1,50 per maand**; een trekteller die vaak telt meer.
+**Wat we weten:** met de knop kost een uitspraak ongeveer een halve cent (feedback van 6 nov, `docs/archief/werklog-2026.md`). Een wandeling van 50 à 70 uitspraken kost dus zo'n $0,25–0,35; een tuintelling van een half uur doorlopend luisteren $0,15–0,20 en een ochtend trektellen tientallen centen (`docs/plannen/plan-tuintelling.md`, punt 13; `docs/archief/plan-trektelmodus.md`). Een vogelaar die elke week een keer wandelt, kost dan ruwweg **$1–1,50 per maand**; een trekteller die vaak telt meer.
 
 **Wat een betaalde laag kan dragen:** een abonnement van €2–3 per maand of €20–25 per jaar is gangbaar voor een app als deze. Google houdt 15% in, en betaalt maar een deel van de gebruikers. Bij een op de tien betalers moet het gemiddelde dus onder de **€0,25 à 0,40 per actieve gebruiker per maand** blijven om quitte te spelen. Gratis met de knop wandelen en betaald voor doorlopend luisteren (trektelling, tuin) past daarbij: het dure deel zit achter de betaalde laag.
 

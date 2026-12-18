@@ -181,12 +181,12 @@ export interface Utterance {
   /**
    * Taal waarin de uitspraak is ingesproken of getypt, en waarin hij verwerkt
    * wordt (spraakherkenning en prompt). Leeg = Nederlands (alles van vóór de
-   * ontwikkeloptie "English", docs/plan-engels.md).
+   * ontwikkeloptie "English", docs/plannen/plan-engels.md).
    */
   language?: Language;
   /**
    * Land van de soortenlijst, alleen bij uitspraken van de proef met Spanje
-   * (nov 2026, docs/plan-andere-landen.md); leeg = Nederland
+   * (nov 2026, docs/plannen/plan-andere-landen.md); leeg = Nederland
    */
   region?: 'es';
   /**

@@ -1,6 +1,6 @@
 # Aanvraag productietoegang en teksten voor de lanceringsdag
 
-Concept van 25 nov 2026, voor `docs/lancering.md`, punt 5. De vragenlijst staat in de Play Console bij Dashboard → **Productietoegang aanvragen**, zodra de gesloten test 14 dagen met 12 testers heeft gelopen. De antwoorden zijn in het Engels: de beoordelaars van Google lezen dat het makkelijkst. Geen namen van testers: deze map is publiek.
+Concept van 25 nov 2026, voor `docs/plannen/lancering.md`, punt 5. De vragenlijst staat in de Play Console bij Dashboard → **Productietoegang aanvragen**, zodra de gesloten test 14 dagen met 12 testers heeft gelopen. De antwoorden zijn in het Engels: de beoordelaars van Google lezen dat het makkelijkst. Geen namen van testers: deze map is publiek.
 
 **Vlak voor het indienen bijwerken:** de cijfers tussen `[ ]` uit Statistieken en Developer, en de feedback van na 25 nov (`npm run feedback -- pull` en `notes`, Discord, mail). De gedeelde cijfers hieronder zijn van de feedback-pull van 8 dec (gelijk aan 7 dec), zonder de eigenaar: 30 installaties, 71 sessies, 577 uitspraken, 687 waarnemingen (eigenaar: 162 sessies). Geen nieuwe feedback sinds 4 dec. Dat is alleen wat testers zelf deelden; de anonieme cijfers per sessie op Statistieken tellen ook wie niet deelt.
 
@@ -48,7 +48,7 @@ Keuze: redelijk makkelijk (het midden van de schaal of één erboven). Toelichti
 
 ### How many installs do you expect in your first year?
 
-Keuze: de laagste reeks (tot 10.000). Bekendheid komt in stappen, eerst in eigen kring (`docs/plan-marketing.md`); de Nationale Tuinvogeltelling eind januari kan een piek geven.
+Keuze: de laagste reeks (tot 10.000). Bekendheid komt in stappen, eerst in eigen kring (`docs/plannen/plan-marketing.md`); de Nationale Tuinvogeltelling eind januari kan een piek geven.
 
 ## Deel 3: klaar voor productie
 
@@ -97,7 +97,7 @@ The first public version of Fluistervink. Log your bird sightings by voice, with
 
 ### Bedankmail aan de testers
 
-BCC vanuit de e-maillijst van de gesloten test, op de dag dat de app openbaar is (`docs/plan-testers.md`, stap 1).
+BCC vanuit de e-maillijst van de gesloten test, op de dag dat de app openbaar is (`docs/plannen/plan-testers.md`, stap 1).
 
 Definitieve tekst van 9 dec, zoals de eigenaar hem herschreef. Ook aan de leden van `fluistervink-sovon`, die niet op de e-maillijst staan.
 
@@ -119,7 +119,7 @@ Definitieve tekst van 9 dec, zoals de eigenaar hem herschreef. Ook aan de leden 
 
 ### Bericht in Discord
 
-Op de dag dat de app openbaar is, na de bedankmail. Voor de testers: dank, een eerlijke recensie vragen (zonder iets ervoor te bieden, regel van Google) en doorvertellen. Link met een eigen `referrer`, zodat de Play Console de installaties uit Discord apart toont (`docs/plan-marketing.md`, Meten).
+Op de dag dat de app openbaar is, na de bedankmail. Voor de testers: dank, een eerlijke recensie vragen (zonder iets ervoor te bieden, regel van Google) en doorvertellen. Link met een eigen `referrer`, zodat de Play Console de installaties uit Discord apart toont (`docs/plannen/plan-marketing.md`, Meten).
 
 > 🎉 **Fluistervink staat in Google Play!**
 >
@@ -136,7 +136,7 @@ Op de dag dat de app openbaar is, na de bedankmail. Voor de testers: dank, een e
 
 ### Bericht voor eigen kring
 
-Voor vrienden en vogelmaatjes (WhatsApp, Signal, mail), in december alleen eigen kring (`docs/plan-marketing.md`, Besloten). Kort, met het herkenbare probleem voorop en eerlijk over de iPhone.
+Voor vrienden en vogelmaatjes (WhatsApp, Signal, mail), in december alleen eigen kring (`docs/plannen/plan-marketing.md`, Besloten). Kort, met het herkenbare probleem voorop en eerlijk over de iPhone.
 
 > Ik heb een app gemaakt voor vogelaars: **Fluistervink**. Je spreekt je waarnemingen in terwijl je de verrekijker gewoon vasthoudt ("zes overvliegende houtduiven", "nee, keep in plaats van vink"), de app legt tijd en plek vast en trilt als hij het heeft. Thuis loop je de lijst na en zet je alles in één keer op waarneming.nl of eBird.
 >

@@ -1,6 +1,6 @@
 <script lang="ts">
   // Engelse versie van Privacy.svelte (ontwikkeloptie "English",
-  // docs/plan-engels.md). Een wijziging aan de Nederlandse pagina hoort in
+  // docs/plannen/plan-engels.md). Een wijziging aan de Nederlandse pagina hoort in
   // dezelfde PR ook hier, met dezelfde datums onderaan.
   //
   // Ook als losse pagina op /privacy-en (build/privacyPage.ts). Links naar

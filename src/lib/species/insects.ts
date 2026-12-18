@@ -1,4 +1,4 @@
-// Insecten inspreken (docs/plan-insecten.md, laag 1). De volledige lijsten
+// Insecten inspreken (docs/plannen/plan-insecten.md, laag 1). De volledige lijsten
 // (ruim 4000 soorten, data/soorten-insecten.json) zitten in een eigen bestand
 // dat de app pas laadt als het nodig is, zodat hij niet trager start. De
 // service worker bewaart het, dus het werkt ook offline.

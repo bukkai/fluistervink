@@ -1,6 +1,6 @@
 # Plan: Fluistervink als iPhone-app
 
-Voorstel van 11 nov 2026, bijgewerkt 23 nov. Volgt op `docs/archief/plan-capacitor.md` (de Android-app). **Fase 0 en 1 mogen al nu**, naast de lancering in Google Play (`docs/lancering.md`): ze zijn gratis, alleen op de eigen iPhone, en raken de Android-app niet. Fase 2 tot en met 4 pas na de lancering. Tot dan houden iPhone-gebruikers de PWA (Safari, "Zet op beginscherm").
+Voorstel van 11 nov 2026, bijgewerkt 23 nov. Volgt op `docs/archief/plan-capacitor.md` (de Android-app). **Fase 0 en 1 mogen al nu**, naast de lancering in Google Play (`docs/plannen/lancering.md`): ze zijn gratis, alleen op de eigen iPhone, en raken de Android-app niet. Fase 2 tot en met 4 pas na de lancering. Tot dan houden iPhone-gebruikers de PWA (Safari, "Zet op beginscherm").
 
 **Besloten 13 dec:** de app gaat nu al via TestFlight naar testers (fase 4, zonder de App Store), ook al is fase 2 en de rest van fase 3 nog niet gedaan. Stappen en teksten: `docs/testflight.md`. Het privacy manifest en de toevoeging aan `#privacy` zijn klaar; de app staat alleen op iPhone ingesteld.
 
@@ -45,7 +45,7 @@ Elke fase is één à twee PR's en wordt in het veld getest voordat de volgende 
 
 ### Fase 1: de schil, en trillen
 
-**Klaar (12 dec):** op een geleende iPhone werkte een sessie zoals in Safari, en de vier trilpatronen zijn zonder te kijken uit elkaar te houden. Uitslag in deel 3 van `docs/draaiboek-testen.md`; daaruit #489, #492 en #494.
+**Klaar (12 dec):** op een geleende iPhone werkte een sessie zoals in Safari, en de vier trilpatronen zijn zonder te kijken uit elkaar te houden. Uitslag in deel 3 van `docs/plannen/draaiboek-testen.md`; daaruit #489, #492 en #494.
 
 Eerste PR, nog zonder iOS: **Android en iOS uit elkaar houden in de webcode.** Op een paar plekken betekent `isNativeApp` nu stilzwijgend "Android". Een `isAndroidApp` (en later `isIosApp`) in `native.ts`, en elke plek nalopen:
 
@@ -107,7 +107,7 @@ Claude (in PR's):
 - **Exportcompliance**: `ITSAppUsesNonExemptEncryption = false` in `Info.plist` (alleen HTTPS), anders vraagt App Store Connect het bij elke build.
 - **Bouwen in GitHub Actions**: een job op een macOS-runner in `.github/workflows/release-ios.yml` (gebouwd 14 dec, nog niet gedraaid), bij dezelfde tag `v0.*`, die de beta bouwt en naar TestFlight uploadt met een API-sleutel van App Store Connect (geheim in GitHub). Het ondertekenen regelt Xcode met die sleutel ("automatic signing"). Een macOS-runner telt bij GitHub zwaarder mee in de gratis minuten; bij een openbare repository is dat geen probleem.
 - **Winkelvermelding**: teksten (grotendeels uit `docs/play-store/README.md`), leeftijdsclassificatie (vragenlijst), categorie, schermafbeeldingen van een iPhone van 6,9" (1320×2868), en voor de keurder: geen account nodig, wel microfoon en locatie, en een voorbeeldzin om in te spreken.
-- Pictogram: 1024×1024 zonder transparantie; iOS rondt zelf af. Uit dezelfde bron als het Android-pictogram (`docs/lancering.md`, Logo).
+- Pictogram: 1024×1024 zonder transparantie; iOS rondt zelf af. Uit dezelfde bron als het Android-pictogram (`docs/plannen/lancering.md`, Logo).
 
 ## Risico's en open vragen
 

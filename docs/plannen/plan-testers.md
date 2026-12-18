@@ -21,7 +21,7 @@ Dit hoeft niet langzaam: de gesloten test en productie hebben dezelfde stabiele 
 1. In de gesloten test "Stabiel" geen nieuwe releases meer zetten. De volgende stabiele AAB gaat alleen naar Productie; die heeft het hogere `versionCode`, dus iedereen op "Stabiel" krijgt hem. Nagaan of Play de track laat stoppen of pauzeren; anders blijft hij gewoon staan.
 2. De e-maillijst van "Stabiel" leegmaken (op de eigenaar na).
 3. De testers een korte mail: de test is klaar, dank je wel, je hoeft niets te doen, de app blijft gewoon werken. Wie wil blijven testen: later komt er een uitnodiging in de app.
-4. `docs/lancering.md` en `NOTES.md` bijwerken; de feedback uit Discord blijft in `testset/feedback/discord/`.
+4. `docs/plannen/lancering.md` en `NOTES.md` bijwerken; de feedback uit Discord blijft in `testset/feedback/discord/`.
 
 Hetzelfde geldt voor de tweede gesloten track "Stabiel – Sovon" (sinds 26 nov, groep `fluistervink-sovon`, voor de testers van de Sovon-dag): geen nieuwe releases meer, de testers dezelfde mail, de groep opheffen.
 

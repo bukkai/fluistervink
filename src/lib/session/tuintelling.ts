@@ -3,7 +3,7 @@ import { BIRDS, activityName, getSpecies, groupOf, speciesLabel } from '../speci
 import { tuintelNoticeKey } from '../settings/storageKeys';
 
 // Tuintelling voor de Nationale Tuinvogeltelling van Vogelbescherming
-// (docs/plan-tuintelling.md). Een gewone sessie met een vlag: je telt een half
+// (docs/plannen/plan-tuintelling.md). Een gewone sessie met een vlag: je telt een half
 // uur in de trektelstand (de microfoon blijft aan), en daarna rekent de app per
 // soort het hoogste aantal uit dat je in één keer noemde. Het half uur begint
 // pas als je begint met tellen, niet bij het starten van de sessie: wie de
@@ -26,7 +26,7 @@ export const TUINTEL_FOR_EVERYONE = true;
 
 /**
  * Het telweekend van 2027: vrijdag 29 t/m zondag 31 januari, in de tijd van de
- * telefoon. Ieder jaar bijwerken (docs/plan-tuintelling.md, De telling).
+ * telefoon. Ieder jaar bijwerken (docs/plannen/plan-tuintelling.md, De telling).
  */
 export const TELWEEKEND = {
   /** Vanaf hier de knop: een week ervoor, om alvast te proberen */

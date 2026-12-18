@@ -1,5 +1,5 @@
 // Persoonsgegevens weglaten uit wat naar de ontwikkelaar gaat (share.ts;
-// docs/plan-robuustheid.md, #18). Aanleiding: een tester sprak op 20 nov
+// docs/plannen/plan-robuustheid.md, #18). Aanleiding: een tester sprak op 20 nov
 // "feedback, mijn BSN-nummer is …" in, en dat ging mee.
 //
 // Alleen wat zeker geen waarneming is: lange cijferreeksen (BSN,

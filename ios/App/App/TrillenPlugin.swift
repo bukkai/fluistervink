@@ -6,7 +6,7 @@ import CoreHaptics
 /// Safari en de WebView kunnen niet trillen (geen navigator.vibrate); Core
 /// Haptics speelt het patroon af als een reeks trillingen van gekozen lengte.
 /// Alleen als de app op het scherm staat: op de achtergrond stopt iOS de
-/// haptische motor (docs/plan-ios.md, fase 2). Op de simulator: ok false.
+/// haptische motor (docs/plannen/plan-ios.md, fase 2). Op de simulator: ok false.
 @objc(TrillenPlugin)
 public class TrillenPlugin: CAPPlugin, CAPBridgedPlugin {
     public let identifier = "TrillenPlugin"

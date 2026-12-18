@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { db } from '../store/db';
 
 // Delen met de ontwikkelaar: persoonsgegevens gaan niet mee (#18 in
-// docs/plan-robuustheid.md; feedback 20 nov, een BSN in de feedback).
+// docs/plannen/plan-robuustheid.md; feedback 20 nov, een BSN in de feedback).
 
 const sent = new Map<string, Blob>();
 const putShared = vi.fn(async (path: string, body: Blob) => void sent.set(path, body));

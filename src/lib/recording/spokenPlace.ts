@@ -187,7 +187,7 @@ export function describePlace(
 }
 
 // ---------------------------------------------------------------------------
-// Engels (ontwikkeloptie "English", docs/plan-engels.md): "200 metres south",
+// Engels (ontwikkeloptie "English", docs/plannen/plan-engels.md): "200 metres south",
 // "half a mile north-east", "three hundred yards to the west"
 
 const ENGLISH_UNITS: Record<string, number> = {

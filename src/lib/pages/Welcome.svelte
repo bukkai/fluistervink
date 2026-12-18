@@ -6,7 +6,7 @@
   // staat). Zie welcome.ts. Houd de trilpatronen gelijk met HowItWorks.
   // Kan de tuintelling (ontwikkeloptie, later rond het telweekend), dan noemt
   // de eerste stap hem, en brengt een laatste stap je er met één tik naartoe
-  // (docs/plan-tuintelling.md, punt 11).
+  // (docs/plannen/plan-tuintelling.md, punt 11).
   import { tick, untrack } from 'svelte';
   import { t } from '../i18n';
   import { isAndroidApp } from '../native';

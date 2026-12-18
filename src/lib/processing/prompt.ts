@@ -147,7 +147,7 @@ const otherGroups = groups.filter((g) => g.id !== BIRDS);
 
 /**
  * Codes van alle groepen samen, voor het schema; de app controleert per groep.
- * `insects`: ook die van de insectengroepen (docs/plan-insecten.md).
+ * `insects`: ook die van de insectengroepen (docs/plannen/plan-insecten.md).
  */
 const allGroupCodes = (field: 'activities' | 'methods' | 'lifeStages', insects: boolean) =>
   [...groups, ...(insects ? insectGroups : [])].flatMap((g) => g.codes[field]);
@@ -351,7 +351,7 @@ Naast vogels spreekt de gebruiker ook zoogdieren, reptielen en amfibieën, dagvl
 ${otherGroups.map(groupCodeLines).join('\n\n')}`;
 
 /**
- * Insecten (docs/plan-insecten.md, laag 1): alleen verzamelsoorten in de lijst;
+ * Insecten (docs/plannen/plan-insecten.md, laag 1): alleen verzamelsoorten in de lijst;
  * een soortnaam zoekt de app op in de groep van de gekozen verzamelsoort
  * (`findInsect` in vocab.ts, via unlisted_species).
  */
@@ -374,7 +374,7 @@ De gebruiker spreekt soms ook een insect in: een kever, wants, hommel, bij, wesp
 ${insectGroups.map(groupCodeLines).join('\n\n')}`;
 
 /**
- * Broedgedrag (docs/plan-bmp.md): de broedcodes van Sovon als gedrag van
+ * Broedgedrag (docs/plannen/plan-bmp.md): de broedcodes van Sovon als gedrag van
  * waarneming.nl, alleen met de ontwikkeloptie `broedcodes`. Ook in promptEn.ts.
  */
 const BREEDING_RULES = `
@@ -572,7 +572,7 @@ const variants = new Map<string, Variant>();
 export function variant(withGroups: boolean, language: Language = 'nl'): Variant {
   // Insecten alleen met de andere soortgroepen (ontwikkeloptie, insects.ts)
   const insects = withGroups && insectsEnabled();
-  // Broedcodes (ontwikkeloptie, docs/plan-bmp.md)
+  // Broedcodes (ontwikkeloptie, docs/plannen/plan-bmp.md)
   const breeding = breedingEnabled();
   const key = `${language}:${withGroups}:${insects}:${breeding}`;
   let found = variants.get(key);

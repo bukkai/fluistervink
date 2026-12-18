@@ -1,6 +1,6 @@
 # Plan: Fluistervink in het Engels
 
-Voorstel van 19 nov 2026; stap 1 gedaan op 19 nov (#292–#297), stap 2 (#298) en 3 (ontwikkeloptie "English") ook. "Engels" onder Daarna in `docs/roadmap.md`; komt na de betaalde laag, want een tweede taal maakt het publiek veel groter. Het vervolg, vogels van andere landen en namen in andere talen, staat in `docs/plan-andere-landen.md`. Dit plan vervangt het idee "App in het Engels" uit `docs/ideeen.md`.
+Voorstel van 19 nov 2026; stap 1 gedaan op 19 nov (#292–#297), stap 2 (#298) en 3 (ontwikkeloptie "English") ook. "Engels" onder Daarna in `docs/roadmap.md`; komt na de betaalde laag, want een tweede taal maakt het publiek veel groter. Het vervolg, vogels van andere landen en namen in andere talen, staat in `docs/plannen/plan-andere-landen.md`. Dit plan vervangt het idee "App in het Engels" uit `docs/ideeen.md`.
 
 ## Doel
 
@@ -64,7 +64,7 @@ Het meeste werk. Er is nu geen enkele Engelse opname.
 ### 5. Play, privacy en voorwaarden
 
 - Play-vermelding in het Engels: titel, korte en lange beschrijving, schermafbeeldingen (`npm run play-screenshots` met de Engelse app), gegevensveiligheid hoeft niet opnieuw (die is niet per taal).
-- **Landen:** nu Nederland en België. Voor Engelstaligen in Nederland hoeft dat niet te veranderen; meer landen hangt af van de soortenlijsten (`docs/plan-andere-landen.md`). Let op: in een land met een andere soortenlijst werkt "zeldzame soort wordt onzeker" verkeerd, dus geen landen openzetten vóór die lijsten er zijn.
+- **Landen:** nu Nederland en België. Voor Engelstaligen in Nederland hoeft dat niet te veranderen; meer landen hangt af van de soortenlijsten (`docs/plannen/plan-andere-landen.md`). Let op: in een land met een andere soortenlijst werkt "zeldzame soort wordt onzeker" verkeerd, dus geen landen openzetten vóór die lijsten er zijn.
 - `#privacy` in het Engels, met dezelfde inhoud. De AVG geldt ook voor gebruikers buiten de EU; de verwerkers (OpenAI, Anthropic, Cloudflare, Google) blijven gelijk. Bij de betaalde laag horen voorwaarden; die meteen in beide talen.
 
 ## Wie willen we bereiken?
@@ -72,7 +72,7 @@ Het meeste werk. Er is nu geen enkele Engelse opname.
 In volgorde, omdat elke stap de vorige nodig heeft:
 
 1. **Engelstaligen die in Nederland en België vogelen:** expats, internationale studenten, buitenlanders op vogelvakantie in Nederland (Texel, Lauwersmeer, de Biesbosch). Zij kunnen meteen: de Nederlandse soortenlijst klopt voor hen, alleen de taal verschilt. Klein publiek, maar een goede proef zonder dat er iets aan de soortenlijsten hoeft.
-2. **Gebruikers van observation.org in andere Europese landen** die Engels spreken (Scandinavië, Oost-Europa, Engelstaligen in Spanje en Portugal): hebben de lijsten van hun land nodig (`docs/plan-andere-landen.md`).
+2. **Gebruikers van observation.org in andere Europese landen** die Engels spreken (Scandinavië, Oost-Europa, Engelstaligen in Spanje en Portugal): hebben de lijsten van hun land nodig (`docs/plannen/plan-andere-landen.md`).
 3. **eBird-gebruikers:** het Verenigd Koninkrijk, Noord-Amerika. Daar is eBird de standaard en is observation.org klein; de eBird-export hebben we al, maar dan moeten ook de Amerikaanse soortenlijsten erin.
 
 ### Hoe bereiken we ze?
@@ -85,7 +85,7 @@ In volgorde, omdat elke stap de vorige nodig heeft:
 
 ## Haken en ogen
 
-- **Merk en naam.** "Fluistervink" is voor een Engelstalige niet uit te spreken en niet te onthouden. De naam van de app kan blijven (de Engelse titel in Play legt uit wat hij doet), maar hij is ook het geplande **wake word**. Een Engelstalige zegt "Fluistervink" waarschijnlijk anders dan het model geleerd heeft. Opties: het wake word per taal (een Engelse naam, eigen model), of Engelse sprekers in de wake-word-testset. Pas beslissen als het wake word in de app komt (`docs/plan-wakeword.md` op de branch van #290, gesloten 19 nov en later weer op te pakken).
+- **Merk en naam.** "Fluistervink" is voor een Engelstalige niet uit te spreken en niet te onthouden. De naam van de app kan blijven (de Engelse titel in Play legt uit wat hij doet), maar hij is ook het geplande **wake word**. Een Engelstalige zegt "Fluistervink" waarschijnlijk anders dan het model geleerd heeft. Opties: het wake word per taal (een Engelse naam, eigen model), of Engelse sprekers in de wake-word-testset. Pas beslissen als het wake word in de app komt (`docs/plannen/plan-wakeword.md` op de branch van #290, gesloten 19 nov en later weer op te pakken).
 - **Kosten.** Meer gebruikers kost meer per dag. Daarom komt dit plan na de betaalde laag (roadmap punt 6), en gelden de plafonds per installatie gewoon.
 - **Ondersteuning.** Feedback komt in het Engels; de eigenaar leest en antwoordt dus in twee talen. `npm run feedback -- notes` moet Engelse feedback kunnen samenvatten (het model kan dat al).
 - **Licentie.** De eigenaar wil de enige auteur blijven. Een vertaling is ook tekst van iemand anders: laat Engelstaligen de vertaling **beoordelen** (opmerkingen, "dit klinkt raar"), en schrijf de verbetering zelf. Geen vertaalbestanden van anderen overnemen (`CONTRIBUTING.md` aanvullen).
@@ -97,7 +97,7 @@ In volgorde, omdat elke stap de vorige nodig heeft:
 ## Stappen
 
 1. ~~**Teksten naar sleutels**~~ (gedaan 19 nov, in zes PR's, #292–#297; niets vertaald): woordenboek, `t()`, `Intl` voor datum en meervoud. Wat er bewust buiten bleef, staat in `docs/ontwerp.md` (Vormgeving, Teksten).
-2. **Engelse soortnamen en attributen ophalen** in `scripts/fetch-species.mjs` (`Accept-Language: en`), en de eBird-namen als bijnamen (ook voor de kolom "Common Name" in de eBird-export). **Gedaan 19 nov** (eerder dan de roadmap, op verzoek van de eigenaar): `data/namen-en.json` (soorten, gedrag, methode, kleed, telmethode; los van de lijst, zoals keuze 1 van `docs/plan-andere-landen.md`), `speciesNameIn('en', id)` en verwanten in `src/lib/species/vocab.ts`, en `data/ebird-namen.json`, waarmee de eBird-export nu "Common Name" invult. De eBird-namen als bijnamen in de Engelse prompt horen bij stap 3. Details in `docs/waarneming-nl.md`, sectie 2.
+2. **Engelse soortnamen en attributen ophalen** in `scripts/fetch-species.mjs` (`Accept-Language: en`), en de eBird-namen als bijnamen (ook voor de kolom "Common Name" in de eBird-export). **Gedaan 19 nov** (eerder dan de roadmap, op verzoek van de eigenaar): `data/namen-en.json` (soorten, gedrag, methode, kleed, telmethode; los van de lijst, zoals keuze 1 van `docs/plannen/plan-andere-landen.md`), `speciesNameIn('en', id)` en verwanten in `src/lib/species/vocab.ts`, en `data/ebird-namen.json`, waarmee de eBird-export nu "Common Name" invult. De eBird-namen als bijnamen in de Engelse prompt horen bij stap 3. Details in `docs/waarneming-nl.md`, sectie 2.
 3. **Ontwikkeloptie "English":** de schermen vertaald, de proxy laat `en` door, Engelse prompts voor spraakherkenning en model, `Utterance.language`. **Gedaan 19 nov** in twee PR's: de schermen (`en.ts`, namen via de `…Label`-functies in `vocab.ts`) en het inspreken (`promptEn.ts`, Engelse prompt in `transcribe.ts`, taal per uitspraak, proxy, Engelse namen, meervouden en afstanden). Details in `docs/ontwerp.md` (Teksten; Spraak en interpretatie). Bewust nog niet: de Engelse stem van de gesproken bevestiging (native, nieuwe app-versie: `SprekenPlugin.java` moet `taal` lezen, de app stuurt hem al mee), `isBareNo` (alleen Nederlands "nee"), Engelse bijnamen (`data/bijnamen-en.json`, pas met de testset), `npm run testset -- --lang en` (stap 4; de testset geeft de taal van een uitspraak al mee).
 4. **Engelse testset** met drie à vier sprekers; prompt bijstellen tot de drempel gehaald is.
 5. **Lange pagina's en Play:** `#uitleg`, `#privacy`, welkom, Play-vermelding en schermafbeeldingen in het Engels; export naar observation.org in het Engels (eerst de import nagaan). **Schermen gedaan 20 nov:** uitleg, privacy (ook `/privacy-en`), welkom, Probeer het eens (verwerkt nu ook in de taal van de app), de kop van Wat is er nieuw en de foutmeldingen bij een uitspraak (die van de proxy vertaalt de app per status of code, `proxyErrorText` in `api.ts`; de proxy zelf blijft Nederlands). Nog open: Play-vermelding en schermafbeeldingen, de export, en de native meldingen in `WandelingService.java` (nieuwe app-versie).

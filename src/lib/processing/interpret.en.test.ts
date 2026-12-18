@@ -3,7 +3,7 @@ import { KEEP, VINK, observation, toolResponse } from '../../test-helpers';
 import { describeContext, parseResponse, userMessage } from './interpret';
 
 // De Engelse kant van de poortwachter (ontwikkeloptie "English",
-// docs/plan-engels.md, stap 3): het model antwoordt met Engelse namen, de app
+// docs/plannen/plan-engels.md, stap 3): het model antwoordt met Engelse namen, de app
 // zet ze om naar dezelfde ID's van waarneming.nl.
 
 const en = (...calls: [name: string, input: object][]) =>

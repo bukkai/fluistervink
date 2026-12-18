@@ -53,7 +53,7 @@ Native code staat in `android/app/src/main/java/nl/hegmus/fluistervink/` (Java, 
 
 ## iOS-app (proef)
 
-Nog niet in de App Store; testers krijgen hem via TestFlight (`docs/plan-ios.md`, uploaden: `docs/testflight.md`). Alleen iPhone. Eenmalig: Xcode uit de Mac App Store installeren, met de iOS-simulator, en `sudo xcode-select -s /Applications/Xcode.app`. Voor een eigen iPhone volstaat een gratis Apple-account: meld je aan in Xcode (Settings → Accounts) en kies bij het target App onder Signing & Capabilities je Personal Team. Een app die zo is geïnstalleerd, werkt 7 dagen. Op de iPhone ontwikkelaarsmodus aanzetten (Instellingen → Privacy en beveiliging), na de eerste keer aansluiten.
+Nog niet in de App Store; testers krijgen hem via TestFlight (`docs/plannen/plan-ios.md`, uploaden: `docs/testflight.md`). Alleen iPhone. Eenmalig: Xcode uit de Mac App Store installeren, met de iOS-simulator, en `sudo xcode-select -s /Applications/Xcode.app`. Voor een eigen iPhone volstaat een gratis Apple-account: meld je aan in Xcode (Settings → Accounts) en kies bij het target App onder Signing & Capabilities je Personal Team. Een app die zo is geïnstalleerd, werkt 7 dagen. Op de iPhone ontwikkelaarsmodus aanzetten (Instellingen → Privacy en beveiliging), na de eerste keer aansluiten.
 
 ```bash
 npx cap sync ios   # config en plugins naar ios/ kopiëren

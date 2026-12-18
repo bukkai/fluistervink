@@ -13,7 +13,7 @@
 // buurt" (MicrofoonPlugin.java).
 //
 // Buiten verstaat de telefoonmicrofoon beter: Bluetooth neemt op in
-// belkwaliteit en vangt wind (11 dec, docs/plan-spraakherkenning.md, stap 2b).
+// belkwaliteit en vangt wind (11 dec, docs/plannen/plan-spraakherkenning.md, stap 2b).
 // Zonder de optie houdt `openMicrophone` het daarom op de telefoon, ook als de
 // browser zelf de oortjes koos.
 

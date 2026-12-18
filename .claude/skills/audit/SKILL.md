@@ -31,7 +31,7 @@ Volg de stappen 1–6 van `docs/kwaliteitsronde.md`, in die volgorde. Aanvullend
 | Worktrees | gemerged, schoon en niet in gebruik door een lopende sessie: weghalen |
 | Changelog | inkorten volgens de regel bovenin `src/lib/pages/changelog.ts` |
 | `NOTES.md` | alleen wat nu speelt; wat af is weg (mag direct op `main`) |
-| Documenten | afgeronde plannen naar `docs/archief/`, `docs/README.md` bijwerken; punten die werken uit `docs/draaiboek-testen.md` |
+| Documenten | afgeronde plannen uit `docs/plannen/` naar `docs/archief/`, `docs/README.md` en de volgorde in `docs/roadmap.md` bijwerken; punten die werken uit `docs/plannen/draaiboek-testen.md` |
 | Kwaliteitslogboek | alleen de laatste drie regels houden, oudere naar `docs/archief/kwaliteitsronde-logboek.md` |
 | Code | ongebruikte exports, teksten in `i18n`, ontwikkelopties die voor iedereen gelden, overbodige omzettingen van oude gegevens (alleen als zeker is dat geen toestel ze nog nodig heeft) |
 | `apk/` | alleen de nieuwste debug-APK en AAB |

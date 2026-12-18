@@ -57,5 +57,5 @@ De volgorde met stap 4 maakt niet uit: een keuze die een nieuwe app-versie vraag
 ## 6. Daarna
 
 - [ ] `NOTES.md`: "Stable staat op <commit> (release <datum>)", de app-versie in de interne en gesloten test, en de release notes.
-- [ ] Testers mailen als er iets te merken is (`docs/lancering.md`, punt 4): nieuwste versie in Play binnenhalen, wat er nieuw is, feedback.
+- [ ] Testers mailen als er iets te merken is (`docs/plannen/lancering.md`, punt 4): nieuwste versie in Play binnenhalen, wat er nieuw is, feedback.
 - [ ] Kwaliteitsronde op de beta (`docs/kwaliteitsronde.md`), met een regel in het logboek daar.

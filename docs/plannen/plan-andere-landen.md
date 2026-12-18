@@ -1,6 +1,6 @@
 # Plan: vogels van andere landen, in andere talen
 
-Voorstel van 19 nov 2026, uitgewerkt op 20 nov; **voor later**. Eerst blijft de focus op Nederland; de eerste uitbreiding wordt West-Europa. De proef met Spanje werkte (zie hieronder); op 13 dec is de proef uit de code gehaald (vinkje, `region.ts`, `data/soorten-es.json`, `--land es` en `--landen`); hij staat in de git-geschiedenis (#308). Wat hieronder over de code staat, beschrijft de proef van toen. Punt 7 van "Na v1.0" in `docs/roadmap.md`, en het vervolg op `docs/plan-engels.md`. Dit plan vervangt het idee "Vogels van andere landen" uit `docs/ideeen.md`.
+Voorstel van 19 nov 2026, uitgewerkt op 20 nov; **voor later**. Eerst blijft de focus op Nederland; de eerste uitbreiding wordt West-Europa. De proef met Spanje werkte (zie hieronder); op 13 dec is de proef uit de code gehaald (vinkje, `region.ts`, `data/soorten-es.json`, `--land es` en `--landen`); hij staat in de git-geschiedenis (#308). Wat hieronder over de code staat, beschrijft de proef van toen. Punt 7 van "Na v1.0" in `docs/roadmap.md`, en het vervolg op `docs/plannen/plan-engels.md`. Dit plan vervangt het idee "Vogels van andere landen" uit `docs/ideeen.md`.
 
 ## Doel
 
@@ -94,7 +94,7 @@ Nu kiest `region.ts` het land bij het laden van de app (zoals de taal). Voor ech
 ### 5. Wat er per land en taal verandert
 
 - **Prompt voor het model:** een andere soortenlijst, dus een eigen cache bij Anthropic per combinatie (de eerste uitspraak van een sessie is iets duurder). De promptversie krijgt land en taal erbij.
-- **Prompt voor de spraakherkenning:** de namen van dat land in die taal, en de taal zelf (de proxy laat per taal door, zie `docs/plan-engels.md`).
+- **Prompt voor de spraakherkenning:** de namen van dat land in die taal, en de taal zelf (de proxy laat per taal door, zie `docs/plannen/plan-engels.md`).
 - **Zeldzaamheid:** "zeldzame soort wordt onzeker", `findVagrant` en de kleuren in de lijst rekenen met de zeldzaamheid van het land van de sessie. Een bijeneter is in Spanje gewoon, in Nederland zeldzaam.
 - **Andere diergroepen:** in het begin alleen vogels buiten Nederland; de lijsten voor zoogdieren, vlinders en libellen per land zijn er wel, maar nog niet nagegaan of ze goed genoeg zijn.
 - **Gedrag, methode en kleed** zijn per soortgroep, niet per land: alleen de namen per taal.
@@ -119,7 +119,7 @@ Geen eigen lijst: Denemarken, Ierland, Polen, Finland, Slovenië, Bosnië, Letla
 
 ## Talen
 
-**Eerst Engels** (`docs/plan-engels.md`): de namen met `Accept-Language: en`, Britse namen met de eBird-namen als bijnamen.
+**Eerst Engels** (`docs/plannen/plan-engels.md`): de namen met `Accept-Language: en`, Britse namen met de eBird-namen als bijnamen.
 
 **Dan pas andere talen, op verzoek.** Elke taal kost hetzelfde als Engels: alle schermen, een systeemprompt, bijnamen en vooral **een eigen testset met sprekers**. Kandidaten:
 

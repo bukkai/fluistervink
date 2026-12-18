@@ -270,7 +270,7 @@
     const week = full.reduce((sum, w) => sum + w.cost, 0) / users;
     return { week, month: (week * 52) / 12, weeks: full.length };
   });
-  // Kostengrens per stap (docs/plan-marketing.md): wat het gemiddelde per
+  // Kostengrens per stap (docs/plannen/plan-marketing.md): wat het gemiddelde per
   // maand betekent voor de volgende stap
   const costVerdict = $derived.by(() => {
     if (!perUserAverage) return undefined;
@@ -663,7 +663,7 @@
       <p class="hint">
         {#if costVerdict}Gemiddeld {costVerdict}.{/if}
         Grenzen {money(COST_PER_USER_OK)} en {money(COST_PER_USER_HIGH)} per actieve gebruiker per maand,
-        budget {money(MONTH_BUDGET)} (ongeveer €50) per maand tot de betaalde laag er is (docs/plan-marketing.md).
+        budget {money(MONTH_BUDGET)} (ongeveer €50) per maand tot de betaalde laag er is (docs/plannen/plan-marketing.md).
         De verwachting rekent deze maand door met alles, ook je eigen sessies en de testset (zoals de
         rekening); daaronder alleen gebruikers.
         {#if concentration}
