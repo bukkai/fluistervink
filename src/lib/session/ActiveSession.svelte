@@ -55,7 +55,12 @@
     trektel,
     trektelSupported,
   } from '../trektel/trektelRecorder.svelte';
-  import { microphoneLine, refreshMicrophones } from '../recording/microphoneStatus.svelte';
+  import {
+    microphone,
+    microphoneLine,
+    refreshMicrophones,
+    resetMicrophoneStatus,
+  } from '../recording/microphoneStatus.svelte';
   import { devOptionOn } from '../settings/devOptions';
   import { coolDown, warmUp } from '../recording/preRoll';
 
@@ -401,6 +406,7 @@
   // Welke microfoon luistert: alleen een regel als er oortjes met microfoon
   // zijn (feedback 17 nov). Opnieuw kijken als er iets verbonden wordt.
   $effect(() => {
+    resetMicrophoneStatus();
     void refreshMicrophones();
     const media = navigator.mediaDevices;
     const onChange = () => void refreshMicrophones();
@@ -684,7 +690,7 @@
       {/if}
     </p>
     {#if micLine}
-      <p class="mic source">{micLine}</p>
+      <p class="mic source" class:lost={microphone.lost} role="status">{micLine}</p>
     {/if}
   {:else if tuinTrektel}
     <!-- Tuintelling: de microfoon blijft aan, zoals bij de trektelling -->
@@ -763,7 +769,7 @@
     {:else if micMessage}
       <p class="mic denied">{micMessage}</p>
     {:else if micLine}
-      <p class="mic source">{micLine}</p>
+      <p class="mic source" class:lost={microphone.lost} role="status">{micLine}</p>
     {/if}
   {/if}
 </div>
@@ -1013,6 +1019,12 @@
 
   .trektel-start:disabled {
     opacity: 0.5;
+  }
+
+  /* Oortjes weggevallen: moet in het veld opvallen, niet alarmeren */
+  .mic.lost {
+    color: var(--fg);
+    font-weight: 600;
   }
 
   .mic.listening {

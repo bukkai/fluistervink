@@ -354,6 +354,7 @@ export const nl = {
   // Microfoon (microphoneStatus.svelte.ts)
   'mic.headset': 'Luistert met je oortjes',
   'mic.phone': 'Luistert met de telefoon, niet je oortjes',
+  'mic.headsetLost': 'Oortjes niet meer verbonden. De telefoon luistert nu.',
 
   // Lijst met waarnemingen en uitspraken (SessionLog.svelte)
   'log.waiting': {
