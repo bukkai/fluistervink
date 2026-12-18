@@ -517,6 +517,7 @@
                 {player.symbol(u.id)}
               </button>
             {/if}
+            <span class="muted">{timeFormat.format(u.recordedAt)}</span>
             {#if u.audioDeletedAt}
               <span class="muted">{t('log.audioDeleted')}</span>
             {/if}
