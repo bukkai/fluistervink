@@ -317,6 +317,17 @@ export async function copyObservation(id: string): Promise<string | undefined> {
   return copy.id;
 }
 
+/**
+ * Formulier geannuleerd na `copyObservation`: de kopie weer weg (niet in de
+ * prullenbak, hij was er nooit echt). Niet als hij intussen opgeslagen is.
+ */
+export async function forgetCopy(id: string): Promise<void> {
+  await db.transaction('rw', db.observations, async () => {
+    const copy = await db.observations.get(id);
+    if (copy && copy.editedAt === undefined) await db.observations.delete(id);
+  });
+}
+
 /** Onzekere waarneming nagelopen en goed bevonden ("Klopt") */
 export async function confirmObservation(id: string): Promise<void> {
   await editObservation(id, {

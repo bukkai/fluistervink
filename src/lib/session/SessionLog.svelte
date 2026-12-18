@@ -16,6 +16,7 @@
     countSpecies,
     deleteObservation,
     dismissUtterance,
+    forgetCopy,
     forgetRescue,
     listDeleted,
     listObservations,
@@ -111,6 +112,8 @@
   // Het formulier krijgt een eigen stap in de geschiedenis (zelfde URL), zodat
   // de terugknop van Android het formulier sluit in plaats van de app.
   function openEditor(id: string) {
+    // Een andere waarneming aangetikt terwijl er een kopie openstond
+    if (copied !== id) dropCopy();
     // Staat er nog een stap van vóór een herstart van de app, dan die hergebruiken
     if (editing === undefined && !history.state?.editor) history.pushState({ editor: true }, '');
     editing = id;
@@ -118,8 +121,12 @@
 
   /** Opslaan, Annuleren of Verwijderen: de eigen stap weer uit de geschiedenis */
   function closeEditor(saved?: boolean) {
-    if (!saved) dropRescue();
+    if (!saved) {
+      dropRescue();
+      dropCopy();
+    }
     rescuing = undefined;
+    copied = undefined;
     if (history.state?.editor) history.back();
     else editing = undefined;
   }
@@ -131,6 +138,8 @@
   );
   /** Waarneming net gemaakt van een niet begrepen uitspraak; annuleren haalt hem weg */
   let rescuing = $state<string>();
+  /** Net gekopieerd en nog niet opgeslagen; annuleren haalt de kopie weg */
+  let copied = $state<string>();
 
   // Na Klopt of Weg schuift de rij eronder op dezelfde plek
   const once = tapGuard();
@@ -149,11 +158,17 @@
     if (rescuing) forgetRescue(rescuing);
   }
 
+  function dropCopy() {
+    if (copied) forgetCopy(copied);
+    copied = undefined;
+  }
+
   $effect(() => {
     const onPopState = () => {
       if (history.state?.editor) return;
       // Terugknop: telt als Annuleren
       dropRescue();
+      dropCopy();
       rescuing = undefined;
       editing = undefined;
     };
@@ -353,9 +368,11 @@
               utterance={source}
               onclose={closeEditor}
               reviewing={obs.id === rescuing}
+              copied={obs.id === copied}
               oncopy={(id) => {
                 // Gekopieerd: het origineel blijft, ook als je de kopie annuleert
                 rescuing = undefined;
+                copied = id;
                 editing = id;
               }}
             />

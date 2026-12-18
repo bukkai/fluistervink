@@ -33,6 +33,16 @@ export interface ChangelogEntry {
 // staat in git (vóór de PR "Lanceringsdag").
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: '2026-12-18',
+    topics: {
+      Nalopen: [
+        'Kopieer je een waarneming, dan is het soortveld leeg en kun je meteen de nieuwe soort typen. Annuleer je, dan is de kopie weer weg.',
+        'De waarneming die je wijzigt, heeft nu een rand en een eigen tint, zodat je ziet wat erbij hoort.',
+        'In de lijst met uitspraken staat bij elke opname hoe laat je hem insprak.',
+      ],
+    },
+  },
+  {
     date: '2026-12-17',
     topics: {
       Inspreken: [
