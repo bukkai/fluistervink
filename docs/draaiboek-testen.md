@@ -6,7 +6,12 @@ Op 18 dec leeggemaakt: alles is getest, of wordt vanzelf getest door de testers 
 
 ## Open
 
-_Niets._
+**Halve seconde vooropname** (ontwikkeloptie `vooropname`, `docs/vrijgave.md`). Met de optie aan, een gewone sessie. Al gezien op 18 dec: `preroll_warm` steeds met `state: "running"` (18 keer), dus de browser houdt hem niet tegen.
+
+- [ ] Een podcast of muziek via Bluetooth-oortjes, sessiescherm open: blijft hij gewoon spelen, ook na een opname?
+- [ ] Merlin openen terwijl de sessie open staat: krijgt Merlin de microfoon, en heeft de eerstvolgende opname in Fluistervink daarna weer geluid?
+- [ ] Een paar opnames met de knop op het scherm, meteen na de druk de soortnaam: is het eerste woord erbij? In Developer staat bij die uitspraken `preRollMs`.
+- [ ] Met het scherm uit kwam op 18 dec tien keer `screen_off_vooropname_niet_gestart` met `reden: "andere app"`: welke app had toen de microfoon (Merlin, een podcast, een gesprek)? Als er niets openstond, is het een fout.
 
 ## Niet in dit draaiboek
 
