@@ -57,7 +57,7 @@ De kern kost dus 3 à 5 keer meer dan de betalers kunnen dragen, en de zware geb
    - Wat een supporter terugkrijgt. Denkrichting: een ruimer dagplafond, Doorluisteren, eerder nieuwe functies, een naam in de app of op de site als de supporter dat wil. Liever niets afsluiten voor wie niet betaalt.
    - Hoe de app een supporter herkent zonder accounts. Een code die Petje af laat uitsturen en die de proxy aan het installatietoken koppelt, zoals de vroegere testercodes. Raakt de proxy en de toegang: eerst overleggen.
    - Waar het in de app staat: een rustige regel bij Uitleg en na een geslaagde export, geen pop-ups.
-   - Geen natieve code nodig, in tegenstelling tot Play Billing. Google staat een link naar een donatiesite toe zolang de app er geen functies achter verkoopt; na te gaan voordat er een tegenprestatie aan hangt.
+   - Geen natieve code nodig, in tegenstelling tot Play Billing. Nog niet nagegaan: wat Google toestaat. Een tegenprestatie in de app (ruimer dagplafond, Doorluisteren) kan als digitale aankoop tellen, en dan is Play Billing misschien toch verplicht. Uitzoeken vóór de keuze van de tegenprestatie.
 
 ### Middellange termijn
 

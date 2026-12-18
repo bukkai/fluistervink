@@ -40,7 +40,7 @@ De drempel van 5 blijft: geen getal over een kleine groep. Privacypagina's bijwe
 Wat we niet zien: hoe de valideerders van waarneming.nl de waarnemingen beoordelen. Twee manieren om dat te benaderen:
 
 1. **De eigen waarnemingen van de eigenaar** op waarneming.nl als steekproef: hoeveel goedgekeurd, afgewezen of onzeker, vóór en na Fluistervink. Eerste blik hieronder.
-2. **Twijfel eerlijk doorgeven:** een waarneming met `uncertain` krijgt bij de export standaard een opmerking voor de valideerder. Nagaan wat er nu meegaat (`src/lib/export/waarnemingExport.ts`).
+2. **Twijfel eerlijk doorgeven:** gebeurt al. Een waarneming met `uncertain` gaat als "niet zeker" mee (kolom `is certain`, `src/lib/export/waarnemingExport.ts`).
 
 Later, in overleg met waarneming.nl (`docs/plannen/plan-verdienmodel.md`): of zij kunnen zien hoeveel waarnemingen via Fluistervink binnenkomen en hoe die gevalideerd worden.
 

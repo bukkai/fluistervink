@@ -48,7 +48,7 @@ Per stap staat wie hem doet:
 - **Samen, nagaan — kosten per uitspraak vastleggen** (vanaf 4 jan, na twee weken Mistral): apart voor verstaan en begrijpen, het deel uit de cache, de lengte van de prompt. `docs/plannen/plan-kosten-en-aanbieders.md`, stap 1
 - **Samen, bouwen — `legacyIntegrityNonce` uit de proxy** (#404, vanaf 4 jan). Proxy: eerst overleggen.
 - **Samen, bouwen — het exporteren meten (deel A) met de velden voor Jouw bijdrage**, in één PR met de privacypagina's. Nieuwe gegevens die de telefoon verlaten: eerst overleggen. `docs/plannen/plan-export-meten.md`, `docs/plannen/plan-bijdrage.md`, stap 1
-- **Samen, bouwen — het begrijpen goedkoper** (cache, kortere prompt), elke wijziging tegen de testset. Na de kosten van 4 jan. `docs/plannen/plan-kosten-en-aanbieders.md`, stap 2
+- **Samen, bouwen — het begrijpen goedkoper** (cache, kortere prompt), elke wijziging tegen de testset. Na de kosten van 4 jan. `docs/plannen/plan-kosten-en-aanbieders.md`, stap 2; daarna het verstaan (stilte aan begin en eind eraf, stap 3)
 
 ### Half januari, vóór de tuintelling
 
@@ -62,8 +62,9 @@ Per stap staat wie hem doet:
 - **Samen, nagaan — de tuintelling terugkijken** (vanaf 1 feb, skill `rondje`). Ging het goed: een uitnodiging om de app ook mee te nemen op een wandeling, en beslissen over `docs/plannen/plan-jaarrond-tuintelling.md`.
 - **Samen, bouwen — broedcodes af vóór de eerste BMP-bezoeken:** "extra waarneming", en wat het antwoord van Sovon vraagt (wacht op Sovon). `docs/plannen/plan-bmp.md`, stap 2 en 4
 - **Samen, bouwen — het exporteren makkelijker (deel B)**, per knelpunt uit de cijfers van deel A (na een paar weken meten). `docs/plannen/plan-export-meten.md`
-- **Jij, beslissen — supporters via Petje af:** wat een supporter terugkrijgt, en hoe de app hem herkent zonder accounts (raakt de proxy). `docs/plannen/plan-verdienmodel.md`, Wat we doen, punt 5
-- **Jij, regelen — continuïteit, stap 3:** een vertrouwenspersoon met toegang tot Cloudflare, Anthropic en de Play Console; samen het draaiboek erbij. `docs/plannen/plan-continuiteit.md`
+- **Samen, bouwen — Jouw bijdrage:** het scherm met de teller die blijft als iemand sessies wist, achter een ontwikkeloptie; daarna de afbeelding om te delen. Na deel A van het meten. `docs/plannen/plan-bijdrage.md`, stap 2 en 3
+- **Jij, beslissen — supporters via Petje af:** wat een supporter terugkrijgt, en hoe de app hem herkent zonder accounts (raakt de proxy). Eerst nagaan of Google een tegenprestatie in de app buiten Play Billing om toestaat. `docs/plannen/plan-verdienmodel.md`, Wat we doen, punt 5
+- **Jij, regelen — continuïteit, stap 3:** een vertrouwenspersoon met toegang tot Cloudflare, Anthropic en de Play Console; samen het draaiboek erbij, en een lijst van alle accounts in een privédocument (stap 6). `docs/plannen/plan-continuiteit.md`
 
 ### Voorjaar
 
@@ -72,10 +73,13 @@ Per stap staat wie hem doet:
 - **Jij, testen — de eigen BMP-proef** (maart–juli): een of twee bezoeken met Fluistervink, tijd en plekken vergelijken met Avimap. `docs/plannen/plan-bmp.md`, stap 3
 - **Samen, bouwen — insecten laag 2** (april): de korte lijst opvallende soorten in de prompt. `docs/plannen/plan-insecten.md`
 - **Samen, bouwen — een terugval voor het begrijpen**, zodat Anthropic niet de enige is. `docs/plannen/plan-kosten-en-aanbieders.md`, stap 4
+- **Samen, bouwen — een melding als de proxy langer stilligt:** je uitspraken wachten veilig op de telefoon. Raakt de wachtrij: eerst overleggen. `docs/plannen/plan-continuiteit.md`, stap 4
+- **Samen, bouwen — de openbare pagina met wat Fluistervink oplevert**, als er genoeg sessies zijn; helpt bij de grote lancering. `docs/plannen/plan-bijdrage.md`, stap 4
+- **Jij, regelen — een gesprek met waarneming.nl** (middellange termijn), met de cijfers van meer gebruikers dan alleen de eigenaar: de import, de overvliegende vogels die niet automatisch beoordeeld worden, en foto's. `docs/plannen/plan-verdienmodel.md`, `docs/plannen/plan-bijdrage.md`, Eerste blik
 
 ### Later, nog zonder datum
 
-De betaalde laag (richting oktober), Engels stap 4 (`docs/plannen/plan-engels.md`), het wake word (`docs/plannen/plan-wakeword.md`), vogels van andere landen (`docs/plannen/plan-andere-landen.md`), foto's bij een waarneming. Zie Daarna, hieronder.
+De betaalde laag (richting oktober), Engels stap 4 (`docs/plannen/plan-engels.md`), het wake word (`docs/plannen/plan-wakeword.md`), vogels van andere landen (`docs/plannen/plan-andere-landen.md`), foto's bij een waarneming, en uit `docs/plannen/plan-verdienmodel.md` (Lange termijn): partners, fondsen en een seizoenspas, spraakherkenning op de telefoon, inzenden met één knop, en minder afhankelijk van één persoon. Zie Daarna, hieronder.
 
 ### Steeds, als het zich voordoet
 
