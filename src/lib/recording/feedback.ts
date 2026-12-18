@@ -36,6 +36,11 @@ const PATTERNS = {
   waiting: [450, 150, 120],
   /** Fout bij verwerken (wachten helpt niet, bv. het plafond per dag): drie korte */
   failed: [120, 150, 120, 150, 120],
+  /**
+   * De oortjes vielen weg en de telefoon neemt nu op (microphoneStatus.svelte.ts):
+   * vier middellange. Met de telefoon in je zak zie je de melding niet.
+   */
+  headsetLost: [300, 100, 300, 100, 300, 100, 300],
   /** Trektelling vanzelf gestopt (maximum bereikt, app naar de achtergrond): twee lange */
   trektelStopped: [500, 200, 500],
   /** Doorluisteren hoort veel gepraat en geen vogels: lang, kort, lang */

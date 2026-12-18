@@ -5,6 +5,7 @@
 import { t } from '../i18n';
 import { devOptionOn } from '../settings/devOptions';
 import { logEvent } from '../log';
+import { vibrate } from './feedback';
 import { headsetInList, micKind, type MicKind } from './microphone';
 import { nativeMicrophoneStatus } from '../native';
 
@@ -47,6 +48,7 @@ export async function refreshMicrophones(): Promise<void> {
     if (devOptionOn('oortjesMicrofoon')) {
       microphone.lost = true;
       logEvent('mic_oortjes_weg');
+      vibrate('headsetLost');
     }
   }
 }
