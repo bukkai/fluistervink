@@ -65,6 +65,44 @@ a {
   background: var(--breast);
 }
 
+.stores {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.store {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 10.5rem;
+  min-height: 3rem;
+  box-sizing: border-box;
+  padding: 0.5rem 1.25rem;
+  border-radius: 0.75rem;
+  background: #1c2733;
+  color: #fff;
+  text-decoration: none;
+  line-height: 1.2;
+}
+
+.store-small {
+  font-size: 0.75rem;
+}
+
+.store-name {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.store-soon {
+  background: transparent;
+  border: 2px dashed var(--muted);
+  color: var(--muted);
+}
+
 .note {
   margin: 0.75rem 0 0;
   font-size: 0.9rem;
