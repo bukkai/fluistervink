@@ -229,21 +229,32 @@
   // dit scherm in beeld is, zodat een opname een halve seconde eerder begint.
   // Niet op de achtergrond (dan neemt de service op, of Merlin wil hem) en
   // niet tijdens een trektelling (die heeft de microfoon al); een opname die
-  // met het scherm op slot doorloopt, houdt hem tot hij klaar is.
+  // met het scherm op slot doorloopt, houdt hem tot hij klaar is. Met het
+  // scherm uit blijft de pagina zich "in beeld" melden: wil de service hem
+  // dan (`serviceWantsMic`), dan laten we hem los tot een tik op het scherm.
   const preRollOn = devOptionOn('vooropname');
   let visible = $state(!document.hidden);
   $effect(() => {
     if (!preRollOn) return;
-    const update = () => (visible = !document.hidden);
+    const update = () => {
+      visible = !document.hidden;
+      if (visible) screenOff.serviceWantsMic = false;
+    };
+    const touched = () => (screenOff.serviceWantsMic = false);
     document.addEventListener('visibilitychange', update);
-    return () => document.removeEventListener('visibilitychange', update);
+    document.addEventListener('pointerdown', touched, true);
+    return () => {
+      document.removeEventListener('visibilitychange', update);
+      document.removeEventListener('pointerdown', touched, true);
+    };
   });
   $effect(() => {
     if (!preRollOn) return;
     const wanted =
       (visible || recorder.status === 'recording') &&
       trektel.status === 'idle' &&
-      screenOff.startedAt === undefined;
+      screenOff.startedAt === undefined &&
+      !screenOff.serviceWantsMic;
     if (wanted) void warmUp();
     else coolDown();
   });

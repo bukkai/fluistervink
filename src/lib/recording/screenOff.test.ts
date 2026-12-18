@@ -70,6 +70,7 @@ describe('opnemen met het scherm uit', () => {
     vi.clearAllMocks();
     screenOff.startedAt = undefined;
     screenOff.ready = undefined;
+    screenOff.serviceWantsMic = undefined;
     // Alle ontwikkelopties aan
     devOptionOn.mockReturnValue(true);
     preferenceOn.mockReturnValue(true);
@@ -267,6 +268,14 @@ describe('opnemen met het scherm uit', () => {
       { durationMs: 200 },
       { sessionId: 's1' },
     );
+  });
+
+  it('laat de vooropname van de webcode los als die van de service de microfoon wil', () => {
+    startScreenOff('s1', 180_000, onPress);
+    handlers.onLog('vooropname_niet_gestart', { reden: 'geen type microfoon' });
+    expect(screenOff.serviceWantsMic).toBeUndefined();
+    handlers.onLog('vooropname_niet_gestart', { reden: 'andere app' });
+    expect(screenOff.serviceWantsMic).toBe(true);
   });
 
   it('is klaar voor doorlopende opnames zodra de service het type microfoon heeft', async () => {
