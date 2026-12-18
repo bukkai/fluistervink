@@ -47,9 +47,6 @@
 
   let rows = $state<ActivityRow[]>();
   let error = $state('');
-  let withOwner = $state(false);
-  /** Testers van vóór de productierelease meetellen (testers.ts, LAUNCH_DAY) */
-  let withTestPhase = $state(false);
 
   listActivity('2026-01-01')
     .then((result) => (rows = result))
@@ -62,7 +59,7 @@
   listSummaries(addDays(dayOf(new Date()), -7 * 12))
     .then((result) => (summaries = result))
     .catch(() => (summaries = undefined));
-  let sessionRows = $derived(withTestPhase ? (summaries ?? []) : withoutTestPhase(summaries ?? []));
+  let sessionRows = $derived(withoutTestPhase(summaries ?? []));
   let sessionWeeks = $derived(perSessionWeek(sessionRows));
   /** Per soort sessie (docs/doelgroep.md, Meten, deel B) */
   let sessionKinds = $derived(perSessionKind(sessionRows));
@@ -96,9 +93,9 @@
   // maar niet als nieuwe gebruiker (trechter, "Blijven ze?")
   let testPhase = $derived(testPhaseNames(rows ?? [], installs ?? []));
   let leftover = $derived(leftoverNames(rows ?? [], testPhase));
-  let withoutOwner = $derived(allRows.filter((r) => withOwner || r.tester !== 'eigenaar'));
-  let counted = $derived(withoutOwner.filter((r) => withTestPhase || !leftover.has(r.tester)));
-  let newUsers = $derived(withoutOwner.filter((r) => withTestPhase || !testPhase.has(r.tester)));
+  let withoutOwner = $derived(allRows.filter((r) => r.tester !== 'eigenaar'));
+  let counted = $derived(withoutOwner.filter((r) => !leftover.has(r.tester)));
+  let newUsers = $derived(withoutOwner.filter((r) => !testPhase.has(r.tester)));
   let days = $derived(perDay(counted, DAYS));
   let weeks = $derived(perWeek(counted, WEEKS));
   /** Laatste weken van eerste gebruik; ouder past niet op een telefoon */
@@ -120,9 +117,7 @@
     installs
       ? funnel(
           allRows,
-          installs
-            .filter((t) => !t.owner && (withTestPhase || !testPhase.has(t.name)))
-            .map((t) => t.name),
+          installs.filter((t) => !t.owner && !testPhase.has(t.name)).map((t) => t.name),
         )
       : undefined,
   );
@@ -215,17 +210,6 @@
   insprak in een sessie. Alleen thuis nalopen telt niet mee, de testset ook niet.
 </p>
 
-<label class="owner">
-  <input type="checkbox" bind:checked={withOwner} />
-  Mijn eigen gebruik meetellen
-</label>
-{#if LAUNCH_DAY}
-  <label class="owner">
-    <input type="checkbox" bind:checked={withTestPhase} />
-    Testers van vóór {shortFormat.format(date(LAUNCH_DAY))} meetellen
-  </label>
-{/if}
-
 {#if error}
   <p class="error">{error}</p>
 {:else if rows}
@@ -287,8 +271,7 @@
         <p class="muted hint">
           Elk percentage van de stap ervoor. De laatste stap telt alleen wie minstens {STAY_DAYS /
             7} weken geleden begon ({steps.eligible}), met een percentage vanaf {MIN_GROUP}. Zonder
-          de eigenaar en zonder testers van vóór het aanmelden zonder code{LAUNCH_DAY &&
-          !withTestPhase
+          de eigenaar en zonder testers van vóór het aanmelden zonder code{LAUNCH_DAY
             ? ', en zonder de testfase'
             : ''}.
         </p>
@@ -367,8 +350,7 @@
         Welk deel in precies die week na de eerste week nog iets insprak. Een percentage alleen bij
         minstens {MIN_GROUP} mensen, en alleen voor weken die om zijn. Alle: de groepen samen waarvoor
         die week al om is. Soort gebruiker: uit de eerste vier weken; alleen tuintelling, minstens de
-        helft met Doorluisteren, of anders met de knop (docs/doelgroep.md).{LAUNCH_DAY &&
-        !withTestPhase
+        helft met Doorluisteren, of anders met de knop (docs/doelgroep.md).{LAUNCH_DAY
           ? ' Alleen wie na de productierelease begon.'
           : ''}
       </p>
@@ -638,18 +620,6 @@
 <style>
   .intro {
     margin: 0;
-  }
-
-  .owner {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    min-height: 3rem;
-  }
-
-  .owner input {
-    width: 1.25rem;
-    height: 1.25rem;
   }
 
   .totals {
