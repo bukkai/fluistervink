@@ -230,8 +230,8 @@
   // Niet op de achtergrond (dan neemt de service op, of Merlin wil hem) en
   // niet tijdens een trektelling (die heeft de microfoon al); een opname die
   // met het scherm op slot doorloopt, houdt hem tot hij klaar is. Met het
-  // scherm uit blijft de pagina zich "in beeld" melden: wil de service hem
-  // dan (`serviceWantsMic`), dan laten we hem los tot een tik op het scherm.
+  // scherm uit blijft de pagina zich "in beeld" melden: dan is de microfoon
+  // voor de service (`serviceWantsMic`), tot het scherm weer aan is.
   const preRollOn = devOptionOn('vooropname');
   let visible = $state(!document.hidden);
   $effect(() => {
