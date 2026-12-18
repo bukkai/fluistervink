@@ -674,7 +674,7 @@
     gap: 0.5rem;
     padding: 0.6rem var(--talk-bar-room, 0px) calc(0.6rem + env(safe-area-inset-bottom)) 0;
     border-top: 1px solid var(--border);
-    background: var(--surface);
+    background: var(--editor-surface, var(--surface));
   }
 
   .more {
