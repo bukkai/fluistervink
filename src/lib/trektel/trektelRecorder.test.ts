@@ -8,6 +8,7 @@ vi.mock('../recording/microphone', async (importOriginal) => ({
   microphoneConstraints: async () => true,
 }));
 
+import { logEvent } from '../log';
 import { TREKTEL_PAUSE_MAX_MS } from './trektel';
 import {
   TRACK_RETRY_MS,
@@ -110,6 +111,27 @@ describe('trektelling naar de achtergrond', () => {
     // Dezelfde telling: de klok loopt door
     expect(trektel.startedAt).toBe(startedAt);
     expect(h.onStopped).not.toHaveBeenCalled();
+  });
+
+  it('de klok van de tuintelling: eigen reden in het log, geen extra trilling', async () => {
+    const h = handlers();
+    await startTrektel(h);
+    stopTrektel('tuintel');
+    expect(trektel.status).toBe('idle');
+    expect(h.onStopped).not.toHaveBeenCalled();
+    expect(logEvent).toHaveBeenCalledWith(
+      'trektel_stopped',
+      expect.objectContaining({ reason: 'tuintel' }),
+    );
+  });
+
+  it('zelf gestopt: button in het log', async () => {
+    await startTrektel(handlers());
+    stopTrektel();
+    expect(logEvent).toHaveBeenCalledWith(
+      'trektel_stopped',
+      expect.objectContaining({ reason: 'button' }),
+    );
   });
 
   it('niet binnen een kwartier terug: alsnog stoppen', async () => {
