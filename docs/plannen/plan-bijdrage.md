@@ -57,10 +57,15 @@ Export van de eigen vogelwaarnemingen van de eigenaar op waarneming.nl, jan 2025
 | Goedgekeurd / nog niet beoordeeld | 79% / 21% | 67% / 33% |
 | Afgewezen | 0 (van 2.346) | 0 (van 721) |
 | Overvliegend | 3% | 11% |
+| Ander gedrag dan ter plaatse (met overvliegend) | 8% | 24% |
+| Roepend | 2% | 8% |
+| Gehoord (ook gezien en gehoord, geluidsopname) | 6% | 11% |
+| Geslacht ingevuld | 0,9% (21) | 1,4% (10) |
 | Met foto of geluid | 16% | 0% (1) |
 
 - **Meer en fijner:** evenveel soorten per dag, maar meer losse waarnemingen per soort: elke groep met een eigen plek en tijd. Oktober (373) en november (285) waren de drukste maanden van de twee jaar.
 - **Overvliegend blijft open:** de automatische validatie van waarneming.nl neemt geen enkele overvliegende waarneming van Fluistervink aan (0 van de 80); ter plaatse en roepend wel. Dat was vóór Fluistervink ook zo (1 van de 67 automatisch goedgekeurd). Daar zit het grootste deel van het verschil in "nog niet beoordeeld". Zonder overvliegend: 76% goedgekeurd tegen 81% vóór, en de waarnemingen van november en december hebben nog minder tijd gehad om beoordeeld te worden. Geen fout van de app, wel werk voor de valideerders: een punt voor het gesprek met waarneming.nl.
+- **Gedrag vaker ingevuld:** drie keer zo vaak iets anders dan ter plaatse, vooral overvliegend en roepend. Per maand wisselt het sterk (met Fluistervink 10–34%, ervoor 1–23%, zonder de twee waarnemingen van okt 2025). Geslacht blijft zeldzaam: het verschil is te klein om iets te zeggen. "Gezien" telt niet mee: dat vult de app zelf in als er niets over gezegd is (`defaultMethod` in `src/lib/species/vocab.ts`), net als "exact geteld".
 - **Plek even precies:** mediaan 5 m tegen 6 m.
 - **Zonder bewijs:** wie inspreekt, maakt geen foto. Het vertrouwen moet dus uit de app komen (alleen soorten uit de lijst, twijfel doorgeven).
 
