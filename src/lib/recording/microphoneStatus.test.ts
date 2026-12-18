@@ -11,6 +11,9 @@ vi.mock('../settings/devOptions', () => ({ devOptionOn }));
 const logEvent = vi.hoisted(() => vi.fn());
 vi.mock('../log', () => ({ logEvent }));
 
+const vibrate = vi.hoisted(() => vi.fn());
+vi.mock('./feedback', () => ({ vibrate }));
+
 const { microphone, microphoneLine, noteMicrophone, refreshMicrophones, resetMicrophoneStatus } =
   await import('./microphoneStatus.svelte');
 
@@ -40,6 +43,8 @@ describe('welke microfoon luistert', () => {
     await refreshMicrophones();
     expect(microphoneLine()).toBe(LOST);
     expect(logEvent.mock.calls.filter(([type]) => type === 'mic_oortjes_weg')).toHaveLength(1);
+    // Met de telefoon in je zak zie je de melding niet: één keer trillen
+    expect(vibrate.mock.calls).toEqual([['headsetLost']]);
 
     // Blijft staan bij een opname met de telefoon
     noteMicrophone(stream('Speakerphone'), 'opname');
