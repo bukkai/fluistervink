@@ -11,22 +11,28 @@ import { stopTrektel, trektel } from './trektelRecorder.svelte';
 
 /** `onblocked`: de gebruiker bleef toch, dus het menu mag dicht */
 export function guardTrektelScreens(onblocked: () => void) {
+  const backGuard = trektelBackGuard({
+    active: () => trektel.status !== 'idle',
+    ask: () => confirm(LEAVE_TREKTEL_TEXT),
+    stop: () => stopTrektel(),
+  });
+
   const guardTrektel = (event: MouseEvent) => {
     if (trektel.status === 'idle') return;
     const link = event.target instanceof Element ? event.target.closest('a') : null;
     if (!link || !leavesSessionScreen(link.getAttribute('href'))) return;
-    if (confirm(LEAVE_TREKTEL_TEXT)) return;
+    if (confirm(LEAVE_TREKTEL_TEXT)) {
+      // Ja gezegd: de terugknop-bewaker mag niet nog eens vragen (de browser
+      // geeft bij een link ook een popstate) en ons terugsturen (feedback 18 dec)
+      backGuard.disarm();
+      return;
+    }
     event.preventDefault();
     onblocked();
   };
   document.addEventListener('click', guardTrektel, true);
   onDestroy(() => document.removeEventListener('click', guardTrektel, true));
 
-  const backGuard = trektelBackGuard({
-    active: () => trektel.status !== 'idle',
-    ask: () => confirm(LEAVE_TREKTEL_TEXT),
-    stop: () => stopTrektel(),
-  });
   $effect(() => {
     if (trektel.status === 'idle') backGuard.disarm();
     else backGuard.arm();

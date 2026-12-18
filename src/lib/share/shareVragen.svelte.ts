@@ -21,9 +21,13 @@ export function createShareVragen(installProblem: () => string | undefined) {
   // Feedback-scherm). Opnieuw lezen na elke ronde en bij delen aan/uit.
   let sharing = $state(shareEnabled());
   let sentNotes = $state(sentNoteIds());
+  // Opnames delen: wie deelt en al iets heeft ingesproken, krijgt één keer de
+  // vraag of de opnames ook mee mogen (share.ts); ja of nee, daarna niet meer.
+  let askShareAudio = $state(!shareAudioChoiceMade());
   const onShareChanged = () => {
     sharing = shareEnabled();
     sentNotes = sentNoteIds();
+    askShareAudio = !shareAudioChoiceMade();
   };
   window.addEventListener(SHARE_CHANGED, onShareChanged);
   onDestroy(() => window.removeEventListener(SHARE_CHANGED, onShareChanged));
@@ -32,9 +36,6 @@ export function createShareVragen(installProblem: () => string | undefined) {
   // gekozen is, vraagt het hoofdscherm het; ook aan wie de app al had.
   let askShare = $state(!shareChoiceMade());
 
-  // Opnames delen: wie deelt en al iets heeft ingesproken, krijgt één keer de
-  // vraag of de opnames ook mee mogen (share.ts); ja of nee, daarna niet meer.
-  let askShareAudio = $state(!shareAudioChoiceMade());
   let spoken = $state<number>();
   const subscription = liveQuery(() =>
     db.utterances.filter((u) => u.kind !== 'dev_note').count(),

@@ -166,4 +166,17 @@ describe('trektelBackGuard', () => {
     expect(h.href).toBe('https://x/app/#');
     expect(h.fake.state).toBeNull();
   });
+
+  it('weg via een link na een ja: de browser geeft een popstate, maar er komt geen tweede vraag', async () => {
+    startOnHome();
+    const before = h.index;
+    // Wat de link-bewaker doet na "ja"
+    guard.disarm();
+    h.navigate('instellingen');
+    window.dispatchEvent(new PopStateEvent('popstate', { state: null }));
+    await flush();
+    expect(ask).not.toHaveBeenCalled();
+    expect(h.href).toBe('https://x/app/#instellingen');
+    expect(h.index).toBe(before + 1);
+  });
 });

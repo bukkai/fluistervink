@@ -122,6 +122,20 @@ export function setShareAudio(on: boolean): void {
   if (on) scheduleShare();
 }
 
+/**
+ * Voor de eigenaar (Developer): de keuze over opnames vergeten, zodat het
+ * hoofdscherm de vraag opnieuw stelt, als bij een nieuwe gebruiker.
+ */
+export function resetShareAudioChoice(): void {
+  try {
+    localStorage.removeItem(AUDIO_KEY);
+    localStorage.removeItem(AUDIO_ASKED_KEY);
+  } catch {
+    // Geblokkeerde opslag: dan was er ook niets bewaard
+  }
+  changed();
+}
+
 /** Moment van de laatste geslaagde ronde, of undefined. */
 export function lastSharedAt(): number | undefined {
   return read<number | undefined>(SENT_AT_KEY, undefined);
