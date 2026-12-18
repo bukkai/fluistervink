@@ -34,7 +34,6 @@ Per stap staat wie hem doet:
 
 ### Nu (december)
 
-- **Jij, regelen — Mistral in Play en bij Mistral.** In Play Console de paragraaf "Open over AI" aanpassen (tekst in `docs/play-store/README.md`) en de Gegevensveiligheid nalopen; bij Mistral nagaan of "hooguit 30 dagen bewaard" ook voor spraak geldt, en een uitgavenlimiet instellen. Klaar als Play klopt en het antwoord over bewaren bekend is (anders samen `Privacy.svelte` en `Privacy.en.svelte` aanpassen). `docs/plannen/plan-mistral-uitrol.md`
 - **Jij, testen — de beta na de architectuur-PR's** (#526–#531). Developer, Statistieken en feedback ophalen; "nog aan het vogelen?", de vraag bij het verlaten van een trektelling, het wachtbericht zonder bereik en de vraag over opnames delen; nog eens "Testfase opruimen" (wordt de lijst leeg?). Op de iPhone: lang drukken op een knop selecteert geen tekst meer (#524). Klaar als alles werkt, of de bevindingen in `NOTES.md` staan.
 - **Jij, testen — vooropname** met de nieuwste debug-APK (branch `vooropname-andere-app`): `preroll_warm` en `preRollMs` in het log, "roepje vink" meteen na de druk, blijft een podcast via Bluetooth spelen? `docs/vrijgave.md`, Halve seconde vooropname.
 - **Jij, regelen — continuïteit, stap 1 en 2** (een uur): tegoed automatisch aanvullen met een maximum per maand bij Anthropic, Mistral en OpenAI; een kalender met vervaldatums en een herinnering een maand vooraf. `docs/plannen/plan-continuiteit.md`

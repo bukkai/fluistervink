@@ -1,6 +1,13 @@
 # Plan: Mistral voor iedereen
 
-17 dec 2026. Status: startlijst gemeten (81%) en gebouwd (#517), eigen waarnemingen naar leeftijd (#518), terugval bij storing gebouwd (#520). Nog te doen: de teksten (privacy, Play), `MISTRAL_API_KEY` in stable en de omzetting zelf. Aanleiding: de ontwikkeloptie `mistral` (#488) is in het veld bevestigd; wat nog ontbreekt is een goede lijst voor wie nog geen eigen waarnemingen heeft. Achtergrond en de proeven: `docs/plannen/plan-spraakherkenning.md`, stap 4.
+17 dec 2026. Status: voor iedereen aan sinds de release van 17 dec (#517, #518, #520, #521). Nog te doen: vanaf 24 dec een week cijfers nalopen. Aanleiding: de ontwikkeloptie `mistral` (#488) is in het veld bevestigd; wat nog ontbreekt is een goede lijst voor wie nog geen eigen waarnemingen heeft. Achtergrond en de proeven: `docs/plannen/plan-spraakherkenning.md`, stap 4.
+
+## Nagelopen bij Mistral en in Play (18 dec)
+
+- **Bewaren:** het privacybeleid noemt dertig dagen voor de API, om misbruik op te sporen, "except for specific APIs"; als langer bewaard staan daar Agents en Fine-Tuning, en die gebruiken we niet. Spraak wordt niet apart genoemd. `#privacy` blijft zoals het is.
+- **Bewaren helemaal uit** (zero data retention) kan op aanvraag, ook voor `/v1/audio/transcriptions`; niet aangevraagd.
+- **Training en uitgavenlimiet:** door de eigenaar ingesteld in het account.
+- **Play Console:** Open over AI en de Gegevensveiligheid nagelopen.
 
 ## Wat we weten
 

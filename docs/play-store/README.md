@@ -1,6 +1,6 @@
 # Winkelvermelding in Google Play
 
-Wat er in de Play Console staat, zodat het na te kijken en bij te werken is. De teksten hieronder moeten één op één gelijk zijn aan de Console; pas ze hier aan als je ze daar aanpast. Laatst bijgewerkt in de Console: 25 nov (naam, beschrijving, schermafbeeldingen, verklaring microfoon; ter beoordeling gestuurd). Roadmap: `docs/plannen/lancering.md`.
+Wat er in de Play Console staat, zodat het na te kijken en bij te werken is. De teksten hieronder moeten één op één gelijk zijn aan de Console; pas ze hier aan als je ze daar aanpast. Laatst bijgewerkt in de Console: 25 nov (naam, beschrijving, schermafbeeldingen, verklaring microfoon; ter beoordeling gestuurd); op 18 dec nagelopen dat Open over AI (Mistral) erin staat. Roadmap: `docs/plannen/lancering.md`.
 
 ## Feature graphic
 
@@ -35,7 +35,7 @@ Overal alleen **Collected**, nergens **Shared**: Mistral, OpenAI, Anthropic, Clo
 
 Verder: versleuteld onderweg ja; geen accounts; verwijderen aanvragen ja, via `https://fluistervink.nl/privacy`. Bijwerken als gegevens een nieuwe kant op gaan (zelfde moment als `#privacy`).
 
-**Laatst nagekeken: 25 nov 2026**, geen wijziging nodig. Zo vallen de latere onderdelen onder wat er al staat:
+**Laatst nagekeken: 18 dec 2026** (Mistral erbij), geen wijziging nodig. Zo vallen de latere onderdelen onder wat er al staat:
 
 - Verbruik per installatie, het scherm Statistieken, de soort uitspraak, taal, versie en soort toestel, en de anonieme cijfers per sessie (`src/lib/share/summaries.ts`): **App interactions → Analytics**, met het installatie-id onder **Device or other IDs → Analytics**.
 - Losse feedback (meteen, na toestemming): **Other user-generated content**.
