@@ -12,8 +12,14 @@ vi.mock('../api', async (importOriginal) => ({
   getTester: () => undefined,
 }));
 
-const { setShareAudio, setShareEnabled, shareAudio, shareAudioChoiceMade, shareNow } =
-  await import('./share');
+const {
+  resetShareAudioChoice,
+  setShareAudio,
+  setShareEnabled,
+  shareAudio,
+  shareAudioChoiceMade,
+  shareNow,
+} = await import('./share');
 
 const BSN = '123456782';
 const opname = () => ({ data: new Uint8Array([1, 2, 3]).buffer, type: 'audio/webm' });
@@ -126,6 +132,14 @@ describe('vraag over opnames delen', () => {
     setShareAudio(true);
     expect(shareAudioChoiceMade()).toBe(true);
     expect(shareAudio()).toBe(true);
+  });
+
+  it('de eigenaar kan de keuze vergeten, zodat de vraag terugkomt', () => {
+    localStorage.clear();
+    setShareAudio(true);
+    resetShareAudioChoice();
+    expect(shareAudioChoiceMade()).toBe(false);
+    expect(shareAudio()).toBe(false);
   });
 
   it('een "uit" van vóór de vraag telt niet als keuze, een "aan" wel', () => {

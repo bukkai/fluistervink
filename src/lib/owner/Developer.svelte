@@ -60,6 +60,7 @@
     splitActive,
   } from './testers';
   import { isLeftover, isUnused, LEFTOVER_DAYS } from './unusedInstalls';
+  import { resetShareAudioChoice } from '../share/share';
   import { describeImport, exportAllJson, importJson, saveFile } from '../export/export';
   import { dateTimeFormat, errorText } from '../format';
 
@@ -423,6 +424,11 @@
   }
 
   let importMessage = $state('');
+  let audioQuestionReset = $state(false);
+  function resetAudioQuestion() {
+    resetShareAudioChoice();
+    audioQuestionReset = true;
+  }
 
   async function importData(event: Event) {
     const input = event.currentTarget as HTMLInputElement;
@@ -994,6 +1000,12 @@
     </label>
     {#if importMessage}
       <p class="message">{importMessage}</p>
+    {/if}
+    <button class="btn secondary block" onclick={resetAudioQuestion}>
+      Vraag over opnames delen opnieuw tonen
+    </button>
+    {#if audioQuestionReset}
+      <p class="message">Klaar: ga naar het hoofdscherm, de vraag staat daar weer.</p>
     {/if}
     <p class="hint">
       Importeren leest een eerdere export weer in. Alleen sessies die er nog niet zijn; opnames
