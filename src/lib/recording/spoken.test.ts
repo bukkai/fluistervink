@@ -1,9 +1,10 @@
 import { describe, expect, it, vi } from 'vitest';
 import { db, type Observation } from '../store/db';
+import type { SpeechResult } from '../native';
 import { catchUpText, confirmCatchUp, confirmationText } from './spoken';
 
 const speech = vi.hoisted(() => ({
-  result: { gesproken: true } as { gesproken: boolean; reden?: string },
+  result: { gesproken: true } as SpeechResult,
 }));
 vi.mock('../native', async (original) => ({
   ...(await original<typeof import('../native')>()),
@@ -230,6 +231,16 @@ describe('elke spreekpoging in het log', () => {
     speech.result = { gesproken: true };
     await confirmCatchUp(2, 0);
     expect(await lastSpeak()).toMatchObject({ gesproken: true });
+  });
+
+  it('met de meting van de stem erbij', async () => {
+    speech.result = { gesproken: true, startMs: 420, apparatenBijStart: 'SCO', modusBijStart: 3 };
+    await confirmCatchUp(2, 0);
+    expect(await lastSpeak()).toMatchObject({
+      startMs: 420,
+      apparatenBijStart: 'SCO',
+      modusBijStart: 3,
+    });
   });
 
   it('ook zonder oortjes, met de reden', async () => {
