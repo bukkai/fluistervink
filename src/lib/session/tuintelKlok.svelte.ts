@@ -67,7 +67,7 @@ export function createTuintelKlok(options: {
 
   async function finish(id: string, endedAt: number) {
     // Eerst de microfoon uit: het laatste stuk gaat nog gewoon de wachtrij in
-    stopTrektel();
+    stopTrektel('tuintel');
     await stopSession(id, endedAt);
     vibrate('tuintelKlaar');
     options.onfinished(id);

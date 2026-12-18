@@ -38,6 +38,8 @@ import {
 
 /** `limit`: de proxy verwerkt vandaag niets meer (plafond per dag) */
 type StopReason = 'max' | 'hidden' | 'limit' | 'storage' | 'mic';
+/** Een geplande stop: alleen voor het log, zonder `onStopped` (de klok van de tuintelling trilt zelf) */
+type PlannedStop = 'tuintel';
 
 export interface TrektelHandlers {
   /** Bij het begin van elk stuk: de positie van dat moment opvragen. */
@@ -429,8 +431,11 @@ function startRunning(native: boolean): void {
   logEvent('trektel_started', native ? { native: true, hidden: document.hidden } : undefined);
 }
 
-/** Stopt de trektelling; het laatste stuk wordt nog verwerkt. */
-export function stopTrektel(reason?: StopReason): void {
+/**
+ * Stopt de trektelling; het laatste stuk wordt nog verwerkt. Zonder reden
+ * stopte de gebruiker hem zelf (`button` in het log).
+ */
+export function stopTrektel(reason?: StopReason | PlannedStop): void {
   if (trektel.status === 'starting') stopWhenStarted = true;
   if (trektel.status !== 'running' && trektel.status !== 'paused') return;
   clearTimeout(maxTimer);
@@ -456,7 +461,7 @@ export function stopTrektel(reason?: StopReason): void {
     ...(pauses > 0 ? { pauses, pausedMs } : {}),
     ...(native && { native: true }),
   });
-  if (reason) handlers?.onStopped(reason);
+  if (reason && reason !== 'tuintel') handlers?.onStopped(reason);
   handlers = undefined;
   Object.assign(trektel, { status: 'idle', startedAt: undefined, speaking: false, native: false });
 }
