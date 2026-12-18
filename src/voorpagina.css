@@ -65,12 +65,17 @@ a {
   background: var(--breast);
 }
 
+.or {
+  margin: 0.75rem 0 0;
+  color: var(--muted);
+}
+
 .stores {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.75rem;
-  margin-top: 1rem;
+  margin-top: 0.5rem;
 }
 
 .store {
@@ -78,14 +83,21 @@ a {
   flex-direction: column;
   align-items: flex-start;
   min-width: 10.5rem;
-  min-height: 3rem;
+  min-height: 3.5rem;
   box-sizing: border-box;
   padding: 0.5rem 1.25rem;
+  justify-content: center;
   border-radius: 0.75rem;
   background: #1c2733;
   color: #fff;
   text-decoration: none;
   line-height: 1.2;
+}
+
+.play img {
+  display: block;
+  height: 3.5rem;
+  width: auto;
 }
 
 .store-small {
