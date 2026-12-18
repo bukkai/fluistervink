@@ -18,7 +18,7 @@ Maatstaf is Inez, de wekelijkse wandelvogelaar (`docs/doelgroep.md`). Wat haar l
 6. **Insecten laag 2** (april, `docs/plan-insecten.md`): bijvangst, na de broedcodes.
 7. **Betaalde laag richting oktober** (hieronder), voor Kas en de trek.
 
-Ernaast lopen de proeven op de telefoon (`docs/draaiboek-testen.md`) en de native proeven (microfoon delen, wake word, knop op de oortjes). Daar komt geen nieuw werk bij tot ze klaar zijn.
+Proeven op de telefoon voor nieuwe functies komen in `docs/draaiboek-testen.md` (op 18 dec leeg: alles getest).
 
 ## Daarna
 

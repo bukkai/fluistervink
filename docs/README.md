@@ -52,7 +52,7 @@ Elk plan begint met datum en status. Een afgerond plan gaat naar `archief/`; de 
 - `waarneming-nl.md`: importformaat, soortenlijst en codes van waarneming.nl.
 - `proxy.md`: de proxy: toegang, kosten, statistieken en wat testers delen.
 - `kwaliteitsronde.md`: de periodieke ronde over de hele codebase, met logboek.
-- `draaiboek-testen.md`: alle proeven op de telefoon die nog openstaan, in één lijst om af te vinken (buiten, de iPhone).
+- `draaiboek-testen.md`: proeven op de telefoon die nog openstaan, om af te vinken (op 18 dec leeg).
 - `beheer.md`: API-sleutels, weetjes bij het bouwen van de Android-app, de branch-regel op `main`, twee sessies tegelijk.
 
 ## Archief

@@ -1,64 +1,12 @@
-# Draaiboek: alles wat nog op de telefoon moet
+# Draaiboek: wat nog op de telefoon moet
 
-Eén lijst met alle proeven die nog openstaan, samengevoegd op 25 nov uit de draaiboeken thuis, buiten en release (die staan nu in `docs/archief/`, met de uitslagen van 22–24 nov), `NOTES.md`, `docs/vrijgave.md`, `docs/plan-robuustheid.md` en de PR's die op de beta nagelopen moeten worden.
+Proeven op de telefoon die nog openstaan, in één lijst om af te vinken. Op de beta, met de Android-app, tenzij er iets anders staat. Schrijf bij een afwijking op wat je zag en spreek het in als feedback ("feedback, …"). Na een ronde de sessie stoppen en delen (met opnames), thuis `npm run feedback -- pull` en `npm run testset`. Een punt dat werkt, gaat hier en uit `NOTES.md` weg.
 
-Op de beta, met de Android-app, tenzij er iets anders staat. Vink af wat werkt; schrijf bij een afwijking op wat je zag en spreek het in als feedback ("feedback, …"). Na elke ronde de sessie stoppen en delen (met opnames), thuis `npm run feedback -- pull` en `npm run testset`. Een punt dat werkt, gaat hier en uit `NOTES.md` weg; als alles af is, gaat dit draaiboek naar `docs/archief/`.
+Op 18 dec leeggemaakt: alles is getest, of wordt vanzelf getest door de testers die de app dagelijks gebruiken. De proeven van 22 nov–12 dec staan met hun uitslag in `docs/vrijgave.md` en `docs/archief/`. Een nieuwe functie die de eigenaar bewust moet proberen, komt hier.
 
-**Volgorde:** deel 1 aan tafel (een uur), deel 2 op één wandeling of fietsrit (een uur tot anderhalf), deel 3 met de iPhone (een geleende iPhone).
+## Open
 
-## Voorbereiding
-
-- [ ] Accu van telefoon en oortjes noteren bij het begin van deel 2.
-
-## 1. Thuis aan tafel
-
-Helemaal gedaan op 25 nov; wat werkte is weggehaald. Ook 1.10 (knop op de oortjes) en 1.11 (zelf de plek kiezen) afgerond op 11 dec; uitslag in `docs/vrijgave.md`.
-
-## 2. Buiten: een wandeling of fietsrit
-
-Een gewone sessie, ontwikkelopties zoals je ze normaal hebt. De zinnen tussen echte waarnemingen door.
-
-Gedaan op 12 dec (Hatertse Vennen) en weggehaald: Thuis afmaken (nalopen, "Alles klopt", de CSV opent zonder melding in de bulkimport, delen en de testset), 2.1 (de merels: "twee merels", daarna "een merel" als nieuwe waarneming, "nog een merel" telt op) en 2.3 (de twaalf zinnen met de oortjesmicrofoon, telefoon in de zak, scherm aan: 12/12, net als met de telefoonmicrofoon op 24 nov, alles via "Bluetooth headset" en geen `screen_off_recording`). De oortjesmicrofoon verstaat de vaste zinnen dus niet slechter (`docs/vrijgave.md`); of hij ook in de service moet, is nog een open vraag (`NOTES.md`, Microfoon van de oortjes).
-
-**2.4 Gebeld worden in een gewone opname (robuustheid #12)**
-
-- [ ] Met oortjes in, midden in een opname laten bellen. Goed als: de opname tot dan toe staat erin en de knop hangt niet op "opnemen".
-
-**2.5 Microfoon delen met het scherm uit (debug-APK van 10 dec, stap 4 van `docs/archief/roadmap-android.md`)**
-
-Met "Opnemen met het scherm uit" aan, scherm op slot. Merlin bij een losse opname gedaan op 12 dec: anders dan verwacht geen drie korte trillen, maar Merlin ging bij elke opname op pauze en de opname lukte gewoon (telefoon in de rugzak).
-
-- [ ] Laten bellen, opnemen en tijdens het gesprek de volumeknop: drie korte trillen, er komt geen uitspraak bij. In Developer `screen_off_weggegooid` met `reden: "stil"`.
-- [ ] Een opname starten, een paar seconden inspreken, dan laten bellen: wat je zei, staat erin; in `screen_off_recording` staat `silencedMs`.
-- [ ] In een trektelling met het scherm uit gebeld worden en Merlin openen: pauzeert met de lange tril en gaat vanzelf verder (`screen_off_trektel_microfoon`).
-
-**2.6 Wake word, proef die alleen logt (debug-APK met model, ontwikkeloptie `wekwoord`; `docs/plan-wakeword.md`)**
-
-Met "Opnemen met het scherm uit" aan en de ontwikkeloptie aan, scherm op slot.
-
-- [ ] Een wandeling van een uur zonder iets bijzonders te doen. Thuis in Developer: `screen_off_wekwoord_stop` (luistertijd, meldingen, bijna, `rekenMsPerStap`) en de accu vergeleken met een wandeling zonder.
-- [ ] Af en toe met de volumeknop "Fluistervink, …" inspreken, gewoon, zacht, met wind: `wakeScore` in `screen_off_recording`.
-- [ ] Een paar keer "Fluistervink" zeggen zonder knop, en de tijd onthouden: staat er rond die tijd een `screen_off_wekwoord_melding`?
-- [ ] Vrienden met de gewone knop "Fluistervink, een merel" laten inspreken (andere stemmen); noteren wie wanneer.
-
-## 3. iPhone (#360, `docs/plan-ios.md` fase 1)
-
-Op 12 dec op een geleende iPhone 13 mini (iOS 27.2) gezet, met een gratis Apple-account. Een sessie aan tafel (sessie `d9f10439`, tester `app-109e1723`): zes uitspraken goed verwerkt (ook "Twee koeien" genegeerd, "Feedback, …" als feedback, "Drie koudjes" → kauw), plek bij elke waarneming (5–11 m), vliegtuigmodus wachtte en kwam daarna binnen, app wegvegen en weer openen: de sessie liep door. Daarna opgelost: statusbalk en versieregel (#489) en export en back-up via het deelmenu (#492), beide op de iPhone nagekeken; eigen icoon en opstartscherm (#494, nog open) staan erop maar zijn nog niet bekeken.
-
-**Opnieuw installeren** (na 7 dagen, of voor een nieuwe build): iPhone met de kabel aan de Mac, ontgrendeld. `npm run build` en `npx cap sync ios`, dan in `ios/App`: `xcodebuild -project App.xcodeproj -scheme App -destination 'id=<toestel>' -allowProvisioningUpdates DEVELOPMENT_TEAM=<team> build` en `xcrun devicectl device install app`. Het team (Personal Team) staat in Xcode → Signing & Capabilities; niet committen. De gegevens blijven staan.
-
-**Trillen** (12 dec, fase 1 daarmee klaar): de vier patronen (opgeslagen, onzeker, niet begrepen, wacht op bereik) zijn in de hand zonder te kijken uit elkaar te houden.
-
-**Nog te doen aan tafel**
-
-- [ ] Op 12 dec kwam één keer "Geen toestemming voor de locatie" in het log, vlak nadat de app weer op het scherm kwam; daarna gewoon GPS. Komt er ooit een tweede vraag om de locatie (van de website in plaats van de app)? In de simulator kwam die na een nieuwe installatie wel.
-
-**Nog te doen: een korte wandeling** (half uur)
-
-- [ ] Een correctie inspreken ("nee, keep in plaats van vink").
-- [ ] Voel je de tril in de jaszak of alleen in de hand?
-- [ ] Proef voor fase 2 (scherm uit): inspreken, direct het scherm op slot. Komt de tril nog, en staat de waarneming er bij het ontgrendelen? Waarschijnlijk niet; dat is ook een uitkomst.
-- [ ] Stoppen en delen, met opnames: het log laat zien wat er op de achtergrond gebeurde (`npm run feedback`).
+_Niets._
 
 ## Niet in dit draaiboek
 
