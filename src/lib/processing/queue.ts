@@ -36,6 +36,7 @@ import {
 import { needsSecondChance, secondChance } from './secondChance';
 import { recencyWeight } from '../species/recency';
 import { attachPosition } from '../recording/utterancePosition';
+import { isFillerOnly } from './fillerOnly';
 import { noteTrektelChunk } from '../trektel/trektelGepraat';
 import { checkZeemeeuw } from '../fun/zeemeeuw.svelte';
 import { checkEasterEggs } from '../fun/eastereggs.svelte';
@@ -607,7 +608,8 @@ async function understand(
       return { kind: 'finished' };
     }
     // Niets verstaan (wind, per ongeluk ingedrukt): niet naar het model
-    if (!transcript) {
+    // Of alleen een geluid dat de spraakherkenning verzon bij kuchen of mompelen
+    if (!transcript || isFillerOnly(transcript)) {
       await finishWithout(utterance.id, attempts, { result: 'ignored' });
       return { kind: 'finished' };
     }

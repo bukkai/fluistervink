@@ -33,6 +33,14 @@ export interface ChangelogEntry {
 // staat in git (vóór de PR "Lanceringsdag").
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: '2026-12-19',
+    topics: {
+      Doorluisteren: [
+        'Kuchen, keel schrapen of mompelen levert niet langer losse woorden als "Dank u wel" of "Mm-hmm" op in de lijst "Niet begrepen". De app slaat ze over.',
+      ],
+    },
+  },
+  {
     date: '2026-12-18',
     topics: {
       Nalopen: [
