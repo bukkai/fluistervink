@@ -34,7 +34,7 @@ Per stap staat wie hem doet:
 
 ### Nu (december)
 
-- **Jij, testen — vooropname** (v0.9 of de debug-APK, met #535; de sessie van 18 dec liep er nog zonder): scherm uit en aan, opnemen met alleen de volumeknop, en bewust direct na de druk praten ("roepje vink"). Blijft een podcast via Bluetooth spelen? Sessie delen met opnames. Daarna beslissen: voor iedereen, ontwikkeloptie laten of weghalen; op 18 dec was er nog geen winst te zien. `docs/vrijgave.md`, Halve seconde vooropname.
+- **Jij, beslissen — vooropname voor iedereen aan?** De proef van 19 dec werkte (zie `NOTES.md`); advies: ja, dan `#privacy` (de microfoon staat aan zolang de sessie open is) en een regel in de changelog. `docs/vrijgave.md`, Halve seconde vooropname.
 - **Jij, regelen — de mail aan Sovon versturen** (concept in het plan). Kost niets; het antwoord bepaalt of route B kan, en is nodig vóór februari. `docs/plannen/plan-bmp.md`
 - **Jij, testen — broedcodes inspreken:** `broedcodes` aan, en "paartje wilde eenden", "koolmees vliegt de nestkast in", "kievit met afleidingsgedrag". Worden ze verstaan, en staan de codes bovenaan bij gedrag?
 - **Jij, regelen — de testersroute met het tweede account** (stond op 14 dec): testprogramma verlaten, productie installeren, lid van `fluistervink-testers` en tester van "Flierefluiters"; biedt Play "Bijwerken" naar de beta aan, en komt de back-up terug? `docs/plannen/plan-testers.md`, `docs/plannen/lancering.md`, punt 6
