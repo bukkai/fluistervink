@@ -38,14 +38,14 @@ Aangezet op 13 dec: de tweede kans bij twijfel tussen soorten (`docs/plannen/pla
 
 Elk met een eigen schakelaar. De volgorde na de lancering staat in `docs/roadmap.md`; per onderdeel wat er nog moet en hoe het gelanceerd wordt.
 
-### Halve seconde vooropname (`vooropname`)
+### Halve seconde vooropname (voor iedereen aan sinds 19 dec)
 
 Elke opname begint een halve seconde vóór de druk op de knop, zodat het eerste woord er altijd bij is: de microfoon openen kost na een druk 0,2 s (mediaan) tot 0,7 s (1 op 10), met de oortjes soms seconden (log tot 11 dec). Plan: `docs/plannen/plan-spraakherkenning.md`, stap 2a.
 
 - **Soort:** web (`preRoll.ts`) en native: zolang het sessiescherm in beeld is, blijft de microfoon aan en loopt het geluid via een vertraging van een halve seconde naar het spoor waar de opname op neemt. Niet op de achtergrond en niet tijdens een trektelling. Met het scherm uit geeft de webcode de microfoon af en doet de service het (`Vooropname.java`, sinds v0.9); gaat het scherm aan, dan pakt de webcode hem terug. Pas zo'n 10 s na het uitgaan van het scherm staat die van de service klaar.
 - **Prijs:** het microfoonicoon van Android staat er de hele sessie; Merlin krijgt de microfoon wel, wij dan stilte. Het geluid blijft een halve seconde in het geheugen en gaat nergens heen zonder opname.
 - **Nagaan:** in Developer `preroll_warm` (met `state: "running"`; `suspended` = de browser hield hem tegen) en bij elke uitspraak `preRollMs`. Met de testset (Verstaan) vergelijken: minder "begin weg" in Niet verstaan. En of een podcast via Bluetooth blijft spelen met de microfoon steeds aan.
-- **Lanceren:** als het helpt, een keuze voor iedereen of gewoon aan; dan `#privacy` (de microfoon staat aan zolang de sessie open is) en een regel in de changelog.
+- **Besloten 19 dec:** gewoon aan, zonder keuze bij Instellingen (proef met de XM5: 9 van 10 met `preRollMs` zonder andere audio; de eigenaar hoorde dat het eerste woord er nu bij is). Uit alleen in de proef met het wake word. Andere audio tijdens het inspreken (podcast, muziek, een tweede apparaat) is geen doelgebruik. Nog na te gaan vóór de release naar stable: Merlin openen terwijl de sessie open staat, en de accu bij een uur wandelen.
 
 ### Spraakherkenning door Mistral (voor iedereen)
 

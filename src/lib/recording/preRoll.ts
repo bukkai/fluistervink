@@ -15,6 +15,7 @@
 // stilte). Daarom eerst alleen voor de eigenaar.
 
 import { logEvent } from '../log';
+import { devOptionOn } from '../settings/devOptions';
 import { openMicrophone } from './microphone';
 import { noteMicrophone } from './microphoneStatus.svelte';
 
@@ -43,6 +44,14 @@ const endedListeners = new Set<() => void>();
  * Microfoon aan en de vertraging klaarzetten. Geeft true als het lukte (of al
  * zo was). Mislukt het, dan neemt de app gewoon op zoals altijd.
  */
+/**
+ * Of de vooropname aan staat: voor iedereen, behalve in de proef met het wake
+ * word (daar neemt de service de microfoon voor het woord, niet samen).
+ */
+export function preRollEnabled(): boolean {
+  return !devOptionOn('wekwoord');
+}
+
 export function warmUp(): Promise<boolean> {
   coolWhenFree = false;
   if (warm) return Promise.resolve(true);

@@ -34,7 +34,6 @@ Per stap staat wie hem doet:
 
 ### Nu (december)
 
-- **Jij, beslissen — vooropname voor iedereen aan?** De proef van 19 dec werkte (zie `NOTES.md`); advies: ja, dan `#privacy` (de microfoon staat aan zolang de sessie open is) en een regel in de changelog. `docs/vrijgave.md`, Halve seconde vooropname.
 - **Jij, regelen — de mail aan Sovon versturen** (concept in het plan). Kost niets; het antwoord bepaalt of route B kan, en is nodig vóór februari. `docs/plannen/plan-bmp.md`
 - **Jij, testen — broedcodes inspreken:** `broedcodes` aan, en "paartje wilde eenden", "koolmees vliegt de nestkast in", "kievit met afleidingsgedrag". Worden ze verstaan, en staan de codes bovenaan bij gedrag?
 - **Jij, regelen — de testersroute met het tweede account** (stond op 14 dec): testprogramma verlaten, productie installeren, lid van `fluistervink-testers` en tester van "Flierefluiters"; biedt Play "Bijwerken" naar de beta aan, en komt de back-up terug? `docs/plannen/plan-testers.md`, `docs/plannen/lancering.md`, punt 6

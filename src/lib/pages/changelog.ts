@@ -33,6 +33,14 @@ export interface ChangelogEntry {
 // staat in git (vóór de PR "Lanceringsdag").
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: '2026-12-19',
+    topics: {
+      Inspreken: [
+        'Elke opname begint nu een halve seconde vóór je op de knop drukt, zodat het eerste woord er altijd bij is, ook als je al praat voor je drukt.',
+      ],
+    },
+  },
+  {
     date: '2026-12-18',
     topics: {
       Nalopen: [
