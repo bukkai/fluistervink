@@ -53,7 +53,7 @@ De documenten zijn in twee groepen verdeeld:
 | `plan-kosten-en-aanbieders.md` | de kosten per uitspraak naar onder $0,50 per gebruiker per maand, en een terugval voor het begrijpen (nu alleen Anthropic); voorstel 18 dec |
 | `plan-export-meten.md` | waar sessies afhaken op weg naar waarneming.nl, en het hoofdgetal "waarnemingen in waarneming.nl per maand"; voorstel 18 dec |
 | `plan-bijdrage.md` | Jouw bijdrage (cijfers, geen soortenlijsten) en wat Fluistervink samen oplevert, met datakwaliteit; voorstel 18 dec |
-| `plan-continuiteit.md` | wat blijft werken en wat omvalt als de eigenaar er even niet is, en wat we nu kunnen regelen; voorstel 18 dec |
+| `plan-continuiteit.md` | wat blijft werken en wat omvalt als de eigenaar er even niet is, en wat we nu kunnen regelen; voorstel 18 dec, stap 1 en 2 geregeld 19 dec |
 | `plan-bmp.md` | Fluistervink bij een broedvogelkartering (BMP) van Sovon; ontwikkeloptie `broedcodes` gebouwd (11 dec), de mail aan Sovon nog niet verstuurd |
 
 **Voor later:**
