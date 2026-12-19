@@ -1,6 +1,7 @@
 import { base64ToBytes } from '../base64';
 import { db, type PositionLookup } from '../store/db';
 import { devOptionOn } from '../settings/devOptions';
+import { preRollEnabled } from './preRoll';
 import { vibrationPattern } from './feedback';
 import { currentPosition } from './location.svelte';
 import { logEvent } from '../log';
@@ -280,7 +281,7 @@ export function startScreenOff(
       zichtbaar: true,
       oortjesKnop: earbudButtonEnabled(),
       wekwoord: devOptionOn('wekwoord'),
-      vooropname: devOptionOn('vooropname'),
+      vooropname: preRollEnabled(),
     },
     {
       onStart: (startedAt, via) => {

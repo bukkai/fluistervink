@@ -6,7 +6,7 @@ Op 18 dec leeggemaakt: alles is getest, of wordt vanzelf getest door de testers 
 
 ## Open
 
-**Halve seconde vooropname** (ontwikkeloptie `vooropname`, `docs/vrijgave.md`). Met de optie aan, een gewone sessie. Al gezien op 18 dec: `preroll_warm` steeds met `state: "running"` (18 keer), dus de browser houdt hem niet tegen.
+**Halve seconde vooropname** (voor iedereen aan sinds 19 dec, `docs/vrijgave.md`). Een gewone sessie. Al gezien op 18 dec: `preroll_warm` steeds met `state: "running"` (18 keer), dus de browser houdt hem niet tegen.
 
 - [ ] Een podcast of muziek via Bluetooth-oortjes, sessiescherm open: blijft hij gewoon spelen, ook na een opname?
 - [ ] Een paar opnames met de knop op het scherm, meteen na de druk de soortnaam: is het eerste woord erbij? In Developer staat bij die uitspraken `preRollMs`.

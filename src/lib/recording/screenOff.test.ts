@@ -112,12 +112,16 @@ describe('opnemen met het scherm uit', () => {
       zichtbaar: true,
       oortjesKnop: true,
       wekwoord: true,
-      vooropname: true,
+      vooropname: false,
     });
   });
 
-  it('zet de vooropname alleen aan met zijn ontwikkeloptie', () => {
+  it('zet de vooropname standaard aan, behalve in de proef met het wake word', () => {
     devOptionOn.mockReturnValue(false);
+    startScreenOff('s1', 180_000, onPress);
+    expect(native.listenScreenOff.mock.calls[0][0]).toMatchObject({ vooropname: true });
+    native.listenScreenOff.mockClear();
+    devOptionOn.mockImplementation((o: string) => o === 'wekwoord');
     startScreenOff('s1', 180_000, onPress);
     expect(native.listenScreenOff.mock.calls[0][0]).toMatchObject({ vooropname: false });
   });

@@ -35,6 +35,9 @@ export const CHANGELOG: ChangelogEntry[] = [
   {
     date: '2026-12-19',
     topics: {
+      Inspreken: [
+        'Elke opname begint nu een halve seconde vóór je op de knop drukt, zodat het eerste woord er altijd bij is, ook als je al praat voor je drukt.',
+      ],
       Doorluisteren: [
         'Kuchen, keel schrapen of mompelen levert niet langer losse woorden als "Dank u wel" of "Mm-hmm" op in de lijst "Niet begrepen". De app slaat ze over.',
       ],

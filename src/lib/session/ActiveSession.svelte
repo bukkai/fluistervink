@@ -61,8 +61,7 @@
     refreshMicrophones,
     resetMicrophoneStatus,
   } from '../recording/microphoneStatus.svelte';
-  import { devOptionOn } from '../settings/devOptions';
-  import { coolDown, warmUp } from '../recording/preRoll';
+  import { coolDown, preRollEnabled, warmUp } from '../recording/preRoll';
 
   let {
     session,
@@ -230,14 +229,14 @@
         : t('session.talk'),
   );
 
-  // Vooropname (ontwikkeloptie, preRoll.ts): de microfoon aan houden zolang
+  // Vooropname (preRoll.ts): de microfoon aan houden zolang
   // dit scherm in beeld is, zodat een opname een halve seconde eerder begint.
   // Niet op de achtergrond (dan neemt de service op, of Merlin wil hem) en
   // niet tijdens een trektelling (die heeft de microfoon al); een opname die
   // met het scherm op slot doorloopt, houdt hem tot hij klaar is. Met het
   // scherm uit blijft de pagina zich "in beeld" melden: dan is de microfoon
   // voor de service (`serviceWantsMic`), tot het scherm weer aan is.
-  const preRollOn = devOptionOn('vooropname');
+  const preRollOn = preRollEnabled();
   let visible = $state(!document.hidden);
   $effect(() => {
     if (!preRollOn) return;

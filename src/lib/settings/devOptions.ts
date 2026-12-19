@@ -22,11 +22,6 @@ import { DEV_OPTION_PREFIX } from './storageKeys';
  *   "Fluistervink" en logt alleen (WekwoordLuisteraar.java); een opname met
  *   het scherm uit krijgt de hoogste score (`wakeScore`). Alleen in een
  *   build met het model (debug-APK, wakeword/naar_app.py)
- * - `vooropname`: zolang het sessiescherm open is, blijft de microfoon aan
- *   en begint elke opname een halve seconde vóór de druk op de knop
- *   (preRoll.ts; docs/plannen/plan-spraakherkenning.md, stap 2a). Met het scherm uit
- *   doet de service hetzelfde (Vooropname.java), in een app die de optie
- *   `vooropname` kent; niet samen met `wekwoord`
  * - `openai`: spraakherkenning door OpenAI (`gpt-transcribe`) in plaats van
  *   Mistral, dat sinds de uitrol de standaard is (transcribe.ts,
  *   `transcribeModel`; docs/plannen/plan-mistral-uitrol.md). Voor vergelijken en als noodgreep
@@ -38,7 +33,6 @@ export type DevOption =
   | 'insecten'
   | 'broedcodes'
   | 'wekwoord'
-  | 'vooropname'
   | 'openai';
 
 const PREFIX = DEV_OPTION_PREFIX;
