@@ -40,6 +40,8 @@ Per stap staat wie hem doet:
 - **Samen, nagaan — een week Mistral** (vanaf 24 dec): `transcription.model`, correcties en `stt_terugval` op Developer; `npm run feedback -- pull` (is er audio van Kees en van de TestFlight-testers voor het wake word?).
 - **Jij, beslissen — microfoon van de oortjes:** gaat hij als keuze (standaard uit) mee met de volgende app-versie, en moet de trektelling in de service hem ook gebruiken? `docs/vrijgave.md`, Microfoon van de oortjes
 
+- **Samen, nagaan — de drempel voor spraak in Doorluisteren** (19 dec): meten op de bestaande stukken welke grens echte uitspraken van kuchen en mompelen scheidt, vóór er native code verandert. `docs/plannen/plan-spraakdrempel.md`
+
 ### Vanaf 26 december
 
 - **Jij, testen — de iPhone, beta na #524 en #539:** lang drukken op een knop, uitklapkop en label selecteert geen tekst (#524); het toetsenbord opent vanzelf bij het kopiëren van een waarneming (#539). Android is getest en werkt.

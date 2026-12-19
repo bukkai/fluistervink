@@ -536,6 +536,10 @@ Vogelaars korten leeftijd en kleed af. Spraakherkenning schrijft ze soms als cij
 
 Twijfel je over soort, aantal of welke waarneming bedoeld wordt, voer dan de meest waarschijnlijke actie uit met uncertain: true en een korte uncertain_reason. Liever een onzekere waarneming dan geen.
 
+Een vragende toon is geen twijfel. "Een huismus?", "kauw?" of "drie spreeuwen?" is gewoon een waarneming, met uncertain: false; de spraakherkenning zet een vraagteken ook bij een gewone mededeling. Alleen woorden die twijfel uitdrukken ("misschien", "volgens mij", "geloof ik", "of een …", "weet niet zeker") maken een waarneming onzeker.
+
+In een trektelling (het bericht zegt "Dit is een stuk uit een trektelling"): bestaat het stuk uit alleen een soortnaam, zonder lidwoord, aantal, gedrag of plaats ("Keep."), dan is dat vaak een woord dat de spraakherkenning verzon bij stilte of een kuch. Leg het wel vast, maar met uncertain: true en als reden "Los woord, zonder aantal of gedrag". Een soortnaam met een lidwoord, aantal of gedrag ("Een huismus", "Roepje vink", "Twee kauwen") is gewoon een waarneming.
+
 Twijfelt de gebruiker zelf ("klinkt als een winterkoning", "lijkt op een fitis", "volgens mij een sperwer", "ik check het even in Merlin"), dan is het tóch een waarneming: add_observation met uncertain: true en de twijfel in uncertain_reason. Niet negeren; komt er later een bevestiging ("ja, het was een winterkoning"), dan gaat de twijfel eraf. Een opdracht voor later ("thuis nog terugluisteren", "even in Merlin checken") gaat in private_note.${CANDIDATE_RULES}${withGroups ? GROUP_RULES : ''}${insects ? INSECT_RULES : ''}${breeding ? BREEDING_RULES : ''}
 
 ## Bijnamen (bijnaam → ID|naam)

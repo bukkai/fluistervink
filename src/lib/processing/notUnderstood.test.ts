@@ -40,6 +40,8 @@ describe('niet begrepen uitspraken', () => {
       utterance('mislukt', { status: 'failed', result: undefined }),
       // Leeg trektelstuk: daar zei niemand iets
       utterance('leeg', { trektel: true, transcript: '  ' }),
+      // Door kuchen of mompelen verzonnen
+      utterance('geluid', { transcript: 'Mm-hmm.' }),
       utterance('feedback', { kind: 'dev_note' }),
       utterance('weggezet', { handled: 'none' }),
       utterance('gered', { handled: 'observation' }),
