@@ -38,6 +38,7 @@ Sessie starten (een wandeling, een uur in de hut of de tuin) → knop indrukken 
 - **Kwaliteitsronde** (`docs/kwaliteitsronde.md`, skill `audit` met het opschonen erbij): na elke release naar stable, vóór een nieuwe groep gebruikers of als gegevens een nieuwe kant op gaan.
 - **Veldtest:** de skill `veldtest-review` na wijzigingen aan het sessiescherm.
 - **Testronde:** de skill `rondje` als de eigenaar een ronde heeft gelopen.
+- **Continuïteit:** de skill `continuiteit` elke maand (`docs/plannen/plan-continuiteit.md`): wat verloopt of raakt op, en wat de eigenaar nakijkt.
 - **Mappen:** `src/lib/` per onderwerp (`store/`, `processing/`, `recording/`, `session/`, …; overzicht in `docs/ontwerp.md`, kopje Mappen). Een nieuw bestand in de map van zijn onderwerp, de test ernaast.
 - **Documentatie:** `docs/` houdt de vaste documentatie (ontwerp, naslag, draaiboeken die steeds terugkomen); `docs/plannen/` wat je kunt oppakken en afronden. Een nieuw plan wordt `docs/plannen/plan-<onderwerp>.md`, komt in `docs/README.md` en krijgt zijn stappen in de volgorde van `docs/roadmap.md` (skill `volgende`); afgerond werk naar `docs/archief/`. Houd dit bestand en `docs/ontwerp.md` actueel bij ontwerpkeuzes. `NOTES.md` is het werklog: lezen aan het begin van een sessie, bijwerken aan het eind (skill `af`).
 
