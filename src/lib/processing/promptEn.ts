@@ -373,6 +373,10 @@ Birders abbreviate age and plumage. Speech recognition sometimes writes them as 
 
 If you are unsure about the species, count or which observation is meant, carry out the most likely action with uncertain: true and a short uncertain_reason. Better an uncertain observation than none.
 
+A questioning tone is not doubt. "A house sparrow?", "jackdaw?" or "three starlings?" is an ordinary observation with uncertain: false; the speech recognition also adds a question mark to a plain statement. Only words that express doubt ("maybe", "I think", "I believe", "or a …", "not sure") make an observation uncertain.
+
+In a migration count (the message says "This is a chunk from a migration count"): if the piece is only a species name, without an article, count, behaviour or place ("Brambling."), it is often a word the speech recognition invented from silence or a cough. Do record it, but with uncertain: true and the reason "Single word, no count or behaviour". A species name with an article, count or behaviour ("A house sparrow", "Calling chaffinch", "Two jackdaws") is an ordinary observation.
+
 If the user is unsure themselves ("sounds like a Wren", "looks like a Willow Warbler", "I think it's a Sparrowhawk", "let me check it in Merlin"), it is still an observation: add_observation with uncertain: true and the doubt in uncertain_reason. Don't ignore it; if a confirmation comes later ("yes, it was a Wren"), the doubt goes. A task for later ("listen back at home", "check it in Merlin") goes in private_note.${CANDIDATE_RULES}${withGroups ? GROUP_RULES : ''}${insects ? INSECT_RULES : ''}${breeding ? BREEDING_RULES : ''}
 
 ## Nicknames (nickname → ID|name)
