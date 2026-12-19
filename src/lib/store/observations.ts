@@ -1,3 +1,4 @@
+import { isFillerOnly } from '../processing/fillerOnly';
 import { t } from '../i18n';
 import { db, type DeletedObservation, type Observation, type Utterance } from './db';
 import { placeFromSpeech, type Place } from '../recording/spokenPlace';
@@ -77,7 +78,7 @@ export function voiceOriginals(
  * Uitspraken waarin het model geen waarneming vond en die nog niet nagelopen
  * zijn, voor de kaart "Niet begrepen" bij het nalopen: een half verstane soort
  * is zo nog te redden. Zonder lege trektelstukken (daar zei niemand iets),
- * feedback en wat al afgehandeld is. Zelfde volgorde als `utterances`.
+ * feedback, losse geluiden ("Mm-hmm") en wat al afgehandeld is. Zelfde volgorde als `utterances`.
  */
 export function notUnderstood(utterances: Utterance[]): Utterance[] {
   return utterances.filter(
@@ -86,7 +87,8 @@ export function notUnderstood(utterances: Utterance[]): Utterance[] {
       u.result === 'ignored' &&
       u.kind !== 'dev_note' &&
       !u.handled &&
-      !!u.transcript?.trim(),
+      !!u.transcript?.trim() &&
+      !isFillerOnly(u.transcript),
   );
 }
 
