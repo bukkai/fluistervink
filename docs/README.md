@@ -44,6 +44,7 @@ De documenten zijn in twee groepen verdeeld:
 | `plan-tuintelling.md` | Nationale Tuinvogeltelling (29–31 jan 2027): voor iedereen aan van 22 t/m 31 jan, niet actief gepromoot (besloten 17 dec) |
 | `plan-insecten.md` | insecten inspreken: vangnet per groep met opzoeken (nu), korte lijst opvallende soorten in de prompt (april); laag 1 gebouwd als ontwikkeloptie `insecten` (22 nov) |
 | `plan-spraakherkenning.md` | de spraakherkenning beter maken (doel: vier keer minder gemiste soortnamen); alle stappen geprobeerd, de vooropname loopt nog |
+| `plan-spraakdrempel.md` | de drempel voor spraak in Doorluisteren: stukken met alleen kuchen of mompelen niet naar de spraakherkenning; eerst meten op bestaande stukken |
 | `plan-mistral-uitrol.md` | Mistral voor iedereen sinds 17 dec; nog de teksten in Play en een week cijfers volgen |
 | `plan-robuustheid.md` | edge cases die een tester zou proberen; code klaar, nog een paar gevallen op de telefoon en in de testset |
 | `plan-engels.md` | de app in het Engels; stap 1–3 en de schermen van stap 5 gedaan (ontwikkeloptie "English"); volgende: Engelse testset, na de betaalde laag |
