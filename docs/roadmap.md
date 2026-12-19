@@ -34,13 +34,16 @@ Per stap staat wie hem doet:
 
 ### Nu (december)
 
-- **Jij, testen — de beta na #541–#543:** doortellen via een link naar Instellingen (één vraag), de resetknop voor de vraag over opnames delen (Developer, Gegevens), de tril bij weggevallen oortjes in je zak; op de iPhone: lang drukken op een knop (#524) en het toetsenbord bij kopiëren (#539). Klaar als alles werkt, of de bevindingen in `NOTES.md` staan.
 - **Jij, testen — vooropname** (v0.9 of de debug-APK, met #535; de sessie van 18 dec liep er nog zonder): scherm uit en aan, opnemen met alleen de volumeknop, en bewust direct na de druk praten ("roepje vink"). Blijft een podcast via Bluetooth spelen? Sessie delen met opnames. Daarna beslissen: voor iedereen, ontwikkeloptie laten of weghalen; op 18 dec was er nog geen winst te zien. `docs/vrijgave.md`, Halve seconde vooropname.
 - **Jij, regelen — de mail aan Sovon versturen** (concept in het plan). Kost niets; het antwoord bepaalt of route B kan, en is nodig vóór februari. `docs/plannen/plan-bmp.md`
 - **Jij, testen — broedcodes inspreken:** `broedcodes` aan, en "paartje wilde eenden", "koolmees vliegt de nestkast in", "kievit met afleidingsgedrag". Worden ze verstaan, en staan de codes bovenaan bij gedrag?
 - **Jij, regelen — de testersroute met het tweede account** (stond op 14 dec): testprogramma verlaten, productie installeren, lid van `fluistervink-testers` en tester van "Flierefluiters"; biedt Play "Bijwerken" naar de beta aan, en komt de back-up terug? `docs/plannen/plan-testers.md`, `docs/plannen/lancering.md`, punt 6
 - **Samen, nagaan — een week Mistral** (vanaf 24 dec): `transcription.model`, correcties en `stt_terugval` op Developer; `npm run feedback -- pull` (is er audio van Kees en van de TestFlight-testers voor het wake word?).
 - **Jij, beslissen — microfoon van de oortjes:** gaat hij als keuze (standaard uit) mee met de volgende app-versie, en moet de trektelling in de service hem ook gebruiken? `docs/vrijgave.md`, Microfoon van de oortjes
+
+### Vanaf 26 december
+
+- **Jij, testen — de iPhone, beta na #524 en #539:** lang drukken op een knop, uitklapkop en label selecteert geen tekst (#524); het toetsenbord opent vanzelf bij het kopiëren van een waarneming (#539). Android is getest en werkt.
 
 ### Begin januari
 
