@@ -5,6 +5,8 @@
 //   npm run feedback -- pull     nieuwe en gewijzigde sessies en opnames ophalen
 //   npm run feedback -- notes    nieuwe feedback als Markdown, nieuwste eerst (--alle: ook verwerkte)
 //   npm run feedback -- verwerkt   wat `notes` net toonde als verwerkt markeren
+//   npm run feedback -- waar <installatie>...   waar een installatie vogelde: haalt eerst op, dan per
+//                                sessie datum, plek en aantal waarnemingen (en wat de proxy van hem weet)
 //   npm run feedback -- naam <installatie> [<naam>]   een naam bij een installatie zetten, zoals
 //                                "Naam" op Developer (zonder naam: weghalen)
 //   npm run feedback -- wipe <tester>   alles van een tester wissen, online en hier
@@ -109,7 +111,7 @@ async function setName(tester, ...rest) {
   console.log(label ? `${tester}: ${label}` : `${tester}: naam weggehaald`);
 }
 
-async function pull() {
+async function pull(quiet = false) {
   const { config, code, api } = await client();
 
   // Lijst van alles wat er is, met het moment van uploaden
@@ -145,6 +147,7 @@ async function pull() {
 
   const labelled = await nameFormatter(api);
   const testers = combine();
+  if (quiet) return;
   console.log(`${fetched} nieuw of gewijzigd, ${keys.length} in totaal.`);
   for (const [tester, n] of Object.entries(testers)) {
     console.log(
@@ -278,17 +281,63 @@ async function wipe(tester) {
   console.log(`${deleted} bestanden online gewist, en de kopie in testset/feedback/.`);
 }
 
+/** Datum en tijd in Nederlandse tijd, "2026-12-20 08:37". */
+const when = (ms) =>
+  new Date(ms).toLocaleString('sv-SE', { timeZone: 'Europe/Amsterdam' }).slice(0, 16);
+
+/**
+ * `waar`: waar vogelde een installatie? Haalt eerst op, en toont per installatie wat de proxy
+ * weet (aangemeld, toestel, laatst gebruikt) en per gedeelde sessie de plek. Is er niets
+ * gedeeld, dan staat er geen plek: de proxy bewaart alleen verbruik, geen locaties.
+ */
+async function where(testers) {
+  if (!testers.length || testers.some((t) => !/^app-[\w-]+$/.test(t))) {
+    console.error('Gebruik: npm run feedback -- waar <installatie>...  (bv. app-2d2b0a68)');
+    process.exit(1);
+  }
+  await pull(true);
+  const { api } = await client();
+  const known = (await (await api('/api/testers')).json()).testers;
+  const labelled = await nameFormatter(api);
+  for (const tester of testers) {
+    console.log(`\n${labelled(tester)}`);
+    const info = known.find((t) => t.name === tester);
+    if (info) {
+      const parts = [
+        info.invitedAt && `aangemeld ${when(info.invitedAt).slice(0, 10)}`,
+        info.device,
+        info.lastUsed && `laatst gebruikt ${info.lastUsed}`,
+      ];
+      console.log(`  ${parts.filter(Boolean).join(', ')}`);
+    } else console.log('  onbekend bij de proxy (typefout?)');
+    const file = join(OUT, `${tester}.json`);
+    const data = readJson(file, null);
+    if (!data?.sessions?.length) {
+      console.log('  Niets gedeeld, dus geen plek bekend.');
+      continue;
+    }
+    for (const s of [...data.sessions].sort((a, b) => a.startedAt - b.startedAt)) {
+      const count = data.observations.filter((o) => o.sessionId === s.id).length;
+      const end = s.endedAt ? `–${when(s.endedAt).slice(11)}` : '';
+      console.log(
+        `  ${when(s.startedAt)}${end}  ${s.place?.name ?? '(geen plek)'}  ${count} waarnemingen`,
+      );
+    }
+  }
+}
+
 const command = process.argv[2];
 if (command === 'pull') await pull();
 else if (command === 'notes') await notes(process.argv.includes('--alle'));
 else if (command === 'verwerkt') await processed();
+else if (command === 'waar') await where(process.argv.slice(3));
 else if (command === 'naam') await setName(...process.argv.slice(3));
 else if (command === 'wipe') await wipe(process.argv[3]);
 else
   console.log(
     readFileSync(fileURLToPath(import.meta.url), 'utf8')
       .split('\n')
-      .slice(4, 8)
+      .slice(4, 11)
       .join('\n')
       .replace(/^\/\/ ?/gm, ''),
   );
