@@ -24,7 +24,7 @@ npm run feedback -- notes
 
 ## 2. Per tester ordenen
 
-Gebruik het geheugen van het project om installaties te herkennen (bijvoorbeeld welke installatie niet van de eigenaar is). Behandel een andere tester niet als de eigenaar. Een onbekende installatie: noem hem als "onbekend" en gok niet.
+Namen staan in de uitvoer van `pull` en `notes`: "Anna (app-1234)". Ze komen van het scherm Developer (de proxy bewaart ze). Een naam die de eigenaar noemt, zet je met `npm run feedback -- naam <installatie> <naam>` vast. Heeft de eigenaar zijn naam met een slag om de arm gegeven ("denk ik"), zet er dan "(vermoed)" achter en zeg dat bij het rapporteren. Behandel een andere tester niet als de eigenaar. Een installatie zonder naam: noem hem "onbekend" en gok niet; vraag het de eigenaar.
 
 Per tester in één regel: aantal nieuwe sessies, uitspraken, opnames (wel of niet gedeeld), versie en kanaal (beta of stabiel).
 
