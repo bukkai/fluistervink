@@ -698,6 +698,7 @@ export interface SessionStats {
   exported: number;
   offline: number;
   android: number;
+  ios: number;
 }
 
 const median = (values: number[]) => {
@@ -725,6 +726,7 @@ function sessionStats(week: string, rows: SummaryRow[]): SessionStats {
     exported: share(rows.filter((r) => r.exported !== 'none').length, rows.length),
     offline: share(rows.filter((r) => r.offline).length, rows.length),
     android: share(rows.filter((r) => r.platform === 'android').length, rows.length),
+    ios: share(rows.filter((r) => r.platform === 'ios').length, rows.length),
   };
 }
 

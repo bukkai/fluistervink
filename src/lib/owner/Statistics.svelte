@@ -409,6 +409,10 @@
             <dt>In de Android-app</dt>
             <dd>{pct(allSessions.android, allSessions.sessions)}</dd>
           </div>
+          <div>
+            <dt>In de iPhone-app</dt>
+            <dd>{pct(allSessions.ios, allSessions.sessions)}</dd>
+          </div>
         </dl>
         <table>
           <thead>
