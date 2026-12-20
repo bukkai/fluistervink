@@ -2,7 +2,7 @@
 
 Voorstel van 20 dec 2026. Aanleiding: een tester (iPhone) schreef: "menu/navigatie wellicht gelijktrekken met alle andere apps, ofwel swipen om terug te gaan en een menubalk onderin? Soms verlies ik een beetje waar ik ben." Hij kent het scherm van zijn eigen project met zo'n balk; hij gebruikt de app dus zoals andere iPhone-apps.
 
-**Status:** voorstel, nog niet besloten. Ontwerpkeuze: eerst overleggen vóór er iets gebouwd wordt.
+**Status:** stap 1 en 2 besloten en gebouwd op 20 dec (`src/lib/swipeBack.ts`); stap 3 wacht op meer feedback.
 
 ## Hoe het nu werkt
 
@@ -21,14 +21,18 @@ Voorstel van 20 dec 2026. Aanleiding: een tester (iPhone) schreef: "menu/navigat
 
 Elke stap kan los, en elke volgende is alleen nodig als de vorige niet genoeg blijkt.
 
-### Stap 1: swipen om terug te gaan (klein)
+### Stap 1: swipen om terug te gaan (klein) — gebouwd
+
+**Gebouwd zonder native code:** één eigen gebaar in de webcode (`swipeBack.ts`), alleen aan op iPhone in de app of op het beginscherm. Het klikt de Terug-knop van het scherm, dus het kiest hetzelfde doel en loopt langs dezelfde bewaking als een tik. Safari en Android doen het zelf met het systeemgebaar. De opmerking over `allowsBackForwardNavigationGestures` hieronder is daarmee niet gebruikt.
 
 - iOS-app: `allowsBackForwardNavigationGestures` aanzetten in de Capacitor-schil. Native iOS-code (`ios/`), dus overleggen en testen via TestFlight.
 - PWA en Android: een eigen gebaar in de webcode (swipe vanaf de linkerrand van ≥ 24 px, ≥ 80 px naar rechts, meer horizontaal dan verticaal) dat `history.back()` doet. Niet op het sessiescherm met opnemen, en niet op de kaart of in een lijst die zelf zijwaarts scrolt.
 - Terugknop tijdens een lopende opname of trektelling blijft zoals nu (`docs/ontwerp.md`, terugknop).
 - Meten: niets nieuws dat de telefoon verlaat.
 
-### Stap 2: duidelijker waar je bent (klein)
+### Stap 2: duidelijker waar je bent (klein) — gebouwd
+
+**Bij nader inzien:** elk scherm had al een titel en een Terug-knop met pijltje (Sessie → "Sessies", Wat is nieuw → "Instellingen"). Gebouwd is dus alleen de markering van het huidige scherm in het menu (vet, `aria-current`). De rest hieronder is niet nodig gebleken.
 
 - Elk diepere scherm krijgt bovenaan zijn titel naast "Terug", en "Terug" noemt het vorige scherm ("‹ Instellingen"), zoals op iOS gebruikelijk.
 - Het huidige onderdeel in het menu krijgt een markering.
