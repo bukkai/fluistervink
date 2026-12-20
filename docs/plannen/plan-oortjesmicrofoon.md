@@ -1,6 +1,6 @@
 # Plan: microfoon van de oortjes als keuze
 
-Stand 20 dec 2026. Uitslagen en besluiten ook in `docs/vrijgave.md`, kopje Microfoon van de oortjes.
+Stand 20 dec 2026: stap 1–3 gemerged (#561, #562, #563); nu stap 4. Uitslagen en besluiten ook in `docs/vrijgave.md`, kopje Microfoon van de oortjes.
 
 ## Besloten (20 dec, niet opnieuw ter discussie)
 
@@ -85,17 +85,7 @@ Alleen op de telefoon na te gaan: of Android de toestemming echt vraagt en weer 
 
 Na stap 1 een debug-APK in `apk/` (de vorige weg), via Drive naar de eigenaar. De webcode van stap 2 en 3 is pas na de merge live op de beta; de APK laadt de beta-webcode.
 
-Op de telefoon proberen. Gaat iets mis, zeg dan meteen "feedback, …" met wat er gebeurde.
-
-- [ ] Instellingen → Veld: de keuze staat er, standaard uit.
-- [ ] Aanzetten: Android vraagt "Apparaten in de buurt". Weigeren: de keuze springt terug, met de uitleg.
-- [ ] Opnieuw aanzetten en toestaan; tien losse zinnen binnen met de oortjes, telefoon in de zak: komen ze goed door? Staat op het sessiescherm "Luistert met je oortjes"?
-- [ ] Bij die tien: hoe vaak is de gesproken bevestiging te horen? En wat doet muziek of een podcast tussendoor?
-- [ ] Oortjes uit het doosje halen en terugdoen tijdens een sessie: regel en tril bij wegvallen; de volgende opname met de telefoon; daarna weer met de oortjes.
-- [ ] Oortjes wegnemen terwijl je inspreekt: de opname staat er toch.
-- [ ] Toestemming intrekken via de Android-instellingen, terug naar de app: de regel "De telefoon luistert …", opnemen werkt.
-- [ ] Doorluisteren met de keuze aan, met en zonder "scherm uit": de telefoon luistert.
-- [ ] Een korte wandeling buiten met de keuze aan: verstaat hij het in de wind slechter dan de telefoon (zoals op 11 dec)?
+De afvinklijst staat in `docs/plannen/draaiboek-testen.md`, kopje Microfoon van de oortjes (20 dec, na de merge van stap 1–3).
 
 ## Daarna, apart
 

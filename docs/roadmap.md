@@ -35,10 +35,7 @@ Per stap staat wie hem doet:
 ### Nu (december)
 
 - **Samen, nagaan — een week Mistral** (vanaf 24 dec): `transcription.model`, correcties en `stt_terugval` op Developer; `npm run feedback -- pull` (is er audio van Kees en van de TestFlight-testers voor het wake word?).
-- **Samen, bouwen — oortjesmicrofoon, stap 1: native** (besloten 20 dec: standaard uit, trektelling niet): de toestemming terug in de stabiele build en de mogelijkheid `oortjesMicrofoon`; debug-APK. Native: eerst de aanpak voorleggen. `docs/plannen/plan-oortjesmicrofoon.md`, stap 1
-- **Samen, bouwen — oortjesmicrofoon, stap 2: de keuze bij Instellingen** (kan naast stap 1): keuze, toestemming weigeren of intrekken, wegvallende oortjes, tests. `docs/plannen/plan-oortjesmicrofoon.md`, stap 2
-- **Samen, bouwen — oortjesmicrofoon, stap 3: teksten** (na stap 2): uitleg en privacy (nl en en), changelog. `docs/plannen/plan-oortjesmicrofoon.md`, stap 3
-- **Jij, testen — oortjesmicrofoon, stap 4: afvinklijst op de beta** (na stap 1–3). `docs/plannen/plan-oortjesmicrofoon.md`, stap 4
+- **Jij, testen — oortjesmicrofoon, stap 4: afvinklijst** (stap 1–3 gemerged 20 dec): met de debug-APK, `docs/plannen/draaiboek-testen.md`, kopje Microfoon van de oortjes. `docs/plannen/plan-oortjesmicrofoon.md`, stap 4
 - **Jij, regelen — oortjesmicrofoon, stap 5: tag en Play** (na stap 4): beta naar interne test en Flierefluiters, dan stabiel naar productie; Gegevensveiligheid nalopen. `docs/plannen/plan-oortjesmicrofoon.md`, stap 5
 
 - **Samen, nagaan — de drempel voor spraak in Doorluisteren** (19 dec): meten op de bestaande stukken welke grens echte uitspraken van kuchen en mompelen scheidt, vóór er native code verandert. `docs/plannen/plan-spraakdrempel.md`

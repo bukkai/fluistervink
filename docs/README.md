@@ -45,7 +45,7 @@ De documenten zijn in twee groepen verdeeld:
 | `plan-insecten.md` | insecten inspreken: vangnet per groep met opzoeken (nu), korte lijst opvallende soorten in de prompt (april); laag 1 gebouwd als ontwikkeloptie `insecten` (22 nov) |
 | `plan-spraakherkenning.md` | de spraakherkenning beter maken (doel: vier keer minder gemiste soortnamen); alle stappen geprobeerd, de vooropname loopt nog |
 | `plan-spraakdrempel.md` | de drempel voor spraak in Doorluisteren: stukken met alleen kuchen of mompelen niet naar de spraakherkenning; eerst meten op bestaande stukken |
-| `plan-oortjesmicrofoon.md` | de microfoon van de oortjes als keuze bij Instellingen (standaard uit, Android), mee met de volgende app-versie; plan goedgekeurd 20 dec |
+| `plan-oortjesmicrofoon.md` | de microfoon van de oortjes als keuze bij Instellingen (standaard uit, Android); stap 1–3 gemerged 20 dec, nu de afvinklijst |
 | `plan-mistral-uitrol.md` | Mistral voor iedereen sinds 17 dec; nog de teksten in Play en een week cijfers volgen |
 | `plan-robuustheid.md` | edge cases die een tester zou proberen; code klaar, nog een paar gevallen op de telefoon en in de testset |
 | `plan-navigatie.md` | swipen om terug te gaan, duidelijker waar je bent en eventueel een menubalk onderin; voorstel van 20 dec na feedback van een tester, nog niet besloten |
