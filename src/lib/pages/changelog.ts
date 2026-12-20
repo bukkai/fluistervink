@@ -35,6 +35,10 @@ export const CHANGELOG: ChangelogEntry[] = [
   {
     date: '2026-12-20',
     topics: {
+      'Over de app': [
+        'De kaarten zijn donker als je telefoon op donker staat.',
+        'Op de iPhone ga je terug door vanaf de linkerrand naar rechts te vegen. In het menu staat het scherm waar je bent vet.',
+      ],
       Doorluisteren: [
         "Op de iPhone ging een stuk soms mis als het scherm op slot ging tijdens het verwerken. Zo'n stuk wacht nu tot de app weer in beeld is en wordt dan alsnog verwerkt.",
       ],

@@ -248,7 +248,10 @@
       <button class="backdrop" aria-label={t('menu.close')} onclick={() => (menuOpen = false)}
       ></button>
       <nav>
-        <a href="#sessies">
+        <a
+          href="#sessies"
+          aria-current={route === 'sessies' || route.startsWith('sessie/') ? 'page' : undefined}
+        >
           {t('menu.sessions')}
           {#if openCount > 0}
             <!-- role="img": op een kale span negeren schermlezers aria-label -->
@@ -257,15 +260,31 @@
             </span>
           {/if}
         </a>
-        <a href="#uitleg">{t('menu.howItWorks')}</a>
-        <a href="#feedback">
+        <a href="#uitleg" aria-current={route === 'uitleg' ? 'page' : undefined}>
+          {t('menu.howItWorks')}
+        </a>
+        <a
+          href="#feedback"
+          aria-current={route === 'feedback' || route === 'devnotes' ? 'page' : undefined}
+        >
           {unsentNotes ? t('menu.feedbackUnsent', { n: unsentNotes }) : t('menu.feedback')}
         </a>
-        <a href="#instellingen">{t('menu.settings')}</a>
-        <a href="#privacy">{t('menu.privacy')}</a>
+        <a
+          href="#instellingen"
+          aria-current={route === 'instellingen' || route === 'nieuw' ? 'page' : undefined}
+        >
+          {t('menu.settings')}
+        </a>
+        <a href="#privacy" aria-current={route === 'privacy' ? 'page' : undefined}>
+          {t('menu.privacy')}
+        </a>
         {#if isOwner}
-          <a href="#statistieken">Statistieken</a>
-          <a href="#developer">Developer</a>
+          <a href="#statistieken" aria-current={route === 'statistieken' ? 'page' : undefined}>
+            Statistieken
+          </a>
+          <a href="#developer" aria-current={route === 'developer' ? 'page' : undefined}>
+            Developer
+          </a>
         {/if}
       </nav>
     {/if}
@@ -481,6 +500,11 @@
     padding: 1rem 1.25rem;
     color: var(--fg);
     text-decoration: none;
+  }
+
+  nav a[aria-current='page'] {
+    font-weight: 600;
+    background: var(--bg);
   }
 
   nav a + a {
