@@ -6,9 +6,8 @@ Op 18 dec leeggemaakt: alles is getest, of wordt vanzelf getest door de testers 
 
 ## Open
 
-**Halve seconde vooropname** (voor iedereen aan sinds 19 dec, `docs/vrijgave.md`). Een gewone sessie. Al gezien op 18 dec: `preroll_warm` steeds met `state: "running"` (18 keer), dus de browser houdt hem niet tegen.
+**Halve seconde vooropname** (voor iedereen aan sinds 19 dec, `docs/vrijgave.md`). Een gewone sessie (muziek of een podcast tijdens het inspreken is geen doelgebruik, dus niet testen). Al gezien op 18 dec: `preroll_warm` steeds met `state: "running"` (18 keer), dus de browser houdt hem niet tegen.
 
-- [ ] Een podcast of muziek via Bluetooth-oortjes, sessiescherm open: blijft hij gewoon spelen, ook na een opname?
 - [ ] Een paar opnames met de knop op het scherm, meteen na de druk de soortnaam: is het eerste woord erbij? In Developer staat bij die uitspraken `preRollMs`.
 - [ ] Met het scherm uit (na de fix van 18 dec): sessiescherm open, scherm op slot, na een halve minuut met de volumeknop inspreken. In Developer staat dan `screen_off_vooropname_start` en bij de opname `preRollMs: 500`. Op 18 dec hield de webcode de microfoon zelf vast (`screen_off_vooropname_niet_gestart`, `reden: "andere app"`).
 
@@ -18,7 +17,7 @@ Op 18 dec leeggemaakt: alles is getest, of wordt vanzelf getest door de testers 
 - [ ] Aanzetten: Android vraagt "Apparaten in de buurt". **Weigeren:** de keuze springt terug naar uit, met "Zonder toestemming voor Apparaten in de buurt …".
 - [ ] Nog een keer aanzetten en weer weigeren (Android vraagt het de tweede keer niet meer): komt nu de zin mét "Android-instellingen → Apps → Fluistervink → Toestemmingen"? Dat rust op een aanname (weigering binnen 0,4 s zonder vraag = voorgoed); zegt hij het niet, of al bij de eerste weigering, zeg dan "feedback, …".
 - [ ] Toestemming geven via die Android-instellingen, keuze aanzetten. Tien losse zinnen, telefoon in de zak, binnen: staat op het sessiescherm "Luistert met je oortjes"? Komen ze goed door?
-- [ ] Bij die tien: hoe vaak hoor je de gesproken bevestiging? Speelt een podcast tussendoor gewoon door, en daarna weer?
+- [ ] Bij die tien: hoe vaak hoor je de gesproken bevestiging?
 - [ ] Oortjes in het doosje tijdens een sessie: "Oortjes niet meer verbonden. De telefoon luistert nu." met een tril; de volgende opname gaat met de telefoon. Oortjes terug: de opname daarna weer met de oortjes.
 - [ ] Oortjes in het doosje terwijl je inspreekt: de opname staat er toch.
 - [ ] Toestemming intrekken in de Android-instellingen, terug naar de app (die start opnieuw): "De telefoon luistert: Fluistervink mag je oortjes niet zien …"; opnemen werkt gewoon.
