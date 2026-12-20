@@ -55,6 +55,18 @@
   }
 }
 
+/* De kaarten (Leaflet, OpenStreetMap) krijgen in de donkere stand donkere
+   tegels: de lichte tegels worden omgekeerd. Alleen de tegellaag, dus de
+   stippen en knoppen houden hun kleur. */
+@media (prefers-color-scheme: dark) {
+  .leaflet-tile-pane {
+    filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.9);
+  }
+  .leaflet-container {
+    background: #1b1d22;
+  }
+}
+
 body {
   margin: 0;
   background: var(--bg);
