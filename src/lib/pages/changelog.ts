@@ -33,6 +33,14 @@ export interface ChangelogEntry {
 // staat in git (vóór de PR "Lanceringsdag").
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: '2026-12-20',
+    topics: {
+      Doorluisteren: [
+        "Op de iPhone ging een stuk soms mis als het scherm op slot ging tijdens het verwerken. Zo'n stuk wacht nu tot de app weer in beeld is en wordt dan alsnog verwerkt.",
+      ],
+    },
+  },
+  {
     date: '2026-12-19',
     topics: {
       Inspreken: [
