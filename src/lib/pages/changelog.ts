@@ -35,7 +35,10 @@ export const CHANGELOG: ChangelogEntry[] = [
   {
     date: '2026-12-20',
     topics: {
-      'Over de app': ['De kaarten zijn donker als je telefoon op donker staat.'],
+      'Over de app': [
+        'De kaarten zijn donker als je telefoon op donker staat.',
+        'Op de iPhone ga je terug door vanaf de linkerrand naar rechts te vegen. In het menu staat het scherm waar je bent vet.',
+      ],
     },
   },
   {

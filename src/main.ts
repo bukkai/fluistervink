@@ -3,6 +3,7 @@ import './app.css';
 import App from './App.svelte';
 import { logEvent, startLogging } from './lib/log';
 import './lib/pages/update';
+import { installSwipeBack } from './lib/swipeBack';
 import { language } from './lib/i18n';
 import { insectsWanted, loadInsects, syncInsects } from './lib/species/insects';
 import { devOptionOn } from './lib/settings/devOptions';
@@ -27,6 +28,7 @@ try {
 }
 
 function start() {
+  installSwipeBack();
   mount(App, {
     target: document.getElementById('app')!,
   });
