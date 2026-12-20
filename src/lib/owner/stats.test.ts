@@ -377,13 +377,14 @@ describe('perSessionWeek', () => {
   it('rekent per week en alles samen, nieuwste eerst', () => {
     const result = perSessionWeek([
       summary('2026-11-16', { minutes: 30, exported: 'none', platform: 'web' }),
+      summary('2026-11-16', { platform: 'ios' }),
       summary('2026-11-23'),
       summary('2026-11-23', { minutes: 90, utterances: 30, notUnderstood: 3, offline: true }),
     ]);
     expect(result.map((w) => [w.week, w.sessions])).toEqual([
       ['2026-11-23', 2],
-      ['2026-11-16', 1],
-      ['alle', 3],
+      ['2026-11-16', 2],
+      ['alle', 4],
     ]);
     expect(result[0]).toMatchObject({
       minutes: 75,
@@ -393,8 +394,9 @@ describe('perSessionWeek', () => {
       exported: 1,
       offline: 0.5,
     });
-    expect(result[2].exported).toBeCloseTo(2 / 3);
-    expect(result[2].android).toBeCloseTo(2 / 3);
+    expect(result[2].exported).toBeCloseTo(3 / 4);
+    expect(result[2].android).toBeCloseTo(2 / 4);
+    expect(result[2].ios).toBeCloseTo(1 / 4);
   });
 
   it('perSessionKind: tellingen eerst, dan onderweg of op een plek, met het deel naar waarneming.nl', () => {
