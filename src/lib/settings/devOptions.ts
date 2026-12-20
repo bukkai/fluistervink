@@ -5,7 +5,6 @@ import { DEV_OPTION_PREFIX } from './storageKeys';
 // later als gewone keuze komen (DevOptions.svelte).
 
 /**
- * - `oortjesMicrofoon`: de microfoon van Bluetooth-oortjes (microphone.ts)
  * - `english`: de app in het Engels, scherm én inspreken (docs/plannen/plan-engels.md,
  *   stap 3); aan- of uitzetten laadt de app opnieuw (i18n/index.ts)
  * - `tuintelling`: een knop "Tuintelling" op het startscherm: een half uur
@@ -27,13 +26,7 @@ import { DEV_OPTION_PREFIX } from './storageKeys';
  *   `transcribeModel`; docs/plannen/plan-mistral-uitrol.md). Voor vergelijken en als noodgreep
  */
 export type DevOption =
-  | 'oortjesMicrofoon'
-  | 'english'
-  | 'tuintelling'
-  | 'insecten'
-  | 'broedcodes'
-  | 'wekwoord'
-  | 'openai';
+  'english' | 'tuintelling' | 'insecten' | 'broedcodes' | 'wekwoord' | 'openai';
 
 const PREFIX = DEV_OPTION_PREFIX;
 

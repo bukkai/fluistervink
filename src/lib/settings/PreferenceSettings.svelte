@@ -12,6 +12,7 @@
   import DevOptions, { devOptionsIn } from './DevOptions.svelte';
   import Explained from './Explained.svelte';
   import { syncInsects } from '../species/insects';
+  import { enableEarbudMicrophone } from '../recording/earbudMicrophone';
 
   // Eén kaart per groep; Settings.svelte zet de kaarten in volgorde, met de
   // trektelmodus en de gegevenskaarten ertussen. De eigenaar ziet in elke
@@ -59,6 +60,12 @@
       more: 'prefs.oortjesKnopMore',
       requires: 'schermUit',
     },
+    {
+      preference: 'oortjesMicrofoon',
+      group: 'field',
+      hint: 'prefs.oortjesMicrofoonHint',
+      more: 'prefs.oortjesMicrofoonMore',
+    },
     { preference: 'exportHerinnering', group: 'review' },
     { preference: 'ebird', group: 'review', more: 'prefs.ebirdMore' },
   ];
@@ -68,6 +75,24 @@
     (item) => item.group === group && PREFERENCE_AVAILABLE[item.preference],
   );
   let hasDevOptions = $derived(isOwner && devOptionsIn(group).length > 0);
+
+  // Waarom de microfoon van de oortjes terugsprong naar uit
+  let earbudNotice = $state<Key>();
+
+  async function toggle(item: Item) {
+    // Insecten horen bij de andere dieren (insects.ts)
+    if (item.preference === 'soortgroepen') void syncInsects();
+    if (item.preference !== 'oortjesMicrofoon') return;
+    earbudNotice = undefined;
+    if (!checked.oortjesMicrofoon) return;
+    const result = await enableEarbudMicrophone();
+    if (result === 'aan') return;
+    checked.oortjesMicrofoon = false;
+    earbudNotice =
+      result === 'geweigerdVoorgoed'
+        ? 'prefs.oortjesMicrofoonGeweigerdVoorgoed'
+        : 'prefs.oortjesMicrofoonGeweigerd';
+  }
 
   let checked = $state(
     Object.fromEntries(items.map((item) => [item.preference, preferenceOn(item.preference)])),
@@ -87,15 +112,19 @@
                 type="checkbox"
                 bind:checked={checked[item.preference]}
                 onchange={() => {
-                  setPreference(item.preference, checked[item.preference]);
-                  // Insecten horen bij de andere dieren (insects.ts)
-                  if (item.preference === 'soortgroepen') void syncInsects();
+                  // Aanzetten gaat bij de microfoon van de oortjes via de toestemming
+                  if (item.preference !== 'oortjesMicrofoon' || !checked[item.preference])
+                    setPreference(item.preference, checked[item.preference]);
+                  void toggle(item);
                 }}
               />
               {t(`prefs.${item.preference}`)}
             </label>
             {#if item.hint}
               <p class="hint">{t(item.hint)}</p>
+            {/if}
+            {#if item.preference === 'oortjesMicrofoon' && earbudNotice}
+              <p class="hint" role="status">{t(earbudNotice)}</p>
             {/if}
           </div>
         {/snippet}

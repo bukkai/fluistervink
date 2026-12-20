@@ -223,6 +223,15 @@ export const nl = {
   'prefs.oortjesKnop': 'Ook de knop op de oortjes',
   'prefs.oortjesKnopMore':
     'Met het scherm uit start en stopt ook de knop op je oortjes of koptelefoon een opname, net als de volumeknop. Dat werkt het beste als ze alleen met je telefoon verbonden zijn. Staat er een muziek- of podcastapp open, dan pakt die de knop. Om de knop te krijgen speelt de app een kort stil geluid; is je koptelefoon ook met een ander apparaat verbonden, dan kan de muziek daar even stoppen en doet de knop soms iets anders dan je verwacht. Werkt een druk vlak nadat het scherm uitging niet, druk dan nog een keer. De volumeknop werkt altijd.',
+  'prefs.oortjesMicrofoon': 'Microfoon van de oortjes',
+  'prefs.oortjesMicrofoonHint':
+    'Opnemen met de microfoon van je oortjes, voor als de telefoon in je zak zit.',
+  'prefs.oortjesMicrofoonMore':
+    'Werkt het beste binnen en zonder wind; buiten verstaat de telefoon je meestal beter. Bij Doorluisteren en met het scherm uit luistert altijd de telefoon. De app vraagt hiervoor de toestemming Apparaten in de buurt; hij zoekt daarmee niet naar andere apparaten.',
+  'prefs.oortjesMicrofoonGeweigerd':
+    'Zonder toestemming voor Apparaten in de buurt kan de app je oortjes niet horen.',
+  'prefs.oortjesMicrofoonGeweigerdVoorgoed':
+    'Zonder toestemming voor Apparaten in de buurt kan de app je oortjes niet horen. Je geeft die toestemming bij Android-instellingen → Apps → Fluistervink → Toestemmingen.',
   'prefs.zeldzaamOnzeker': 'Zeldzame soort wordt onzeker',
   'prefs.zeldzaamOnzekerMore':
     'Kiest de app een soort die bij waarneming.nl zeldzaam of zeer zeldzaam is, dan wordt de waarneming onzeker, zodat je hem thuis bovenaan ziet. Meestal is het een verwisseling met een gewone soort.',
@@ -355,6 +364,8 @@ export const nl = {
   'mic.headset': 'Luistert met je oortjes',
   'mic.phone': 'Luistert met de telefoon, niet je oortjes',
   'mic.headsetLost': 'Oortjes niet meer verbonden. De telefoon luistert nu.',
+  'mic.noPermission':
+    'De telefoon luistert: Fluistervink mag je oortjes niet zien (toestemming Apparaten in de buurt).',
 
   // Lijst met waarnemingen en uitspraken (SessionLog.svelte)
   'log.waiting': {

@@ -49,12 +49,6 @@
       hint: 'Een tweede knop op het startscherm: "Tuintelling". Je telt een half uur (twee trillen bij nog vijf minuten, drie lange als het om is, dan stopt de sessie vanzelf). Daarna staat bij de sessie per soort het hoogste aantal, om over te nemen in het formulier van Vogelbescherming (docs/plannen/plan-tuintelling.md).',
     },
     {
-      option: 'oortjesMicrofoon',
-      group: 'field',
-      label: 'Microfoon van de oortjes',
-      hint: 'Met oortjes of een headset neemt de app op met hun microfoon in plaats van die van de telefoon, voor als de telefoon in je zak zit. In de Android-app vraagt hij daarvoor "Apparaten in de buurt". Bluetooth klinkt slechter, vangt wind en een podcast kan even pauzeren: buiten verstaat de telefoonmicrofoon beter (11 dec). Zonder deze optie neemt de app altijd op met de telefoon, ook als je oortjes in hebt.',
-    },
-    {
       option: 'openai',
       group: 'understanding',
       label: 'Spraakherkenning door OpenAI',
@@ -87,10 +81,6 @@
 
   function toggle(item: Item) {
     setDevOption(item.option, checked[item.option]);
-    // Zonder deze toestemming ziet de WebView de microfoon van Bluetooth-oortjes niet
-    if (item.option === 'oortjesMicrofoon' && checked[item.option]) {
-      void requestBluetoothMicrophone();
-    }
     if (item.option === 'insecten') void syncInsects();
     if (item.option === 'broedcodes') setBreedingEnabled(checked[item.option]);
     // De taal staat vast zolang de app draait (i18n/index.ts)

@@ -202,7 +202,8 @@ describe('trektelling in de service', () => {
     expect(logged('trektel_native_failed')[0]).toEqual({ reden: 'geen type microfoon' });
     expect(native.off).toHaveBeenCalled();
     // De webcode probeerde zelf de microfoon (die in deze test niet aangaat)
-    expect(openMicrophone).toHaveBeenCalled();
+    // en altijd met de telefoon, ook met de keuze voor de oortjes aan
+    expect(openMicrophone).toHaveBeenCalledWith({ phoneOnly: true });
     expect(trektel).toMatchObject({ status: 'idle', native: false });
   });
 });

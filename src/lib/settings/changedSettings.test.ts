@@ -8,6 +8,8 @@ const native = vi.hoisted(() => ({
   speechSupported: true,
   volumeKeySupported: true,
   earbudButtonSupported: vi.fn(),
+  isAndroidApp: true,
+  nativeCan: vi.fn(() => true),
 }));
 vi.mock('../native', () => native);
 vi.mock('../recording/screenWakeLock', () => ({ wakeLockSupported: true }));
@@ -33,6 +35,19 @@ describe('changedSettings', () => {
     setPreference('oortjesKnop', true);
     expect(PREFERENCE_AVAILABLE.oortjesKnop).toBe(false);
     expect(changedSettings()).toEqual([]);
+  });
+
+  it('de microfoon van de oortjes: alleen in de Android-app met de mogelijkheid', () => {
+    expect(PREFERENCE_AVAILABLE.oortjesMicrofoon).toBe(true);
+    native.nativeCan.mockReturnValue(false);
+    expect(PREFERENCE_AVAILABLE.oortjesMicrofoon).toBe(false);
+    native.nativeCan.mockReturnValue(true);
+    native.isAndroidApp = false;
+    expect(PREFERENCE_AVAILABLE.oortjesMicrofoon).toBe(false);
+    setPreference('oortjesMicrofoon', true);
+    expect(changedSettings()).toEqual([]);
+    native.isAndroidApp = true;
+    expect(changedSettings()).toEqual(['oortjesMicrofoon']);
   });
 
   it('vraagt het elke keer opnieuw: de app-versie is pas na het opstarten bekend', () => {

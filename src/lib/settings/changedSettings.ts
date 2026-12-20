@@ -5,6 +5,8 @@
 
 import {
   earbudButtonSupported,
+  isAndroidApp,
+  nativeCan,
   screenOffSupported,
   speechSupported,
   volumeKeySupported,
@@ -30,6 +32,10 @@ export const PREFERENCE_AVAILABLE: Record<Preference, boolean> = {
   schermUit: screenOffSupported,
   get oortjesKnop() {
     return earbudButtonSupported();
+  },
+  // Alleen in de Android-app, en alleen in een versie die de toestemming kan vragen
+  get oortjesMicrofoon() {
+    return isAndroidApp && nativeCan('oortjesMicrofoon');
   },
 };
 

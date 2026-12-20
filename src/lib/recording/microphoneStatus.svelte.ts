@@ -3,7 +3,7 @@
 // gebruikt?"). Alleen iets te zeggen als er oortjes met microfoon zijn.
 
 import { t } from '../i18n';
-import { devOptionOn } from '../settings/devOptions';
+import { preferenceOn } from '../settings/preferences';
 import { logEvent } from '../log';
 import { vibrate } from './feedback';
 import { headsetInList, micKind, type MicKind } from './microphone';
@@ -19,6 +19,11 @@ export const microphone = $state<{
    * of uitgezet, en dan neemt ongemerkt de telefoon op), tot ze er weer zijn
    */
   lost?: boolean;
+  /**
+   * De keuze staat aan, maar Android liet de toestemming "Apparaten in de
+   * buurt" intrekken: de WebView ziet de oortjes niet en de telefoon luistert
+   */
+  noPermission?: boolean;
 }>({ headset: false });
 
 /** Een nieuw sessiescherm: niet waarschuwen over oortjes van een vorige keer. */
@@ -26,6 +31,7 @@ export function resetMicrophoneStatus(): void {
   microphone.headset = false;
   microphone.using = undefined;
   microphone.lost = false;
+  microphone.noPermission = false;
 }
 
 /** Kijkt of er oortjes zijn: de Android-app weet het zelf, de browser uit de lijst. */
@@ -37,6 +43,13 @@ export async function refreshMicrophones(): Promise<void> {
   } catch {
     // Geen lijst: dan alleen wat de app weet
   }
+  if (native?.bluetooth === false && preferenceOn('oortjesMicrofoon')) {
+    // Één keer per sessiescherm in het log
+    if (!microphone.noPermission) logEvent('mic_oortjes_geen_toestemming');
+    microphone.noPermission = true;
+  } else if (native) {
+    microphone.noPermission = false;
+  }
   const had = microphone.headset;
   microphone.headset = (native?.oortjes ?? false) || (inList ?? false);
   if (microphone.headset) {
@@ -44,8 +57,8 @@ export async function refreshMicrophones(): Promise<void> {
   } else if (had && (native !== undefined || inList !== undefined)) {
     // Niet langer zeggen dat de oortjes luisteren
     if (microphone.using === 'oortjes') microphone.using = undefined;
-    // Zonder de optie luistert de telefoon altijd: dan verandert er niets
-    if (devOptionOn('oortjesMicrofoon')) {
+    // Zonder de keuze luistert de telefoon altijd: dan verandert er niets
+    if (preferenceOn('oortjesMicrofoon')) {
       microphone.lost = true;
       logEvent('mic_oortjes_weg');
       vibrate('headsetLost');
@@ -76,11 +89,12 @@ export function noteMicrophone(
     void refreshMicrophones();
   }
   logEvent('mic_opened', {
-    label: track?.label,
+    // Alleen het soort, niet de naam: die kan de voornaam van de eigenaar bevatten
+    kind: microphone.using,
     ...settings,
     mode,
     ...(microphone.headset
-      ? { headset: true, preferHeadset: devOptionOn('oortjesMicrofoon') }
+      ? { headset: true, preferHeadset: preferenceOn('oortjesMicrofoon') }
       : {}),
   });
 }
@@ -88,7 +102,8 @@ export function noteMicrophone(
 /** De regel op het sessiescherm, of niets als er geen oortjes zijn. */
 export function microphoneLine(): string | undefined {
   if (microphone.lost) return t('mic.headsetLost');
+  if (microphone.noPermission) return t('mic.noPermission');
   if (!microphone.headset && microphone.using !== 'oortjes') return undefined;
-  const expected = microphone.using ?? (devOptionOn('oortjesMicrofoon') ? 'oortjes' : 'telefoon');
+  const expected = microphone.using ?? (preferenceOn('oortjesMicrofoon') ? 'oortjes' : 'telefoon');
   return expected === 'oortjes' ? t('mic.headset') : t('mic.phone');
 }

@@ -7,18 +7,19 @@
 // Echo-onderdrukking is bij inspreken niet nodig (er speelt niets af), en de
 // microfoon van de telefoon voorkomt dat de Bluetooth-microfoon gekozen wordt.
 //
-// Proef (ontwikkeloptie 'oortjesMicrofoon', feedback 17 nov): juist de
-// microfoon van de oortjes, voor wie de telefoon in de zak heeft. In de
-// Android-app ziet de WebView die pas met de toestemming "Apparaten in de
-// buurt" (MicrofoonPlugin.java).
+// Keuze 'oortjesMicrofoon' (feedback 17 nov; ontwikkeloptie tot 20 dec): juist
+// de microfoon van de oortjes, voor wie de telefoon in de zak heeft. Alleen in
+// de Android-app; die ziet de WebView pas met de toestemming "Apparaten in de
+// buurt" (MicrofoonPlugin.java). Doorluisteren gebruikt altijd de telefoon.
 //
 // Buiten verstaat de telefoonmicrofoon beter: Bluetooth neemt op in
 // belkwaliteit en vangt wind (11 dec, docs/plannen/plan-spraakherkenning.md, stap 2b).
-// Zonder de optie houdt `openMicrophone` het daarom op de telefoon, ook als de
+// Zonder de keuze houdt `openMicrophone` het daarom op de telefoon, ook als de
 // browser zelf de oortjes koos.
 
-import { devOptionOn } from '../settings/devOptions';
+import { preferenceOn } from '../settings/preferences';
 import { logEvent } from '../log';
+import './earbudMicrophone';
 
 /**
  * Microfoons van oortjes of een headset. Niet "Headset earpiece": zo noemt
@@ -70,13 +71,12 @@ export function pickMicrophone(
 }
 
 /** Instellingen voor `getUserMedia`: liever (niet verplicht) de gekozen microfoon. */
-export async function microphoneConstraints(): Promise<MediaTrackConstraints> {
+export async function microphoneConstraints(
+  preferHeadset = preferenceOn('oortjesMicrofoon'),
+): Promise<MediaTrackConstraints> {
   let deviceId: string | undefined;
   try {
-    deviceId = pickMicrophone(
-      await navigator.mediaDevices.enumerateDevices(),
-      devOptionOn('oortjesMicrofoon'),
-    );
+    deviceId = pickMicrophone(await navigator.mediaDevices.enumerateDevices(), preferHeadset);
   } catch {
     // Zonder lijst gewoon de standaardmicrofoon
   }
@@ -99,12 +99,14 @@ export const RETRY_AFTER_MS = 500;
 /**
  * Zet de microfoon aan, met zo nodig één tweede poging. Elke mislukte poging
  * komt in het log (`mic_error`); gooit de fout van de laatste. Zonder de
- * ontwikkeloptie `oortjesMicrofoon` altijd de telefoon, als die er is.
+ * keuze `oortjesMicrofoon` altijd de telefoon, als die er is; met `phoneOnly`
+ * (Doorluisteren) ook met de keuze aan.
  */
-export async function openMicrophone(): Promise<MediaStream> {
-  const constraints = await microphoneConstraints();
+export async function openMicrophone({ phoneOnly = false } = {}): Promise<MediaStream> {
+  const preferHeadset = !phoneOnly && preferenceOn('oortjesMicrofoon');
+  const constraints = await microphoneConstraints(preferHeadset);
   const stream = await open(constraints);
-  if (devOptionOn('oortjesMicrofoon')) return stream;
+  if (preferHeadset) return stream;
   return toPhoneMicrophone(stream, constraints);
 }
 
