@@ -1647,6 +1647,53 @@ describe('netwerk weg', () => {
     },
   );
 
+  describe('de database valt weg (iPhone, app naar de achtergrond)', () => {
+    /** De database valt weg bij het bewaren van wat de spraakherkenning opleverde */
+    const glitch = () => {
+      const update = db.utterances.update.bind(db.utterances);
+      return vi
+        .spyOn(db.utterances, 'update')
+        .mockImplementation(((key: string, changes: object) =>
+          'transcript' in changes
+            ? Promise.reject(
+                new Error(
+                  'Error modifying one or more objects. Errors: UnknownError: Attempt to delete range from database without an in-progress transaction',
+                ),
+              )
+            : update(key, changes)) as typeof db.utterances.update);
+    };
+    const hidden = (value: boolean) => vi.spyOn(document, 'hidden', 'get').mockReturnValue(value);
+
+    it('op de achtergrond: de uitspraak wacht en gaat later door', async () => {
+      const spy = hidden(true);
+      network(true);
+      const broken = glitch();
+      const id = await record();
+      await processQueue();
+      stopWaiting();
+      broken.mockRestore();
+      spy.mockRestore();
+      const u = await db.utterances.get(id);
+      expect(u?.audio).toBeDefined();
+      expect(u).toMatchObject({ status: 'pending', waitingSince: expect.any(Number) });
+    });
+
+    it('in beeld: een echte fout, "Opnieuw", en zonder "Spraakherkenning:"', async () => {
+      const spy = hidden(false);
+      network(true);
+      const broken = glitch();
+      const id = await record();
+      await processQueue();
+      stopWaiting();
+      broken.mockRestore();
+      spy.mockRestore();
+      const u = await db.utterances.get(id);
+      expect(u?.audio).toBeDefined();
+      expect(u?.status).toBe('failed');
+      expect(u?.error).not.toContain('Spraakherkenning');
+    });
+  });
+
   /**
    * De wachtrij is klaar met een stuk: mislukt, of bewaard tot er bereik is.
    * Niet "alles behalve pending": midden in de verwerking staat het stuk op

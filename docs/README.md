@@ -47,6 +47,7 @@ De documenten zijn in twee groepen verdeeld:
 | `plan-spraakdrempel.md` | de drempel voor spraak in Doorluisteren: stukken met alleen kuchen of mompelen niet naar de spraakherkenning; eerst meten op bestaande stukken |
 | `plan-mistral-uitrol.md` | Mistral voor iedereen sinds 17 dec; nog de teksten in Play en een week cijfers volgen |
 | `plan-robuustheid.md` | edge cases die een tester zou proberen; code klaar, nog een paar gevallen op de telefoon en in de testset |
+| `plan-navigatie.md` | swipen om terug te gaan, duidelijker waar je bent en eventueel een menubalk onderin; voorstel van 20 dec na feedback van een tester, nog niet besloten |
 | `plan-engels.md` | de app in het Engels; stap 1–3 en de schermen van stap 5 gedaan (ontwikkeloptie "English"); volgende: Engelse testset, na de betaalde laag |
 | `plan-wakeword.md` | wake word "Fluistervink" met openWakeWord; eerste model ±73% herkend; proef in de app die alleen logt, alleen voor de eigenaar (10 dec); licentie van de kenmerken nog uitzoeken |
 | `plan-testers.md` | testers die er zelf voor kiezen: track "Flierefluiters" met een Google Group, daarna de uitnodiging op het hoofdscherm |
