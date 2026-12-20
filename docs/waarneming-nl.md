@@ -37,6 +37,7 @@ Gevolgen:
 - Waarnemingen zonder positie kunnen niet mee (`lat`/`lng` verplicht).
 - `Location`/gebied is geen kolom: waarneming.nl bepaalt het gebied zelf uit de coördinaten.
 - Geen inspanning: de bulkimport heeft geen kolommen voor duur, afstand, waarnemers of een volledige lijst (nagegaan 11 nov 2026, `docs/archief/plan-ebird.md`). Elke regel is een losse waarneming. Of de API iets als een telling of lijst kent, nagaan bij de aanvraag van een client-ID.
+- Geen groepssamenstelling (nagegaan 20 dec 2026): het webformulier bewaart per waarneming meerdere regels (aantal, geslacht, levensstadium, activiteit; in de API `details`), maar het voorbeeldbestand van de import heeft daar geen kolom voor. Een proefimport van twee regels (Koolmees man 1 en vrouw 1, zelfde tijd en plek) gaf twee losse waarnemingen. Een paartje van twee geslachten blijft dus twee regels in de export. In het voorbeeldbestand heet de kolom `associated species` (hierboven `related species`); we gebruiken hem niet.
 - Nog na te gaan bij de eerste echte import: of verzamelsoorten als `Anatinae indet.` ("Eend onbekend") worden herkend.
 
 ### observation.org

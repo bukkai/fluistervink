@@ -99,6 +99,10 @@ Aan de helpdesk (`helpdesk@sovon.nl`) of de landelijke BMP-coördinator. De eige
 5. Hoe precies moet een stip zijn voor Autocluster? Wat is een acceptabele afwijking?
 6. Hoe staan ze tegenover een tweede app naast Avimap? Is er een API in de maak, of is er een kanaal voor makers van apps?
 
+### Proef 20 dec: broedcodes en paartjes
+
+Proefsessie met `broedcodes` aan: soort en code kwamen er goed uit voor paar in broedbiotoop, baltsend paar (ook paring), baltsend / zingend, adult in broedbiotoop, bezet nest met eieren en met jongen. Een "paartje" wordt twee waarnemingen (man 1, vrouw 1); een import met twee zulke regels geeft op waarneming.nl ook twee losse waarnemingen, terwijl het webformulier één waarneming met groepssamenstelling maakt (`docs/waarneming-nl.md`). Voor de BMP telt een paar mogelijk als één territorium: afwachten wat Sovon antwoordt (vraag 1 en 3) voordat we iets aan de export veranderen.
+
 ### Concept-mail (11 dec, verstuurd 20 dec)
 
 De eigenaar heeft hem op 20 dec zelf verstuurd; wacht op het antwoord van Sovon.
