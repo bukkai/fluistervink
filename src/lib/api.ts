@@ -5,6 +5,7 @@
 
 import type { SummaryRow } from './owner/stats';
 import { language, t } from './i18n';
+import { isIosApp } from './native';
 import type { Billing, UsageRow } from './owner/costs';
 import { existingInstallName, forgetInstallToken, getInstallToken, register } from './install';
 import type { ActivityRow } from './owner/stats';
@@ -100,6 +101,7 @@ async function timedRequest<T>(
   const headers = new Headers(init.headers);
   const credential = await getCredential();
   headers.set('Authorization', `Bearer ${credential}`);
+  if (isIosApp) headers.set('X-Fluistervink-App', 'ios');
 
   const start = performance.now();
   let response: Response;
@@ -402,6 +404,8 @@ export interface Tester {
   via?: 'play' | 'turnstile';
   /** Soort toestel (worker/install.ts, deviceOf); ontbreekt bij oude installaties tot hun volgende verzoek */
   device?: 'ios' | 'android' | 'computer';
+  /** Meldt zich aan vanuit de iPhone-app, niet vanuit Safari */
+  iosApp?: true;
   blocked?: boolean;
   /** Naam die een installatie zelf opgaf */
   displayName?: string;

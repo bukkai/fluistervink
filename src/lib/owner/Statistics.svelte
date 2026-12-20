@@ -132,16 +132,18 @@
     const active = new Set(counted.filter((r) => weekOf(r.day) === thisWeek).map((r) => r.tester));
     let play = 0;
     let browser = 0;
+    let iosApp = 0;
     const devices = { ios: 0, android: 0, computer: 0, unknown: 0 };
     for (const tester of active) {
       const install = byName.get(tester);
       if (install?.via === 'play') play++;
+      else if (install?.via === 'turnstile' && install.iosApp) iosApp++;
       else if (install?.via === 'turnstile') {
         browser++;
         devices[install.device ?? 'unknown']++;
       }
     }
-    return { play, browser, devices };
+    return { play, iosApp, browser, devices };
   });
   /** "3 iPhone, 1 Android", alleen wat er is */
   let browserDevices = $derived(
@@ -233,9 +235,8 @@
       <p class="muted hint">
         Vorige week {weeks[1].active} actief, waarvan {weeks[0].returning} deze week terug.
         {#if byVia}
-          Deze week {byVia.play} in de Android-app en {byVia.browser} in de browser{browserDevices
-            ? ` (${browserDevices})`
-            : ''}.
+          Deze week {byVia.play} in de Android-app, {byVia.iosApp} in de iPhone-app en {byVia.browser}
+          in de browser{browserDevices ? ` (${browserDevices})` : ''}.
         {/if}
       </p>
     </div>
