@@ -7,6 +7,7 @@ Stand 20 dec 2026. Uitslagen en besluiten ook in `docs/vrijgave.md`, kopje Micro
 - De microfoon van de oortjes wordt een keuze bij Instellingen, **standaard uit**, en gaat mee met de volgende app-versie (tag `v0.*`).
 - De trektelling in de service gebruikt hem **niet**. Eerst moet duidelijk zijn waarom de gesproken bevestiging met de koptelefoon maar de helft van de keren te horen is (vermoeden: Bluetooth schakelt na de opname terug van bellen naar muziek en het begin valt weg).
 - Buiten verstaat de telefoon beter (wind). De uitleg zegt dat de oortjes het beste werken binnen en zonder wind.
+- Doorluisteren gebruikt altijd de telefoon, ook zonder service (20 dec, plan goedgekeurd).
 
 Dit vervangt de oudere voorwaarde in `vrijgave.md` ("pas als de testset laat zien …"); die regel gaat mee aan in stap 3.
 
@@ -34,7 +35,7 @@ Dit vervangt de oudere voorwaarde in `vrijgave.md` ("pas als de testset laat zie
 - **De keuze** `oortjesMicrofoon` in `PREFERENCES` en `OFF_BY_DEFAULT` (`src/lib/settings/preferences.ts`), in de groep Veld van `PreferenceSettings.svelte`, met een korte hint en een "meer"-tekst.
 - **Alleen in de Android-app:** `PREFERENCE_AVAILABLE.oortjesMicrofoon = isAndroidApp && nativeCan('oortjesMicrofoon')` (`changedSettings.ts`). Niet `isNativeApp`: op de iPhone en in de PWA (ook Safari) verandert er niets; daar blijft `openMicrophone` de telefoon kiezen met de web-API, zoals nu.
 - **`microphone.ts` en `microphoneStatus.svelte.ts`** lezen `preferenceOn('oortjesMicrofoon')` in plaats van de ontwikkeloptie. De ontwikkeloptie gaat weg; staat hij bij de eigenaar aan, dan zet de app de keuze eenmalig aan.
-- **Doorluisteren** in de webcode (zonder "scherm uit") opent de microfoon ook via `openMicrophone` en zou dus de oortjes pakken. Voorstel: Doorluisteren altijd met de telefoon, ook zonder service, zodat het gelijk is aan het besluit voor de service (zie Open vraag).
+- **Doorluisteren** in de webcode (zonder "scherm uit") opent de microfoon ook via `openMicrophone` en zou dus de oortjes pakken. Besloten 20 dec: Doorluisteren altijd met de telefoon, ook zonder service, gelijk aan de service.
 - **Aanzetten:** de app vraagt "Apparaten in de buurt".
   - Gegeven: de keuze staat aan.
   - Geweigerd: de keuze springt terug naar uit, met de zin "Zonder toestemming voor Apparaten in de buurt kan de app je oortjes niet horen."
@@ -74,7 +75,7 @@ Met Vitest (`npm test`), nooit echte aanroepen:
 - **Kiezen:** keuze aan en oortjes in de lijst → oortjes; keuze uit → telefoon, ook als de browser de oortjes koos (de tests in `microphone.test.ts` omzetten van de ontwikkeloptie naar de keuze).
 - **Zonder toestemming:** `requestBluetoothMicrophone` geeft `bluetooth: false` → keuze terug uit, met de zin. Ingetrokken tijdens gebruik → regel op het sessiescherm en één log.
 - **Wegvallende oortjes:** `microphoneStatus.test.ts` met de keuze in plaats van de ontwikkeloptie; met de keuze uit geen tril en geen log.
-- **Doorluisteren:** altijd de telefoon, ook met de keuze aan (als de open vraag zo beslist wordt).
+- **Doorluisteren:** altijd de telefoon, ook met de keuze aan.
 - **Log:** `mic_opened` zonder `label`.
 - **`STORINGEN`:** niet nodig. De wachtrij en wat de app naar de proxy stuurt, veranderen niet; er gaat alleen minder mee in het log.
 
@@ -124,7 +125,3 @@ Op de telefoon proberen. Gaat iets mis, zeg dan meteen "feedback, …" met wat e
 5. **Eigenaar:** tag, Play (beta, dan stabiel), Gegevensveiligheid.
 
 Stap 1 en 2 kunnen naast elkaar; 3 na 2; de tag na 1–3.
-
-## Open vraag
-
-- **Doorluisteren zonder service:** ook altijd met de telefoon (voorstel), net als in de service? Dan is de uitleg eenvoudig ("bij Doorluisteren luistert altijd de telefoon") en speelt het probleem met de bevestiging daar niet.
