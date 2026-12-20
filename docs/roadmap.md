@@ -53,7 +53,7 @@ Per stap staat wie hem doet:
 - **Samen, bouwen — het exporteren meten (deel A) met de velden voor Jouw bijdrage**, in één PR met de privacypagina's. Nieuwe gegevens die de telefoon verlaten: eerst overleggen. `docs/plannen/plan-export-meten.md`, `docs/plannen/plan-bijdrage.md`, stap 1
 - **Samen, bouwen — het begrijpen goedkoper** (cache, kortere prompt), elke wijziging tegen de testset. Na de kosten van 4 jan. `docs/plannen/plan-kosten-en-aanbieders.md`, stap 2; daarna het verstaan (stilte aan begin en eind eraf, stap 3)
 
-- **Jij, beslissen — navigatie** (feedback van een tester, 20 dec): eerst swipen om terug te gaan en duidelijker waar je bent, de menubalk onderin pas als meer testers erom vragen? `docs/plannen/plan-navigatie.md`
+- **Jij, testen — swipen om terug en donkere kaarten op de iPhone** (#554, #555, 20 dec); de menubalk onderin (stap 3) alleen als meer testers erom vragen. `docs/plannen/plan-navigatie.md`
 
 ### Half januari, vóór de tuintelling
 
