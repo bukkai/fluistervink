@@ -33,8 +33,11 @@ export interface ChangelogEntry {
 // staat in git (vóór de PR "Lanceringsdag").
 export const CHANGELOG: ChangelogEntry[] = [
   {
-    date: '2026-12-20',
+    date: '2026-12-20', // datum aanpassen aan de merge
     topics: {
+      Inspreken: [
+        'Nieuw bij Instellingen: opnemen met de microfoon van je oortjes (Android, in de nieuwste versie van de app). Werkt het beste binnen en zonder wind.',
+      ],
       'Over de app': [
         'De kaarten zijn donker als je telefoon op donker staat.',
         'Op de iPhone ga je terug door vanaf de linkerrand naar rechts te vegen. In het menu staat het scherm waar je bent vet.',

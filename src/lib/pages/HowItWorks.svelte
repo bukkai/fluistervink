@@ -67,6 +67,11 @@
         zeggen wat hij heeft vastgelegd (een proef, aan te zetten bij Instellingen). Snel beginnen:
         houd het pictogram van Fluistervink ingedrukt en kies "Begin met vogelen".
       </p>
+      <p>
+        Opnemen met de microfoon van je oortjes kan ook, als keuze bij Instellingen (in de nieuwste
+        versie van de app). Dat werkt het beste binnen en zonder wind; buiten verstaat de telefoon
+        je meestal beter. Bij Doorluisteren en met het scherm uit luistert altijd de telefoon.
+      </p>
     {/if}
   </div>
 </section>
