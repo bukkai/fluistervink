@@ -172,6 +172,12 @@
         "Stop" the following ends. The spoken confirmation (if you switch it on) uses your phone’s
         text-to-speech; Fluistervink doesn’t send that text anywhere.
       </p>
+      <p>
+        If you choose in Settings to record with the microphone of your earbuds, the Android app
+        asks for the permission "Nearby devices". It is there only to be able to use that
+        microphone: the app doesn’t use it to look for other devices, and nothing about your devices
+        is sent to us or to anyone else. The recording itself goes the same way as always.
+      </p>
     </details>
 
     <details>

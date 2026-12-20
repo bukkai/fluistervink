@@ -176,6 +176,12 @@
         houdt het volgen op. De gesproken bevestiging (als je die aanzet) gebruikt de
         voorleesfunctie van je telefoon; Fluistervink stuurt die tekst nergens heen.
       </p>
+      <p>
+        Kies je bij Instellingen om op te nemen met de microfoon van je oortjes, dan vraagt de
+        Android-app de toestemming "Apparaten in de buurt". Die is er alleen om die microfoon te
+        kunnen gebruiken: de app zoekt er niet mee naar andere apparaten en er gaat niets over je
+        apparaten naar ons of naar anderen. De opname zelf gaat dezelfde weg als altijd.
+      </p>
     </details>
 
     <details>
