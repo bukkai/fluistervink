@@ -428,6 +428,21 @@ function isTemporary(error: unknown): boolean {
 }
 
 /**
+ * De database zelf viel weg: op de iPhone sluit iOS de verbindingen als de app
+ * naar de achtergrond gaat, ook midden in een verwerking. Alleen als de app
+ * op de achtergrond is geweest: anders is het een echte fout en blijft het
+ * "Opnieuw".
+ */
+const DATABASE_GONE =
+  /without an in-progress transaction|Transaction aborted|cursor that doesn't exist|database connection is closing|DatabaseClosedError/i;
+
+function isDatabaseGlitch(error: unknown, since: number): boolean {
+  if (error instanceof ApiError) return false;
+  const message = error instanceof Error ? `${error.name} ${error.message}` : String(error);
+  return DATABASE_GONE.test(message) && wasHiddenSince(since);
+}
+
+/**
  * Wacht hij op iets anders dan bereik? De proxy zegt het met een eigen code
  * (worker/guard.ts): de noodrem, of een grens voor iedereen samen.
  */
@@ -678,7 +693,7 @@ async function handleFailure(
 ): Promise<'wait' | void> {
   const message = error instanceof Error ? error.message : String(error);
   const status = error instanceof ApiError ? error.status : undefined;
-  if (isTemporary(error)) {
+  if (isTemporary(error) || isDatabaseGlitch(error, utterance.recordedAt)) {
     // Eén keer in de log bij het begin van het wachten, niet per poging
     if (!utterance.waitingSince) {
       logEvent(
@@ -722,7 +737,11 @@ async function handleFailure(
     if (isCurrentAttempt(latest, attempts))
       await db.utterances.update(utterance.id, {
         status: 'failed',
-        error: step === 'transcribe' ? t('error.transcribePrefix', { message }) : message,
+        // Alleen een fout van de spraakherkenning zelf, niet van de database
+        error:
+          step === 'transcribe' && error instanceof ApiError
+            ? t('error.transcribePrefix', { message })
+            : message,
         waitingSince: undefined,
         waitingFor: undefined,
       });
