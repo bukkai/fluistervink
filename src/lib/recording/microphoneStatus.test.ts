@@ -5,8 +5,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 const nativeMicrophoneStatus = vi.hoisted(() => vi.fn());
 vi.mock('../native', () => ({ nativeMicrophoneStatus }));
 
-const devOptionOn = vi.hoisted(() => vi.fn());
-vi.mock('../settings/devOptions', () => ({ devOptionOn }));
+const preferenceOn = vi.hoisted(() => vi.fn());
+vi.mock('../settings/preferences', () => ({ preferenceOn }));
 
 const logEvent = vi.hoisted(() => vi.fn());
 vi.mock('../log', () => ({ logEvent }));
@@ -28,8 +28,8 @@ describe('welke microfoon luistert', () => {
     vi.clearAllMocks();
     vi.stubGlobal('navigator', { mediaDevices: { enumerateDevices } });
     enumerateDevices.mockResolvedValue([]);
-    nativeMicrophoneStatus.mockResolvedValue({ oortjes: true });
-    devOptionOn.mockReturnValue(true);
+    nativeMicrophoneStatus.mockResolvedValue({ oortjes: true, bluetooth: true });
+    preferenceOn.mockReturnValue(true);
     resetMicrophoneStatus();
   });
 
@@ -64,7 +64,7 @@ describe('welke microfoon luistert', () => {
   });
 
   it('waarschuwt niet als de telefoon toch al luisterde', async () => {
-    devOptionOn.mockReturnValue(false);
+    preferenceOn.mockReturnValue(false);
     await refreshMicrophones();
     nativeMicrophoneStatus.mockResolvedValue({ oortjes: false });
     await refreshMicrophones();
@@ -81,6 +81,53 @@ describe('welke microfoon luistert', () => {
     enumerateDevices.mockRejectedValue(new Error('geen lijst'));
     await refreshMicrophones();
     expect(microphone.lost).toBe(false);
+  });
+
+  it('zegt het als de toestemming is ingetrokken, met één logregel per sessie', async () => {
+    nativeMicrophoneStatus.mockResolvedValue({ oortjes: true, bluetooth: false });
+    await refreshMicrophones();
+    await refreshMicrophones();
+    expect(microphoneLine()).toBe(
+      'De telefoon luistert: Fluistervink mag je oortjes niet zien (toestemming Apparaten in de buurt).',
+    );
+    const logged = () =>
+      logEvent.mock.calls.filter(([type]) => type === 'mic_oortjes_geen_toestemming');
+    expect(logged()).toHaveLength(1);
+
+    // Een nieuw sessiescherm: opnieuw één keer
+    resetMicrophoneStatus();
+    await refreshMicrophones();
+    expect(logged()).toHaveLength(2);
+
+    // Toestemming terug: de regel gaat weg
+    nativeMicrophoneStatus.mockResolvedValue({ oortjes: true, bluetooth: true });
+    await refreshMicrophones();
+    expect(microphone.noPermission).toBe(false);
+  });
+
+  it('zegt niets over toestemming met de keuze uit', async () => {
+    preferenceOn.mockReturnValue(false);
+    nativeMicrophoneStatus.mockResolvedValue({ oortjes: true, bluetooth: false });
+    await refreshMicrophones();
+    expect(microphone.noPermission).toBeFalsy();
+    expect(logEvent).not.toHaveBeenCalledWith('mic_oortjes_geen_toestemming');
+  });
+
+  it('bewaart bij mic_opened alleen het soort, niet de naam van de oortjes', () => {
+    noteMicrophone(stream('Pieters AirPods'), 'opname');
+    const [, data] = logEvent.mock.calls.find(([type]) => type === 'mic_opened')!;
+    expect(data.kind).toBe('oortjes');
+    expect(data).not.toHaveProperty('label');
+    expect(JSON.stringify(data)).not.toContain('Pieters');
+  });
+
+  it('geen tril en geen log als de oortjes wegvallen met de keuze uit', async () => {
+    preferenceOn.mockReturnValue(false);
+    await refreshMicrophones();
+    nativeMicrophoneStatus.mockResolvedValue({ oortjes: false, bluetooth: true });
+    await refreshMicrophones();
+    expect(vibrate).not.toHaveBeenCalled();
+    expect(logEvent).not.toHaveBeenCalledWith('mic_oortjes_weg');
   });
 
   it('begint een nieuwe sessie zonder oude waarschuwing', async () => {

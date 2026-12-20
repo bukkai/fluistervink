@@ -12,6 +12,7 @@ describe('preferences', () => {
     expect(preferenceOn('volumeknop')).toBe(true);
     expect(preferenceOn('ebird')).toBe(false);
     expect(preferenceOn('gesproken')).toBe(false);
+    expect(preferenceOn('oortjesMicrofoon')).toBe(false);
   });
 
   it('onthoudt een keuze die afwijkt van de standaard', () => {

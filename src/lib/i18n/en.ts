@@ -229,6 +229,15 @@ export const en: Dictionary = {
   'prefs.oortjesKnop': 'Also the button on your earbuds',
   'prefs.oortjesKnopMore':
     'With the screen off, the button on your earbuds or headphones also starts and stops a recording, just like the volume button. This works best when they are connected only to your phone. A music or podcast app that is open takes the button. To get the button, the app plays a short silent sound; if your headphones are also connected to another device, the music there can briefly stop and the button sometimes does something you don’t expect. If a press right after the screen goes off doesn’t work, press again. The volume button always works.',
+  'prefs.oortjesMicrofoon': 'Earbuds microphone',
+  'prefs.oortjesMicrofoonHint':
+    'Record with the microphone of your earbuds, for when the phone is in your pocket.',
+  'prefs.oortjesMicrofoonMore':
+    'Works best indoors and without wind; outside, the phone usually hears you better. With Continuous listening and with the screen off, the phone always listens. The app asks for the Nearby devices permission for this; it does not use it to look for other devices.',
+  'prefs.oortjesMicrofoonGeweigerd':
+    'Without the Nearby devices permission the app cannot hear your earbuds.',
+  'prefs.oortjesMicrofoonGeweigerdVoorgoed':
+    'Without the Nearby devices permission the app cannot hear your earbuds. You can give it in Android settings → Apps → Fluistervink → Permissions.',
   'prefs.zeldzaamOnzeker': 'Mark rare species as uncertain',
   'prefs.zeldzaamOnzekerMore':
     'If the app picks a species that is rare or very rare on waarneming.nl, the observation is marked uncertain, so you see it at the top when you review at home. Usually it’s a mix-up with a common species.',
@@ -362,6 +371,8 @@ export const en: Dictionary = {
   'mic.headset': 'Listening through your earbuds',
   'mic.phone': 'Listening through the phone, not your earbuds',
   'mic.headsetLost': 'Earbuds disconnected. The phone is listening now.',
+  'mic.noPermission':
+    'The phone is listening: Fluistervink may not see your earbuds (Nearby devices permission).',
 
   // Lijst met waarnemingen en uitspraken
   'log.waiting': {

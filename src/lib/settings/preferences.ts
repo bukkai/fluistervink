@@ -9,7 +9,8 @@ import { PREFERENCE_PREFIX, PREFERENCE_SINCE_SUFFIX } from './storageKeys';
 // volumeknop over, ook met het scherm uit; de knop op de oortjes (ontwikkeloptie
 // tot 10 dec) claimt de mediaknop, wat een muziek- of podcastapp kan storen. Per telefoon in localStorage; alleen
 // wat afwijkt van de standaard wordt bewaard, zodat een nieuwe installatie de
-// standaard meteen heeft.
+// standaard meteen heeft. De microfoon van de oortjes (ontwikkeloptie tot
+// 20 dec) staat uit: buiten verstaat de telefoon beter.
 
 /** Alle keuzes; de anonieme cijfers per sessie noemen ze bij deze namen (stats.ts) */
 export const PREFERENCES = [
@@ -22,6 +23,7 @@ export const PREFERENCES = [
   'schermAan',
   'schermUit',
   'oortjesKnop',
+  'oortjesMicrofoon',
 ] as const;
 
 export type Preference = (typeof PREFERENCES)[number];
@@ -38,6 +40,7 @@ const OFF_BY_DEFAULT: readonly Preference[] = [
   'schermAan',
   'schermUit',
   'oortjesKnop',
+  'oortjesMicrofoon',
 ];
 
 const PREFIX = PREFERENCE_PREFIX;

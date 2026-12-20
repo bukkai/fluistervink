@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { setDevOption } from '../settings/devOptions';
+import { setPreference } from '../settings/preferences';
 import { logEvent } from '../log';
 import { headsetInList, micKind, openMicrophone, pickMicrophone } from './microphone';
 
@@ -82,7 +82,7 @@ describe('buiten de telefoonmicrofoon (plan-spraakherkenning, stap 2b)', () => {
   });
 
   afterEach(() => {
-    setDevOption('oortjesMicrofoon', false);
+    localStorage.clear();
     vi.mocked(logEvent).mockClear();
   });
 
@@ -109,12 +109,32 @@ describe('buiten de telefoonmicrofoon (plan-spraakherkenning, stap 2b)', () => {
     expect(getUserMedia).toHaveBeenCalledTimes(1);
   });
 
-  it('met de ontwikkeloptie blijven de oortjes', async () => {
-    setDevOption('oortjesMicrofoon', true);
+  it('met de keuze voor de oortjes blijven de oortjes, en worden ze gevraagd', async () => {
+    setPreference('oortjesMicrofoon', true);
     getUserMedia.mockResolvedValueOnce(stream('HEMA TWS EARPHONES'));
     const result = (await openMicrophone()) as unknown as ReturnType<typeof stream>;
     expect(result.track.label).toBe('HEMA TWS EARPHONES');
     expect(getUserMedia).toHaveBeenCalledTimes(1);
+    expect(getUserMedia.mock.calls[0][0].audio.deviceId).toEqual({ ideal: 'bt' });
+  });
+
+  it('met de keuze uit de telefoon, ook als de browser de oortjes koos', async () => {
+    setPreference('oortjesMicrofoon', false);
+    getUserMedia.mockResolvedValueOnce(stream('HEMA TWS EARPHONES'));
+    getUserMedia.mockResolvedValueOnce(stream('iPhone-microfoon'));
+    const result = (await openMicrophone()) as unknown as ReturnType<typeof stream>;
+    expect(result.track.label).toBe('iPhone-microfoon');
+  });
+
+  it('Doorluisteren (phoneOnly): altijd de telefoon, ook met de keuze aan', async () => {
+    setPreference('oortjesMicrofoon', true);
+    getUserMedia.mockResolvedValueOnce(stream('HEMA TWS EARPHONES'));
+    getUserMedia.mockResolvedValueOnce(stream('iPhone-microfoon'));
+    const result = (await openMicrophone({ phoneOnly: true })) as unknown as ReturnType<
+      typeof stream
+    >;
+    expect(result.track.label).toBe('iPhone-microfoon');
+    expect(getUserMedia.mock.calls[0][0].audio.deviceId).toEqual({ ideal: 'phone' });
   });
 
   it('geen telefoonmicrofoon in de lijst: de oortjes houden', async () => {

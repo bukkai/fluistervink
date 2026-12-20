@@ -57,6 +57,8 @@ export const STORAGE_KEYS = {
   oldDevSchermUit: 'fluistervink.dev.schermUit',
   /** Oude ontwikkeloptie "knop op de oortjes", eenmalig overgenomen (screenOff.svelte.ts) */
   oldDevOortjesKnop: 'fluistervink.dev.oortjesKnop',
+  /** Oude ontwikkeloptie "microfoon van de oortjes", eenmalig overgenomen (earbudMicrophone.ts) */
+  oldDevOortjesMicrofoon: 'fluistervink.dev.oortjesMicrofoon',
 } as const;
 
 /** Voorvoegsel van de keuzes bij Instellingen; erachter komt de naam (preferences.ts) */

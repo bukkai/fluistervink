@@ -208,7 +208,8 @@ function onVisibility() {
 
 /** Microfoon aan, meter en eerste stuk starten. Gooit als de microfoon niet aangaat. */
 async function openMic(): Promise<void> {
-  stream = await openMicrophone();
+  // Doorluisteren altijd met de telefoon, ook met de oortjes-keuze aan
+  stream = await openMicrophone({ phoneOnly: true });
   noteMicrophone(stream, 'trektel');
   const opened = stream;
   opened.getAudioTracks?.()[0]?.addEventListener('ended', () => onTrackEnded(opened));
