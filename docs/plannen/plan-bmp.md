@@ -99,9 +99,9 @@ Aan de helpdesk (`helpdesk@sovon.nl`) of de landelijke BMP-coördinator. De eige
 5. Hoe precies moet een stip zijn voor Autocluster? Wat is een acceptabele afwijking?
 6. Hoe staan ze tegenover een tweede app naast Avimap? Is er een API in de maak, of is er een kanaal voor makers van apps?
 
-### Concept-mail (11 dec, nog niet verstuurd)
+### Concept-mail (11 dec, verstuurd 20 dec)
 
-De eigenaar stuurt hem zelf, als het zover is; het plot nog invullen.
+De eigenaar heeft hem op 20 dec zelf verstuurd; wacht op het antwoord van Sovon.
 
 > **Aan:** helpdesk@sovon.nl
 > **Onderwerp:** BMP-waarnemingen inspreken en aanleveren: vragen over import
