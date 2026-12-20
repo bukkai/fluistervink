@@ -85,7 +85,7 @@ Alleen op de telefoon na te gaan: of Android de toestemming echt vraagt en weer 
 
 Na stap 1 een debug-APK in `apk/` (de vorige weg), via Drive naar de eigenaar. De webcode van stap 2 en 3 is pas na de merge live op de beta; de APK laadt de beta-webcode.
 
-De afvinklijst staat in `docs/plannen/draaiboek-testen.md`, kopje Microfoon van de oortjes (20 dec, na de merge van stap 1–3).
+Liever een beta-AAB via Actions (Run workflow, zonder tag) in de interne test dan een debug-APK: alleen de eigenaar zit in de interne test. De afvinklijst staat in `docs/plannen/draaiboek-testen.md`, kopje Microfoon van de oortjes (20 dec, na de merge van stap 1–3).
 
 ## Daarna, apart
 

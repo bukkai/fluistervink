@@ -12,7 +12,7 @@ Op 18 dec leeggemaakt: alles is getest, of wordt vanzelf getest door de testers 
 - [ ] Een paar opnames met de knop op het scherm, meteen na de druk de soortnaam: is het eerste woord erbij? In Developer staat bij die uitspraken `preRollMs`.
 - [ ] Met het scherm uit (na de fix van 18 dec): sessiescherm open, scherm op slot, na een halve minuut met de volumeknop inspreken. In Developer staat dan `screen_off_vooropname_start` en bij de opname `preRollMs: 500`. Op 18 dec hield de webcode de microfoon zelf vast (`screen_off_vooropname_niet_gestart`, `reden: "andere app"`).
 
-**Microfoon van de oortjes** (keuze sinds #561–#563, 20 dec; `docs/plannen/plan-oortjesmicrofoon.md`, stap 4). Alleen met de debug-APK `apk/fluistervink-0.9+oortjesmicrofoon-beta.apk` (of de beta na de volgende tag): de beta uit Play toont de keuze nog niet. Oortjes met microfoon (XM5).
+**Microfoon van de oortjes** (keuze sinds #561–#563, 20 dec; `docs/plannen/plan-oortjesmicrofoon.md`, stap 4). Met de beta-AAB van 20 dec (Actions, zonder tag, op `a39539c`) in de interne test; de beta van v0.9 toont de keuze nog niet. Oortjes met microfoon (XM5).
 
 - [ ] Instellingen → Veld: "Microfoon van de oortjes" staat er, standaard uit, met de uitleg (beste binnen en zonder wind).
 - [ ] Aanzetten: Android vraagt "Apparaten in de buurt". **Weigeren:** de keuze springt terug naar uit, met "Zonder toestemming voor Apparaten in de buurt …".
