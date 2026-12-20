@@ -25,8 +25,10 @@ public class VersiePlugin extends Plugin {
      *   het claimen (WandelingService.CLAIM_ECHO_MS, #461)
      * - `plekKiezen`: BestandPlugin.opslaan opent met `kiezen` ook op
      *   Android 10 en nieuwer het "Opslaan als"-venster
+     * - `oortjesMicrofoon`: ook de stabiele build mag "Apparaten in de buurt"
+     *   vragen (MicrofoonPlugin), zodat de WebView de oortjes ziet
      */
-    static final String[] MOGELIJKHEDEN = { "oortjesNaClaim", "plekKiezen" };
+    static final String[] MOGELIJKHEDEN = { "oortjesNaClaim", "plekKiezen", "oortjesMicrofoon" };
 
     @PluginMethod
     public void info(PluginCall call) {

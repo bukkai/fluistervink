@@ -18,8 +18,9 @@ import com.getcapacitor.annotation.PermissionCallback;
  * Welke microfoons er zijn (src/lib/recording/microphone.ts). De webcode kiest zelf met
  * getUserMedia, maar de WebView toont de microfoon van Bluetooth-oortjes pas
  * als de app de toestemming "Apparaten in de buurt" (BLUETOOTH_CONNECT,
- * Android 12+) heeft. Die vraagt de app alleen bij de proef "Microfoon van de
- * oortjes" (ontwikkeloptie, feedback 17 nov: telefoon in de broekzak).
+ * Android 12+) heeft. Die vraagt de app alleen bij de keuze "Microfoon van de
+ * oortjes" (feedback 17 nov: telefoon in de broekzak;
+ * docs/plannen/plan-oortjesmicrofoon.md).
  */
 @CapacitorPlugin(
     name = "Microfoon",

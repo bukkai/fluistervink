@@ -279,8 +279,10 @@ const Versie = registerPlugin<VersiePlugin>('Versie');
  *   koptelefoon kort na het claimen (sinds de app-versie na v0.8, #461)
  * - `plekKiezen`: bij opslaan zelf de plek kiezen, ook op Android 10 en
  *   nieuwer (BestandPlugin.java, `kiezen`; sinds de app-versie na v0.8)
+ * - `oortjesMicrofoon`: ook de stabiele app mag "Apparaten in de buurt"
+ *   vragen, voor de microfoon van de oortjes (MicrofoonPlugin.java)
  */
-export type NativeCapability = 'oortjesNaClaim' | 'plekKiezen';
+export type NativeCapability = 'oortjesNaClaim' | 'plekKiezen' | 'oortjesMicrofoon';
 
 let capabilities: readonly string[] = [];
 
