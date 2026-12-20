@@ -34,7 +34,6 @@ Per stap staat wie hem doet:
 
 ### Nu (december)
 
-- **Jij, testen — broedcodes inspreken:** `broedcodes` aan, en "paartje wilde eenden", "koolmees vliegt de nestkast in", "kievit met afleidingsgedrag". Worden ze verstaan, en staan de codes bovenaan bij gedrag?
 - **Jij, regelen — de testersroute met het tweede account** (stond op 14 dec): testprogramma verlaten, productie installeren, lid van `fluistervink-testers` en tester van "Flierefluiters"; biedt Play "Bijwerken" naar de beta aan, en komt de back-up terug? `docs/plannen/plan-testers.md`, `docs/plannen/lancering.md`, punt 6
 - **Samen, nagaan — een week Mistral** (vanaf 24 dec): `transcription.model`, correcties en `stt_terugval` op Developer; `npm run feedback -- pull` (is er audio van Kees en van de TestFlight-testers voor het wake word?).
 - **Jij, beslissen — microfoon van de oortjes:** gaat hij als keuze (standaard uit) mee met de volgende app-versie, en moet de trektelling in de service hem ook gebruiken? `docs/vrijgave.md`, Microfoon van de oortjes
@@ -56,6 +55,7 @@ Per stap staat wie hem doet:
 
 ### Half januari, vóór de tuintelling
 
+- **Samen, nagaan — broedcodes na het antwoord van Sovon** (vanaf 20 jan): het inspreken is gedaan (20 dec); kijk of Sovon antwoordt en wat dat voor "extra waarneming" betekent. `docs/plannen/plan-bmp.md`
 - **Jij, testen — een proeftelling bij het raam** met de tuintelmodus. `docs/plannen/plan-tuintelling.md`
 - **Samen — release naar stable vóór 22 jan** (`docs/draaiboek-uitbrengen.md`), daarna de kwaliteitsronde op de beta (skill `audit`).
 - **Jij, regelen — rond 22 jan de limieten ophogen** bij OpenAI, Anthropic en Mistral; samen de volgorde van de vaste soorten vergelijken met het formulier van Vogelbescherming.
