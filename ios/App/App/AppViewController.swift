@@ -14,6 +14,7 @@ class AppViewController: CAPBridgeViewController {
         bridge?.registerPluginInstance(LocatiePlugin())
         bridge?.registerPluginInstance(BestandPlugin())
         bridge?.registerPluginInstance(SprekenPlugin())
+        bridge?.registerPluginInstance(SnelkoppelingPlugin())
 
         // Dialogen met knoppen in de taal van de app (Dialogen.swift)
         if let capacitor = webView?.uiDelegate as? WebViewDelegationHandler {
