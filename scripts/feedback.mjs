@@ -5,12 +5,12 @@
 //   npm run feedback -- pull     nieuwe en gewijzigde sessies en opnames ophalen
 //   npm run feedback -- notes    nieuwe feedback als Markdown, nieuwste eerst (--alle: ook verwerkte)
 //   npm run feedback -- verwerkt   wat `notes` net toonde als verwerkt markeren
-//   npm run feedback -- naam [<installatie> <naam>]   een naam bij een installatie zetten (zonder
-//                                naam: weghalen; zonder alles: de lijst tonen)
+//   npm run feedback -- naam <installatie> [<naam>]   een naam bij een installatie zetten, zoals
+//                                "Naam" op Developer (zonder naam: weghalen)
 //   npm run feedback -- wipe <tester>   alles van een tester wissen, online en hier
 //
-// Namen staan alleen in .testers.json (niet in git, de repo is publiek) en
-// verschijnen achter de installatie in de uitvoer van `pull` en `notes`.
+// Namen komen van de proxy (Developer, `label`) en verschijnen achter de
+// installatie in de uitvoer van `pull` en `notes`: "Anna (app-1234)".
 //
 // Na `pull` staat er per tester een export in testset/feedback/<tester>.json,
 // in hetzelfde formaat als de JSON-export van de app (met de opnames die er
@@ -52,34 +52,6 @@ async function ownerCode(config) {
   return code;
 }
 
-/** Naam achter een installatie, als de eigenaar er een gaf: "Anna (app-1234)" */
-function labelled(tester) {
-  const name = readJson(CONFIG, {}).names?.[tester];
-  return name ? `${name} (${tester})` : tester;
-}
-
-/** `naam`: een naam bij een installatie bewaren, weghalen of alle namen tonen. */
-function setName(tester, ...rest) {
-  const config = readJson(CONFIG, { testers: {} });
-  const names = { ...config.names };
-  if (!tester) {
-    const entries = Object.entries(names);
-    console.log(
-      entries.length ? entries.map(([id, n]) => `${id}: ${n}`).join('\n') : 'Geen namen.',
-    );
-    return;
-  }
-  if (!/^[\w-]+$/.test(tester)) {
-    console.error('Gebruik: npm run feedback -- naam <installatie> [<naam>]');
-    process.exit(1);
-  }
-  const name = rest.join(' ').trim();
-  if (name) names[tester] = name;
-  else delete names[tester];
-  writeJson(CONFIG, { ...config, names }, 0o600);
-  console.log(name ? `${tester}: ${name}` : `${tester}: naam weggehaald`);
-}
-
 /** Verzoeken aan /api/feedback met de code van de eigenaar. */
 async function client() {
   const config = readJson(CONFIG, { testers: {} });
@@ -100,6 +72,41 @@ async function client() {
     return response;
   };
   return { config, code, api };
+}
+
+/**
+ * Namen van installaties, zoals de eigenaar ze op het scherm Developer gaf
+ * (de proxy bewaart ze, `label`) of de installatie zelf opgaf: "Anna (app-1234)".
+ * Lukt het ophalen niet, dan blijft het de kale naam.
+ */
+async function nameFormatter(api) {
+  const names = new Map();
+  try {
+    const { testers } = await (await api('/api/testers')).json();
+    for (const t of testers) {
+      const name = t.label ?? t.displayName;
+      if (name) names.set(t.name, name);
+    }
+  } catch {
+    // Zonder namen werkt de rest gewoon
+  }
+  return (tester) => (names.has(tester) ? `${names.get(tester)} (${tester})` : tester);
+}
+
+/** `naam`: een naam bij een installatie zetten (zonder naam: weghalen), zoals "Naam" op Developer. */
+async function setName(tester, ...rest) {
+  if (!tester || !/^app-[\w-]+$/.test(tester)) {
+    console.error('Gebruik: npm run feedback -- naam <installatie> [<naam>]');
+    process.exit(1);
+  }
+  const { api } = await client();
+  const name = rest.join(' ').trim();
+  const response = await api(
+    `/api/testers?name=${encodeURIComponent(tester)}&label=${encodeURIComponent(name)}`,
+    { method: 'PATCH' },
+  );
+  const { label } = await response.json();
+  console.log(label ? `${tester}: ${label}` : `${tester}: naam weggehaald`);
 }
 
 async function pull() {
@@ -136,6 +143,7 @@ async function pull() {
   }
   writeJson(MANIFEST, manifest);
 
+  const labelled = await nameFormatter(api);
   const testers = combine();
   console.log(`${fetched} nieuw of gewijzigd, ${keys.length} in totaal.`);
   for (const [tester, n] of Object.entries(testers)) {
@@ -194,6 +202,7 @@ function combine() {
  */
 async function notes(all) {
   const { api } = await client();
+  const labelled = await nameFormatter(api);
   const { notes: items } = await (await api('/api/feedback/notes')).json();
   const shown = all ? items : items.filter((n) => !n.processed);
   writeJson(
@@ -273,7 +282,7 @@ const command = process.argv[2];
 if (command === 'pull') await pull();
 else if (command === 'notes') await notes(process.argv.includes('--alle'));
 else if (command === 'verwerkt') await processed();
-else if (command === 'naam') setName(...process.argv.slice(3));
+else if (command === 'naam') await setName(...process.argv.slice(3));
 else if (command === 'wipe') await wipe(process.argv[3]);
 else
   console.log(
