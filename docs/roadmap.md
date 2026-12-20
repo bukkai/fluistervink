@@ -35,7 +35,7 @@ Per stap staat wie hem doet:
 ### Nu (december)
 
 - **Samen, nagaan — een week Mistral** (vanaf 24 dec): `transcription.model`, correcties en `stt_terugval` op Developer; `npm run feedback -- pull` (is er audio van Kees en van de TestFlight-testers voor het wake word?).
-- **Jij, beslissen — microfoon van de oortjes:** gaat hij als keuze (standaard uit) mee met de volgende app-versie, en moet de trektelling in de service hem ook gebruiken? `docs/vrijgave.md`, Microfoon van de oortjes
+- **Samen, bouwen — microfoon van de oortjes als keuze** (besloten 20 dec: standaard uit, trektelling niet): de toestemming terug in de stabiele build, de ontwikkeloptie `oortjesMicrofoon` een keuze bij Instellingen met uitleg (beste binnen en zonder wind), changelog, privacy en de rubriek Gegevensveiligheid in Play nalopen; nieuwe tag. Native: eerst de aanpak voorleggen. `docs/vrijgave.md`, Microfoon van de oortjes
 
 - **Samen, nagaan — de drempel voor spraak in Doorluisteren** (19 dec): meten op de bestaande stukken welke grens echte uitspraken van kuchen en mompelen scheidt, vóór er native code verandert. `docs/plannen/plan-spraakdrempel.md`
 

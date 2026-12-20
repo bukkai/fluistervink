@@ -94,7 +94,7 @@ Opnemen met de microfoon van Bluetooth-oortjes in plaats van die van de telefoon
 - **13 dec, testset op de twee rondes van 21 nov:** geen soortnaam door de microfoon gemist; wat als fout telt in ronde 1 komt door niet nagelopen proefcorrecties. Ronde 2 is één opname van 102 s: alle 9 namen verstaan, maar het model wisselde (1, 6, 9 en 9 van de 9). Welke microfoon gebruikt is, staat niet in die logs.
 - **11 dec, Hatertse Hei:** in de wind slecht verstaan ("Eén meer" voor "één merel"); uitgezet, daarna met de telefoon goed. Buiten blijft de telefoon de standaard (`docs/plannen/plan-spraakherkenning.md`, stap 2b); de oortjes alleen als bewuste keuze.
 - **Oortjes vallen weg (feedback 18 dec):** het sessiescherm zegt dan "Oortjes niet meer verbonden. De telefoon luistert nu." tot ze terug zijn (`microphoneStatus.svelte.ts`, log `mic_oortjes_weg`).
-- **Open vraag:** moet de trektelling in de service ook de oortjes gebruiken (`setPreferredDevice` in `TrektelOpname`, native)?
+- **Besloten 20 dec:** hij gaat als keuze (standaard uit) mee met de volgende app-versie. De trektelling in de service gebruikt de oortjes niet (`setPreferredDevice` in `TrektelOpname` blijft ongemoeid): eerst moet duidelijk zijn waarom de gesproken bevestiging maar de helft van de keren te horen is (vermoeden: Bluetooth schakelt na de opname terug van bellen naar muziek).
 - **Lanceren:** pas als de testset laat zien dat het binnen en zonder wind niet slechter verstaat; plugin in de stabiele build, nieuwe tag, keuze bij Instellingen, standaard uit, met in de uitleg dat hij het beste werkt binnen en zonder wind (buiten de telefoon).
 
 ### Tuintelling (`tuintelling`, #323–#349)
