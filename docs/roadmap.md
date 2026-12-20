@@ -34,7 +34,6 @@ Per stap staat wie hem doet:
 
 ### Nu (december)
 
-- **Jij, regelen — de testersroute met het tweede account** (stond op 14 dec): testprogramma verlaten, productie installeren, lid van `fluistervink-testers` en tester van "Flierefluiters"; biedt Play "Bijwerken" naar de beta aan, en komt de back-up terug? `docs/plannen/plan-testers.md`, `docs/plannen/lancering.md`, punt 6
 - **Samen, nagaan — een week Mistral** (vanaf 24 dec): `transcription.model`, correcties en `stt_terugval` op Developer; `npm run feedback -- pull` (is er audio van Kees en van de TestFlight-testers voor het wake word?).
 - **Jij, beslissen — microfoon van de oortjes:** gaat hij als keuze (standaard uit) mee met de volgende app-versie, en moet de trektelling in de service hem ook gebruiken? `docs/vrijgave.md`, Microfoon van de oortjes
 
