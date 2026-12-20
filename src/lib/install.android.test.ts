@@ -10,6 +10,7 @@ import { playIntegrityToken } from './native';
 vi.mock('./log', () => ({ logEvent: vi.fn() }));
 vi.mock('./native', () => ({
   isAndroidApp: true,
+  isIosApp: false,
   // Google antwoordt nooit
   playIntegrityToken: vi.fn(() => new Promise(() => {})),
 }));

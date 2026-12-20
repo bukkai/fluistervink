@@ -6,6 +6,8 @@ import { alert } from './alert';
 import { guard, guardAi, guardNewInstall, pruneGuardCounts, withinDailyCount } from './guard';
 import {
   deviceOf,
+  fillIosApp,
+  isIosAppRequest,
   fillDevice,
   findInstall,
   getInstall,
@@ -295,7 +297,13 @@ async function install(request: Request, env: WorkerEnv): Promise<Response> {
     const refused = await guardNewInstall(env);
     if (refused) return refused;
     const device = deviceOf(request.headers.get('User-Agent'));
-    await putInstall(env.TESTERS, id, { name, registeredAt: Date.now(), via, device });
+    await putInstall(env.TESTERS, id, {
+      name,
+      registeredAt: Date.now(),
+      via,
+      device,
+      iosApp: isIosAppRequest(request) || undefined,
+    });
   }
   console.log({ tester: name, path: '/api/install', via });
   return json({ token: await signInstallToken(id, env.INSTALL_SECRET), tester: name });
@@ -396,6 +404,7 @@ async function installList(env: WorkerEnv, { strict = false } = {}) {
       registeredAt,
       via,
       device,
+      iosApp,
       blocked,
       hidden,
       hiddenAt,
@@ -408,6 +417,7 @@ async function installList(env: WorkerEnv, { strict = false } = {}) {
       invitedAt: registeredAt,
       via,
       device,
+      iosApp,
       blocked: blocked || undefined,
       hidden: hidden || undefined,
       hiddenAt,
@@ -616,6 +626,13 @@ async function authorize(
       knownBlocked.delete(id);
       // Installaties van vóór het toestel: alsnog, eenmalig, na het antwoord
       const device = deviceOf(request.headers.get('User-Agent'));
+      if (record && !record.iosApp && isIosAppRequest(request)) {
+        ctx.waitUntil(
+          fillIosApp(env.TESTERS, id).catch((error) =>
+            console.error('iPhone-app niet bij te schrijven', error),
+          ),
+        );
+      }
       if (record && !record.device && device) {
         ctx.waitUntil(
           fillDevice(env.TESTERS, id, device).catch((error) =>

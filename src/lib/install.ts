@@ -1,6 +1,6 @@
 import { language, t } from './i18n';
 import { logEvent } from './log';
-import { isAndroidApp, playIntegrityToken } from './native';
+import { isAndroidApp, isIosApp, playIntegrityToken } from './native';
 import { STORAGE_KEYS } from './settings/storageKeys';
 
 // Aanmelden zonder toegangscode (docs/proxy.md). Bij de eerste
@@ -147,7 +147,10 @@ async function call(method: 'GET' | 'POST', body?: object): Promise<unknown> {
   try {
     response = await fetch('/api/install', {
       method,
-      headers: body ? { 'Content-Type': 'application/json' } : {},
+      headers: {
+        ...(body ? { 'Content-Type': 'application/json' } : {}),
+        ...(isIosApp ? { 'X-Fluistervink-App': 'ios' } : {}),
+      },
       body: body && JSON.stringify(body),
       signal: AbortSignal.timeout(30_000),
     });

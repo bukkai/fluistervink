@@ -42,6 +42,11 @@ export interface InstallRecord {
    * van vóór 23 nov 2026 tot hun eerstvolgende verzoek (fillDevice).
    */
   device?: Device;
+  /**
+   * Meldt zich aan vanuit de iPhone-app (kop `X-Fluistervink-App: ios`), niet
+   * vanuit Safari. De aanmelding zelf (Turnstile) is in beide hetzelfde.
+   */
+  iosApp?: true;
   blocked?: boolean;
   /**
    * Uit de lijst op Developer gehaald. Afgesloten: voorgoed (het record blijft
@@ -151,6 +156,19 @@ export async function fillDevice(kv: KVNamespace, id: string, device: Device): P
   const record = await getInstall(kv, id, { fresh: true });
   if (!record || record.device || record.blocked) return;
   await putInstall(kv, id, { ...record, device });
+}
+
+/** Kop waarmee de iPhone-app zich bekendmaakt (src/lib/api.ts, src/lib/install.ts) */
+export const APP_HEADER = 'X-Fluistervink-App';
+
+/** Komt dit verzoek uit de iPhone-app? */
+export const isIosAppRequest = (request: Request) => request.headers.get(APP_HEADER) === 'ios';
+
+/** Zet `iosApp` bij een installatie die het nog niet heeft; verder als `fillDevice`. */
+export async function fillIosApp(kv: KVNamespace, id: string): Promise<void> {
+  const record = await getInstall(kv, id, { fresh: true });
+  if (!record || record.iosApp || record.blocked) return;
+  await putInstall(kv, id, { ...record, iosApp: true });
 }
 
 /**

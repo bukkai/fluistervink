@@ -612,6 +612,33 @@ describe('/api/install (aanmelden zonder code)', () => {
     });
   });
 
+  it('bewaart dat een installatie uit de iPhone-app komt, ook bij een oude installatie', async () => {
+    turnstileAnswers();
+    await call('/api/install', {
+      code: null,
+      method: 'POST',
+      headers: { 'User-Agent': IPHONE, 'X-Fluistervink-App': 'ios' },
+      body: JSON.stringify({ id: ID, turnstile: 'goed' }),
+    });
+    expect((await getInstall(testersKv as never, ID))?.iosApp).toBe(true);
+
+    const OLD = ID.replace('3f9a2b1c', 'aaaaaaaa');
+    await putInstall(testersKv as never, OLD, {
+      name: 'app-aaaaaaaa',
+      registeredAt: 1000,
+      via: 'turnstile',
+      device: 'ios',
+    });
+    const token = await signInstallToken(OLD, INSTALL_SECRET);
+    await call('/api/ping', { code: token, headers: { 'User-Agent': IPHONE } });
+    expect((await getInstall(testersKv as never, OLD))?.iosApp).toBeUndefined();
+    await call('/api/ping', {
+      code: token,
+      headers: { 'User-Agent': IPHONE, 'X-Fluistervink-App': 'ios' },
+    });
+    expect((await getInstall(testersKv as never, OLD, { fresh: true }))?.iosApp).toBe(true);
+  });
+
   it('schrijft geen toestel bij een afgesloten installatie (die blijft dicht)', async () => {
     await putInstall(testersKv as never, ID, {
       name: 'app-3f9a2b1c',
