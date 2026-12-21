@@ -44,7 +44,6 @@ De documenten zijn in twee groepen verdeeld:
 | `plan-tuintelling.md` | Nationale Tuinvogeltelling (29–31 jan 2027): voor iedereen aan van 22 t/m 31 jan, niet actief gepromoot (besloten 17 dec) |
 | `plan-insecten.md` | insecten inspreken: vangnet per groep met opzoeken (nu), korte lijst opvallende soorten in de prompt (april); laag 1 gebouwd als ontwikkeloptie `insecten` (22 nov) |
 | `plan-spraakherkenning.md` | de spraakherkenning beter maken (doel: vier keer minder gemiste soortnamen); alle stappen geprobeerd, de vooropname loopt nog |
-| `plan-spraakdrempel.md` | de drempel voor spraak in Doorluisteren: stukken met alleen kuchen of mompelen niet naar de spraakherkenning; eerst meten op bestaande stukken |
 | `plan-oortjesmicrofoon.md` | de microfoon van de oortjes als keuze bij Instellingen (standaard uit, Android); stap 1–3 gemerged 20 dec, nu de afvinklijst |
 | `plan-mistral-uitrol.md` | Mistral voor iedereen sinds 17 dec; nog de teksten in Play en een week cijfers volgen |
 | `plan-robuustheid.md` | edge cases die een tester zou proberen; code klaar, nog een paar gevallen op de telefoon en in de testset |
@@ -81,6 +80,7 @@ Afgerond, alleen nog om terug te lezen.
 - `archief/plan-capacitor.md`: de native laag (Android-app om de webcode heen).
 - `archief/roadmap-android.md`: vogelen zonder naar de telefoon te kijken, vijf stappen; wat openstaat, staat in `vrijgave.md` en `plannen/plan-wakeword.md`.
 - `archief/plan-trektelmodus.md`: Doorluisteren (trektelling), ook met het scherm uit.
+- `archief/plan-spraakdrempel.md`: de drempel voor spraak in Doorluisteren; gemeten en zo gelaten (afgesloten 21 dec).
 - `archief/plan-laagdrempelig.md`: aanmelden zonder code; het instellen staat in `proxy.md`.
 - `archief/draaiboek-thuis.md`, `archief/draaiboek-buiten.md`, `archief/draaiboek-release.md`: de proeven van 22–24 nov met hun uitslag; wat over was, ging naar `plannen/draaiboek-testen.md` (25 nov).
 - `archief/draaiboek-telling.md`: trektelling met het scherm uit en tuintelling op de telefoon (afgerond 23 nov).

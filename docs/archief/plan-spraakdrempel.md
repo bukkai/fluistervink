@@ -1,6 +1,6 @@
 # Plan: de drempel voor spraak in Doorluisteren
 
-19 dec 2026. Status: stap 1 en 3 gemeten op 21 dec (zie Uitslag), nog niets gebouwd. Ontstaan uit de tuintelling van 19 dec (een uur in de tuin, Mistral).
+19 dec 2026. Status: stap 1 en 3 gemeten op 21 dec (zie Uitslag), niets gebouwd. **Afgesloten op 21 dec:** de eigenaar laat de drempel zoals hij is. Ontstaan uit de tuintelling van 19 dec (een uur in de tuin, Mistral).
 
 ## Wat er gebeurde
 
