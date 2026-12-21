@@ -33,6 +33,14 @@ export interface ChangelogEntry {
 // staat in git (vóór de PR "Lanceringsdag").
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: '2026-12-21',
+    topics: {
+      Doorluisteren: [
+        'Verplaatste je je tijdens het doorluisteren, bijvoorbeeld op de fiets, dan konden eerdere waarnemingen de plek van een later moment krijgen. Dat gebeurt niet meer.',
+      ],
+    },
+  },
+  {
     date: '2026-12-20', // datum aanpassen aan de merge
     topics: {
       Inspreken: [

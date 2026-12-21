@@ -110,7 +110,7 @@ describe('plek van trektelstukken', () => {
     const notTrektel = await chunk(4, { trektel: undefined, position: fix(200, 4) });
     const searching = await chunk(5, { positionLookup: undefined });
 
-    const better = fix(9, 30);
+    const better = fix(9, 3.5);
     await noteTrektelFix(better);
 
     const get = async (id: string) => (await db.utterances.get(id))!;
@@ -137,9 +137,9 @@ describe('plek van trektelstukken', () => {
     attachArea.mockImplementationOnce(
       () => new Promise<boolean>((resolve) => (release = () => resolve(true))),
     );
-    const coarse = noteTrektelFix(fix(40, 10));
+    const coarse = noteTrektelFix(fix(40, 2.5));
     await vi.waitFor(() => expect(attachArea).toHaveBeenCalledTimes(1));
-    const better = fix(8, 11);
+    const better = fix(8, 2.6);
     await noteTrektelFix(better);
     release();
     await coarse;
@@ -147,6 +147,28 @@ describe('plek van trektelstukken', () => {
     expect((await db.utterances.get(first))?.position).toEqual(better);
     expect((await db.utterances.get(second))?.position).toEqual(better);
     expect((await db.observations.get('obs-' + second))?.position).toEqual(better);
+  });
+
+  it('op de fiets (21 dec): een latere meting elders verschuift eerdere stukken niet', async () => {
+    startTrektelPosition(SESSION, START, fix(10, 0));
+    const earlier = await chunk(1, { position: fix(10, 0) });
+    const unplaced = await chunk(2);
+    // Een kwartier later en ruim een kilometer verder, nauwkeuriger
+    const elsewhere = { ...fix(2, 15), lat: 52.112 };
+    await noteTrektelFix(elsewhere);
+
+    expect((await db.utterances.get(earlier))?.position).toEqual(fix(10, 0));
+    expect((await db.observations.get('obs-' + earlier))?.position).toEqual(fix(10, 0));
+    expect((await db.utterances.get(unplaced))?.position).toBeUndefined();
+    // Nieuwe stukken krijgen wel de nieuwe plek
+    expect(trektelLookup(SESSION)?.position).toEqual(elsewhere);
+  });
+
+  it('ergens anders: ook een grovere meting wordt de plek van nieuwe stukken', async () => {
+    startTrektelPosition(SESSION, START, fix(10, 0));
+    const elsewhere = { ...fix(60, 5), lat: 52.112 };
+    await noteTrektelFix(elsewhere);
+    expect(trektelLookup(SESSION)?.position).toEqual(elsewhere);
   });
 
   it('met de hand gezet blijft staan; een gezegde plek wordt opnieuw uitgerekend', async () => {

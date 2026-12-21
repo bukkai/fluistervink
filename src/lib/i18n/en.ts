@@ -311,7 +311,7 @@ export const en: Dictionary = {
   'trektel.wayPressText': 'you press the button for each sighting and speak it.',
   'trektel.wayListen': 'Continuous listening:',
   'trektel.wayListenText':
-    'the microphone stays on and the app processes everything you say, without pressing. Handy when you count from one spot, such as migration counts, in a hide or by a lake. Stay in the same spot: all pieces get the same location. Uses more battery.',
+    'the microphone stays on and the app processes everything you say, without pressing. Handy when you count from one spot, such as migration counts, in a hide or by a lake. Stay in the same spot; on the move, for example cycling, the normal button works better. Uses more battery.',
   'trektel.hint':
     'Turn this on and a "Start listening" button appears during a session. The normal button keeps working too.',
   'trektel.more1':

@@ -305,7 +305,7 @@ export const nl = {
   'trektel.wayPressText': 'voor elke waarneming druk je op de knop en spreek je hem in.',
   'trektel.wayListen': 'Doorluisteren:',
   'trektel.wayListenText':
-    'de microfoon blijft aan en de app verwerkt alles wat je zegt, zonder drukken. Handig als je op één plek telt, zoals trektellen, in een vogelhut of bij een plas. Blijf dan op dezelfde plek: alle stukken krijgen dezelfde plek. Kost meer accu.',
+    'de microfoon blijft aan en de app verwerkt alles wat je zegt, zonder drukken. Handig als je op één plek telt, zoals trektellen, in een vogelhut of bij een plas. Blijf dan op dezelfde plek; onderweg, bijvoorbeeld op de fiets, werkt de gewone knop beter. Kost meer accu.',
   'trektel.hint':
     'Zet je dit aan, dan verschijnt tijdens een sessie de knop "Doorluisteren starten". De gewone knop blijft ook werken.',
   'trektel.more1':

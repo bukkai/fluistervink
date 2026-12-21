@@ -592,7 +592,9 @@ describe('plek die later komt (GPS zonder fix)', () => {
   });
 
   it('eerdere uitspraken zonder plek krijgen de eerste meting alsnog', async () => {
-    const trektel = await unplaced(3, { trektel: true });
+    const trektel = await unplaced(1.5, { trektel: true });
+    // Langer geleden: misschien fietste je, dus geen precieze plek
+    const trektelEarlier = await unplaced(5, { trektel: true });
     const walking = await unplaced(2);
     const tooOld = await unplaced(20);
     // Nog aan het zoeken: die krijgt zijn eigen meting
@@ -609,9 +611,11 @@ describe('plek die later komt (GPS zonder fix)', () => {
       searching,
       otherSession,
     ]);
-    // Trektelling: je stond stil, de plek klopt
+    // Trektelstuk van kort ervoor: de plek klopt
     expect(t?.position).toEqual(FIX);
-    expect(t?.positionLookup).toMatchObject({ source: 'later', waitMs: 3 * 60_000 });
+    expect(t?.positionLookup).toMatchObject({ source: 'later', waitMs: 1.5 * 60_000 });
+    expect((await db.utterances.get(trektelEarlier))?.position?.accuracy).toBe(7 + 420);
+
     // Lopend: zo ver kun je in 2 minuten zijn (1,4 m/s)
     expect(w?.position?.accuracy).toBe(7 + 168);
     expect(old?.position).toBeUndefined();
