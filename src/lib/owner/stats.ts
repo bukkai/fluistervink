@@ -608,7 +608,6 @@ export const SUMMARY_SETTINGS = [
   'exportHerinnering',
   'ebird',
   'volumeknop',
-  'gesproken',
   'schermAan',
   'schermUit',
   'oortjesKnop',
@@ -783,7 +782,6 @@ export function perSessionKind(
 /** Keuzes die alleen de app heeft (volumeknop, oortjes, service), niet de browser */
 export const APP_ONLY_SETTINGS: readonly SummarySetting[] = [
   'volumeknop',
-  'gesproken',
   'schermUit',
   'oortjesKnop',
   'oortjesMicrofoon',

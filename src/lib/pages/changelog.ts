@@ -35,6 +35,9 @@ export const CHANGELOG: ChangelogEntry[] = [
   {
     date: '2026-12-21',
     topics: {
+      Inspreken: [
+        'De gesproken bevestiging in de koptelefoon (een proef) is weg: hij was te vaak niet te horen. De app bevestigt met trillen, zoals altijd.',
+      ],
       Doorluisteren: [
         'Verplaatste je je tijdens het doorluisteren, bijvoorbeeld op de fiets, dan konden eerdere waarnemingen de plek van een later moment krijgen. Dat gebeurt niet meer.',
       ],

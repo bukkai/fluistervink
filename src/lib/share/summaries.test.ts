@@ -94,7 +94,6 @@ describe('summarize', () => {
     localStorage.setItem('fluistervink.pref.zeldzaamOnzeker', '1');
     // Bestaat in de browser niet (alleen de Android-app)
     localStorage.setItem('fluistervink.pref.volumeknop', '0');
-    localStorage.setItem('fluistervink.pref.gesproken', '1');
     localStorage.setItem('fluistervink.pref.schermUit', '1');
     // Ontwikkelopties gaan niet mee
     localStorage.setItem('fluistervink.dev.insecten', '1');

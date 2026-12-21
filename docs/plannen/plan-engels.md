@@ -44,7 +44,6 @@ Een tweede app is pas zinnig als het merk in het buitenland echt niet werkt. Dat
   - `src/lib/recording/spokenPlace.ts`: "500 meter ten zuiden", "honderd meter". In het Engels "500 metres south", maar ook yards en miles.
   - "feedback" aan het begin van een uitspraak (`interpret.ts`): in het Engels hetzelfde woord, dus dat werkt toevallig; de rest van die code nalopen.
   - `findVagrant` en de zeldzame andere dieren zoeken op Nederlandse namen en meervouden ("korenwolven"); Engelse meervouden zijn anders ("geese", "mice").
-  - De gesproken bevestiging (`src/lib/recording/spoken.ts`): de stem moet Engels zijn en de zinnen ook.
 - **Trillen** is taalloos: dat werkt meteen.
 
 ### 3. Exporteren

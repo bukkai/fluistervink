@@ -63,9 +63,8 @@
         sessie niet vanzelf uit en blijft de volumeknop werken. Of zet "Opnemen met het scherm uit"
         aan: dan werkt de volumeknop ook met het scherm uit en de telefoon in je zak, en blijft
         Doorluisteren werken. Daaronder kun je ook de knop op je oortjes een opname laten starten en
-        stoppen (in de nieuwste versie van de app). Met oortjes in kan de app na het trillen ook
-        zeggen wat hij heeft vastgelegd (een proef, aan te zetten bij Instellingen). Snel beginnen:
-        houd het pictogram van Fluistervink ingedrukt en kies "Begin met vogelen".
+        stoppen (in de nieuwste versie van de app). Snel beginnen: houd het pictogram van
+        Fluistervink ingedrukt en kies "Begin met vogelen".
       </p>
       <p>
         Opnemen met de microfoon van je oortjes kan ook, als keuze bij Instellingen (in de nieuwste

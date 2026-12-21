@@ -101,6 +101,9 @@ export function checkSummary(body: unknown): SessionSummary | null {
     return null;
   }
   // Afwijkende keuzes: mag ontbreken (oudere app), anders alleen bekende namen, elk één keer
+  if (Array.isArray(b.settings)) {
+    b.settings = b.settings.filter((s) => !RETIRED_SETTINGS.includes(s as string));
+  }
   if (b.settings !== undefined) {
     const settings = b.settings;
     if (!Array.isArray(settings)) return null;
@@ -111,6 +114,9 @@ export function checkSummary(body: unknown): SessionSummary | null {
   if (b.spread !== undefined && !SESSION_SPREADS.includes(b.spread as SessionSpread)) return null;
   return b as unknown as SessionSummary;
 }
+
+/** Keuzes die niet meer bestaan: een oudere app stuurt ze nog mee, dus niet weigeren */
+const RETIRED_SETTINGS = ['gesproken'];
 
 /** Vaste volgorde, zodat dezelfde keuzes altijd dezelfde tekst geven */
 const settingsText = (settings: SummarySetting[] | undefined) =>

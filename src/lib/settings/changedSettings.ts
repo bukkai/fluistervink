@@ -1,14 +1,13 @@
 // Welke keuzes bij Instellingen anders staan dan standaard, voor de anonieme
 // cijfers per sessie (summaries.ts). Alleen de namen, en alleen keuzes die
-// het toestel heeft: in de browser bestaan de volumeknop, de gesproken
-// bevestiging en opnemen met het scherm uit niet, dus die gaan nooit mee.
+// het toestel heeft: in de browser bestaan de volumeknop en
+// opnemen met het scherm uit niet, dus die gaan nooit mee.
 
 import {
   earbudButtonSupported,
   isAndroidApp,
   nativeCan,
   screenOffSupported,
-  speechSupported,
   volumeKeySupported,
 } from '../native';
 import { PREFERENCES, preferenceDefault, preferenceOn, type Preference } from './preferences';
@@ -27,7 +26,6 @@ export const PREFERENCE_AVAILABLE: Record<Preference, boolean> = {
   exportHerinnering: true,
   ebird: true,
   volumeknop: volumeKeySupported,
-  gesproken: speechSupported,
   schermAan: wakeLockSupported,
   schermUit: screenOffSupported,
   get oortjesKnop() {

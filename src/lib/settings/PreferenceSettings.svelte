@@ -1,7 +1,6 @@
 <script lang="ts">
   import { t, type Key } from '../i18n';
-  // Keuzes voor iedereen (preferences.ts); eBird en de gesproken bevestiging
-  // staan standaard uit
+  // Keuzes voor iedereen (preferences.ts)
   import { PREFERENCE_AVAILABLE } from './changedSettings';
   import {
     preferenceOn,
@@ -46,11 +45,6 @@
       group: 'field',
       hint: 'prefs.volumeknopHint',
       more: 'prefs.volumeknopMore',
-    },
-    {
-      preference: 'gesproken',
-      group: 'field',
-      hint: 'prefs.gesprokenHint',
     },
     { preference: 'schermAan', group: 'field' },
     { preference: 'schermUit', group: 'field' },

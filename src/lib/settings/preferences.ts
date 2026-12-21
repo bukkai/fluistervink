@@ -1,10 +1,9 @@
 import { PREFERENCE_PREFIX, PREFERENCE_SINCE_SUFFIX } from './storageKeys';
 // Gewone keuzes bij Instellingen (eerst ontwikkelopties, voor iedereen sinds
-// 11 nov; andere soortgroepen, de volumeknop en de gesproken bevestiging sinds
+// 11 nov; andere soortgroepen en de volumeknop sinds
 // 16 nov; de samenvatting van een sessie is sinds 16 nov geen keuze meer).
 // De meeste staan standaard aan; `OFF_BY_DEFAULT` niet: wie geen eBird
-// gebruikt, mag er niets van merken (docs/archief/plan-ebird.md, punt 8), en de
-// gesproken bevestiging is nog een proef; het scherm aan houden kost accu;
+// gebruikt, mag er niets van merken (docs/archief/plan-ebird.md, punt 8); het scherm aan houden kost accu;
 // opnemen met het scherm uit (ontwikkeloptie tot v0.7, 24 nov) neemt de
 // volumeknop over, ook met het scherm uit; de knop op de oortjes (ontwikkeloptie
 // tot 10 dec) claimt de mediaknop, wat een muziek- of podcastapp kan storen. Per telefoon in localStorage; alleen
@@ -19,7 +18,6 @@ export const PREFERENCES = [
   'exportHerinnering',
   'ebird',
   'volumeknop',
-  'gesproken',
   'schermAan',
   'schermUit',
   'oortjesKnop',
@@ -36,7 +34,6 @@ export type SettingsGroup = 'understanding' | 'field' | 'review';
 
 const OFF_BY_DEFAULT: readonly Preference[] = [
   'ebird',
-  'gesproken',
   'schermAan',
   'schermUit',
   'oortjesKnop',

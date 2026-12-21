@@ -12,8 +12,8 @@ import com.getcapacitor.CapacitorWebView;
  *
  * Chromium zet de pagina een minuut nadat de WebView meldt dat hij niet meer
  * in beeld is stil (Page Lifecycle "freeze"); de stukken van een trektelling
- * worden dan pas bij het ontgrendelen verwerkt, zonder tril of gesproken
- * bevestiging (gemeten 18 en 19 nov, `page_frozen`). Een hogere voorrang voor
+ * worden dan pas bij het ontgrendelen verwerkt, zonder tril
+ * (gemeten 18 en 19 nov, `page_frozen`). Een hogere voorrang voor
  * het proces van de WebView (`setRendererPriorityPolicy`) hielp niet: het is
  * Chromium zelf, niet Android. De WebView hoort van het vergrendelen via
  * `onWindowVisibilityChanged`; zolang `zichtbaarHouden` aan staat, geven we

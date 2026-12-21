@@ -26,7 +26,7 @@ Alles wat op `main` staat zonder schakelaar. Testers krijgen het met de volgende
 | Easter eggs: toch een buizerd, de lifer (#350) | | |
 | Scherm aan houden tijdens een sessie (#328) | draaiboek thuis D | |
 | Trektelmodus zonder "proef" (#320) | | |
-| Gesproken bevestiging: blijft een **proef** bij Instellingen, standaard uit | met oortjes en het scherm aan | het probleem van 24 nov zat waarschijnlijk in de knop op de oortjes (#372), die niet meegaat; de Engelse stem is native en wacht op het Engels |
+| Gesproken bevestiging: **weggehaald** op 21 dec (was een proef bij Instellingen) | | te vaak niet te horen terwijl de app dacht dat hij sprak (21 dec met de XM5: de eerste tien niet), en dat was uit het log niet te zien |
 
 **Met v0.7 (#374), de nieuwe app-versie voor productie:** opnemen met het scherm uit, als keuze bij Instellingen (standaard uit): de volumeknop werkt dan ook met het scherm uit, en een trektelling telt door in de service. Getest: een lange telling (24 nov, ~10% accu per uur, geen gaten), bellen en Merlin met de service (dezelfde pauze bij een andere app, met het scherm aan of uit). De knop op de oortjes gaat niet mee (hieronder).
 
@@ -94,7 +94,7 @@ Opnemen met de microfoon van Bluetooth-oortjes in plaats van die van de telefoon
 - **13 dec, testset op de twee rondes van 21 nov:** geen soortnaam door de microfoon gemist; wat als fout telt in ronde 1 komt door niet nagelopen proefcorrecties. Ronde 2 is één opname van 102 s: alle 9 namen verstaan, maar het model wisselde (1, 6, 9 en 9 van de 9). Welke microfoon gebruikt is, staat niet in die logs.
 - **11 dec, Hatertse Hei:** in de wind slecht verstaan ("Eén meer" voor "één merel"); uitgezet, daarna met de telefoon goed. Buiten blijft de telefoon de standaard (`docs/plannen/plan-spraakherkenning.md`, stap 2b); de oortjes alleen als bewuste keuze.
 - **Oortjes vallen weg (feedback 18 dec):** het sessiescherm zegt dan "Oortjes niet meer verbonden. De telefoon luistert nu." tot ze terug zijn (`microphoneStatus.svelte.ts`, log `mic_oortjes_weg`).
-- **Besloten 20 dec:** hij gaat als keuze (standaard uit) mee met de volgende app-versie. De trektelling in de service gebruikt de oortjes niet (`setPreferredDevice` in `TrektelOpname` blijft ongemoeid): eerst moet duidelijk zijn waarom de gesproken bevestiging maar de helft van de keren te horen is (vermoeden: Bluetooth schakelt na de opname terug van bellen naar muziek).
+- **Besloten 20 dec:** hij gaat als keuze (standaard uit) mee met de volgende app-versie. De trektelling in de service gebruikt de oortjes niet (`setPreferredDevice` in `TrektelOpname` blijft ongemoeid): eerst moet duidelijk zijn waarom de gesproken bevestiging maar de helft van de keren te horen is (vermoeden: Bluetooth schakelt na de opname terug van bellen naar muziek). Op 21 dec is de gesproken bevestiging helemaal weggehaald.
 - **Lanceren:** besloten op 20 dec, zonder te wachten op de testset: als keuze bij Instellingen, standaard uit, mee met de volgende app-versie (nieuwe tag `v0.*`). In de uitleg staat dat hij het beste werkt binnen en zonder wind (buiten de telefoon). Doorluisteren en opnemen met het scherm uit gebruiken altijd de telefoon; de trektelling in de service ook. Uitwerking en stappen: `docs/plannen/plan-oortjesmicrofoon.md`.
 
 ### Tuintelling (`tuintelling`, #323–#349)
@@ -126,7 +126,7 @@ Alle broedcodes van Sovon als gedrag, voor een broedvogelkartering (`docs/planne
 
 Schermen en inspreken in het Engels (`docs/plannen/plan-engels.md`).
 
-- **Soort:** web, eigen prompt; de Engelse stem van de gesproken bevestiging is native.
+- **Soort:** web, eigen prompt.
 - **Nog testen:** stap 4, een Engelse testset met Engelstalige sprekers.
 - **Lanceren:** een taalkeuze bij Instellingen; pas na de betaalde laag (`docs/roadmap.md`, Engels).
 

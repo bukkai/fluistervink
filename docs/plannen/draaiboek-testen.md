@@ -13,7 +13,6 @@ Op 18 dec leeggemaakt: alles is getest, of wordt vanzelf getest door de testers 
 
 **Microfoon van de oortjes** (keuze sinds #561–#563, 20 dec; `docs/plannen/plan-oortjesmicrofoon.md`, stap 4). Met de beta-AAB van 20 dec (Actions, zonder tag, op `a39539c`) in de interne test; de beta van v0.9 toont de keuze nog niet. Oortjes met microfoon (XM5). Instellen, weigeren en toestaan werken, en ook de rest van de proef binnen (21 dec).
 
-- [ ] Keuze aan, nieuwe sessie, tien zinnen zonder iets aan de koptelefoon te doen: hoor je de bevestiging vanaf de eerste? (21 dec: de eerste tien niet, na uit en aan wel.)
 - [ ] Een korte wandeling buiten met de keuze aan: verstaat hij het in de wind slechter dan de telefoon (zoals op 11 dec)?
 
 ## Niet in dit draaiboek
