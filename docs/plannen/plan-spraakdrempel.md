@@ -1,6 +1,6 @@
 # Plan: de drempel voor spraak in Doorluisteren
 
-19 dec 2026. Status: idee, nog niets gebouwd. Ontstaan uit de tuintelling van 19 dec (een uur in de tuin, Mistral).
+19 dec 2026. Status: stap 1 en 3 gemeten op 21 dec (zie Uitslag), nog niets gebouwd. Ontstaan uit de tuintelling van 19 dec (een uur in de tuin, Mistral).
 
 ## Wat er gebeurde
 
@@ -11,6 +11,23 @@ Twee maatregelen zijn al klaar of onderweg en vangen het gevolg op: losse geluid
 ## Hoe de drempel nu werkt
 
 `createChunker` in `src/lib/trektel/trektel.ts` en dezelfde logica in `Knipper.java` (native, voor het scherm uit). Een meting telt als spraak als hij boven -60 dBFS ligt én 10 dB boven het achtergrondniveau, dat het zachtste geluid volgt (`CHUNK_OPTIONS`: `marginDb` 10, `absoluteFloorDb` -60). Een stuk met minstens 300 ms spraak (`minSpeechMs`) gaat door. In een stille tuin ligt de vloer rond -60 dB, dus alles boven -50 dB telt: een kuch, een vogel, een stap.
+
+## Uitslag van de meting (21 dec 2026)
+
+134 stukken met een waarneming, correctie of feedback, tegen 37 met alleen een verzonnen geluid (Mistral, 18 en 19 dec) en 159 zonder tekst (`gpt-transcribe`). Allemaal van de eigenaar, zonder API-aanroepen. De opnames zijn nagespeeld met dezelfde drempel als de app; dat kwam goed overeen met wat de telefoon zelf mat (mediaan 0,1 s verschil).
+
+**Met wat er nu in het log staat** (seconden spraak, hardste piek) is er geen veilige grens: verzonnen geluiden hadden in doorsnee 11 s "spraak", echte uitspraken 19 s, en de spreidingen lopen door elkaar.
+
+**Andere maten, naspeeld.** De beste: de langste aaneengesloten spraak tussen 300 Hz en 3 kHz.
+
+| Grens | Echte uitspraken weg (van 134) | Verzonnen geluid weg (van 37) | Zonder tekst weg (van 159) |
+| --- | --- | --- | --- |
+| korter dan 0,6 s | 0 | 8 | 43 |
+| korter dan 0,8 s | 1 | 13 | 59 |
+
+De totale spraak (alle frequenties of alleen die band) en de langste reeks over alle frequenties deden het slechter.
+
+**Conclusie:** zonder verlies scheelt dit ongeveer een kwart van de lege en verzonnen stukken, en de marge is nul: de kortste echte uitspraak zit op de grens. Fluisteren is niet apart gemeten en de verzonnen geluiden komen van maar twee dagen. Wil het echt beter, dan is er een echte spraakdetector nodig (ook eerst op deze opnames te proberen).
 
 ## Voorstel: eerst meten, dan pas verstellen
 

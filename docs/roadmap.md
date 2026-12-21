@@ -38,7 +38,6 @@ Per stap staat wie hem doet:
 - **Jij, testen — oortjesmicrofoon, stap 4: afvinklijst** (stap 1–3 gemerged 20 dec): met de beta-AAB in de interne test, `docs/plannen/draaiboek-testen.md`, kopje Microfoon van de oortjes. `docs/plannen/plan-oortjesmicrofoon.md`, stap 4
 - **Jij, regelen — oortjesmicrofoon, stap 5: tag en Play** (na stap 4): beta naar interne test en Flierefluiters, dan stabiel naar productie; Gegevensveiligheid nalopen. `docs/plannen/plan-oortjesmicrofoon.md`, stap 5
 
-- **Samen, nagaan — de drempel voor spraak in Doorluisteren** (19 dec): meten op de bestaande stukken welke grens echte uitspraken van kuchen en mompelen scheidt, vóór er native code verandert. `docs/plannen/plan-spraakdrempel.md`
 
 ### Vanaf 26 december
 
