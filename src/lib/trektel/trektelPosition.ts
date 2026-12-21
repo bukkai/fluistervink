@@ -1,8 +1,9 @@
-import { db, type Position, type PositionLookup } from '../store/db';
+import { db, type Position, type PositionLookup, type Utterance } from '../store/db';
 import { attachArea } from '../species/area';
 import { currentPosition } from '../recording/location.svelte';
 import { logEvent } from '../log';
 import { placeFromSpeech } from '../recording/spokenPlace';
+import { samePlace } from '../recording/geo';
 
 // De plek van trektelstukken. In een trektelling sta je stil, dus elk stuk
 // krijgt de beste meting van deze telling, ook als die van vóór het stuk is.
@@ -12,6 +13,10 @@ import { placeFromSpeech } from '../recording/spokenPlace';
 // met een grove eerste meting (19 nov: ±200 m, terwijl er een van 18 m was).
 // Een latere, nauwkeurigere meting verbetert de stukken van deze telling,
 // tot de telling stopt (daarna loop je misschien weg).
+// "Je staat stil" wordt niet aangenomen (21 dec: Doorluisteren op de fiets
+// zette stukken tot een kwartier terug op een latere plek): een stuk verschuift
+// alleen als beide plekken binnen elkaars onnauwkeurigheid liggen, en een stuk
+// zonder plek krijgt alleen een meting van kort daarna.
 
 /** Zo nauwkeurig is een meting goed genoeg om een oudere, betere te vervangen */
 export const GOOD_ACCURACY_M = 30;
@@ -61,17 +66,28 @@ export function chunkPosition(sessionId: string): Promise<PositionLookup> {
 
 /**
  * Een nieuwe meting van de GPS. Is hij beter dan wat de telling had (of
- * nieuwer en goed genoeg), dan wordt het de plek van de telling, en krijgen
- * stukken met een slechtere plek (of zonder) deze.
+ * nieuwer en goed genoeg, of je bent intussen ergens anders), dan wordt het
+ * de plek van de telling, en krijgen stukken die daarmee kloppen deze.
  */
 export async function noteTrektelFix(fix: Position): Promise<void> {
   const current = telling;
   if (!current || current.ended) return;
   const { best } = current;
   if (best && fix.fixedAt <= best.fixedAt) return;
-  if (best && fix.accuracy >= best.accuracy && fix.accuracy > GOOD_ACCURACY_M) return;
+  const worse = best && fix.accuracy >= best.accuracy && fix.accuracy > GOOD_ACCURACY_M;
+  if (worse && samePlace(best, fix)) return;
   current.best = { ...fix };
   await improveChunks(fix, current.sessionId, current.startedAt);
+}
+
+/**
+ * Mag deze meting de plek van het stuk worden? Een betere dan het al heeft, op
+ * dezelfde plek; heeft het er geen, dan alleen een meting van kort daarna.
+ */
+function improves(fix: Position, chunk: Utterance): boolean {
+  const { position, recordedAt } = chunk;
+  if (!position) return fix.fixedAt - recordedAt <= SEED_MAX_MS;
+  return position.accuracy > fix.accuracy && samePlace(position, fix);
 }
 
 /** Stukken van deze telling met een slechtere plek of zonder plek: deze meting */
@@ -85,7 +101,7 @@ async function improveChunks(fix: Position, sessionId: string, since: number) {
         u.trektel === true &&
         // Nog aan het opvragen: die krijgt zijn eigen plek (attachPosition)
         u.positionLookup !== undefined &&
-        (!u.position || u.position.accuracy > fix.accuracy),
+        improves(fix, u),
     )
     .toArray();
   if (!chunks.length) return;
@@ -94,7 +110,7 @@ async function improveChunks(fix: Position, sessionId: string, since: number) {
       // Intussen een betere plek gekregen: een volgende meting liep sneller
       // door de stukken (het gebied opzoeken hieronder wacht op het netwerk)
       const now = await db.utterances.get(u.id);
-      if (!now || (now.position && now.position.accuracy <= fix.accuracy)) return undefined;
+      if (!now || !improves(fix, now)) return undefined;
       await db.utterances.update(u.id, {
         position: { ...fix },
         positionLookup: { source: 'trektel', waitMs: fix.fixedAt - u.recordedAt },

@@ -9,3 +9,8 @@ export function distanceMeters(a: Position, b: Position): number {
     Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLon / 2) ** 2;
   return 2 * 6_371_000 * Math.asin(Math.sqrt(h));
 }
+
+/** Kunnen deze twee metingen van dezelfde plek zijn, gezien hun onnauwkeurigheid? */
+export function samePlace(a: Position, b: Position): boolean {
+  return distanceMeters(a, b) <= a.accuracy + b.accuracy;
+}
