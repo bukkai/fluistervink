@@ -11,12 +11,9 @@ Op 18 dec leeggemaakt: alles is getest, of wordt vanzelf getest door de testers 
 - [ ] Een paar opnames met de knop op het scherm, meteen na de druk de soortnaam: is het eerste woord erbij? In Developer staat bij die uitspraken `preRollMs`.
 - [ ] Met het scherm uit (na de fix van 18 dec): sessiescherm open, scherm op slot, na een halve minuut met de volumeknop inspreken. In Developer staat dan `screen_off_vooropname_start` en bij de opname `preRollMs: 500`. Op 18 dec hield de webcode de microfoon zelf vast (`screen_off_vooropname_niet_gestart`, `reden: "andere app"`).
 
-**Microfoon van de oortjes** (keuze sinds #561–#563, 20 dec; `docs/plannen/plan-oortjesmicrofoon.md`, stap 4). Met de beta-AAB van 20 dec (Actions, zonder tag, op `a39539c`) in de interne test; de beta van v0.9 toont de keuze nog niet. Oortjes met microfoon (XM5).
+**Microfoon van de oortjes** (keuze sinds #561–#563, 20 dec; `docs/plannen/plan-oortjesmicrofoon.md`, stap 4). Met de beta-AAB van 20 dec (Actions, zonder tag, op `a39539c`) in de interne test; de beta van v0.9 toont de keuze nog niet. Oortjes met microfoon (XM5). Instellen, weigeren en toestaan werken (21 dec).
 
-- [ ] Instellingen → Veld: "Microfoon van de oortjes" staat er, standaard uit, met de uitleg (beste binnen en zonder wind).
-- [ ] Aanzetten: Android vraagt "Apparaten in de buurt". **Weigeren:** de keuze springt terug naar uit, met "Zonder toestemming voor Apparaten in de buurt …".
-- [ ] Nog een keer aanzetten en weer weigeren (Android vraagt het de tweede keer niet meer): komt nu de zin mét "Android-instellingen → Apps → Fluistervink → Toestemmingen"? Dat rust op een aanname (weigering binnen 0,4 s zonder vraag = voorgoed); zegt hij het niet, of al bij de eerste weigering, zeg dan "feedback, …".
-- [ ] Toestemming geven via die Android-instellingen, keuze aanzetten. Tien losse zinnen, telefoon in de zak, binnen: staat op het sessiescherm "Luistert met je oortjes"? Komen ze goed door?
+- [ ] Tien losse zinnen met de keuze aan, telefoon in de zak, binnen: staat op het sessiescherm "Luistert met je oortjes"? Komen ze goed door?
 - [ ] Bij die tien: hoe vaak hoor je de gesproken bevestiging?
 - [ ] Oortjes in het doosje tijdens een sessie: "Oortjes niet meer verbonden. De telefoon luistert nu." met een tril; de volgende opname gaat met de telefoon. Oortjes terug: de opname daarna weer met de oortjes.
 - [ ] Oortjes in het doosje terwijl je inspreekt: de opname staat er toch.
