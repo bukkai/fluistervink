@@ -54,6 +54,7 @@
     ACTIVE_DAYS,
     asOwner,
     inTestPhase,
+    installKind,
     LAUNCH_DAY,
     lastSeen,
     ownInstalls,
@@ -931,7 +932,7 @@
               {who(tester.name)}
               <span class="muted">
                 {tester.invitedAt ? `· ${dateFormat.format(tester.invitedAt)}` : ''}
-                · {tester.via === 'play' ? 'Play' : 'browser'}
+                · {installKind(tester)}
                 {tester.blocked ? '· afgesloten' : ''}
                 {tester.owner ? '· van mij' : ''}
                 {inTestPhase(tester) ? '· testfase' : ''}

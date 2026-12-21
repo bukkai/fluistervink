@@ -9,6 +9,15 @@ import { usedSince } from './unusedInstalls';
 /** Zo lang na het laatste gebruik (of het aanmelden) telt een installatie als actief */
 export const ACTIVE_DAYS = 30;
 
+/**
+ * Waarmee een installatie vogelt. `via` zegt alleen hoe hij zich aanmeldde:
+ * de iPhone-app doet dat net als de browser met Turnstile.
+ */
+export function installKind(tester: Tester): 'Play' | 'iOS' | 'browser' {
+  if (tester.via === 'play') return 'Play';
+  return tester.iosApp ? 'iOS' : 'browser';
+}
+
 /** Laatst gezien: de laatste uitspraak (verbruik of gedeeld), anders het aanmelden. */
 export function lastSeen(tester: Tester): number | undefined {
   const times = [
