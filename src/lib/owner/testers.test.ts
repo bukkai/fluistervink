@@ -4,6 +4,7 @@ import type { SummaryRow } from './stats';
 import {
   asOwner,
   inTestPhase,
+  installKind,
   leftoverNames,
   lastSeen,
   ownInstalls,
@@ -54,6 +55,15 @@ describe('lijst met installaties', () => {
     );
     expect(active.map((t) => t.name)).toEqual(['vandaag', 'nieuw']);
     expect(inactive.map((t) => t.name)).toEqual(['niets gedeeld', 'afgesloten', 'oud', 'onbekend']);
+  });
+});
+
+describe('installKind', () => {
+  it('onderscheidt de iPhone-app van de browser', () => {
+    const base: Tester = { name: 'app-1', source: 'install' };
+    expect(installKind({ ...base, via: 'play' })).toBe('Play');
+    expect(installKind({ ...base, via: 'turnstile', iosApp: true })).toBe('iOS');
+    expect(installKind({ ...base, via: 'turnstile' })).toBe('browser');
   });
 });
 
