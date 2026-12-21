@@ -91,6 +91,8 @@ Liever een beta-AAB via Actions (Run workflow, zonder tag) in de interne test da
 
 - **Waarom de gesproken bevestiging met de koptelefoon de helft wegvalt** (los van deze keuze, nodig vóór de oortjes in de trektelling mogen): het log met `gespoken: true` naast het moment dat Bluetooth terugschakelt. Eerst meten, native pas daarna. Komt als eigen stap in `docs/roadmap.md` zodra deze keuze uit is.
 
+**Uitslag proef 21 dec** (beta `c536723`, app `a39539c`, XM5, geen andere audio): de eerste tien bevestigingen met de keuze aan waren niet te horen, na de koptelefoon uit en weer aan wel. Het log zegt bij alle tien `gesproken: true`, met dezelfde apparaten, modus en `scoBijStart: true` als later. Ook lange zinnen (tot 6,6 s) vielen helemaal weg, dus alleen een afgesneden begin verklaart dit niet. Oorzaak onbekend; het log ziet het verschil niet.
+
 ## Risico's
 
 - **Wind en belkwaliteit:** buiten slechter verstaan. Opgevangen met standaard uit en de uitleg; in de cijfers (`SUMMARY_SETTINGS`) en correcties per sessie te zien.

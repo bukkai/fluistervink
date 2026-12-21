@@ -11,15 +11,9 @@ Op 18 dec leeggemaakt: alles is getest, of wordt vanzelf getest door de testers 
 - [ ] Een paar opnames met de knop op het scherm, meteen na de druk de soortnaam: is het eerste woord erbij? In Developer staat bij die uitspraken `preRollMs`.
 - [ ] Met het scherm uit (na de fix van 18 dec): sessiescherm open, scherm op slot, na een halve minuut met de volumeknop inspreken. In Developer staat dan `screen_off_vooropname_start` en bij de opname `preRollMs: 500`. Op 18 dec hield de webcode de microfoon zelf vast (`screen_off_vooropname_niet_gestart`, `reden: "andere app"`).
 
-**Microfoon van de oortjes** (keuze sinds #561–#563, 20 dec; `docs/plannen/plan-oortjesmicrofoon.md`, stap 4). Met de beta-AAB van 20 dec (Actions, zonder tag, op `a39539c`) in de interne test; de beta van v0.9 toont de keuze nog niet. Oortjes met microfoon (XM5). Instellen, weigeren en toestaan werken (21 dec).
+**Microfoon van de oortjes** (keuze sinds #561–#563, 20 dec; `docs/plannen/plan-oortjesmicrofoon.md`, stap 4). Met de beta-AAB van 20 dec (Actions, zonder tag, op `a39539c`) in de interne test; de beta van v0.9 toont de keuze nog niet. Oortjes met microfoon (XM5). Instellen, weigeren en toestaan werken, en ook de rest van de proef binnen (21 dec).
 
-- [ ] Tien losse zinnen met de keuze aan, telefoon in de zak, binnen: staat op het sessiescherm "Luistert met je oortjes"? Komen ze goed door?
-- [ ] Bij die tien: hoe vaak hoor je de gesproken bevestiging?
-- [ ] Oortjes in het doosje tijdens een sessie: "Oortjes niet meer verbonden. De telefoon luistert nu." met een tril; de volgende opname gaat met de telefoon. Oortjes terug: de opname daarna weer met de oortjes.
-- [ ] Oortjes in het doosje terwijl je inspreekt: de opname staat er toch.
-- [ ] Toestemming intrekken in de Android-instellingen, terug naar de app (die start opnieuw): "De telefoon luistert: Fluistervink mag je oortjes niet zien …"; opnemen werkt gewoon.
-- [ ] Doorluisteren met de keuze aan, met en zonder "Opnemen met het scherm uit": geen "Luistert met je oortjes" (de telefoon luistert).
-- [ ] Hoe het werkt en Privacy noemen de keuze en "Apparaten in de buurt".
+- [ ] Keuze aan, nieuwe sessie, tien zinnen zonder iets aan de koptelefoon te doen: hoor je de bevestiging vanaf de eerste? (21 dec: de eerste tien niet, na uit en aan wel.)
 - [ ] Een korte wandeling buiten met de keuze aan: verstaat hij het in de wind slechter dan de telefoon (zoals op 11 dec)?
 
 ## Niet in dit draaiboek
