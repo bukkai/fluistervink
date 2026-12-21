@@ -1446,7 +1446,7 @@
 {"id":79783,"name":"Bloemenblauwtje","scientific":"Glaucopsyche alexis","type":"S","rarity":0,"group":4},
 {"id":673,"name":"Bont dikkopje","scientific":"Carterocephalus palaemon","type":"S","rarity":3,"group":4},
 {"id":696,"name":"Bont zandoogje","scientific":"Pararge aegeria","type":"S","rarity":1,"group":4},
-{"id":643701,"name":"Bont zandoogje forma tircis","scientific":"Pararge aegeria tircis","type":"F","rarity":0,"group":4},
+{"id":643701,"name":"Bont zandoogje forma tircis","scientific":"Pararge aegeria f. tircis","type":"F","rarity":0,"group":4},
 {"id":697,"name":"Boomblauwtje","scientific":"Celastrina argiolus","type":"S","rarity":1,"group":4},
 {"id":735,"name":"Boserebia","scientific":"Erebia ligea","type":"S","rarity":4,"group":4},
 {"id":674,"name":"Bosparelmoervlinder","scientific":"Melitaea athalia","type":"S","rarity":3,"group":4},
