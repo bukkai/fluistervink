@@ -5,7 +5,7 @@ Stand 20 dec 2026: stap 1–3 gemerged (#561, #562, #563); nu stap 4. Uitslagen 
 ## Besloten (20 dec, niet opnieuw ter discussie)
 
 - De microfoon van de oortjes wordt een keuze bij Instellingen, **standaard uit**, en gaat mee met de volgende app-versie (tag `v0.*`).
-- De trektelling in de service gebruikt hem **niet**. Eerst moet duidelijk zijn waarom de gesproken bevestiging met de koptelefoon maar de helft van de keren te horen is (vermoeden: Bluetooth schakelt na de opname terug van bellen naar muziek en het begin valt weg).
+- De trektelling in de service gebruikt hem **niet**. (De reden toen, de gesproken bevestiging die maar half te horen was, is vervallen: die is op 21 dec weggehaald.)
 - Buiten verstaat de telefoon beter (wind). De uitleg zegt dat de oortjes het beste werken binnen en zonder wind.
 - Doorluisteren gebruikt altijd de telefoon, ook zonder service (20 dec, plan goedgekeurd).
 
@@ -79,7 +79,7 @@ Met Vitest (`npm test`), nooit echte aanroepen:
 - **Log:** `mic_opened` zonder `label`.
 - **`STORINGEN`:** niet nodig. De wachtrij en wat de app naar de proxy stuurt, veranderen niet; er gaat alleen minder mee in het log.
 
-Alleen op de telefoon na te gaan: of Android de toestemming echt vraagt en weer intrekt, of de WebView de oortjes dan ziet, wat er met muziek en de gesproken bevestiging gebeurt, en het verstaan zelf.
+Alleen op de telefoon na te gaan: of Android de toestemming echt vraagt en weer intrekt, of de WebView de oortjes dan ziet, wat er met muziek gebeurt, en het verstaan zelf.
 
 ## Debug-APK en afvinklijst (stap 4)
 
@@ -89,15 +89,13 @@ Liever een beta-AAB via Actions (Run workflow, zonder tag) in de interne test da
 
 ## Daarna, apart
 
-- **Waarom de gesproken bevestiging met de koptelefoon de helft wegvalt** (los van deze keuze, nodig vóór de oortjes in de trektelling mogen): het log met `gespoken: true` naast het moment dat Bluetooth terugschakelt. Eerst meten, native pas daarna. Komt als eigen stap in `docs/roadmap.md` zodra deze keuze uit is.
 
-**Uitslag proef 21 dec** (beta `c536723`, app `a39539c`, XM5, geen andere audio): de eerste tien bevestigingen met de keuze aan waren niet te horen, na de koptelefoon uit en weer aan wel. Het log zegt bij alle tien `gesproken: true`, met dezelfde apparaten, modus en `scoBijStart: true` als later. Ook lange zinnen (tot 6,6 s) vielen helemaal weg, dus alleen een afgesneden begin verklaart dit niet. Oorzaak onbekend; het log ziet het verschil niet.
+**Uitslag proef 21 dec** (beta `c536723`, app `a39539c`, XM5, geen andere audio): de eerste tien bevestigingen met de keuze aan waren niet te horen, na de koptelefoon uit en weer aan wel. Het log zegt bij alle tien `gesproken: true`, met dezelfde apparaten, modus en `scoBijStart: true` als later. Ook lange zinnen (tot 6,6 s) vielen helemaal weg, dus alleen een afgesneden begin verklaart dit niet. Oorzaak onbekend; het log ziet het verschil niet. Daarop is de gesproken bevestiging weggehaald (21 dec); de oortjesmicrofoon blijft.
 
 ## Risico's
 
 - **Wind en belkwaliteit:** buiten slechter verstaan. Opgevangen met standaard uit en de uitleg; in de cijfers (`SUMMARY_SETTINGS`) en correcties per sessie te zien.
 - **Bluetooth in belmodus:** met de oortjesmicrofoon schakelt Bluetooth naar bellen. Muziek of een podcast pauzeert, en met de vooropname aan blijft de microfoon open zolang het sessiescherm in beeld is. Dat kan de bevestiging juist beter of slechter maken, en kost accu van de oortjes. Eerst zien op de telefoon (afvinklijst); de vooropname blijft gewoon aan tot dat iets anders zegt.
-- **Gesproken bevestiging** kan ook bij losse opnames wegvallen (hetzelfde vermoeden als bij de trektelling). Valt het in de afvinklijst tegen, dan zegt de uitleg het erbij; het onderzoek staat hierboven.
 - **Lege opnames na wegvallen** (18 dec, achtergrondgeluid ruwweg 20 dB hoger): blijft in de gaten (`NOTES.md`).
 - **Oudere app-versies:** de keuze verschijnt alleen met de nieuwe mogelijkheid, dus een stabiele app zonder de toestemming toont hem nooit.
 

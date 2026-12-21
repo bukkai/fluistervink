@@ -21,7 +21,6 @@
 		E34384BEC66B4B54B6B43255 /* TrillenPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = EBFB504A60474538B737BC5C /* TrillenPlugin.swift */; };
 		A7C31F0B9E2D4C5A8B6F3002 /* SnelkoppelingPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7C31F0B9E2D4C5A8B6F3001 /* SnelkoppelingPlugin.swift */; };
 		A7C31F0B9E2D4C5A8B6F3004 /* BeginIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7C31F0B9E2D4C5A8B6F3003 /* BeginIntent.swift */; };
-		A7C31F0B9E2D4C5A8B6F2002 /* SprekenPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7C31F0B9E2D4C5A8B6F2001 /* SprekenPlugin.swift */; };
 		084552DBFE0140D7903094C3 /* VersiePlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73481974266549B8B70324A3 /* VersiePlugin.swift */; };
 		B3E5D1A0C4F24B6E8A7D9C01 /* BestandPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3E5D1A0C4F24B6E8A7D9C02 /* BestandPlugin.swift */; };
 		9210A10344714BFAA6CD058F /* LocatiePlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0770FF162A2846C382B03747 /* LocatiePlugin.swift */; };
@@ -45,7 +44,6 @@
 		EBFB504A60474538B737BC5C /* TrillenPlugin.swift */ = {isa = PBXFileReference; name = "TrillenPlugin.swift"; path = "TrillenPlugin.swift"; sourceTree = "<group>"; fileEncoding = 4; lastKnownFileType = sourcecode.swift; };
 		A7C31F0B9E2D4C5A8B6F3001 /* SnelkoppelingPlugin.swift */ = {isa = PBXFileReference; name = "SnelkoppelingPlugin.swift"; path = "SnelkoppelingPlugin.swift"; sourceTree = "<group>"; fileEncoding = 4; lastKnownFileType = sourcecode.swift; };
 		A7C31F0B9E2D4C5A8B6F3003 /* BeginIntent.swift */ = {isa = PBXFileReference; name = "BeginIntent.swift"; path = "BeginIntent.swift"; sourceTree = "<group>"; fileEncoding = 4; lastKnownFileType = sourcecode.swift; };
-		A7C31F0B9E2D4C5A8B6F2001 /* SprekenPlugin.swift */ = {isa = PBXFileReference; name = "SprekenPlugin.swift"; path = "SprekenPlugin.swift"; sourceTree = "<group>"; fileEncoding = 4; lastKnownFileType = sourcecode.swift; };
 		73481974266549B8B70324A3 /* VersiePlugin.swift */ = {isa = PBXFileReference; name = "VersiePlugin.swift"; path = "VersiePlugin.swift"; sourceTree = "<group>"; fileEncoding = 4; lastKnownFileType = sourcecode.swift; };
 		B3E5D1A0C4F24B6E8A7D9C02 /* BestandPlugin.swift */ = {isa = PBXFileReference; name = "BestandPlugin.swift"; path = "BestandPlugin.swift"; sourceTree = "<group>"; fileEncoding = 4; lastKnownFileType = sourcecode.swift; };
 		0770FF162A2846C382B03747 /* LocatiePlugin.swift */ = {isa = PBXFileReference; name = "LocatiePlugin.swift"; path = "LocatiePlugin.swift"; sourceTree = "<group>"; fileEncoding = 4; lastKnownFileType = sourcecode.swift; };
@@ -97,7 +95,6 @@
 				B7D32EFCE5984C798D89C212 /* AppViewController.swift */,
 				EBFB504A60474538B737BC5C /* TrillenPlugin.swift */,
 				73481974266549B8B70324A3 /* VersiePlugin.swift */,
-				A7C31F0B9E2D4C5A8B6F2001 /* SprekenPlugin.swift */,
 				A7C31F0B9E2D4C5A8B6F3003 /* BeginIntent.swift */,
 				A7C31F0B9E2D4C5A8B6F3001 /* SnelkoppelingPlugin.swift */,
 				B3E5D1A0C4F24B6E8A7D9C02 /* BestandPlugin.swift */,
@@ -195,7 +192,6 @@
 				EF1902B472074B0789CACE7F /* AppViewController.swift in Sources */,
 				E34384BEC66B4B54B6B43255 /* TrillenPlugin.swift in Sources */,
 				084552DBFE0140D7903094C3 /* VersiePlugin.swift in Sources */,
-				A7C31F0B9E2D4C5A8B6F2002 /* SprekenPlugin.swift in Sources */,
 				A7C31F0B9E2D4C5A8B6F3004 /* BeginIntent.swift in Sources */,
 				A7C31F0B9E2D4C5A8B6F3002 /* SnelkoppelingPlugin.swift in Sources */,
 				B3E5D1A0C4F24B6E8A7D9C01 /* BestandPlugin.swift in Sources */,

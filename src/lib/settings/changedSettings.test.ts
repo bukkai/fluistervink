@@ -5,7 +5,6 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const native = vi.hoisted(() => ({
   screenOffSupported: true,
-  speechSupported: true,
   volumeKeySupported: true,
   earbudButtonSupported: vi.fn(),
   isAndroidApp: true,

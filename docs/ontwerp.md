@@ -9,7 +9,7 @@ Naslag bij `CLAUDE.md`: daar staan de keuzes kort, hier hoe ze werken en waar ze
 - **los in `src/lib/`:** `api.ts`, `install.ts`, `limits.ts`, `native.ts`, `log.ts`, `format.ts`, `base64.ts`, `Home.svelte`, `i18n/`
 - **`store/`:** database (`db.ts`), waarnemingen, sessies, back-up, opnames
 - **`processing/`:** wachtrij, spraak naar tekst, model en prompts, acties toepassen
-- **`recording/`:** opnemen, microfoon, knoppen, scherm uit, GPS en plek, trillen en gesproken bevestiging
+- **`recording/`:** opnemen, microfoon, knoppen, scherm uit, GPS en plek, trillen
 - **`trektel/`:** Doorluisteren
 - **`session/`:** sessiescherm, log, nalopen, kaart, tuintelling
 - **`species/`:** soortenlijst, zeldzaamheid, insecten, gebieden
@@ -85,7 +85,7 @@ Op het scherm **Doorluisteren**, in code en log `trektel`. Bewust achter een ins
 
 - **Kleuren** van de mannetjesvink: blauwgrijs als hoofdkleur, roze-oranje als accent (opnemen, stoppen, verwijderen), lichte achtergrond, witte kaarten. Zeldzaamheid met de kleuren van waarneming.nl plus een vorm per niveau (rondje, vierkantje, ruitje, sterretje).
 - **Bouwstenen** (`.card`, `.btn`, `.link`, `.hint`, `.error`, `.stack`, `.check`, invoervelden) in `src/app.css`, gedeelde opmaak in `format.ts`, opnames afspelen via `player.svelte.ts`. Geen webfont.
-- **Teksten:** in `src/lib/i18n/nl.ts` en `en.ts` (type `Dictionary`), op het scherm met `t('sleutel', { … })` (meervoud via `{n}`), datums en getallen met `LOCALE`. Hele zinnen, geen stukjes aan elkaar. Ook de redenen voor "onzeker" en de gesproken bevestiging. **Niet in het woordenboek:** lange pagina's (eigen component per taal), de changelog, de schermen van de eigenaar, de prompts, de inhoud van exportbestanden, en namen van soorten en codes (via de `…Label`-functies in `vocab.ts`; export en Nederlandse prompt gebruiken de Nederlandse namen). Taalwissel laadt de app opnieuw.
+- **Teksten:** in `src/lib/i18n/nl.ts` en `en.ts` (type `Dictionary`), op het scherm met `t('sleutel', { … })` (meervoud via `{n}`), datums en getallen met `LOCALE`. Hele zinnen, geen stukjes aan elkaar. Ook de redenen voor "onzeker". **Niet in het woordenboek:** lange pagina's (eigen component per taal), de changelog, de schermen van de eigenaar, de prompts, de inhoud van exportbestanden, en namen van soorten en codes (via de `…Label`-functies in `vocab.ts`; export en Nederlandse prompt gebruiken de Nederlandse namen). Taalwissel laadt de app opnieuw.
 
 ## Proxy, toegang en meten
 

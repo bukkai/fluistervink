@@ -39,7 +39,7 @@ Verder: versleuteld onderweg ja; geen accounts; verwijderen aanvragen ja, via `h
 
 - Verbruik per installatie, het scherm Statistieken, de soort uitspraak, taal, versie en soort toestel, en de anonieme cijfers per sessie (`src/lib/share/summaries.ts`): **App interactions → Analytics**, met het installatie-id onder **Device or other IDs → Analytics**.
 - Losse feedback (meteen, na toestemming): **Other user-generated content**.
-- Trektelmodus, opnemen met het scherm uit, volumeknop, snelkoppeling, tegel, samenvatting en exportherinnering sturen geen nieuwe gegevens. De gesproken bevestiging spreekt op de telefoon zelf.
+- Trektelmodus, opnemen met het scherm uit, volumeknop, snelkoppeling, tegel, samenvatting en exportherinnering sturen geen nieuwe gegevens.
 
 Keuzes om te onthouden:
 

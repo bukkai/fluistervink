@@ -169,8 +169,7 @@
         In the Android app, Fluistervink shows a notification during a session, so the app keeps
         working with the screen off and keeps following your location. Only the location at the
         start of a voice note is kept, no track, plus the distance walked as a single number. After
-        "Stop" the following ends. The spoken confirmation (if you switch it on) uses your phone’s
-        text-to-speech; Fluistervink doesn’t send that text anywhere.
+        "Stop" the following ends.
       </p>
       <p>
         If you choose in Settings to record with the microphone of your earbuds, the Android app

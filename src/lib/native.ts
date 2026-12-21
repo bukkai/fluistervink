@@ -1,5 +1,4 @@
 import { Capacitor, registerPlugin, type PluginListenerHandle } from '@capacitor/core';
-import { language } from './i18n';
 
 // Het enige bestand dat weet of de app in de Android-app of de iOS-app draait
 // (Capacitor) of in de browser. Elke native functie heeft een terugval op de
@@ -403,50 +402,6 @@ export function listenShortcut(onAction: (action: string) => void): void {
   Snelkoppeling.wachtend()
     .then(({ actie }) => actie && onAction(actie))
     .catch(() => {});
-}
-
-interface SprekenPlugin {
-  /**
-   * `taal`: de taal van de tekst. SprekenPlugin.swift (iOS) kiest daarmee een
-   * Nederlandse of Engelse stem; SprekenPlugin.java (Android) kiest nog altijd
-   * nl-NL en negeert dit veld (ontwikkeloptie "English").
-   */
-  zeg(options: { tekst: string; taal: string }): Promise<SpeechResult>;
-}
-
-/**
- * `gesproken`: de stem begon echt (Android antwoordt pas als hij klaar is).
- * De rest is meting voor het log (SprekenPlugin.java): hoe lang tot de stem begon,
- * welke uitvoer er was (A2DP = muziek, SCO = bellen) en de audiomodus (0 gewoon, 3 bellen).
- */
-export interface SpeechResult {
-  gesproken: boolean;
-  reden?: string;
-  startMs?: number;
-  totaalMs?: number;
-  apparatenVooraf?: string;
-  apparatenBijStart?: string;
-  modusVooraf?: number;
-  modusBijStart?: number;
-  scoBijStart?: boolean;
-}
-
-const Spreken = registerPlugin<SprekenPlugin>('Spreken');
-
-/** Kan deze app hardop praten in de oortjes (SprekenPlugin.java of .swift)? */
-export const speechSupported = isNativeApp && Capacitor.isPluginAvailable('Spreken');
-
-/**
- * Zegt de tekst in de oortjes, met de spraak van het toestel. Zonder oortjes
- * zegt hij niets (nooit via de luidspreker): `gesproken` is dan false.
- */
-export async function speakNative(text: string): Promise<SpeechResult> {
-  if (!speechSupported) return { gesproken: false, reden: 'web' };
-  try {
-    return await Spreken.zeg({ tekst: text, taal: language });
-  } catch (error) {
-    return { gesproken: false, reden: String(error) };
-  }
 }
 
 interface MicrofoonPlugin {

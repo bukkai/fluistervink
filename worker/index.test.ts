@@ -2460,6 +2460,11 @@ describe('/api/summaries (anonieme cijfers per sessie)', () => {
     expect(rows[2]).not.toHaveProperty('settings');
   });
 
+  it('neemt een oudere app aan die een vervallen keuze meestuurt, zonder die keuze', async () => {
+    expect((await post({ ...summary, settings: ['gesproken', 'ebird'] })).status).toBe(200);
+    expect((await list()).map((r) => r.settings)).toEqual([['ebird']]);
+  });
+
   it('weigert onbekende keuzes, dubbele namen en vrije tekst in de keuzes', async () => {
     for (const settings of [
       'ebird',

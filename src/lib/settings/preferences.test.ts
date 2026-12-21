@@ -7,11 +7,10 @@ afterEach(() => {
 });
 
 describe('preferences', () => {
-  it('staat standaard aan, behalve eBird en de gesproken bevestiging', () => {
+  it('staat standaard aan, behalve eBird en de microfoon van de oortjes', () => {
     expect(preferenceOn('zeldzaamOnzeker')).toBe(true);
     expect(preferenceOn('volumeknop')).toBe(true);
     expect(preferenceOn('ebird')).toBe(false);
-    expect(preferenceOn('gesproken')).toBe(false);
     expect(preferenceOn('oortjesMicrofoon')).toBe(false);
   });
 

@@ -26,7 +26,6 @@ import { devOptionOn } from '../settings/devOptions';
 import { preferenceOn } from '../settings/preferences';
 import { promptVersionFor } from './prompt';
 import type { Recording } from '../recording/recorder.svelte';
-import { confirmAloud, confirmCatchUp } from '../recording/spoken';
 import {
   MISTRAL_MODEL,
   transcribe,
@@ -393,14 +392,11 @@ async function runQueue(): Promise<void> {
       continue;
     }
     vibrate(utteranceFeedback(processed));
-    // Niet wachten: de volgende uitspraak hoeft niet op de stem te wachten
-    confirmAloud(processed).catch(() => {});
   }
   if (waiting) waitForNetwork();
   else stopWaiting();
   if (catchUp && !waiting && catchUp.done + catchUp.failed > 0) {
     vibrate(catchUp.failed ? 'failed' : 'saved');
-    confirmCatchUp(catchUp.done, catchUp.failed).catch(() => {});
   }
   for (const sessionId of resumed) fillMissingAreas(sessionId, { force: true }).catch(() => {});
   for (const sessionId of touched) {

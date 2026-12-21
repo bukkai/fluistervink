@@ -173,8 +173,7 @@
         In de Android-app staat tijdens een sessie een melding van Fluistervink, zodat de app met
         het scherm uit doorwerkt en je locatie blijft volgen. Bewaard wordt alleen de locatie bij
         het begin van een uitspraak, geen route, plus de afgelegde afstand als één getal. Na "Stop"
-        houdt het volgen op. De gesproken bevestiging (als je die aanzet) gebruikt de
-        voorleesfunctie van je telefoon; Fluistervink stuurt die tekst nergens heen.
+        houdt het volgen op.
       </p>
       <p>
         Kies je bij Instellingen om op te nemen met de microfoon van je oortjes, dan vraagt de
