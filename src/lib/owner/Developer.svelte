@@ -34,6 +34,7 @@
     type SessionCost,
   } from './costs';
   import { db } from '../store/db';
+  import TestList from './TestList.svelte';
   import {
     addDays,
     COST_PER_USER_HIGH,
@@ -469,6 +470,8 @@
 
 <a class="back" href="#/">Terug</a>
 <h2 class="page-title">Developer</h2>
+
+<TestList />
 
 <section class="card">
   <div class="card-head"><h2>Noodrem</h2></div>
