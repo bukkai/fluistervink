@@ -34,7 +34,6 @@ Per stap staat wie hem doet:
 
 ### Nu (december)
 
-- **Samen, nagaan — een week Mistral** (vanaf 24 dec): `transcription.model`, correcties en `stt_terugval` op Developer; `npm run feedback -- pull` (is er audio van Kees en van de TestFlight-testers voor het wake word?).
 - **Jij, testen — oortjesmicrofoon, stap 4: nog een wandeling buiten** (de rest van de afvinklijst is op 21 dec gedaan): met de beta-AAB in de interne test, `docs/plannen/draaiboek-testen.md`, kopje Microfoon van de oortjes. `docs/plannen/plan-oortjesmicrofoon.md`, stap 4
 - **Jij, regelen — oortjesmicrofoon, stap 5: tag en Play** (na stap 4): beta naar interne test en Flierefluiters, dan stabiel naar productie; Gegevensveiligheid nalopen. `docs/plannen/plan-oortjesmicrofoon.md`, stap 5
 

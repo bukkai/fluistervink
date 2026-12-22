@@ -1,6 +1,22 @@
 # Plan: Mistral voor iedereen
 
-17 dec 2026. Status: voor iedereen aan sinds de release van 17 dec (#517, #518, #520, #521). Nog te doen: vanaf 24 dec een week cijfers nalopen. Aanleiding: de ontwikkeloptie `mistral` (#488) is in het veld bevestigd; wat nog ontbreekt is een goede lijst voor wie nog geen eigen waarnemingen heeft. Achtergrond en de proeven: `docs/plannen/plan-spraakherkenning.md`, stap 4.
+17 dec 2026. Status: voor iedereen aan sinds de release van 17 dec (#517, #518, #520, #521). Cijfers nagelopen op 22 dec (zie Uitslag): Mistral blijft. Aanleiding: de ontwikkeloptie `mistral` (#488) is in het veld bevestigd; wat nog ontbreekt is een goede lijst voor wie nog geen eigen waarnemingen heeft. Achtergrond en de proeven: `docs/plannen/plan-spraakherkenning.md`, stap 4.
+
+## Uitslag na de uitrol (22 dec)
+
+Uit de gedeelde exports, uitspraken van 17–22 dec (5,5 dag; vergeleken met 1–16 dec op `gpt-transcribe`). De eigenaar telt niet mee.
+
+| Testers | Mistral (17–22 dec) | `gpt-transcribe` (1–16 dec) |
+| --- | --- | --- |
+| Uitspraken, testers | 300, 15 | 184, 12 |
+| Waarneming met de hand aangepast of verwijderd | 16,7% | 17,4% |
+| Correctie met de stem | 1,3% | 1,6% |
+| Geen waarneming uit de uitspraak | 13,0% | 15,2% |
+| Aanvraagtijd (mediaan) | 0,8 s | 1,2 s |
+
+- Dezelfde vier testers voor en na: met de hand 14% tegen 17% (85 en 142 uitspraken), maar geen waarneming bij 21% tegen 14%. Te weinig om daar iets uit af te leiden.
+- Geen enkele `stt_terugval`. Wat na 17 dec nog bij `gpt-transcribe` kwam (74 uitspraken, laatste op 20 dec), kwam van webcode van vóór de release.
+- Niet meer te vergelijken met de 3,7% van 13–17 dec: andere sprekers, en een iPhone-tester levert een groot deel van de uitspraken.
 
 ## Nagelopen bij Mistral en in Play (18 dec)
 
