@@ -1,6 +1,5 @@
-import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
+import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { transcribe as transcribeAudio, type TranscribeOptions } from '../api';
-import { setDevOption } from '../settings/devOptions';
 import { species } from '../species/vocab';
 import {
   MISTRAL_BIAS_SIZE,
@@ -8,7 +7,6 @@ import {
   mistralBias,
   stripPromptEcho,
   transcribe,
-  transcribeModel,
   transcribePromptVersionFor,
 } from './transcribe';
 
@@ -57,14 +55,6 @@ describe('transcribe', () => {
 });
 
 describe('Mistral (standaard)', () => {
-  afterEach(() => setDevOption('openai', false));
-
-  it('kiest Mistral, behalve met de ontwikkeloptie openai', () => {
-    expect(transcribeModel()).toBe(MISTRAL_MODEL);
-    setDevOption('openai', true);
-    expect(transcribeModel()).toBe('gpt-transcribe');
-  });
-
   it('stuurt de eigen top 100 als woordenlijst, met de prompt voor de terugval', async () => {
     // Koolmees (vaak), ijsvogel (één keer); de rest aangevuld met de gewoonste
     await transcribe(audio, {

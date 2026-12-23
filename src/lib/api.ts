@@ -277,7 +277,7 @@ function usageHeaders({ sessionId, kind, language }: UsageTag): Record<string, s
 export async function transcribe(
   audio: Blob,
   { model, prompt, bias, sessionId, language, kind }: TranscribeOptions = {},
-): Promise<{ data: { text: string; model: string; confidence?: number }; timing: Timing }> {
+): Promise<{ data: { text: string; model: string }; timing: Timing }> {
   const form = new FormData();
   // OpenAI herkent het formaat aan de extensie: "audio/webm;codecs=opus" → .webm
   const extension = /^audio\/(\w+)/.exec(audio.type)?.[1] ?? 'webm';

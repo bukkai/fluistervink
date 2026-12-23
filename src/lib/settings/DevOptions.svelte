@@ -49,12 +49,6 @@
       hint: 'Een tweede knop op het startscherm: "Tuintelling". Je telt een half uur (twee trillen bij nog vijf minuten, drie lange als het om is, dan stopt de sessie vanzelf). Daarna staat bij de sessie per soort het hoogste aantal, om over te nemen in het formulier van Vogelbescherming (docs/plannen/plan-tuintelling.md).',
     },
     {
-      option: 'openai',
-      group: 'understanding',
-      label: 'Spraakherkenning door OpenAI',
-      hint: 'Je uitspraken gaan naar OpenAI in plaats van naar Mistral (de standaard) om ze in tekst om te zetten, met een prompt met vogelnamen. Voor vergelijken, of als Mistral raar doet. Geldt voor nieuwe uitspraken en "Opnieuw" (docs/plannen/plan-mistral-uitrol.md).',
-    },
-    {
       option: 'wekwoord',
       group: 'field',
       label: 'Wake word "Fluistervink" (proef, alleen loggen)',

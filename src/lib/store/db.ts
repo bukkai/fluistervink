@@ -250,7 +250,7 @@ export interface TranscriptionMetrics {
   /** Duur van het verzoek aan de proxy, en daarvan de tijd bij OpenAI */
   requestMs: number;
   upstreamMs?: number;
-  /** Zekerheid van de spraakherkenning (0–1), zie `MIN_CONFIDENCE` */
+  /** Zekerheid van de spraakherkenning (0–1); alleen bij oude uitspraken (gpt-4o-transcribe) */
   confidence?: number;
   /** Zoveel delen van de prompt gaf de spraakherkenning terug; uit het transcript gehaald */
   promptEcho?: number;

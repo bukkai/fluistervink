@@ -994,11 +994,15 @@ describe('/api/transcribe (OpenAI)', () => {
   const audio = () => new File([new Uint8Array(100)], 'opname.webm', { type: 'audio/webm' });
 
   it('weigert een verzoek zonder audio', async () => {
-    expect((await post({ model: 'whisper-1' })).status).toBe(400);
+    expect((await post({ model: 'gpt-transcribe' })).status).toBe(400);
   });
 
   it('weigert een model dat niet op de lijst staat', async () => {
-    expect((await post({ audio: audio(), model: 'gpt-5' })).status).toBe(400);
+    for (const model of ['gpt-5', 'gpt-4o-transcribe', 'gpt-4o-mini-transcribe', 'whisper-1']) {
+      for (const code of [ANNA_CODE, OWNER_CODE]) {
+        expect((await post({ audio: audio(), model }, code)).status, model).toBe(400);
+      }
+    }
     expect(upstream).not.toHaveBeenCalled();
   });
 
@@ -1019,62 +1023,23 @@ describe('/api/transcribe (OpenAI)', () => {
     expect(url).toBe('https://api.openai.com/v1/audio/transcriptions');
     expect(new Headers(init?.headers).get('Authorization')).toBe('Bearer sk-openai-geheim');
     const sent = init?.body as FormData;
-    // gpt-transcribe: `languages` in plaats van `language`, geen logprobs
+    // gpt-transcribe: `languages` in plaats van `language`
     expect(sent.getAll('languages[]')).toEqual(['nl']);
     expect(sent.has('language')).toBe(false);
     expect(sent.get('prompt')).toBe('Houtduif, Vink');
     expect(sent.get('model')).toBe('gpt-transcribe');
-    expect(sent.has('include[]')).toBe(false);
   });
 
   it('geeft Engels door als de app dat vraagt (ontwikkeloptie English)', async () => {
     upstream.mockResolvedValue(Response.json({ text: 'six Woodpigeons' }));
     await post({ audio: audio(), language: 'en' });
     expect((upstream.mock.calls[0][1]?.body as FormData).getAll('languages[]')).toEqual(['en']);
-
-    upstream.mockClear();
-    await post({ audio: audio(), model: 'whisper-1', language: 'en' });
-    expect((upstream.mock.calls[0][1]?.body as FormData).get('language')).toBe('en');
   });
 
   it('weigert een taal die niet op de lijst staat', async () => {
     for (const language of ['de', 'nl,en', '']) {
       expect((await post({ audio: audio(), language })).status, language).toBe(400);
     }
-    expect(upstream).not.toHaveBeenCalled();
-  });
-
-  it('vraagt bij gpt-4o-transcribe om Nederlands en de zekerheid', async () => {
-    upstream.mockResolvedValue(Response.json({ text: 'vink' }));
-    await post({ audio: audio(), model: 'gpt-4o-transcribe' }, OWNER_CODE);
-    const sent = upstream.mock.calls[0][1]?.body as FormData;
-    expect(sent.get('language')).toBe('nl');
-    expect(sent.has('languages[]')).toBe(false);
-    expect(sent.get('include[]')).toBe('logprobs');
-  });
-
-  it('geeft de zekerheid mee (meetkundig gemiddelde van de kansen)', async () => {
-    upstream.mockResolvedValue(
-      Response.json({
-        text: 'vink',
-        logprobs: [{ logprob: Math.log(0.5) }, { logprob: Math.log(0.125) }],
-      }),
-    );
-    expect(await (await post({ audio: audio() })).json()).toMatchObject({ confidence: 0.25 });
-  });
-
-  it('vraagt geen zekerheid bij whisper-1 (kan dat niet)', async () => {
-    upstream.mockResolvedValue(Response.json({ text: 'vink' }));
-    const body = (await (await post({ audio: audio(), model: 'whisper-1' })).json()) as {
-      confidence?: number;
-    };
-    expect(body.confidence).toBeUndefined();
-    expect((upstream.mock.calls[0][1]?.body as FormData).has('include[]')).toBe(false);
-  });
-
-  it('laat de gpt-4o-modellen alleen voor de eigenaar door (testset)', async () => {
-    expect((await post({ audio: audio(), model: 'gpt-4o-transcribe' })).status).toBe(400);
-    expect((await post({ audio: audio(), model: 'gpt-4o-mini-transcribe' })).status).toBe(400);
     expect(upstream).not.toHaveBeenCalled();
   });
 
@@ -1823,8 +1788,7 @@ describe('/api/usage (verbruik)', () => {
     });
   }
 
-  /** Standaard als Anna; de gpt-4o-modellen alleen voor de eigenaar (testset) */
-  function transcribe(model: string, session = 'sessie-1', code = ANNA_CODE) {
+  function transcribe(model: string, session = 'sessie-1') {
     const form = new FormData();
     form.set('audio', new File([new Uint8Array(100)], 'opname.webm', { type: 'audio/webm' }));
     form.set('model', model);
@@ -1832,7 +1796,7 @@ describe('/api/usage (verbruik)', () => {
       method: 'POST',
       headers: { 'X-Session': session },
       body: form,
-      code,
+      code: ANNA_CODE,
     });
   }
 
@@ -1885,29 +1849,19 @@ describe('/api/usage (verbruik)', () => {
     expect((await rows())[0].day).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   });
 
-  it('telt tokens bij gpt-4o-transcribe en seconden bij whisper-1, gpt-transcribe en Mistral', async () => {
-    upstream.mockImplementation(async () =>
-      Response.json({
-        text: 'vink',
-        usage: { type: 'tokens', input_tokens: 80, output_tokens: 3, total_tokens: 83 },
-      }),
-    );
-    await transcribe('gpt-4o-transcribe', 'sessie-1', OWNER_CODE);
+  it('telt seconden bij gpt-transcribe en Mistral', async () => {
     upstream.mockImplementation(async () =>
       Response.json({ text: 'vink', usage: { type: 'duration', seconds: 4 } }),
     );
-    await transcribe('whisper-1', 'sessie-1', OWNER_CODE);
-    await transcribe('gpt-transcribe', 'sessie-1', OWNER_CODE);
+    await transcribe('gpt-transcribe');
     upstream.mockImplementation(async () =>
       Response.json({ text: 'vink', usage: { prompt_audio_seconds: 7, prompt_tokens: 500 } }),
     );
-    await transcribe('voxtral-mini-transcribe-3-0', 'sessie-1', OWNER_CODE);
+    await transcribe('voxtral-mini-transcribe-3-0');
 
     expect(await rows()).toEqual([
-      expect.objectContaining({ model: 'gpt-4o-transcribe', inputTokens: 80, outputTokens: 3 }),
       expect.objectContaining({ model: 'gpt-transcribe', audioSeconds: 4, inputTokens: 0 }),
       expect.objectContaining({ model: 'voxtral-mini-transcribe-3-0', audioSeconds: 7 }),
-      expect.objectContaining({ model: 'whisper-1', audioSeconds: 4, inputTokens: 0 }),
     ]);
   });
 

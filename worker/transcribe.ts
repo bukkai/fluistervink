@@ -19,37 +19,25 @@ import { audioSecondsToday, type Usage } from './usage';
 export type TranscribeEnv = Env &
   AlertEnv & {
     OPENAI_API_KEY: string;
-    /** Mistral (Voxtral), spraakherkenning met de ontwikkeloptie `mistral` */
+    /** Mistral (Voxtral), de standaard spraakherkenning */
     MISTRAL_API_KEY?: string;
   };
 
-// Alleen deze modellen mogen via de proxy worden aangeroepen. Meerdere, zodat
-// we ze met de testset kunnen vergelijken.
-const TRANSCRIBE_MODELS = [
-  'gpt-transcribe',
-  'gpt-4o-transcribe',
-  'gpt-4o-mini-transcribe',
-  'whisper-1',
-  'voxtral-mini-transcribe-3-0',
-];
-
+/** OpenAI: de terugval voor Mistral en de tweede kans van de app */
+const OPENAI_MODEL = 'gpt-transcribe';
 /**
  * Spraakherkenning van Mistral (docs/plannen/plan-spraakherkenning.md, stap 4): in
  * plaats van een prompt een lijst woorden met voorrang (`context_bias`).
  */
 const MISTRAL_MODEL = 'voxtral-mini-transcribe-3-0';
+// Alleen deze modellen mogen via de proxy worden aangeroepen. Beide rekenen per seconde
+// audio, zodat de proxy de duur kent voor het plafond per dag.
+const TRANSCRIBE_MODELS = [OPENAI_MODEL, MISTRAL_MODEL];
 /** Langer dan dit wachten we niet op Mistral; normaal 0,6 s, het langzaamste tiende 1 s */
 const MISTRAL_TIMEOUT_MS = 10_000;
 /** Grenzen aan die lijst: de app stuurt ±500 soortnamen en bijnamen */
 const MAX_BIAS_TERMS = 1000;
 const MAX_BIAS_TERM_LENGTH = 60;
-/**
- * Voor iedereen behalve de eigenaar (die met de testset ook de andere
- * vergelijkt): de modellen die per seconde audio rekenen, want alleen daarvan
- * kent de proxy de duur voor het plafond per dag. De app gebruikt gpt-transcribe.
- */
-const PER_SECOND_MODELS = ['gpt-transcribe', 'whisper-1', MISTRAL_MODEL];
-
 /**
  * Talen voor de spraakherkenning: Nederlands, en Engels voor de ontwikkeloptie
  * "English" (docs/plannen/plan-engels.md). De app geeft de taal mee; een andere taal
@@ -72,7 +60,7 @@ export async function transcribe(
   if (declaredTooLarge(request, MAX_AUDIO_BYTES + 256 * 1024)) return tooLarge();
   const form = await request.formData();
   const audio = form.get('audio');
-  const model = String(form.get('model') ?? TRANSCRIBE_MODELS[0]);
+  const model = String(form.get('model') ?? OPENAI_MODEL);
   const prompt = form.get('prompt');
   // Taal van de uitspraak (ontwikkeloptie "English"); zonder: Nederlands
   const language = String(form.get('language') ?? 'nl');
@@ -85,20 +73,15 @@ export async function transcribe(
   if (!TRANSCRIBE_LANGUAGES.includes(language)) {
     return json({ error: `Taal niet toegestaan: ${language}` }, 400);
   }
-  if (tester !== OWNER) {
-    if (!PER_SECOND_MODELS.includes(model)) {
-      return json({ error: `Model alleen voor de testset: ${model}` }, 400);
-    }
-    if (await overDailyAudio(env, tester)) {
-      // Eigen code, zodat de app een lopende trektelling stopt met uitleg
-      return json(
-        {
-          error: 'Daglimiet bereikt: vandaag is er al 5 uur ingesproken. Morgen kan het weer.',
-          code: 'audio_limit',
-        },
-        429,
-      );
-    }
+  if (tester !== OWNER && (await overDailyAudio(env, tester))) {
+    // Eigen code, zodat de app een lopende trektelling stopt met uitleg
+    return json(
+      {
+        error: 'Daglimiet bereikt: vandaag is er al 5 uur ingesproken. Morgen kan het weer.',
+        code: 'audio_limit',
+      },
+      429,
+    );
   }
 
   if (model === MISTRAL_MODEL) {
@@ -116,7 +99,7 @@ export async function transcribe(
     }
     let fallback: Response | undefined;
     try {
-      fallback = await transcribeOpenAI(audio, 'gpt-transcribe', prompt, language, env, meter);
+      fallback = await transcribeOpenAI(audio, prompt, language, env, meter);
     } catch (error) {
       console.error('Terugval naar OpenAI mislukt', error);
     }
@@ -129,13 +112,12 @@ export async function transcribe(
     return fallback;
   }
 
-  return await transcribeOpenAI(audio, model, prompt, language, env, meter);
+  return await transcribeOpenAI(audio, prompt, language, env, meter);
 }
 
-/** Spraak naar tekst via OpenAI, voor het gekozen model en als terugval voor Mistral. */
+/** Spraak naar tekst via OpenAI: als gevraagd (tweede kans) en als terugval voor Mistral. */
 async function transcribeOpenAI(
   audio: File,
-  model: string,
   prompt: string | File | null,
   language: string,
   env: TranscribeEnv,
@@ -143,14 +125,11 @@ async function transcribeOpenAI(
 ): Promise<Response> {
   const upstream = new FormData();
   upstream.set('file', audio);
-  upstream.set('model', model);
+  upstream.set('model', OPENAI_MODEL);
   // gpt-transcribe kent meerdere talen (`languages`) in plaats van `language`
-  if (model === 'gpt-transcribe') upstream.append('languages[]', language);
-  else upstream.set('language', language);
+  upstream.append('languages[]', language);
   upstream.set('response_format', 'json');
   if (typeof prompt === 'string' && prompt) upstream.set('prompt', prompt);
-  // Zekerheid per stukje tekst; whisper-1 en gpt-transcribe geven die niet
-  if (model.startsWith('gpt-4o')) upstream.append('include[]', 'logprobs');
 
   const start = Date.now();
   const response = await fetch('https://api.openai.com/v1/audio/transcriptions', {
@@ -161,7 +140,6 @@ async function transcribeOpenAI(
 
   const result = (await response.json()) as {
     text?: string;
-    logprobs?: { logprob: number }[];
     usage?: TranscriptionUsage;
     error?: { message: string; code?: string };
   };
@@ -178,12 +156,8 @@ async function transcribeOpenAI(
       upstreamStatus(response.status),
     );
   }
-  meter(model, transcriptionUsage(result.usage));
-  return json(
-    { text: result.text ?? '', model, confidence: confidence(result.logprobs) },
-    200,
-    Date.now() - start,
-  );
+  meter(OPENAI_MODEL, transcriptionUsage(result.usage));
+  return json({ text: result.text ?? '', model: OPENAI_MODEL }, 200, Date.now() - start);
 }
 
 /**
@@ -288,7 +262,7 @@ async function overDailyAudio(env: TranscribeEnv, tester: string): Promise<boole
   }
 }
 
-/** De gpt-4o-modellen rekenen per token, whisper-1 en gpt-transcribe per seconde audio. */
+/** OpenAI geeft het verbruik in seconden audio of in tokens. */
 type TranscriptionUsage =
   | { type: 'tokens'; input_tokens: number; output_tokens: number }
   | { type: 'duration'; seconds: number };
@@ -299,15 +273,4 @@ function transcriptionUsage(usage: TranscriptionUsage | undefined): Partial<Usag
     return { inputTokens: usage.input_tokens, outputTokens: usage.output_tokens };
   }
   return {};
-}
-
-/**
- * Hoe zeker de spraakherkenning was, tussen 0 en 1: het meetkundig gemiddelde
- * van de kansen per stukje tekst. Echte uitspraken scoren 0,8–1; geritsel in
- * een broekzak (waar het model dan een vogel bij verzint) onder 0,3.
- */
-function confidence(logprobs: { logprob: number }[] | undefined): number | undefined {
-  if (!logprobs?.length) return undefined;
-  const mean = logprobs.reduce((sum, token) => sum + token.logprob, 0) / logprobs.length;
-  return Math.round(Math.exp(mean) * 1000) / 1000;
 }
