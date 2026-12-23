@@ -7,7 +7,7 @@
 //   npm run testset -- <export.json> [opties]
 //
 //   --stt <model>     opgeslagen (standaard: de transcripten van destijds),
-//                     gpt-4o-transcribe, gpt-4o-mini-transcribe of whisper-1
+//                     gpt-transcribe of voxtral-mini-transcribe-3-0
 //                     (vraagt een export "met opnames")
 //   --model <model>   Claude-model (standaard dat van de app), of "origineel":
 //                     de bewaarde antwoorden van destijds scoren, zonder API

@@ -289,7 +289,6 @@ export async function transcribe(
   text: string;
   /** Het model dat de proxy echt gebruikte: `gpt-transcribe` als Mistral uitviel */
   model: string;
-  confidence?: number;
   timing: Timing;
   promptEcho?: number;
 }> {
@@ -310,7 +309,6 @@ export async function transcribe(
   return {
     text,
     model: data.model || model,
-    confidence: data.confidence,
     timing,
     ...(removed ? { promptEcho: removed } : {}),
   };

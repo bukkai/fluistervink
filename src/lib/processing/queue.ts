@@ -911,7 +911,7 @@ async function transcribeUtterance(
     language,
     kind: usageKind(utterance, session),
   });
-  const { text, confidence, timing, promptEcho } = result;
+  const { text, timing, promptEcho } = result;
   // Viel Mistral uit, dan deed de proxy de opname met een ander model: dat bewaren
   const usedModel = result.model;
   if (usedModel !== MISTRAL_MODEL) {
@@ -927,7 +927,6 @@ async function transcribeUtterance(
       model: usedModel,
       promptVersion: await transcribePromptVersionFor(groups, language, usedModel),
       ...timing,
-      confidence,
       ...(promptEcho ? { promptEcho } : {}),
     },
   };

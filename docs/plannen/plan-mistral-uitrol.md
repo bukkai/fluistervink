@@ -2,6 +2,8 @@
 
 17 dec 2026. Status: voor iedereen aan sinds de release van 17 dec (#517, #518, #520, #521). Cijfers nagelopen op 22 dec (zie Uitslag): Mistral blijft. Aanleiding: de ontwikkeloptie `mistral` (#488) is in het veld bevestigd; wat nog ontbreekt is een goede lijst voor wie nog geen eigen waarnemingen heeft. Achtergrond en de proeven: `docs/plannen/plan-spraakherkenning.md`, stap 4.
 
+**Opgeruimd 23 dec:** de ontwikkeloptie `openai` en de modellen `gpt-4o-transcribe`, `gpt-4o-mini-transcribe` en `whisper-1` (met de zekerheidsscore) zijn weg. Wat hieronder over de ontwikkeloptie staat, is geschiedenis.
+
 ## Uitslag na de uitrol (22 dec)
 
 Uit de gedeelde exports, uitspraken van 17–22 dec (5,5 dag; vergeleken met 1–16 dec op `gpt-transcribe`). De eigenaar telt niet mee.
