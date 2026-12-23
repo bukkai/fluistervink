@@ -1,5 +1,4 @@
 import { transcribe as transcribeAudio, type Timing, type UsageKind } from '../api';
-import { devOptionOn } from '../settings/devOptions';
 import { START_LIST } from '../species/startList';
 import { translate, type Language } from '../i18n';
 import {
@@ -13,12 +12,13 @@ import {
   type Species,
 } from '../species/vocab';
 
-// Spraak naar tekst via de proxy (OpenAI). De prompt stuurt de herkenning:
+// Spraak naar tekst via de proxy (Mistral, met OpenAI als terugval). De prompt stuurt de herkenning:
 // een paar voorbeeldzinnen voor de stijl, en de soortnamen en bijnamen, zodat
 // "tjiftjaf" of "tova" niet als iets anders verstaan worden.
 
 /**
- * Gekozen op 6 nov met de testset (401 opnames van vier sprekers): 85% goed
+ * OpenAI, voor de tweede kans (secondChance.ts); de proxy gebruikt hetzelfde model als
+ * Mistral uitvalt. Gekozen op 6 nov met de testset (401 opnames van vier sprekers): 85% goed
  * tegen 82% voor gpt-4o-transcribe, dat op 26 feb 2027 verdwijnt. Sneller,
  * goedkoper en verzint minder vaak een vogel bij geritsel. Soortnamen als
  * `keywords` (nieuw bij dit model) maakten geen verschil.
@@ -33,11 +33,6 @@ export const TRANSCRIBE_MODEL = 'gpt-transcribe';
  * (`mistralBias`). Valt Mistral uit, dan doet de proxy de opname met `gpt-transcribe`.
  */
 export const MISTRAL_MODEL = 'voxtral-mini-transcribe-3-0';
-
-/** Het model voor een nieuwe uitspraak: Mistral, tenzij de ontwikkeloptie `openai` aan staat */
-export function transcribeModel(): string {
-  return devOptionOn('openai') ? TRANSCRIBE_MODEL : MISTRAL_MODEL;
-}
 
 /**
  * Alleen gewone en vrij gewone soorten (zeldzaamheid 1–2) en geen
@@ -276,7 +271,7 @@ export function transcribePromptVersionFor(
 export async function transcribe(
   audio: Blob,
   {
-    model = transcribeModel(),
+    model = MISTRAL_MODEL,
     sessionId,
     groups = false,
     language = 'nl',

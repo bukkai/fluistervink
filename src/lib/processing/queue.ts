@@ -26,12 +26,7 @@ import { devOptionOn } from '../settings/devOptions';
 import { preferenceOn } from '../settings/preferences';
 import { promptVersionFor } from './prompt';
 import type { Recording } from '../recording/recorder.svelte';
-import {
-  MISTRAL_MODEL,
-  transcribe,
-  transcribeModel,
-  transcribePromptVersionFor,
-} from './transcribe';
+import { MISTRAL_MODEL, transcribe, transcribePromptVersionFor } from './transcribe';
 import { needsSecondChance, secondChance } from './secondChance';
 import { recencyWeight } from '../species/recency';
 import { attachPosition } from '../recording/utterancePosition';
@@ -909,10 +904,8 @@ async function transcribeUtterance(
   const groups = preferenceOn('soortgroepen');
   const language = utterance.language ?? 'nl';
   const session = await db.sessions.get(utterance.sessionId);
-  const model = transcribeModel();
   const result = await transcribe(audioBlob(utterance.audio!), {
-    model,
-    ...(model === MISTRAL_MODEL ? { speciesCounts: await speciesCounts() } : {}),
+    speciesCounts: await speciesCounts(),
     sessionId: utterance.sessionId,
     groups,
     language,
@@ -921,10 +914,10 @@ async function transcribeUtterance(
   const { text, confidence, timing, promptEcho } = result;
   // Viel Mistral uit, dan deed de proxy de opname met een ander model: dat bewaren
   const usedModel = result.model;
-  if (usedModel !== model) {
+  if (usedModel !== MISTRAL_MODEL) {
     logEvent(
       'stt_terugval',
-      { asked: model, used: usedModel },
+      { asked: MISTRAL_MODEL, used: usedModel },
       { sessionId: utterance.sessionId, utteranceId: utterance.id },
     );
   }

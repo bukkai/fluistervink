@@ -21,12 +21,8 @@ import { DEV_OPTION_PREFIX } from './storageKeys';
  *   "Fluistervink" en logt alleen (WekwoordLuisteraar.java); een opname met
  *   het scherm uit krijgt de hoogste score (`wakeScore`). Alleen in een
  *   build met het model (debug-APK, wakeword/naar_app.py)
- * - `openai`: spraakherkenning door OpenAI (`gpt-transcribe`) in plaats van
- *   Mistral, dat sinds de uitrol de standaard is (transcribe.ts,
- *   `transcribeModel`; docs/plannen/plan-mistral-uitrol.md). Voor vergelijken en als noodgreep
  */
-export type DevOption =
-  'english' | 'tuintelling' | 'insecten' | 'broedcodes' | 'wekwoord' | 'openai';
+export type DevOption = 'english' | 'tuintelling' | 'insecten' | 'broedcodes' | 'wekwoord';
 
 const PREFIX = DEV_OPTION_PREFIX;
 
