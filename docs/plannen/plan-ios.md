@@ -29,6 +29,8 @@ Het Developer Program kost $99 per jaar (Android: eenmalig $25). Een proef op de
 
 In Play zijn dat twee testtracks met elk een eigen AAB. Bij Apple: **de beta via TestFlight** (intern tot 100 testers zonder keuring; extern tot 10.000 via een link, de eerste build met een lichte keuring; een build verloopt na 90 dagen) en **de stabiele versie in de App Store**. Net als op Android twee builds, met elk een andere `server.url`.
 
+**Bij de App Store: gegevens van TestFlight-testers komen niet vanzelf mee.** De beta laadt `workers.dev`, de stabiele app `fluistervink.nl`. Voor de telefoon is dat een andere plek voor de opslag, dus wie van TestFlight naar de App Store-versie gaat, ziet een lege app. Vóór die overstap: testers vragen eerst een back-up te maken (of te exporteren) en die in de nieuwe app terug te zetten, en op een iPhone nagaan dat dat lukt.
+
 ### 3. Bewijs dat het de echte app is: App Attest of Turnstile
 
 Play Integrity (`IntegriteitPlugin.java`, `verifyPlayIntegrity` in `worker/install.ts`) bestaat alleen op Android. Op iOS doet **App Attest** (DeviceCheck) hetzelfde, maar vraagt een eigen Swift-plugin en een controle in de proxy die ingewikkelder is (een certificaatketen van Apple controleren in plaats van Google te vragen). **Voorstel:** eerst niets doen. `src/lib/install.ts` valt al terug op Turnstile als er geen verklaring is, en dat werkt ook in de WebView. App Attest pas als misbruik daar aanleiding toe geeft.
