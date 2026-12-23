@@ -133,11 +133,17 @@ const promptFor = (withGroups: boolean, language: Language = 'nl') =>
 /** Zoveel soorten in de woordenlijst voor Mistral */
 export const MISTRAL_BIAS_SIZE = 100;
 
+/** De naam van de app, waarmee een waarneming kan beginnen (en later het wake word) */
+const APP_NAME = 'Fluistervink';
+
 /**
  * De woorden met voorrang voor Mistral: de 100 vogels die de gebruiker zelf
  * het vaakst waarnam (`counts`, soort-ID → aantal waarnemingen), aangevuld
  * met de startlijst (`START_LIST`, wat testers het vaakst noemden) en
- * daarna de gewone vogels, tot 100. Gemeten op 12 en 17 dec (170 opnames,
+ * daarna de gewone vogels. Als laatste van de 100 de naam van de app: zonder
+ * maakt Mistral er vaak "Vluistervink" of "Luister, Vink" van (23 dec,
+ * `docs/plannen/plan-wakeword.md`; achteraan, want vooraan kostte het soorten).
+ * Gemeten op 12 en 17 dec (170 opnames,
  * 232 soortnamen): eigen top 100 83%, de startlijst alleen 81%, de 118 gewone
  * vogels (zeldzaamheid 1) 77%, de hele lijst van de prompt (±500 namen) 75%,
  * geen lijst 53%; `gpt-transcribe` 81%. Een lange lijst trekt dus naar
@@ -149,7 +155,11 @@ export function mistralBias(counts: ReadonlyMap<number, number>, language: Langu
     .filter((s) => (counts.get(s.id) ?? 0) > 0)
     .sort((a, b) => counts.get(b.id)! - counts.get(a.id)!)
     .slice(0, MISTRAL_BIAS_SIZE);
-  if (own.length === MISTRAL_BIAS_SIZE) return own.map((s) => nameOf(s, language));
+  const withName = (list: Species[]) => [
+    ...list.slice(0, MISTRAL_BIAS_SIZE - 1).map((s) => nameOf(s, language)),
+    APP_NAME,
+  ];
+  if (own.length === MISTRAL_BIAS_SIZE) return withName(own);
   // Aanvullen met de startlijst, daarna met de gewone vogels (zeldzaamheid 1)
   const byId = new Map(birds.map((s) => [s.id, s]));
   const chosen = new Set(own);
@@ -157,7 +167,7 @@ export function mistralBias(counts: ReadonlyMap<number, number>, language: Langu
     ...START_LIST.map((id) => byId.get(id)).filter((s): s is Species => !!s),
     ...birds.filter((s) => s.rarity === 1),
   ].filter((s) => !chosen.has(s) && chosen.add(s));
-  return [...own, ...fill].slice(0, MISTRAL_BIAS_SIZE).map((s) => nameOf(s, language));
+  return withName([...own, ...fill]);
 }
 
 const nameOf = (s: Species, language: Language) =>
@@ -245,7 +255,7 @@ export function transcribePromptVersionFor(
   // Bij Mistral verschilt de lijst per gebruiker; de versie zegt dan alleen hoe hij gemaakt is
   const steering =
     model === MISTRAL_MODEL
-      ? `eigen top ${MISTRAL_BIAS_SIZE}, ${language}`
+      ? `eigen top ${MISTRAL_BIAS_SIZE - 1} en ${APP_NAME}, ${language}`
       : promptFor(withGroups, language);
   return crypto.subtle
     .digest('SHA-256', new TextEncoder().encode(model + steering))

@@ -2,6 +2,8 @@
 
 18 nov 2026. Status: **proef in de app die alleen logt, alleen voor de eigenaar (10 dec)**, zie Proef in de app. Van 19 nov tot 10 dec geparkeerd tot na de release. Een eerste model is getraind en gemeten (Uitslagen).
 
+**"Fluistervink" in de woordenlijst van Mistral (23 dec).** Zonder maakt Mistral er vaak "Vluistervink" of "Luister, Vink" van. Op 16 opnames van een tester: zonder het woord 8 goed, met het woord achteraan 14, vooraan 15. Op 40 opnames van de eigenaar (57 soortnamen): zonder 43 goed, achteraan 42, vooraan 41; het woord kwam nergens bij waar het niet gezegd was. Daarom achteraan. Niet gemeten: stukken met alleen ruis of gepraat (Doorluisteren).
+
 ## Doel
 
 Met de telefoon in de zak "Fluistervink, zes houtduiven" zeggen, zonder knop. De app luistert op de telefoon zelf naar het woord; pas daarna begint een gewone opname. Er gaat nooit doorlopend audio naar een server.

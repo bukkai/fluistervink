@@ -92,7 +92,12 @@ describe('Mistral (standaard)', () => {
     expect(mistralBias(new Map(), 'en')).toContain('Eurasian Chaffinch');
   });
 
-  it('met veel eigen soorten precies de eigen top 100', () => {
+  it('eindigt altijd met de naam van de app', () => {
+    expect(mistralBias(new Map(), 'nl').at(-1)).toBe('Fluistervink');
+    expect(mistralBias(new Map(), 'en').at(-1)).toBe('Fluistervink');
+  });
+
+  it('met veel eigen soorten de eigen top 99 en de naam van de app', () => {
     const counts = new Map<number, number>();
     // 150 soorten met een eigen telling: alleen de 100 vaakste
     const ids = species.filter((s) => s.type === 'S' && s.rarity <= 2).slice(0, 150);
@@ -100,6 +105,8 @@ describe('Mistral (standaard)', () => {
     const bias = mistralBias(counts, 'nl');
     expect(bias).toHaveLength(MISTRAL_BIAS_SIZE);
     expect(bias[0]).toBe(ids[0].name);
+    expect(bias.at(-2)).toBe(ids[98].name);
+    expect(bias.at(-1)).toBe('Fluistervink');
     expect(bias).not.toContain(ids[120].name);
   });
 
