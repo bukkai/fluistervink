@@ -41,7 +41,7 @@ Waar de rest staat: afspraken in `CLAUDE.md`, ontwerp in `docs/ontwerp.md`, rich
 
 Alles wat nog moet staat in `docs/plannen/draaiboek-testen.md`. Bevindingen hier; wat werkt, ook uit het draaiboek weghalen. Het sluiterknopje (volume omhoog) werkt, alleen op Android (Maarten gebruikt een iPhone).
 
-- **Uitspraak bleef op de iPhone bijna een uur liggen** (23 dec): vrijwel zeker zette iOS de app op de achtergrond stil; niets kwijt. Waarom de eerste poging mislukte is onbekend (dat stuk log ging niet mee met delen). Na de merge van bukkai/fluistervink#576 en #577: op de iPhone (beta) iets inspreken, de app meteen wegklikken en later openen; hij moet dan meteen verwerken.
+- **Uitspraak bleef op de iPhone bijna een uur liggen** (23 dec): vrijwel zeker zette iOS de app op de achtergrond stil; niets kwijt. Waarom de eerste poging mislukte is onbekend (dat stuk log ging niet mee met delen). Gemerged 27 dec: #576 (gedeeld log loopt door tot alles verwerkt is), #577 (terug in beeld meteen opnieuw), #578 (lege opname weg). Op de iPhone (beta) nagaan: iets inspreken, de app meteen wegklikken en later openen; hij moet dan meteen verwerken. Bij volgende inzendingen letten op `recording_empty`.
 - **Plek bij Doorluisteren** (#571, gemerged 21 dec; een tester op de fiets kreeg plekken van tot 15 minuten later): op de beta Doorluisteren aan, iets inspreken, een paar honderd meter lopen of fietsen, weer inspreken; de eerste waarneming moet op zijn plek blijven. Het antwoord aan de tester (oortjes, locatie, zijn ritje nakijken) staat klaar in de sessie van 21 dec. Gaat mee met de volgende release naar stable.
 
 - **Op de iPhone nagaan, vanaf 26 dec** (de rest van de beta-ronde van 18 dec werkt op Android): lang op een knop selecteert geen tekst (#524); het toetsenbord opent vanzelf bij het kopiëren van een waarneming (#539).
@@ -61,6 +61,7 @@ Promptregels alleen als het vaker voorkomt:
 - **Oortjes na een gesprek** (18 nov): de microfoon ging pas na 0,65 s open en het begin viel weg. Komt het vaker voor, nagaan of de oortjesmicrofoon sneller of warm kan.
 - **Na een plek in de uitspraak valt de rest weg:** een afstand met twee soorten in één zin is opgelost met een promptregel (#509, 16 dec; testset 9–10 van 10). Nog open: "… ongedaan. Oh nee, wacht, doe toch maar wel eigenlijk. Vijfentwintig spreeuwen …" geeft alleen een undo.
 - **Eerste soort van een opsomming valt weg** (#356) als die soort al bij de recente waarnemingen staat ("Kauw, Ekster, …" mist de kauw). Drie promptregels zonder effect; één keer in 883.
+- **Losse, korte soortnamen** (inzendingen 27 dec, een tester op Android): "Tureluur", "Wulp" en "Kievit" kwamen pas na een paar keer goed door ("Tuur en Luur", "Vilp", "Keep fit"); geen opnames gedeeld. In de gaten houden.
 - **Onzeker goedkeuren met de stem** kan niet ("twee spechten is niet onzeker", 4 dec).
 - Verder: "die houtduiven" zonder eerdere waarneming (waarschijnlijk "drie"); bereik als schatting ("tussen de vijftig en honderd", #215); preciezere leeftijd ("juveniel, derde kalenderjaar").
 
