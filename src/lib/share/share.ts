@@ -1,13 +1,20 @@
 import { getTester, putShared } from '../api';
-import { audioBlob, audioSize, db, type Observation, type Utterance } from '../store/db';
+import {
+  audioBlob,
+  audioSize,
+  db,
+  type Observation,
+  type Session,
+  type Utterance,
+} from '../store/db';
 import { NO_SESSION } from './devNotes';
-import { APP_VERSION, CHANNEL, logEvent } from '../log';
+import { APP_VERSION, CHANNEL, logEvent, type LogEvent } from '../log';
 import { hasPersonalData, redactDeep } from './personalData';
 import { STORAGE_KEYS } from '../settings/storageKeys';
 
 // Delen met de ontwikkelaar: gestopte sessies (uitspraken, transcripten,
-// uitvoer van het model, de nagelopen waarnemingen, feedback en het log van
-// die periode) gaan naar de proxy, die ze per tester bewaart. Zo groeit de
+// uitvoer van het model, de nagelopen waarnemingen, feedback en het log tot
+// alles verwerkt is) gaan naar de proxy, die ze per tester bewaart. Zo groeit de
 // testset vanzelf, ook met andere stemmen dan die van de eigenaar. Opnames
 // alleen als de gebruiker dat aanzet.
 //
@@ -152,18 +159,43 @@ const sharedUtterance = <U extends Partial<Utterance>>(u: U): U => redactDeep(u)
 /** Idem voor een waarneming (twijfelreden, opmerking, notitie, kandidaten). */
 const sharedObservation = <O extends Partial<Observation>>(o: O): O => redactDeep(o);
 
+/** Tot zo lang na het stoppen gaat het verwerken van een uitspraak nog mee in het log. */
+const LATE_PROCESSING_MS = 24 * 60 * 60_000;
+
+/**
+ * Het log van een sessie: van de start tot het stoppen, en als er daarna nog
+ * verwerkt werd (wachten op bereik, app op de achtergrond) tot de laatste stap
+ * daarvan. Na het stoppen niets van andere sessies.
+ */
+async function sessionLog(session: Session, utterances: Utterance[]): Promise<LogEvent[]> {
+  const end = session.endedAt ?? Date.now();
+  const limit = end + LATE_PROCESSING_MS;
+  // `sessionId` heeft geen index, dus op tijd ophalen en daarna zeven
+  const events = await db.events
+    .where('at')
+    .between(session.startedAt, limit, true, true)
+    .toArray();
+  const ids = new Set(utterances.map((u) => u.id));
+  const last = Math.max(
+    end,
+    ...utterances.map((u) => u.metrics?.finishedAt ?? 0).filter((at) => at <= limit),
+    ...events.filter((e) => e.utteranceId && ids.has(e.utteranceId)).map((e) => e.at),
+  );
+  return events.filter(
+    (e) => e.at <= end || (e.at <= last && (!e.sessionId || e.sessionId === session.id)),
+  );
+}
+
 /** Alles van één sessie, in de vorm van de JSON-export (zonder opnames). */
 async function snapshot(sessionId: string) {
   const session = await db.sessions.get(sessionId);
   if (!session) return undefined;
-  const until = session.endedAt ?? Date.now();
-  const [utterances, observations, deletedObservations, events] = await Promise.all([
+  const [utterances, observations, deletedObservations] = await Promise.all([
     db.utterances.where('sessionId').equals(sessionId).sortBy('recordedAt'),
     db.observations.where('sessionId').equals(sessionId).toArray(),
     db.deletedObservations.where('sessionId').equals(sessionId).toArray(),
-    // Het log van de periode van de sessie (`sessionId` heeft geen index)
-    db.events.where('at').between(session.startedAt, until, true, true).toArray(),
   ]);
+  const events = await sessionLog(session, utterances);
   return {
     sessions: [session],
     utterances: utterances.map(({ audio, ...u }: Utterance) => ({

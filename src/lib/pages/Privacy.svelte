@@ -96,9 +96,10 @@
     <p>
       Zeg je ja tegen delen, dan gaan na elke sessie je uitspraken als tekst, wat de app ervan
       maakte, je correcties, opmerkingen en notities, de naam van het gebied, je feedback, het
-      logboek (met het type toestel en de versie van Android of iOS), welke keuzes bij Instellingen
-      je anders had gezet en de locaties van je waarnemingen naar de ontwikkelaar. Opnames alleen
-      als je dat zelf kiest: de app vraagt het één keer op het hoofdscherm, en bij
+      logboek van de sessie tot alles verwerkt is (met het type toestel en de versie van Android of
+      iOS), welke keuzes bij Instellingen je anders had gezet en de locaties van je waarnemingen
+      naar de ontwikkelaar. Opnames alleen als je dat zelf kiest: de app vraagt het één keer op het
+      hoofdscherm, en bij
       <a href="{app}#instellingen"> Instellingen </a> verander je het altijd. Feedback die je buiten een
       sessie typt, gaat meteen, met het logboek van het half uur ervoor.
     </p>
@@ -274,7 +275,7 @@
 </section>
 
 <p class="sources">
-  Bijgewerkt op 17 december 2026. Bronnen, nagekeken op 25 november 2026 (Mistral op 17 december):
+  Bijgewerkt op 27 december 2026. Bronnen, nagekeken op 25 november 2026 (Mistral op 17 december):
   <a href="https://legal.mistral.ai/terms/privacy-policy/" target="_blank" rel="noopener">
     Mistral
   </a>,
