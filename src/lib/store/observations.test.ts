@@ -1698,6 +1698,67 @@ describe('netwerk weg', () => {
     });
   });
 
+  // iOS zet de app op de achtergrond stil: de poging mislukt pas bij terugkomen
+  describe('terug in beeld na een mislukte poging van op de achtergrond', () => {
+    /** De app staat verborgen tot het eerste verzoek antwoordt */
+    function returnDuring(respond: typeof fetch) {
+      let hidden = true;
+      const spy = vi.spyOn(document, 'hidden', 'get').mockImplementation(() => hidden);
+      const fetching = vi.fn((...args: Parameters<typeof fetch>) => {
+        hidden = false;
+        return respond(...args);
+      });
+      vi.stubGlobal('fetch', fetching);
+      return { spy, fetching };
+    }
+
+    /** Niet via `record`: dat zet de wachtrij al aan vóór de app "verborgen" is */
+    const pending = async () => {
+      const id = crypto.randomUUID();
+      clock += 60_000;
+      await db.utterances.add({
+        id,
+        sessionId: SESSION,
+        recordedAt: clock,
+        audio: await storeAudio(audio),
+        position: POSITION,
+        status: 'pending',
+      });
+      return id;
+    };
+
+    it('probeert meteen opnieuw, zonder wachtpatroon', async () => {
+      model.respond = () => toolResponse(['add_observation', { species_id: VINK, count: 1 }]);
+      let calls = 0;
+      const { spy, fetching } = returnDuring(async () => {
+        if (++calls === 1) throw new TypeError('Failed to fetch');
+        return new Response(JSON.stringify({ text: 'Roepje vink.' }), { status: 200 });
+      });
+      const id = await pending();
+      await processQueue();
+      spy.mockRestore();
+      expect(fetching).toHaveBeenCalledTimes(2);
+      expect((await db.utterances.get(id))?.status).toBe('done');
+      expect(vibrations).not.toContainEqual(WAITING);
+    });
+
+    it.each(Object.entries(STORINGEN))(
+      '%s: hooguit één keer extra, de opname blijft',
+      async (_name, { fetch: broken, uitkomst }) => {
+        const { spy, fetching } = returnDuring(broken());
+        const id = await pending();
+        await processQueue();
+        stopWaiting();
+        spy.mockRestore();
+        const u = await db.utterances.get(id);
+        expect(u?.audio).toBeDefined();
+        expect(u?.status).toBe(uitkomst === 'wacht' ? 'pending' : 'failed');
+        expect(fetching).toHaveBeenCalledTimes(uitkomst === 'wacht' ? 2 : 1);
+        if (uitkomst === 'wacht') expect(vibrations).toEqual([WAITING]);
+      },
+    );
+  });
+
   /**
    * De wachtrij is klaar met een stuk: mislukt, of bewaard tot er bereik is.
    * Niet "alles behalve pending": midden in de verwerking staat het stuk op
