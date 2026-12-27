@@ -337,6 +337,8 @@ async function runQueue(): Promise<void> {
   // de uitspraken erna toch verwerkt worden
   const skipped = new Set<string>();
   let waiting = false;
+  // Meteen opnieuw geprobeerd vóór het wachtpatroon: dat komt dan alsnog
+  const notYetBuzzed = new Set<string>();
   // Inhalen na lang wachten: geen tril per uitspraak, maar één aan het eind
   let catchUp: { before: number; done: number; failed: number } | undefined;
   // Sessies waarvan na het wachten uitspraken verwerkt zijn: gebieden en naam
@@ -352,10 +354,15 @@ async function runQueue(): Promise<void> {
     try {
       // Geen bereik: stoppen, zodat latere uitspraken niet eerder verwerkt
       // worden ("nee, keep" moet de waarneming ervoor al kunnen vinden)
-      if ((await processUtterance(next)) === 'wait') {
+      const outcome = await processUtterance(next);
+      if (outcome === 'retry') {
+        if (!next.waitingSince) notYetBuzzed.add(next.id);
+        continue;
+      }
+      if (outcome === 'wait') {
         waiting = true;
         // Net begonnen met wachten (niet bij elke nieuwe poging)
-        if (!next.waitingSince && !next.trektel) vibrate('waiting');
+        if ((!next.waitingSince || notYetBuzzed.has(next.id)) && !next.trektel) vibrate('waiting');
         checkLongWait(next.waitingSince ?? Date.now(), pending.length);
         break;
       }
@@ -536,9 +543,13 @@ function isCurrentAttempt(latest: Utterance | undefined, attempts: number): late
   return latest?.status === 'processing' && latest.attempts === attempts;
 }
 
-/** Verwerkt één uitspraak; `wait` als hij op bereik moet wachten. */
-async function processUtterance(utterance: Utterance): Promise<'wait' | void> {
+/**
+ * Verwerkt één uitspraak; `wait` als hij op bereik moet wachten, `retry` als
+ * dat meteen nog een keer kan.
+ */
+async function processUtterance(utterance: Utterance): Promise<'wait' | 'retry' | void> {
   const startedAt = Date.now();
+  const startedHidden = document.hidden;
   const attempts = (utterance.attempts ?? 0) + 1;
   const ids = { sessionId: utterance.sessionId, utteranceId: utterance.id };
   await db.utterances.update(utterance.id, { status: 'processing', attempts });
@@ -548,7 +559,16 @@ async function processUtterance(utterance: Utterance): Promise<'wait' | void> {
 
   const understood = await understand(utterance, attempts, ids, groups, language);
   if (understood.kind === 'finished') return;
-  if (understood.kind === 'failed') return handleFailure(understood, attempts, startedAt, ids);
+  if (understood.kind === 'failed') {
+    const outcome = await handleFailure(understood, attempts, startedAt, ids);
+    // Een poging van op de achtergrond mislukt vaak pas als de app weer in
+    // beeld is (iOS zet hem stil): dan niet op de timer wachten. Niet bij de
+    // noodrem of een plafond voor iedereen, daar helpt meteen niets. Eén keer:
+    // de volgende poging begint in beeld.
+    const cameBack = !document.hidden && (startedHidden || wasHiddenSince(startedAt));
+    if (outcome === 'wait' && cameBack && !waitingFor(understood.error)) return 'retry';
+    return outcome;
+  }
 
   const metrics = await processingMetrics(understood, startedAt, groups, language);
   const saved = await saveResult(understood, attempts, metrics, ids);

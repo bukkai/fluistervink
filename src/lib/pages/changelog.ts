@@ -33,6 +33,14 @@ export interface ChangelogEntry {
 // staat in git (vóór de PR "Lanceringsdag").
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: '2026-12-27',
+    topics: {
+      Inspreken: [
+        'Bleef een waarneming liggen terwijl de app op de achtergrond stond, dan probeert de app het bij het terugkomen meteen opnieuw.',
+      ],
+    },
+  },
+  {
     date: '2026-12-23',
     topics: {
       Inspreken: [
