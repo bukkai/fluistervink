@@ -37,6 +37,7 @@ export const CHANGELOG: ChangelogEntry[] = [
     topics: {
       Inspreken: [
         'Bleef een waarneming liggen terwijl de app op de achtergrond stond, dan probeert de app het bij het terugkomen meteen opnieuw.',
+        'Ging de app weg net toen een opname begon, dan bleef er soms een waarneming met een foutmelding achter. Die komt er niet meer.',
       ],
     },
   },

@@ -17,12 +17,14 @@ vi.hoisted(() => {
     onstop?: () => void;
     state = 'recording';
     static last?: FakeRecorder;
+    /** Wat de recorder bij het stoppen oplevert: standaard ruim genoeg om geluid te zijn */
+    static data = 'o'.repeat(4000);
     constructor(public stream: unknown) {
       FakeRecorder.last = this;
     }
     start() {}
     stop() {
-      this.ondataavailable?.({ data: new Blob(['opus']) });
+      this.ondataavailable?.({ data: new Blob([FakeRecorder.data]) });
       this.state = 'inactive';
       this.onstop?.();
     }
@@ -103,8 +105,8 @@ describe('microfoon aanzetten', () => {
     await vi.advanceTimersByTimeAsync(3000);
     const recording = await stopRecording();
     expect(recording?.chunkStats).toEqual({
-      // Plus het laatste stukje dat de recorder bij stoppen geeft (4 bytes)
-      visible: { count: 2, bytes: 4004 },
+      // Plus het laatste stukje dat de recorder bij stoppen geeft (4000 bytes)
+      visible: { count: 2, bytes: 8000 },
       hidden: { count: 2, bytes: 500 },
     });
   });
@@ -146,5 +148,23 @@ describe('opname stopt vanzelf (gebeld, oortjes weg)', () => {
     expect(await stopRecording()).toMatchObject({ durationMs: 2000 });
     off();
     expect(heard).not.toHaveBeenCalled();
+  });
+
+  // iPhone: de app gaat weg terwijl de opname begint, en er komt een leeg bestand
+  it.each([
+    ['kort en leeg: weggooien', 5, 845, false],
+    ['kort met geluid: bewaren', 4000, 845, true],
+    ['lang en leeg: bewaren, dat moet zichtbaar mislukken', 5, 5000, true],
+  ])('%s', async (_name, bytes, ms, kept) => {
+    const fake = MediaRecorder as unknown as { data: string };
+    const usual = fake.data;
+    fake.data = 'o'.repeat(bytes);
+    getUserMedia.mockResolvedValue(stream);
+    await startRecording();
+    await vi.advanceTimersByTimeAsync(ms);
+    const recording = await stopRecording();
+    fake.data = usual;
+    expect(!!recording).toBe(kept);
+    expect(vi.mocked(logEvent).mock.calls.some(([type]) => type === 'recording_empty')).toBe(!kept);
   });
 });
