@@ -1,3 +1,4 @@
+import { logEvent } from '../log';
 import { openMicrophone } from './microphone';
 import { noteMicrophone } from './microphoneStatus.svelte';
 import { onPreRollEnded, PRE_ROLL_MS, takePreRoll } from './preRoll';
@@ -35,6 +36,15 @@ export const AUDIO_BITS_PER_SECOND = 32_000;
 
 /** Kortere opnames zijn een per ongeluk aangetikte knop. */
 export const MIN_DURATION_MS = 500;
+
+/**
+ * Minder dan dit is geen geluid: een halve seconde is al zo'n 2 kB. Een iPhone
+ * geeft een paar bytes als de app weggaat terwijl de opname begint. Alleen bij
+ * een korte opname weggooien; blijft een lange leeg, dan hoort de gebruiker
+ * dat te zien ("mislukt").
+ */
+const EMPTY_AUDIO_BYTES = 500;
+const EMPTY_MAX_DURATION_MS = 2000;
 
 /** Bestandsformaten in volgorde van voorkeur; Chrome op Android kan webm/opus. */
 export const MIME_TYPES = ['audio/webm;codecs=opus', 'audio/ogg;codecs=opus', 'audio/mp4'];
@@ -141,8 +151,13 @@ export async function startRecording(
 
       const durationMs = Date.now() - startedAt;
       const audio = new Blob(chunks, { type: current.mimeType });
+      const spokenMs = durationMs - preRollMs;
+      const empty = audio.size < EMPTY_AUDIO_BYTES && spokenMs < EMPTY_MAX_DURATION_MS;
+      if (empty && spokenMs >= MIN_DURATION_MS) {
+        logEvent('recording_empty', { bytes: audio.size, durationMs });
+      }
       resolve(
-        durationMs - preRollMs < MIN_DURATION_MS || !audio.size
+        spokenMs < MIN_DURATION_MS || !audio.size || empty
           ? undefined
           : {
               audio,
