@@ -121,6 +121,40 @@ describe('delen zonder persoonsgegevens', () => {
   });
 });
 
+describe('het log bij een sessie', () => {
+  const HOUR = 60 * 60_000;
+  const log = (at: number, type: string, ids = {}) => db.events.add({ at, type, ...ids });
+  const types = async () =>
+    ((await sentSession('s1')).events as { type: string }[]).map((e) => e.type);
+
+  beforeEach(async () => {
+    await db.events.clear();
+  });
+
+  it('loopt door tot een uitspraak na het stoppen verwerkt is', async () => {
+    await log(150, 'gps_fix');
+    await log(3000, 'hidden');
+    await log(4000, 'keyboard_closed', { sessionId: 's2' });
+    await log(5000, 'queue_resumed', { sessionId: 's1', utteranceId: 'u2' });
+    await log(6000, 'visible');
+    await shareNow();
+    expect(await types()).toEqual(['gps_fix', 'hidden', 'queue_resumed']);
+  });
+
+  it('stopt bij het einde van de sessie als er daarna niets verwerkt is', async () => {
+    await log(150, 'gps_fix');
+    await log(3000, 'hidden');
+    await shareNow();
+    expect(await types()).toEqual(['gps_fix']);
+  });
+
+  it('gaat niet verder dan een dag na het stoppen', async () => {
+    await log(25 * HOUR, 'attempt_failed', { sessionId: 's1', utteranceId: 'u2' });
+    await shareNow();
+    expect(await types()).toEqual([]);
+  });
+});
+
 describe('vraag over opnames delen', () => {
   it('is pas gekozen na ja of nee, en een nee blijft nee', () => {
     localStorage.clear();

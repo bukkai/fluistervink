@@ -89,12 +89,11 @@
     <h3>Sharing with the developer</h3>
     <p>
       If you say yes to sharing, then after each session your voice notes as text, what the app made
-      of them, your corrections, remarks and notes, the name of the area, your feedback, the log
-      (with the kind of device and the version of Android or iOS), which choices under Settings you
-      had changed and the locations of your observations go to the developer. Recordings only if you
-      choose that yourself: the app asks once on the home screen, and you can always change it under <a
-        href="{app}#instellingen"
-      >
+      of them, your corrections, remarks and notes, the name of the area, your feedback, the log of
+      the session until everything has been processed (with the kind of device and the version of
+      Android or iOS), which choices under Settings you had changed and the locations of your
+      observations go to the developer. Recordings only if you choose that yourself: the app asks
+      once on the home screen, and you can always change it under <a href="{app}#instellingen">
         Settings
       </a>. Feedback you type outside a session goes straight away, with the log of the half hour
       before.
@@ -270,7 +269,7 @@
 </section>
 
 <p class="sources">
-  Updated on 17 December 2026. Sources, checked on 25 November 2026 (Mistral on 17 December):
+  Updated on 27 December 2026. Sources, checked on 25 November 2026 (Mistral on 17 December):
   <a href="https://legal.mistral.ai/terms/privacy-policy/" target="_blank" rel="noopener">
     Mistral
   </a>,
