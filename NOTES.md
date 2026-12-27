@@ -41,6 +41,7 @@ Waar de rest staat: afspraken in `CLAUDE.md`, ontwerp in `docs/ontwerp.md`, rich
 
 Alles wat nog moet staat in `docs/plannen/draaiboek-testen.md`. Bevindingen hier; wat werkt, ook uit het draaiboek weghalen. Het sluiterknopje (volume omhoog) werkt, alleen op Android (Maarten gebruikt een iPhone).
 
+- **Uitspraak bleef op de iPhone bijna een uur liggen** (23 dec): vrijwel zeker zette iOS de app op de achtergrond stil; niets kwijt. Waarom de eerste poging mislukte is onbekend (dat stuk log ging niet mee met delen). Na de merge van bukkai/fluistervink#576 en #577: op de iPhone (beta) iets inspreken, de app meteen wegklikken en later openen; hij moet dan meteen verwerken. Een lege opname van 5 bytes (app ging weg bij de start) telt nu als mislukt, nog niet opgepakt.
 - **Plek bij Doorluisteren** (#571, gemerged 21 dec; een tester op de fiets kreeg plekken van tot 15 minuten later): op de beta Doorluisteren aan, iets inspreken, een paar honderd meter lopen of fietsen, weer inspreken; de eerste waarneming moet op zijn plek blijven. Het antwoord aan de tester (oortjes, locatie, zijn ritje nakijken) staat klaar in de sessie van 21 dec. Gaat mee met de volgende release naar stable.
 
 - **Op de iPhone nagaan, vanaf 26 dec** (de rest van de beta-ronde van 18 dec werkt op Android): lang op een knop selecteert geen tekst (#524); het toetsenbord opent vanzelf bij het kopiëren van een waarneming (#539).
