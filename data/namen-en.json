@@ -1827,7 +1827,8 @@
     "772": "Snake plate",
     "777": "in pellet",
     "801": "flashlight night observation",
-    "817": "translocation"
+    "817": "translocation",
+    "866": "IN_DRAIN_PIT"
    },
    "life_stage": {
     "18": "unknown",
