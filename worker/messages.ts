@@ -112,11 +112,6 @@ const MESSAGE_FIELDS = new Set([
 const CONTENT_TYPES = new Set(['text', 'tool_use', 'tool_result']);
 
 /**
- * Waarom dit verzoek niet door mag, of undefined. Alleen eigen tools (met een
- * input_schema): tools van Anthropic zelf, zoals web search, kosten per
- * gebruik en heeft de app niet nodig.
- */
-/**
  * Elk `cache_control` in het verzoek is precies `{ type: 'ephemeral' }`, zoals
  * de app het stuurt. Een langere `ttl` maakt het schrijven naar de cache twee
  * keer zo duur.
@@ -133,6 +128,11 @@ function plainCacheControl(value: unknown): boolean {
   return true;
 }
 
+/**
+ * Waarom dit verzoek niet door mag, of undefined. Alleen eigen tools (met een
+ * input_schema): tools van Anthropic zelf, zoals web search, kosten per
+ * gebruik en heeft de app niet nodig.
+ */
 function checkMessage(body: Record<string, unknown>): string | undefined {
   const extra = Object.keys(body).filter((key) => !MESSAGE_FIELDS.has(key));
   if (extra.length) return `Velden niet toegestaan: ${extra.join(', ')}`;

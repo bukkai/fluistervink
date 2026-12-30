@@ -46,7 +46,8 @@ const MAX_BIAS_TERM_LENGTH = 60;
 const TRANSCRIBE_LANGUAGES = ['nl', 'en'];
 
 /**
- * Spraak naar tekst via OpenAI.
+ * Spraak naar tekst: via Mistral, of via OpenAI als de app daarom vraagt (tweede
+ * kans) of Mistral uitvalt.
  * Verwacht multipart/form-data met `audio` (bestand), optioneel `model` en
  * `prompt` (bv. soortnamen, om de herkenning te sturen).
  */
@@ -93,7 +94,7 @@ export async function transcribe(
       meter,
     );
     // Storing bij Mistral en de app stuurde de gewone prompt mee: dezelfde opname meteen
-    // bij gpt-transcribe, binnen dit verzoek (docs/plannen/plan-mistral-uitrol.md, "Terugval")
+    // bij gpt-transcribe, binnen dit verzoek (docs/archief/plan-mistral-uitrol.md, "Terugval")
     if (!mistral.failure || typeof prompt !== 'string' || !prompt || !env.OPENAI_API_KEY) {
       return mistral.response;
     }
@@ -252,7 +253,7 @@ export function mistralFallbackWorthy(status: number): boolean {
   return status >= 500 || status === 401 || status === 402 || status === 403 || status === 429;
 }
 
-/** Net zo, voor de spraak: 5 uur audio per dag. */
+/** Of deze installatie vandaag aan zijn plafond voor spraak zit: 5 uur audio per dag. */
 async function overDailyAudio(env: TranscribeEnv, tester: string): Promise<boolean> {
   try {
     return (await audioSecondsToday(env.USAGE, tester)) >= AUDIO_SECONDS_PER_DAY;

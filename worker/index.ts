@@ -37,13 +37,14 @@ import {
   usageSince,
 } from './usage';
 
-// Proxy tussen de app en de API's van OpenAI (spraak naar tekst), Anthropic
-// (interpretatie) en waarneming.nl (gebiedsnamen). De API-sleutels blijven hier; de app stuurt alleen een
-// toegangscode of het token van zijn installatie mee (worker/install.ts),
-// zodat niet iedereen die de URL vindt ons tegoed opmaakt.
+// Proxy tussen de app en de API's van Mistral en OpenAI (spraak naar tekst),
+// Anthropic (interpretatie) en waarneming.nl (gebiedsnamen). De API-sleutels
+// blijven hier; de app stuurt alleen een toegangscode of het token van zijn
+// installatie mee (worker/install.ts), zodat niet iedereen die de URL vindt
+// ons tegoed opmaakt.
 // Daarnaast bewaart de proxy wat testers delen (sessies, feedback,
 // eventueel opnames) in KV, zodat de eigenaar het kan ophalen (/api/feedback),
-// en telt hij het verbruik van OpenAI en Anthropic in D1 (/api/usage). Met
+// en telt hij het verbruik van Mistral, OpenAI en Anthropic in D1 (/api/usage). Met
 // een beheersleutel per aanbieder haalt hij ook de echte rekening op
 // (/api/billing, worker/billing.ts).
 //
@@ -56,7 +57,7 @@ interface Secrets {
   ACCESS_CODE?: string;
   OPENAI_API_KEY: string;
   ANTHROPIC_API_KEY: string;
-  /** Mistral (Voxtral), spraakherkenning met de ontwikkeloptie `mistral` */
+  /** Mistral (Voxtral), de spraakherkenning; zonder sleutel doet OpenAI het */
   MISTRAL_API_KEY?: string;
   /** Optioneel: webhook (Discord) voor waarschuwingen aan de eigenaar, worker/alert.ts */
   ALERT_WEBHOOK?: string;

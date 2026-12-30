@@ -82,11 +82,16 @@ export function installSwipeBack(): () => void {
     (backdrop ?? document.querySelector<HTMLElement>('a.back'))?.click();
   };
 
+  const onCancel = () => {
+    start = undefined;
+  };
+
   document.addEventListener('touchstart', onStart, { passive: true });
   document.addEventListener('touchend', onEnd, { passive: true });
-  document.addEventListener('touchcancel', () => (start = undefined), { passive: true });
+  document.addEventListener('touchcancel', onCancel, { passive: true });
   return () => {
     document.removeEventListener('touchstart', onStart);
     document.removeEventListener('touchend', onEnd);
+    document.removeEventListener('touchcancel', onCancel);
   };
 }

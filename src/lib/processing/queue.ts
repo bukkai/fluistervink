@@ -22,7 +22,6 @@ import { currentPosition } from '../recording/location.svelte';
 import { APP_VERSION, logEvent, wasHiddenSince } from '../log';
 import { PLATFORM } from '../native';
 import { listObservations, spokenAt } from '../store/observations';
-import { devOptionOn } from '../settings/devOptions';
 import { preferenceOn } from '../settings/preferences';
 import { promptVersionFor } from './prompt';
 import type { Recording } from '../recording/recorder.svelte';

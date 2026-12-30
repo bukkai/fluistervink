@@ -10,7 +10,7 @@ import com.getcapacitor.annotation.CapacitorPlugin;
 /**
  * De volumeknoppen als inspreekknop (docs/archief/roadmap-android.md, stap 1).
  * Alleen als de webcode hem aanzet: tijdens een sessie, met de instelling aan
- * (src/lib/volumeKey.ts). Dan vangt MainActivity de volumetoetsen op en geeft
+ * (listenVolumeKey in src/lib/native.ts). Dan vangt MainActivity de volumetoetsen op en geeft
  * elke druk als gebeurtenis "druk" door; het volume verandert dan niet.
  * Bluetooth-sluiterknopjes sturen dezelfde toets, dus die werken ook.
  * Alleen met de app op het scherm: met het scherm uit gaan de toetsen naar

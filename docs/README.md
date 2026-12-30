@@ -35,19 +35,18 @@ De documenten zijn in twee groepen verdeeld:
 
 ## Plannen (`plannen/`)
 
-**Lopend** (stand 18 dec):
+**Lopend** (stand 30 dec):
 
 | Plan | Status |
 | --- | --- |
 | `lancering.md` | de weg naar openbaar in Google Play (gedaan 9 dec); nog open: de punten van de dagen erna (punt 5–6) |
-| `draaiboek-testen.md` | proeven op de telefoon die nog openstaan, om af te vinken (op 18 dec leeg) |
+| `draaiboek-testen.md` | proeven op de telefoon die nog openstaan, om af te vinken: de oortjesmicrofoon buiten en vier dingen op de iPhone |
 | `plan-tuintelling.md` | Nationale Tuinvogeltelling (29–31 jan 2027): voor iedereen aan van 22 t/m 31 jan, niet actief gepromoot (besloten 17 dec) |
 | `plan-insecten.md` | insecten inspreken: vangnet per groep met opzoeken (nu), korte lijst opvallende soorten in de prompt (april); laag 1 gebouwd als ontwikkeloptie `insecten` (22 nov) |
-| `plan-spraakherkenning.md` | de spraakherkenning beter maken (doel: vier keer minder gemiste soortnamen); alle stappen geprobeerd, de vooropname loopt nog |
+| `plan-spraakherkenning.md` | de spraakherkenning beter maken (doel: vier keer minder gemiste soortnamen); alle stappen geprobeerd; Mistral en de vooropname voor iedereen aan |
 | `plan-oortjesmicrofoon.md` | de microfoon van de oortjes als keuze bij Instellingen (standaard uit, Android); stap 1–3 gemerged 20 dec, nu de afvinklijst |
-| `plan-mistral-uitrol.md` | Mistral voor iedereen sinds 17 dec; nog de teksten in Play en een week cijfers volgen |
 | `plan-robuustheid.md` | edge cases die een tester zou proberen; code klaar, nog een paar gevallen op de telefoon en in de testset |
-| `plan-navigatie.md` | swipen om terug te gaan, duidelijker waar je bent en eventueel een menubalk onderin; voorstel van 20 dec na feedback van een tester, nog niet besloten |
+| `plan-navigatie.md` | swipen om terug te gaan, duidelijker waar je bent en eventueel een menubalk onderin; stap 1 en 2 gebouwd (20 dec), de menubalk wacht op meer feedback |
 | `plan-engels.md` | de app in het Engels; stap 1–3 en de schermen van stap 5 gedaan (ontwikkeloptie "English"); volgende: Engelse testset, na de betaalde laag |
 | `plan-wakeword.md` | wake word "Fluistervink" met openWakeWord; eerste model ±73% herkend; proef in de app die alleen logt, alleen voor de eigenaar (10 dec); licentie van de kenmerken nog uitzoeken |
 | `plan-testers.md` | testers die er zelf voor kiezen: track "Flierefluiters" met een Google Group, daarna de uitnodiging op het hoofdscherm |
@@ -56,7 +55,7 @@ De documenten zijn in twee groepen verdeeld:
 | `plan-export-meten.md` | waar sessies afhaken op weg naar waarneming.nl, en het hoofdgetal "waarnemingen in waarneming.nl per maand"; voorstel 18 dec |
 | `plan-bijdrage.md` | Jouw bijdrage (cijfers, geen soortenlijsten) en wat Fluistervink samen oplevert, met datakwaliteit; voorstel 18 dec |
 | `plan-continuiteit.md` | wat blijft werken en wat omvalt als de eigenaar er even niet is, en wat we nu kunnen regelen; voorstel 18 dec, stap 1 en 2 geregeld 19 dec |
-| `plan-bmp.md` | Fluistervink bij een broedvogelkartering (BMP) van Sovon; ontwikkeloptie `broedcodes` gebouwd (11 dec), de mail aan Sovon nog niet verstuurd |
+| `plan-bmp.md` | Fluistervink bij een broedvogelkartering (BMP) van Sovon; ontwikkeloptie `broedcodes` gebouwd (11 dec), de mail aan Sovon verstuurd (20 dec), wacht op antwoord |
 
 **Voor later:**
 
@@ -80,10 +79,11 @@ Afgerond, alleen nog om terug te lezen.
 - `archief/plan-capacitor.md`: de native laag (Android-app om de webcode heen).
 - `archief/roadmap-android.md`: vogelen zonder naar de telefoon te kijken, vijf stappen; wat openstaat, staat in `vrijgave.md` en `plannen/plan-wakeword.md`.
 - `archief/plan-trektelmodus.md`: Doorluisteren (trektelling), ook met het scherm uit.
+- `archief/plan-mistral-uitrol.md`: Mistral voor iedereen, met de cijfers erna (afgerond 22 dec).
 - `archief/plan-spraakdrempel.md`: de drempel voor spraak in Doorluisteren; gemeten en zo gelaten (afgesloten 21 dec).
 - `archief/plan-laagdrempelig.md`: aanmelden zonder code; het instellen staat in `proxy.md`.
 - `archief/draaiboek-thuis.md`, `archief/draaiboek-buiten.md`, `archief/draaiboek-release.md`: de proeven van 22–24 nov met hun uitslag; wat over was, ging naar `plannen/draaiboek-testen.md` (25 nov).
 - `archief/draaiboek-telling.md`: trektelling met het scherm uit en tuintelling op de telefoon (afgerond 23 nov).
 - `archief/werklog-2026.md`: de oude stand uit `NOTES.md` (13 okt – 22 nov).
-- `archief/kwaliteitsronde-logboek.md`: oudere regels uit het logboek van de kwaliteitsronde (24 okt – 24 nov).
+- `archief/kwaliteitsronde-logboek.md`: oudere regels uit het logboek van de kwaliteitsronde (24 okt – 9 dec).
 - `archief/play-videos.md`: draaiboeken voor de video's bij de verklaring foreground service (goedgekeurd).
