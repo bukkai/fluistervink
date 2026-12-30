@@ -18,7 +18,7 @@ import { exportFilename, isoDate, toCsv, toRow } from './waarnemingExport';
 // en een lijst kan daar openbaar staan: die waarnemingen blijven er dus uit.
 
 /** "Nieuwe checklist", waar je het bestand kiest */
-export const VOGELCHECKLIST_URL = 'https://vogelchecklist.nl/list';
+export const VOGELCHECKLIST_URL = 'https://vogelchecklist.nl/list/create';
 
 /** Nagelopen: klaargezet, of al naar waarneming.nl */
 function reviewed(s: Session): boolean {
