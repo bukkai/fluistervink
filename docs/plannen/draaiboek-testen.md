@@ -16,31 +16,6 @@ Keuze sinds #561–#563, 20 dec; `docs/plannen/plan-oortjesmicrofoon.md`, stap 4
 
 - [ ] **Korte wandeling buiten in de wind:** spreek met de keuze aan een reeks in, en met de keuze uit dezelfde reeks. Verstaat hij het slechter dan de telefoon (zoals op 11 dec)?
 
-### Trillen zonder gesproken bevestiging
-
-Instellingen: geen
-
-#572, 21 dec.
-
-- [ ] **Inspreken en voelen:** de keuze voor de gesproken bevestiging is weg uit Instellingen, en het trillen werkt nog.
-
-### Plek bij Doorluisteren
-
-Instellingen: trektel
-
-#571, 21 dec; een tester kreeg op de fiets plekken van tot 15 minuten later. Gaat mee met de volgende release naar stable.
-
-- [ ] **Twee keer inspreken, ver uit elkaar:** Doorluisteren aan, iets inspreken, een paar honderd meter lopen of fietsen, weer inspreken. De eerste waarneming blijft op zijn plek.
-
-### Halve seconde vooropname
-
-Instellingen: volumeknop, schermUit
-
-Voor iedereen aan sinds 19 dec, `docs/vrijgave.md`. Een gewone sessie (muziek of een podcast tijdens het inspreken is geen doelgebruik, dus niet testen). Al gezien op 18 dec: `preroll_warm` steeds met `state: "running"` (18 keer), dus de browser houdt hem niet tegen.
-
-- [ ] **Knop op het scherm, meteen de soortnaam:** is het eerste woord erbij? In Developer staat bij die uitspraken `preRollMs`.
-- [ ] **Volumeknop met het scherm uit:** sessiescherm open, scherm op slot, na een halve minuut inspreken (fix van 18 dec). In Developer staat dan `screen_off_vooropname_start` en bij de opname `preRollMs: 500`. Op 18 dec hield de webcode de microfoon zelf vast (`screen_off_vooropname_niet_gestart`, `reden: "andere app"`).
-
 ### iPhone (vanaf 26 dec)
 
 Instellingen: geen
