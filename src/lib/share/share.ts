@@ -162,19 +162,31 @@ const sharedObservation = <O extends Partial<Observation>>(o: O): O => redactDee
 /** Tot zo lang na het stoppen gaat het verwerken van een uitspraak nog mee in het log. */
 const LATE_PROCESSING_MS = 24 * 60 * 60_000;
 
-/**
- * Het log van een sessie: van de start tot het stoppen, en als er daarna nog
- * verwerkt werd (wachten op bereik, app op de achtergrond) tot de laatste stap
- * daarvan. Na het stoppen niets van andere sessies.
- */
+/** Het log van een sessie uit de database (`eventsOfSession`). */
 async function sessionLog(session: Session, utterances: Utterance[]): Promise<LogEvent[]> {
-  const end = session.endedAt ?? Date.now();
-  const limit = end + LATE_PROCESSING_MS;
+  const limit = (session.endedAt ?? Date.now()) + LATE_PROCESSING_MS;
   // `sessionId` heeft geen index, dus op tijd ophalen en daarna zeven
   const events = await db.events
     .where('at')
     .between(session.startedAt, limit, true, true)
     .toArray();
+  return eventsOfSession(events, session, utterances);
+}
+
+/**
+ * Wat er in het log bij een sessie hoort: van de start tot het stoppen, en als
+ * er daarna nog verwerkt werd (wachten op bereik, app op de achtergrond) tot de
+ * laatste stap daarvan. Na het stoppen niets van andere sessies. Ook voor het
+ * terugzetten van een export (`importJson`), zodat beide hetzelfde meenemen.
+ */
+export function eventsOfSession(
+  all: LogEvent[],
+  session: Pick<Session, 'id' | 'startedAt' | 'endedAt'>,
+  utterances: Pick<Utterance, 'id' | 'metrics'>[],
+): LogEvent[] {
+  const end = session.endedAt ?? Date.now();
+  const limit = end + LATE_PROCESSING_MS;
+  const events = all.filter((e) => e.at >= session.startedAt && e.at <= limit);
   const ids = new Set(utterances.map((u) => u.id));
   const last = Math.max(
     end,
