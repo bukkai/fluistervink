@@ -2528,6 +2528,14 @@ describe('/api/summaries (anonieme cijfers per sessie)', () => {
     expect(await list()).toEqual([expect.objectContaining(route)]);
   });
 
+  it('bewaart de export voor Vogelchecklist, alleen als ja of nee', async () => {
+    expect((await post({ ...summary, vogelchecklist: true })).status).toBe(200);
+    expect((await post(summary)).status).toBe(200);
+    expect((await post({ ...summary, vogelchecklist: 'ja' })).status).toBe(400);
+    const rows = await list();
+    expect(rows.map((r) => r.vogelchecklist)).toEqual([true, undefined]);
+  });
+
   it('neemt ook sessies uit de iOS-app aan', async () => {
     expect((await post({ ...summary, platform: 'ios' })).status).toBe(200);
     expect(await list()).toEqual([expect.objectContaining({ platform: 'ios' })]);

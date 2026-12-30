@@ -6,8 +6,8 @@
 // keuzes (sinds 5 dec) staan als namen met komma's in `settings`: leeg = geen,
 // NULL = een oudere app die ze niet meestuurde. Onderweg of op een plek (sinds
 // 11 dec) in `spread`, NULL bij een oudere app. De weg naar waarneming.nl (sinds
-// 30 dec, docs/plannen/plan-export-meten.md) in de laatste zeven kolommen, ook NULL
-// bij een oudere app.
+// 30 dec, docs/plannen/plan-export-meten.md) in zeven kolommen, en de export voor
+// Vogelchecklist in `vogelchecklist`, ook NULL bij een oudere app.
 
 import { dayOf } from '../src/lib/owner/costs';
 import type { SessionSpread, SessionSummary, SummarySetting } from '../src/lib/owner/stats';
@@ -44,7 +44,8 @@ const SCHEMA = `CREATE TABLE IF NOT EXISTS session_summaries (
   precise INTEGER,
   days_to_export TEXT,
   import_opened INTEGER,
-  import_ok TEXT
+  import_ok TEXT,
+  vogelchecklist INTEGER
 )`;
 /** Een oudere tabel heeft een latere kolom nog niet; staat hij er al, dan faalt dit en is het goed */
 const ADD_COLUMNS = [
@@ -57,6 +58,7 @@ const ADD_COLUMNS = [
   'ALTER TABLE session_summaries ADD COLUMN days_to_export TEXT',
   'ALTER TABLE session_summaries ADD COLUMN import_opened INTEGER',
   'ALTER TABLE session_summaries ADD COLUMN import_ok TEXT',
+  'ALTER TABLE session_summaries ADD COLUMN vogelchecklist INTEGER',
 ];
 
 const ready = new WeakMap<D1Database, Promise<unknown>>();
@@ -97,7 +99,7 @@ const COUNTS = [
 const FLAGS = ['offline', 'trektel', 'tuintelling'] as const;
 // Sinds 30 dec; mogen ontbreken (oudere app)
 const EXPORT_COUNTS = ['exportedObservations', 'uncertainExported', 'precise'] as const;
-const EXPORT_FLAGS = ['ready', 'importOpened'] as const;
+const EXPORT_FLAGS = ['ready', 'importOpened', 'vogelchecklist'] as const;
 const EXPORT_CHOICES: Record<'daysToExport' | 'importOk', readonly string[]> = {
   daysToExport: DAYS_TO_EXPORT,
   importOk: IMPORT_OK,
@@ -177,8 +179,8 @@ export async function storeSummary(
          observations, species, uncertain, not_understood, corrections, failed, reviewed,
          offline, trektel, tuintelling, exported, settings, spread,
          ready, exported_observations, uncertain_exported, precise, days_to_export,
-         import_opened, import_ok)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+         import_opened, import_ok, vogelchecklist)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     )
     .bind(
       weekOf(dayOf(now)),
@@ -206,6 +208,7 @@ export async function storeSummary(
       s.daysToExport ?? null,
       flag(s.importOpened),
       s.importOk ?? null,
+      flag(s.vogelchecklist),
     )
     .run();
 }
@@ -220,19 +223,20 @@ export async function summariesSince(db: D1Database, from: string): Promise<Stor
          tuintelling, exported, settings, spread, ready,
          exported_observations AS exportedObservations, uncertain_exported AS uncertainExported,
          precise, days_to_export AS daysToExport, import_opened AS importOpened,
-         import_ok AS importOk
+         import_ok AS importOk, vogelchecklist
        FROM session_summaries WHERE week >= ? ORDER BY week`,
     )
     .bind(weekOf(from))
     .all<Record<string, unknown>>();
   return results.map((row) => {
-    const { settings, spread, ready, importOpened, ...others } = row;
+    const { settings, spread, ready, importOpened, vogelchecklist, ...others } = row;
     // NULL (een oudere app) blijft weg, zoals bij het versturen
     const rest = Object.fromEntries(Object.entries(others).filter(([, value]) => value !== null));
     return {
       ...(rest as unknown as StoredSummary),
       ...(typeof ready === 'number' && { ready: !!ready }),
       ...(typeof importOpened === 'number' && { importOpened: !!importOpened }),
+      ...(typeof vogelchecklist === 'number' && { vogelchecklist: !!vogelchecklist }),
       ...(typeof spread === 'string' && { spread: spread as SessionSpread }),
       offline: !!row.offline,
       trektel: !!row.trektel,

@@ -46,6 +46,7 @@ Bij `export_failed` (het log, `src/lib/export/waarnemingExport.ts`) ook een tell
 - Het hoofdgetal staat er per vier weken, niet per maand: de proxy bewaart alleen de week.
 - Bij "nee" opent Feedback; geen aparte keuzelijst.
 - `export_failed` wordt niet geteld: het staat al in het log van wie deelt.
+- Later op 30 dec: ook de export voor Vogelchecklist gaat mee (`vogelchecklist`, ja/nee), en Statistieken toont het aantal sessies per bestemming. De trechter blijft alleen waarneming.nl.
 - Blinde vlek: wie een sessie binnen een dag na de export wist, telt niet mee.
 
 ## Verbeteren (deel B, als de cijfers er zijn)

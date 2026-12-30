@@ -642,6 +642,11 @@ export interface SessionSummary {
   exported: 'none' | 'waarneming' | 'ebird' | 'both';
   platform: 'android' | 'ios' | 'web';
   /**
+   * Voor Vogelchecklist geëxporteerd; los van `exported`, dat alleen
+   * waarneming.nl en eBird kent. Ontbreekt bij een app van vóór 30 dec 2026.
+   */
+  vogelchecklist?: boolean;
+  /**
    * Keuzes die bij het stoppen anders stonden dan standaard, alleen de
    * namen en alleen keuzes die het toestel heeft. Ontbreekt bij een app van
    * vóór 5 dec 2026.
@@ -696,6 +701,8 @@ export interface SummaryRow {
   trektel: boolean;
   tuintelling: boolean;
   exported: string;
+  /** Ontbreekt bij een app van vóór 30 dec 2026 */
+  vogelchecklist?: boolean;
   /** Afwijkende keuzes; ontbreekt bij een app van vóór 5 dec 2026 */
   settings?: string[];
   /** Onderweg of op een plek; ontbreekt bij een app van vóór 11 dec 2026 */
@@ -752,7 +759,10 @@ function sessionStats(week: string, rows: SummaryRow[]): SessionStats {
     failed: share(sum('failed'), utterances),
     uncertain: share(sum('uncertain'), observations),
     reviewed: share(sum('reviewed'), observations),
-    exported: share(rows.filter((r) => r.exported !== 'none').length, rows.length),
+    exported: share(
+      rows.filter((r) => r.exported !== 'none' || r.vogelchecklist).length,
+      rows.length,
+    ),
     offline: share(rows.filter((r) => r.offline).length, rows.length),
     android: share(rows.filter((r) => r.platform === 'android').length, rows.length),
     ios: share(rows.filter((r) => r.platform === 'ios').length, rows.length),
@@ -808,6 +818,37 @@ export function perSessionKind(
 }
 
 const toWaarneming = (r: SummaryRow) => r.exported === 'waarneming' || r.exported === 'both';
+
+const toEbird = (r: SummaryRow) => r.exported === 'ebird' || r.exported === 'both';
+
+export interface Destination {
+  name: 'waarneming.nl' | 'eBird' | 'Vogelchecklist';
+  /** Sessies die erheen gingen */
+  exported: number;
+  /** Sessies die dit meestuurden */
+  sessions: number;
+}
+
+/**
+ * Waar de export heen ging. Een sessie kan naar meer dan één; Vogelchecklist
+ * telt alleen over sessies van een app die het meestuurt.
+ */
+export function destinations(rows: SummaryRow[]): Destination[] {
+  const to = (name: Destination['name'], list: SummaryRow[], test: (r: SummaryRow) => boolean) => ({
+    name,
+    exported: list.filter(test).length,
+    sessions: list.length,
+  });
+  return [
+    to('waarneming.nl', rows, toWaarneming),
+    to('eBird', rows, toEbird),
+    to(
+      'Vogelchecklist',
+      rows.filter((r) => r.vogelchecklist !== undefined),
+      (r) => !!r.vogelchecklist,
+    ),
+  ];
+}
 
 export interface ExportFunnel {
   /** Sessies met waarnemingen, van een app die deze stappen meestuurt */

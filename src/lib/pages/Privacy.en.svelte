@@ -198,21 +198,18 @@
         those were uncertain, not understood, corrected by voice or failed, whether it waited for a
         connection, whether you used Continuous listening or did a garden count, whether you were on
         the move or stayed in one place (only that, not how far or where), whether you reviewed the
-        session, marked it as ready and exported it, how many observations were in the file for
-        waarneming.nl and how many of those were uncertain, after how many days (only roughly), how
-        many observations had a location accurate to 50 metres (not which location), whether you
-        then went to the import page and what you answered when asked if the import worked, whether
-        it was the Android app, an iPhone or the browser, and which choices under Settings you
-        changed (only which ones, such as “I use eBird”). This happens within about a day after you
-        export the session, or two weeks after stopping; if the app is closed by then, the next time
-        you open it. Not where, on which day, which species or what you said. The server stores it
-        without your installation, only with the week in which it arrived and the week in which your
-        installation started, so it can’t be traced back to you. This lets the developer see how
-        well the app works in the field. On by default; switch it off under <a
-          href="{app}#instellingen"
-        >
-          Settings
-        </a>.
+        session, marked it as ready and exported it (and where to: waarneming.nl, eBird or
+        Vogelchecklist), how many observations were in the file for waarneming.nl and how many of
+        those were uncertain, after how many days (only roughly), how many observations had a
+        location accurate to 50 metres (not which location), whether you then went to the import
+        page and what you answered when asked if the import worked, whether it was the Android app,
+        an iPhone or the browser, and which choices under Settings you changed (only which ones,
+        such as “I use eBird”). This happens within about a day after you export the session, or two
+        weeks after stopping; if the app is closed by then, the next time you open it. Not where, on
+        which day, which species or what you said. The server stores it without your installation,
+        only with the week in which it arrived and the week in which your installation started, so
+        it can’t be traced back to you. This lets the developer see how well the app works in the
+        field. On by default; switch it off under <a href="{app}#instellingen"> Settings </a>.
       </p>
     </details>
 
