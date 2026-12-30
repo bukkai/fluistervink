@@ -18,7 +18,16 @@ Besloten 24 okt. Nieuwe versies komen eerst op de **beta**, waar de eigenaar ze 
 
 ## Een nieuwe stabiele versie
 
-Alles gaat eerst via `main` en de beta. Is de beta een tijdje goed bevallen:
+Alles gaat eerst via `main`. Besloten 30 dec: we testen zo veel mogelijk in productie.
+
+| Soort wijziging | Aanpak |
+| --- | --- |
+| Teksten, opmaak, kleine fixes en kleine functies | Na de merge met groene CI mee in de volgende release, zonder eigen test |
+| Opnemen, wachtrij en opslag, export, proxy en beveiliging, gegevens van gebruikers, native code | Eerst test de eigenaar op de beta |
+
+Eén release per week als er iets te melden valt: Claude zet hem klaar, de eigenaar geeft het sein. Een paar dagen erna de inzendingen nalopen op fouten; problemen van wie niets deelt of meldt, zien we niet. Webcode is snel terug te draaien (`docs/draaiboek-terugdraaien.md`), een native versie of verloren waarnemingen niet.
+
+Uitbrengen:
 
 ```bash
 npm run release
@@ -32,7 +41,7 @@ Dat laat zien welke commits meegaan en wanneer de laatste kwaliteitsronde was, v
 
 Besloten 17 nov, toen de eerste testers op stabiel kwamen; geldt ook na de lancering, voor alle gebruikers van stabiel.
 
-**Nieuwe functies** gaan gewoon naar `main`, het liefst achter een ontwikkeloptie (`src/lib/settings/devOptions.ts`). Dan kan `main` op elk moment naar `stable` zonder dat gebruikers iets nieuws zien, en gaat een fix de gewone weg: PR naar `main`, daarna `npm run release`. Een wijziging in de prompt of de tools geldt meteen voor iedereen; zet die ook achter een optie, of laat de PR liggen tot je hem naar stabiel wilt.
+**Nieuwe functies** gaan gewoon naar `main`, grote achter een ontwikkeloptie (`src/lib/settings/devOptions.ts`). Dan kan `main` op elk moment naar `stable` zonder dat gebruikers iets nieuws zien, en gaat een fix de gewone weg: PR naar `main`, daarna `npm run release`. Een wijziging in de prompt of de tools geldt meteen voor iedereen; zet die ook achter een optie, of laat de PR liggen tot je hem naar stabiel wilt.
 
 **Hotfix**, alleen als `main` al iets heeft dat nog niet naar stabiel mag:
 

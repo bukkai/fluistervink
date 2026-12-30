@@ -20,4 +20,4 @@ De eigenaar typt `/af` als het werk klaar is. Doe het volgende zonder tussenvrag
 
 ## Verslag
 
-Hooguit een paar regels: PR's met link en CI, wat er in de notities veranderde, wat de eigenaar zelf nog moet doen (mergen niet als vraag formuleren), en of de sessie dicht kan. Na de merge testen gebeurt op de beta; noem wat daar na te gaan is.
+Hooguit een paar regels: PR's met link en CI, wat er in de notities veranderde, wat de eigenaar zelf nog moet doen (mergen niet als vraag formuleren), en of de sessie dicht kan. Noem alleen iets om op de beta na te gaan als de wijziging in de lijst valt die de eigenaar zelf test (`CLAUDE.md`, Testen in productie).

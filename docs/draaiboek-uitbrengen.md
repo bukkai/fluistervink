@@ -6,7 +6,7 @@ Voor elke release naar stable, met of zonder nieuwe app-versie. Kopieer de stapp
 
 - [ ] `main` is groen (`gh run list --branch main --limit 3`).
 - [ ] Wat meegaat, staat in `docs/vrijgave.md` onder "Mee met de lancering"; wat nog niet mag, staat achter een schakelaar.
-- [ ] Proeven op de telefoon voor wat meegaat zijn gedaan (`docs/draaiboek-*.md`, `NOTES.md`).
+- [ ] Wat eerst zelf getest moet worden (opnemen, wachtrij en opslag, export, proxy en beveiliging, gegevens van gebruikers, native code; `docs/omgevingen.md`), is geprobeerd (`docs/draaiboek-*.md`, `NOTES.md`). De rest gaat zonder proef mee.
 
 ## 2. Changelog
 
