@@ -13,6 +13,7 @@ vi.mock('../api', async (importOriginal) => ({
 }));
 
 const {
+  SHARE_CHANGED,
   resetShareAudioChoice,
   setShareAudio,
   setShareEnabled,
@@ -156,6 +157,14 @@ describe('het log bij een sessie', () => {
 });
 
 describe('vraag over opnames delen', () => {
+  it('meldt elke keuze, zodat het hoofdscherm niet nog eens vraagt', () => {
+    const heard = vi.fn();
+    window.addEventListener(SHARE_CHANGED, heard);
+    setShareAudio(false);
+    expect(heard).toHaveBeenCalledTimes(1);
+    window.removeEventListener(SHARE_CHANGED, heard);
+  });
+
   it('is pas gekozen na ja of nee, en een nee blijft nee', () => {
     localStorage.clear();
     expect(shareAudioChoiceMade()).toBe(false);

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { canVibrate, isEmptyTrektelChunk } from './feedback';
+import { canVibrate, isEmptyTrektelChunk, vibrationPattern, type Feedback } from './feedback';
 
 describe('isEmptyTrektelChunk', () => {
   it('alleen een trektelstuk zonder tekst', () => {
@@ -9,6 +9,37 @@ describe('isEmptyTrektelChunk', () => {
     expect(isEmptyTrektelChunk({ trektel: true, transcript: 'Eh', result: 'ignored' })).toBe(false);
     // Buiten de trektelling drukte de gebruiker zelf: dan wel melden
     expect(isEmptyTrektelChunk({ transcript: '', result: 'ignored' })).toBe(false);
+  });
+});
+
+describe('trilpatronen', () => {
+  /** Zoals je het voelt: per tril kort, middel of lang; de pauzes voel je niet precies */
+  const felt = (feedback: Feedback) =>
+    vibrationPattern(feedback)
+      .filter((_, i) => i % 2 === 0)
+      .map((ms) => (ms < 200 ? 'kort' : ms < 400 ? 'middel' : 'lang'))
+      .join(' ');
+
+  it('veel gepraat voelt zoals de uitleg zegt, en anders dan "gestopt"', () => {
+    expect(felt('trektelTalk')).toBe('lang kort lang');
+    expect(felt('trektelStopped')).toBe('lang lang');
+  });
+
+  it('elke uitkomst tijdens een sessie voelt anders', () => {
+    const outcomes: Feedback[] = [
+      'saved',
+      'uncertain',
+      'ignored',
+      'waiting',
+      'failed',
+      'headsetLost',
+      'trektelPaused',
+      'trektelStopped',
+      'trektelTalk',
+      'tuintelBijna',
+      'tuintelKlaar',
+    ];
+    expect(new Set(outcomes.map(felt)).size).toBe(outcomes.length);
   });
 });
 

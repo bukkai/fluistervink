@@ -337,7 +337,7 @@ else
   console.log(
     readFileSync(fileURLToPath(import.meta.url), 'utf8')
       .split('\n')
-      .slice(4, 11)
+      .slice(4, 12)
       .join('\n')
       .replace(/^\/\/ ?/gm, ''),
   );

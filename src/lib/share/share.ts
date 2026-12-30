@@ -126,6 +126,7 @@ export function shareAudioChoiceMade(): boolean {
 export function setShareAudio(on: boolean): void {
   write(AUDIO_KEY, on);
   write(AUDIO_ASKED_KEY, true);
+  changed();
   if (on) scheduleShare();
 }
 

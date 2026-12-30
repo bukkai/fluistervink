@@ -71,7 +71,8 @@
           Opnemen met de microfoon van je oortjes kan ook, als keuze bij Instellingen (in de
           nieuwste versie van de app). Dat werkt het beste binnen en zonder wind; buiten verstaat de
           telefoon je meestal beter. Bij Doorluisteren en met het scherm uit luistert altijd de
-          telefoon.
+          telefoon. Vallen je oortjes tijdens een sessie weg, dan voel je vier trillen en neemt de
+          telefoon het over.
         </p>
       {/if}
     {/if}
