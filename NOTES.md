@@ -36,6 +36,7 @@ Waar de rest staat: afspraken in `CLAUDE.md`, ontwerp in `docs/ontwerp.md`, rich
 - **Na de release van 30 dec:** rond 2 jan de inzendingen nalopen op fouten (skill `inzendingen`), vooral rond de wachtrij (#576–#578, niet op de iPhone geprobeerd).
 - **Exporteren meten** (#590, gemerged 30 dec): op de beta nagaan dat Statistieken onder "Hoe sessies gaan" de tabel "Geëxporteerd naar" toont, met Vogelchecklist zodra iemand anders dan jij ervoor exporteert (dan een dag later).
 - **Na de kwaliteitsronde van 30 dec, op de beta proberen:** een back-up terugzetten in een andere browser, de sessies moeten compleet zijn (#586); de tril bij veel gepraat in Doorluisteren is lang, kort, lang (#584). Volgende ronde eind januari.
+- **Exporteren voor Vogelchecklist** (#588 en #589, gemerged 30 dec; standaard uit): op de beta met een account op vogelchecklist.nl een echt bestand uploaden. Nagaan: komt de link na het inloggen uit bij een nieuwe lijst, laat het uploadveld op Android de CSV kiezen, en klopt het aantal soorten met de app.
 
 ## Op de telefoon proberen
 
