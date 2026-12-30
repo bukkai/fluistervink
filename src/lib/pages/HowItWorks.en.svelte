@@ -93,7 +93,7 @@
     <p>
       A nest or roost not everyone needs to see? Say "hide that one", "embargo that one until 1
       March", or "hide all the previous ones". On waarneming.nl it is then hidden, or only shows up
-      later. Such an observation doesn't go to eBird.
+      later. Such an observation doesn't go to eBird or Vogelchecklist.
     </p>
   </div>
 </section>
@@ -168,6 +168,11 @@
       whether you recorded everything you could identify, and the session gets a card for exporting
       it as a checklist, with the duration and distance. Under Sessions you export all reviewed
       sessions in one file for eBird.
+    </p>
+    <p>
+      Do you keep lists on Vogelchecklist, a Dutch website? Then switch on "I use Vogelchecklist" in
+      Settings. Under Sessions you tick which sessions become one list together, for example a few
+      days on Texel, and upload the file to a new checklist. Uncertain observations are left out.
     </p>
     <p>Everything is only on your phone: make a backup in Settings now and then.</p>
   </div>

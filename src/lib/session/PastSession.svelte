@@ -22,6 +22,7 @@
   import { canChoosePlace } from '../export/export';
   import ImportQuestion from '../export/ImportQuestion.svelte';
   import { markImportOpened } from '../export/importQuestion';
+  import VogelchecklistSession from '../export/VogelchecklistSession.svelte';
   import WaarnemingSteps from '../export/WaarnemingSteps.svelte';
   import { STORAGE_KEYS } from '../settings/storageKeys';
 
@@ -376,6 +377,9 @@
   <!-- eBird bij de export, net onder waarneming.nl: zelfde "klaar", eigen export -->
   {#if ebird}
     <EbirdEffort {session} />
+  {/if}
+  {#if preferenceOn('vogelchecklist')}
+    <VogelchecklistSession {session} disabled={!!$unprocessed} />
   {/if}
 {/if}
 

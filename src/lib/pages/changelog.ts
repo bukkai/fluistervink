@@ -37,6 +37,7 @@ export const CHANGELOG: ChangelogEntry[] = [
     topics: {
       Export: [
         'Ging je na het exporteren naar de import van waarneming.nl, dan vraagt de app één keer of die gelukt is. Ging er iets mis, dan kun je dat meteen vertellen.',
+        'Nieuw bij Instellingen: "Ik gebruik Vogelchecklist". Je kiest welke sessies samen één lijst worden en uploadt het bestand op vogelchecklist.nl.',
       ],
       Doorluisteren: [
         'Hoort de app een tijd vooral gepraat, dan voel je nu echt een lange, korte en lange tril. Eerst leek het op de twee lange trillen van "gestopt".',

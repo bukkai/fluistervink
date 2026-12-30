@@ -25,6 +25,7 @@ export const PREFERENCE_AVAILABLE: Record<Preference, boolean> = {
   zeldzaamOnzeker: true,
   exportHerinnering: true,
   ebird: true,
+  vogelchecklist: true,
   volumeknop: volumeKeySupported,
   schermAan: wakeLockSupported,
   schermUit: screenOffSupported,

@@ -371,6 +371,8 @@ function checkImport(data: {
       !optional(s.effort, isEffort) ||
       !optional(s.checklist, isChecklist) ||
       !optional(s.ebirdExportedAt, isNumber) ||
+      !optional(s.vogelchecklistExportedAt, isNumber) ||
+      !optional(s.skipVogelchecklist, (b) => typeof b === 'boolean') ||
       !optional(s.reviewMs, isNumber) ||
       !optional(s.importOpenedAt, isNumber) ||
       !optional(s.importResult, (r) => r === 'yes' || r === 'no' || r === 'dismissed') ||

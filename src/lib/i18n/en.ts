@@ -243,6 +243,9 @@ export const en: Dictionary = {
   'prefs.ebird': 'I use eBird',
   'prefs.ebirdMore':
     'When you stop, the app asks whether you recorded everything, and a session gets an eBird card with the duration and distance. Under Sessions you export the reviewed sessions in one file, which you upload to eBird yourself. Sessions from before you switched this on only count once you answer the question.',
+  'prefs.vogelchecklist': 'I use Vogelchecklist',
+  'prefs.vogelchecklistMore':
+    'For keeping lists on vogelchecklist.nl, a Dutch website. Under Sessions you choose which reviewed sessions become one list together. The app makes a file of them, which you upload to Vogelchecklist yourself.',
 
   // Back-up
   'backup.title': 'Backup',
@@ -536,6 +539,7 @@ export const en: Dictionary = {
   'sessions.badgeReady': 'ready',
   'sessions.badgeNotExported': 'not exported',
   'sessions.badgeEbird': 'eBird ✓',
+  'sessions.badgeVogelchecklist': 'Vogelchecklist ✓',
   'sessions.when': '{day}, {time}',
 
   // Eén sessie nalopen
@@ -819,6 +823,44 @@ export const en: Dictionary = {
   'ebirdExport.shielded': {
     one: '1 hidden observation left out: eBird cannot hide observations.',
     other: '{n} hidden observations left out: eBird cannot hide observations.',
+  },
+
+  // Vogelchecklist
+  'vogelchecklist.forList': 'For Vogelchecklist',
+  'vogelchecklist.chooseHint': 'The ticked sessions become one list together.',
+  'vogelchecklist.earlier': {
+    one: 'Choose from 1 earlier session',
+    other: 'Choose from {n} earlier sessions',
+  },
+  'vogelchecklist.chooseFirst': 'Tick a session first',
+  'vogelchecklist.export': 'Export for Vogelchecklist',
+  'vogelchecklist.exportSessions': {
+    one: 'Export 1 session for Vogelchecklist',
+    other: 'Export {n} sessions for Vogelchecklist',
+  },
+  'vogelchecklist.hintBefore': 'Upload the file at',
+  'vogelchecklist.hintAfter':
+    'when you create a new checklist there. Counts, sex and plumage are not included; for each species the first observation sets the time, place and note.',
+  'vogelchecklistExport.none': 'No observations to export.',
+  'vogelchecklistExport.done': {
+    one: '1 species exported for Vogelchecklist.',
+    other: '{n} species exported for Vogelchecklist.',
+  },
+  'vogelchecklistExport.uncertain': {
+    one: '1 uncertain observation left out: Vogelchecklist has no "not certain".',
+    other: '{n} uncertain observations left out: Vogelchecklist has no "not certain".',
+  },
+  'vogelchecklistExport.shielded': {
+    one: '1 hidden observation left out: Vogelchecklist cannot hide observations.',
+    other: '{n} hidden observations left out: Vogelchecklist cannot hide observations.',
+  },
+  'vogelchecklistExport.notBirds': {
+    one: '1 observation of other wildlife left out: Vogelchecklist is for birds only.',
+    other: '{n} observations of other wildlife left out: Vogelchecklist is for birds only.',
+  },
+  'vogelchecklistExport.noLocation': {
+    one: '1 observation without a location left out.',
+    other: '{n} observations without a location left out.',
   },
 
   // Back-up terugzetten

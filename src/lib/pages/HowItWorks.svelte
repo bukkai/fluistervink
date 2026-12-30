@@ -96,7 +96,7 @@
     <p>
       Een nest of slaapplaats die niet iedereen hoeft te zien? Zeg "die afschermen" of "die onder
       embargo tot 1 maart", of "alle vorige afschermen". Op waarneming.nl staat hij dan verborgen of
-      komt hij pas later in beeld. Naar eBird gaat zo'n waarneming niet mee.
+      komt hij pas later in beeld. Naar eBird en Vogelchecklist gaat zo'n waarneming niet mee.
     </p>
   </div>
 </section>
@@ -170,6 +170,11 @@
       de app of je alles hebt genoteerd wat je kon herkennen, en bij de sessie staat een kaartje
       waarmee je hem als checklist exporteert, met de duur en de afstand erbij. Bij Sessies
       exporteer je alle nagelopen sessies in één bestand voor eBird.
+    </p>
+    <p>
+      Houd je lijstjes bij op Vogelchecklist? Zet dan bij Instellingen "Ik gebruik Vogelchecklist"
+      aan. Bij Sessies vink je aan welke sessies samen één lijst worden, bijvoorbeeld een paar dagen
+      Texel, en upload je het bestand bij een nieuwe checklist. Onzekere waarnemingen gaan niet mee.
     </p>
     <p>Alles staat alleen op je telefoon: maak af en toe een back-up bij Instellingen.</p>
   </div>

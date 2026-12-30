@@ -164,6 +164,14 @@ describe('importJson', () => {
     }
   });
 
+  it('weigert een sessie met ongeldige velden voor Vogelchecklist', async () => {
+    const session = { id: 'sessie', startedAt: 1, endedAt: 2, status: 'ended' };
+    for (const bad of [{ vogelchecklistExportedAt: 'nu' }, { skipVogelchecklist: 1 }]) {
+      const file = exportFile({ sessions: [{ ...session, ...bad }] });
+      await expect(importJson(file)).rejects.toThrow('Ongeldige export');
+    }
+  });
+
   it('neemt de keuzes van een sessie mee, maar geen vrije tekst', async () => {
     const session = { id: 'sessie', startedAt: 1, endedAt: 2, status: 'ended' };
     // Ook een keuze die deze versie nog niet kent (back-up van een nieuwere)

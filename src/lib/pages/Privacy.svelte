@@ -147,8 +147,8 @@
         Alles wissen: de app verwijderen, of in Chrome de sitegegevens van Fluistervink wissen.
       </li>
       <li>
-        Naar waarneming.nl en eBird gaat alleen het bestand dat je zelf exporteert en daar uploadt
-        (zonder opnames).
+        Naar waarneming.nl, eBird en Vogelchecklist gaat alleen het bestand dat je zelf exporteert
+        en daar uploadt (zonder opnames).
       </li>
     </ul>
   </div>
@@ -167,8 +167,8 @@
         browser) op je telefoon, tot je ze verwijdert. Een back-up bij
         <a href="{app}#instellingen">Instellingen</a> is een bestand dat alleen gaat waar jij het neerzet.
         In de Android-app kies je zelf de plek, bijvoorbeeld een map op je telefoon of Google Drive (in
-        een oudere versie van de app komt hij altijd in Downloads). Bij exporteren voor waarneming.nl
-        of eBird kan dat ook, met "wijzig" onder Exporteren.
+        een oudere versie van de app komt hij altijd in Downloads). Bij exporteren voor waarneming.nl,
+        eBird of Vogelchecklist kan dat ook, met "wijzig" onder Exporteren.
       </p>
       <p>
         In de Android-app staat tijdens een sessie een melding van Fluistervink, zodat de app met
