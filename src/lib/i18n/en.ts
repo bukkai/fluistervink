@@ -482,6 +482,10 @@ export const en: Dictionary = {
   'sessions.step2Hint':
     'Log in at waarneming.nl, choose the file and import it. Keep the site in Dutch (NL, top right; that’s the default): behaviour and method are in Dutch in the file.',
   'sessions.toImport': 'Go to the waarneming.nl import',
+  'import.question': 'Did the import at waarneming.nl work?',
+  'import.questionHint':
+    'If you choose "No", you can tell us what went wrong. Your answer is included in the anonymous numbers, if those are on.',
+  'import.dismiss': 'Close question',
   'sessions.forEbird': { one: '1 session for eBird', other: '{n} sessions for eBird' },
   'sessions.ebirdQuestion': 'Did you record everything you could identify?',
   'sessions.yes': 'Yes',

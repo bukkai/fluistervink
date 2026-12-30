@@ -1,6 +1,6 @@
 # Het exporteren meten en makkelijker maken
 
-Opgesteld op 18 dec 2026. Status: voorstel. Een waarneming telt pas voor de citizen science als ze in waarneming.nl staat. Het laatste stuk (bestand maken, dan zelf importeren) is handwerk, en daar kan Inez afhaken (`docs/doelgroep.md`). Dit plan meet waar mensen afhaken, en maakt het makkelijker.
+Opgesteld op 18 dec 2026. Status: deel A gebouwd op 30 dec 2026, nu een paar weken meten. Een waarneming telt pas voor de citizen science als ze in waarneming.nl staat. Het laatste stuk (bestand maken, dan zelf importeren) is handwerk, en daar kan Inez afhaken (`docs/doelgroep.md`). Dit plan meet waar mensen afhaken, en maakt het makkelijker.
 
 ## Het hoofdgetal
 
@@ -38,6 +38,15 @@ Statistieken toont de trechter per week: gestopt → nagelopen → klaargezet �
 Bij `export_failed` (het log, `src/lib/export/waarnemingExport.ts`) ook een telling in de cijfers: hoe vaak het maken van het bestand mislukt.
 
 **Privacy:** nieuwe gegevens die de telefoon verlaten, dus een zin erbij op `Privacy.svelte` en `Privacy.en.svelte`. `checkSummary` in `worker/summaries.ts` laat alleen deze waarden door.
+
+**Zo gebouwd (30 dec), anders dan hierboven:**
+
+- De cijfers gingen meteen na de export weg, dus vóór de import. Nu wachten ze tot de import gelukt is, hooguit een dag (`isDue` in `src/lib/share/summaries.ts`).
+- Een niet geëxporteerde sessie gaat na twee weken in plaats van één: wie na acht dagen exporteerde, telde voorgoed als niet geëxporteerd.
+- Het hoofdgetal staat er per vier weken, niet per maand: de proxy bewaart alleen de week.
+- Bij "nee" opent Feedback; geen aparte keuzelijst.
+- `export_failed` wordt niet geteld: het staat al in het log van wie deelt.
+- Blinde vlek: wie een sessie binnen een dag na de export wist, telt niet mee.
 
 ## Verbeteren (deel B, als de cijfers er zijn)
 

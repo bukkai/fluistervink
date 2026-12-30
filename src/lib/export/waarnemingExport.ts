@@ -115,7 +115,9 @@ export async function markExported(
     await db.observations.bulkUpdate(
       observations.map((obs) => ({ key: obs.id, changes: { status: 'exported' as const } })),
     );
-    await db.sessions.bulkUpdate(sessions.map((s) => ({ key: s.id, changes: { exportedAt } })));
+    // Een nieuw bestand: de vraag of de import lukte begint opnieuw (importQuestion.ts)
+    const changes = { exportedAt, importOpenedAt: undefined, importResult: undefined };
+    await db.sessions.bulkUpdate(sessions.map((s) => ({ key: s.id, changes })));
   });
 }
 

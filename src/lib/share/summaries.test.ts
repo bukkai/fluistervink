@@ -5,6 +5,7 @@ import { PREFERENCES } from '../settings/preferences';
 import { startSession, stopSession } from '../store/sessions';
 import { SUMMARY_SETTINGS } from '../owner/stats';
 import {
+  daysToExport,
   dueSessions,
   sendSummaries,
   setAnonStatsEnabled,
@@ -60,7 +61,14 @@ describe('summarize', () => {
     await db.observations.bulkAdd([
       { id: 'o1', sessionId: 's1', speciesId: 193, uncertain: true, status: 'reviewed' },
       { id: 'o2', sessionId: 's1', speciesId: 193, uncertain: false, status: 'draft' },
-      { id: 'o3', sessionId: 's1', speciesId: 127, uncertain: false, status: 'exported' },
+      {
+        id: 'o3',
+        sessionId: 's1',
+        speciesId: 127,
+        uncertain: false,
+        status: 'exported',
+        position: { lat: 52, lon: 5, accuracy: 50, fixedAt: 0 },
+      },
     ] as never);
     await db.events.add({ at: 1, type: 'queue_resumed', sessionId: 's1' });
 
@@ -82,6 +90,13 @@ describe('summarize', () => {
       settings: [],
       // Geen plekken bij de uitspraken
       spread: 'onbekend',
+      ready: false,
+      exportedObservations: 1,
+      uncertainExported: 0,
+      precise: 1,
+      daysToExport: '0',
+      importOpened: false,
+      importOk: 'none',
     });
   });
 
@@ -157,19 +172,43 @@ describe('spreadOf', () => {
 });
 
 describe('dueSessions', () => {
-  it('na export meteen, anders pas na een week, en niet van vóór de functie', async () => {
-    await session('geexporteerd', DAY, { ebirdExportedAt: NOW });
+  it('een dag na export, anders pas na twee weken, en niet van vóór de functie', async () => {
+    await session('geexporteerd', 2 * DAY, { ebirdExportedAt: NOW - DAY });
+    await session('net-geexporteerd', DAY, { exportedAt: NOW - DAY + 1000 });
+    // Laat geëxporteerd: ook dan nog een dag wachten op de import
+    await session('laat-geexporteerd', WAIT_MS + DAY, { exportedAt: NOW - 1000 });
+    await session('week-gestopt', WAIT_MS - DAY);
     await session('net-gestopt', DAY);
-    await session('week-oud', WAIT_MS + DAY);
+    await session('twee-weken', WAIT_MS + DAY);
     await session('heel-oud', 60 * DAY, { exportedAt: NOW });
     await db.sessions.add({ id: 'loopt', startedAt: NOW, status: 'active' } as never);
-    expect((await dueSessions(NOW)).sort()).toEqual(['geexporteerd', 'week-oud']);
+    expect((await dueSessions(NOW)).sort()).toEqual(['geexporteerd', 'twee-weken']);
+  });
+
+  it('meteen als de import gelukt is, niet bij nee of weggetikt', async () => {
+    const extra = { exportedAt: NOW - 1000, importOpenedAt: NOW - 500 };
+    await session('gelukt', DAY, { ...extra, importResult: 'yes' });
+    await session('mislukt', DAY, { ...extra, importResult: 'no' });
+    await session('weggetikt', DAY, { ...extra, importResult: 'dismissed' });
+    expect(await dueSessions(NOW)).toEqual(['gelukt']);
+    expect((await summarize('gelukt'))?.importOk).toBe('yes');
+    expect((await summarize('mislukt'))?.importOk).toBe('no');
+    expect((await summarize('weggetikt'))?.importOk).toBe('none');
+  });
+});
+
+describe('daysToExport', () => {
+  it('geeft alleen ruwweg het aantal dagen', () => {
+    const at = (days: number) => daysToExport(NOW, NOW + days * DAY);
+    expect([0, 0.9, 1, 2, 7.9, 8, 30].map(at)).toEqual(['0', '0', '1', '2-7', '2-7', '8+', '8+']);
+    // Voortgezet na de export: nooit negatief
+    expect(at(-1)).toBe('0');
   });
 });
 
 describe('sendSummaries', () => {
   it('stuurt elke sessie één keer, met alleen de cijfers', async () => {
-    await session('s1', DAY, { exportedAt: NOW });
+    await session('s1', 2 * DAY, { exportedAt: NOW - DAY });
     const fetch = vi.fn(async () => Response.json({ ok: true }));
     vi.stubGlobal('fetch', fetch);
     expect(await sendSummaries(NOW)).toBe(1);
@@ -180,7 +219,14 @@ describe('sendSummaries', () => {
     expect(Object.keys(JSON.parse(init.body as string)).sort()).toEqual(
       [
         'corrections',
+        'daysToExport',
         'exported',
+        'exportedObservations',
+        'importOk',
+        'importOpened',
+        'precise',
+        'ready',
+        'uncertainExported',
         'failed',
         'minutes',
         'notUnderstood',
@@ -206,7 +252,7 @@ describe('sendSummaries', () => {
     { timeout: 20_000 },
     async () => {
       const many = Array.from({ length: 250 }, (_, i) => `s${i}`);
-      for (const id of many) await session(id, DAY, { exportedAt: NOW });
+      for (const id of many) await session(id, 2 * DAY, { exportedAt: NOW - DAY });
       vi.stubGlobal(
         'fetch',
         vi.fn(async () => Response.json({ ok: true })),
@@ -217,8 +263,8 @@ describe('sendSummaries', () => {
   );
 
   it('vergeet verwijderde sessies', async () => {
-    await session('s1', DAY, { exportedAt: NOW });
-    await session('s2', DAY, { exportedAt: NOW });
+    await session('s1', 2 * DAY, { exportedAt: NOW - DAY });
+    await session('s2', 2 * DAY, { exportedAt: NOW - DAY });
     vi.stubGlobal(
       'fetch',
       vi.fn(async () => Response.json({ ok: true })),
@@ -231,7 +277,7 @@ describe('sendSummaries', () => {
 
   it('stuurt niets als het uit staat', async () => {
     setAnonStatsEnabled(false);
-    await session('s1', DAY, { exportedAt: NOW });
+    await session('s1', 2 * DAY, { exportedAt: NOW - DAY });
     const fetch = vi.fn(async () => Response.json({ ok: true }));
     vi.stubGlobal('fetch', fetch);
     expect(await sendSummaries(NOW)).toBe(0);
@@ -239,8 +285,8 @@ describe('sendSummaries', () => {
   });
 
   it('slaat een sessie over die de proxy weigert, zodat de rest doorgaat', async () => {
-    await session('s1', DAY, { exportedAt: NOW });
-    await session('s2', DAY, { exportedAt: NOW });
+    await session('s1', 2 * DAY, { exportedAt: NOW - DAY });
+    await session('s2', 2 * DAY, { exportedAt: NOW - DAY });
     const fetch = vi
       .fn()
       .mockResolvedValueOnce(Response.json({ error: 'Ongeldige samenvatting' }, { status: 400 }))
@@ -251,7 +297,7 @@ describe('sendSummaries', () => {
   });
 
   it.each(Object.entries(STORINGEN))('bij %s: later opnieuw, niets kwijt', async (_, storing) => {
-    await session('s1', DAY, { exportedAt: NOW });
+    await session('s1', 2 * DAY, { exportedAt: NOW - DAY });
     localStorage.setItem('fluistervink.pref.ebird', '1');
     vi.stubGlobal('fetch', storing.fetch());
     expect(await sendSummaries(NOW)).toBe(0);

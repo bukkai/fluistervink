@@ -9,6 +9,9 @@ import {
   costPerUserWeek,
   costSplit,
   funnel,
+  exportedPerFourWeeks,
+  exportFunnel,
+  exportFunnels,
   limitPeaks,
   monthForecast,
   perDay,
@@ -419,6 +422,45 @@ describe('perSessionWeek', () => {
       ['onbekend', 2, 1],
     ]);
     expect(perSessionKind([])).toEqual([]);
+  });
+
+  it('exportFunnel: elke stap telt ook wie verder kwam; oudere apps en lege sessies niet', () => {
+    const base = { ready: false, importOpened: false, importOk: 'none', observations: 4 };
+    const rows = [
+      summary('2026-12-28', { ...base, exported: 'none', reviewed: 0 }),
+      summary('2026-12-28', { ...base, exported: 'none', reviewed: 4 }),
+      summary('2026-12-28', { ...base, exported: 'none', reviewed: 4, ready: true }),
+      // Alleen deze sessie geëxporteerd, zonder klaarzetten
+      summary('2026-12-28', { ...base, exported: 'waarneming', reviewed: 3, spread: 'plek' }),
+      summary('2026-12-21', { ...base, exported: 'both', importOpened: true, importOk: 'yes' }),
+      summary('2026-12-28', { ...base, exported: 'none', observations: 0 }),
+      summary('2026-12-28', { exported: 'waarneming' }),
+    ];
+    const all = { sessions: 5, reviewed: 4, ready: 3, exported: 2, opened: 1, ok: 1 };
+    expect(exportFunnel(rows)).toEqual(all);
+    const split = exportFunnels(rows);
+    expect(split.total).toEqual(all);
+    expect(split.plek.sessions).toBe(1);
+    expect(split.onderweg.sessions).toBe(0);
+    expect(split.weeks.map((w) => [w.week, w.funnel.sessions])).toEqual([
+      ['2026-12-28', 4],
+      ['2026-12-21', 1],
+    ]);
+  });
+
+  it('exportedPerFourWeeks: telt de waarnemingen per vier weken, met de lopende week', () => {
+    const rows = [
+      summary('2026-12-28', { exportedObservations: 5 }),
+      summary('2026-12-07', { exportedObservations: 3 }),
+      summary('2026-11-30', { exportedObservations: 2 }),
+      // Oudere app: aantal onbekend
+      summary('2026-12-28'),
+    ];
+    expect(exportedPerFourWeeks(rows, new Date('2026-12-30T12:00:00Z'))).toEqual([
+      { from: '2026-12-07', observations: 8 },
+      { from: '2026-11-09', observations: 2 },
+      { from: '2026-10-12', observations: 0 },
+    ]);
   });
 
   it('settingShares: per keuze het deel van de sessies die keuzes meestuurden', () => {

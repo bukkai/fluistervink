@@ -22,6 +22,8 @@
   import { exportForWaarneming, readyForExport } from '../export/waarnemingExport';
   import { canChoosePlace } from '../export/export';
   import ExportPlace from '../export/ExportPlace.svelte';
+  import ImportQuestion from '../export/ImportQuestion.svelte';
+  import { markImportOpened } from '../export/importQuestion';
   import WaarnemingSteps from '../export/WaarnemingSteps.svelte';
 
   let { sessions }: { sessions: Session[] } = $props();
@@ -185,7 +187,10 @@
         {#if toReview > 0}
           <p class="muted">{t('sessions.toReview', { n: toReview })}</p>
         {/if}
-        <WaarnemingSteps done={ready.length === 0 && !!exportResult}>
+        <WaarnemingSteps
+          done={ready.length === 0 && !!exportResult}
+          onimport={() => markImportOpened(sessions)}
+        >
           {#snippet step1()}
             {#if ready.length > 0}
               <p class="muted">{t('sessions.step1Hint')}</p>
@@ -205,6 +210,9 @@
         </WaarnemingSteps>
       </div>
     </section>
+  {/if}
+  {#if !selecting}
+    <ImportQuestion {sessions} />
   {/if}
   {#if !selecting && (ebirdPending.length > 0 || ebirdResult)}
     <section class="card export">

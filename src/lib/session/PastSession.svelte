@@ -20,6 +20,8 @@
   import { trackReviewTime } from './reviewTime';
   import { approveSession, exportForWaarneming, markReady } from '../export/waarnemingExport';
   import { canChoosePlace } from '../export/export';
+  import ImportQuestion from '../export/ImportQuestion.svelte';
+  import { markImportOpened } from '../export/importQuestion';
   import WaarnemingSteps from '../export/WaarnemingSteps.svelte';
   import { STORAGE_KEYS } from '../settings/storageKeys';
 
@@ -340,7 +342,10 @@
            sessies. Ingeklapt: de gewone weg is klaarzetten en samen exporteren. -->
       <details class="only-this">
         <summary>{ebird ? t('past.exportOnlyThisEbird') : t('past.exportOnlyThis')}</summary>
-        <WaarnemingSteps done={!!exportResult && !!session.exportedAt}>
+        <WaarnemingSteps
+          done={!!exportResult && !!session.exportedAt}
+          onimport={() => markImportOpened([session])}
+        >
           {#snippet step1()}
             <p class="muted">{t('past.step1Hint')}</p>
             <button
@@ -361,6 +366,8 @@
       </details>
     </div>
   </section>
+
+  <ImportQuestion sessions={[session]} />
 
   {#if asking && askedAtReady}
     {@render checklistQuestion()}

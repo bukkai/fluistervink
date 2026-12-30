@@ -475,6 +475,10 @@ export const nl = {
   'sessions.step2Hint':
     'Log in bij waarneming.nl, kies het bestand en importeer het. Laat de site in het Nederlands staan (NL, rechtsboven; dat is de standaard): gedrag en methode staan in het Nederlands in het bestand.',
   'sessions.toImport': 'Naar de import van waarneming.nl',
+  'import.question': 'Is de import bij waarneming.nl gelukt?',
+  'import.questionHint':
+    'Bij "Nee" kun je vertellen wat er misging. Je antwoord gaat mee in de anonieme cijfers, als die aan staan.',
+  'import.dismiss': 'Vraag sluiten',
   'sessions.forEbird': { one: '1 sessie voor eBird', other: '{n} sessies voor eBird' },
   'sessions.ebirdQuestion': 'Heb je alles genoteerd wat je kon herkennen?',
   'sessions.yes': 'Ja',

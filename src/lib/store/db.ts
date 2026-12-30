@@ -60,6 +60,10 @@ export interface Session {
   reviewMs?: number;
   /** Laatst geëxporteerd voor waarneming.nl */
   exportedAt?: number;
+  /** Na de laatste export de importpagina van waarneming.nl geopend (`importQuestion.ts`) */
+  importOpenedAt?: number;
+  /** Antwoord op "Is de import gelukt?"; `dismissed` = weggetikt */
+  importResult?: ImportResult;
   /** Naam van de sessie ("Amsterdamse Waterleidingduinen"), zie `area.ts` */
   place?: SessionPlace;
   /** Hoe lang en hoe ver er gevogeld is (`effort.ts`); leeg bij sessies van vóór 11 nov 2026 */
@@ -82,6 +86,8 @@ export interface Session {
    */
   settings?: SummarySetting[];
 }
+
+export type ImportResult = 'yes' | 'no' | 'dismissed';
 
 /**
  * Antwoorden van de gebruiker bij een sessie als checklist (docs/archief/plan-ebird.md).

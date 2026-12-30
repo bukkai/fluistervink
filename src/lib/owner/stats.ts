@@ -593,7 +593,7 @@ export function utterancesPerLanguage(rows: UsageRow[], now = new Date()): Recor
 }
 
 // --- Stap 3 (23 nov): anonieme cijfers per sessie (summaries.ts), zonder
-// installatie. Per week waarin ze binnenkwamen: tot een week na het stoppen.
+// installatie. Per week waarin ze binnenkwamen: na de export, of twee weken na het stoppen.
 
 /** Wat de app per sessie stuurt (summaries.ts); hier, zodat de proxy het type kan gebruiken zonder browsercode */
 /**
@@ -651,7 +651,27 @@ export interface SessionSummary {
    * summaries.ts), zonder afstand of plek. Ontbreekt bij een app van vóór 11 dec 2026.
    */
   spread?: SessionSpread;
+  // De weg naar waarneming.nl (docs/plannen/plan-export-meten.md). Ontbreken
+  // bij een app van vóór 30 dec 2026.
+  /** Klaargezet met "Alles klopt" */
+  ready?: boolean;
+  /** Waarnemingen in het bestand voor waarneming.nl, en hoeveel daarvan onzeker */
+  exportedObservations?: number;
+  uncertainExported?: number;
+  /** Waarnemingen met een plek binnen 50 m */
+  precise?: number;
+  /** Dagen tussen stoppen en exporteren naar waarneming.nl; ook leeg zonder export */
+  daysToExport?: DaysToExport;
+  /** Na de export naar de importpagina gegaan */
+  importOpened?: boolean;
+  /** Antwoord op "Is de import gelukt?"; `none` = niet gevraagd of niet beantwoord */
+  importOk?: ImportOk;
 }
+
+export const DAYS_TO_EXPORT = ['0', '1', '2-7', '8+'] as const;
+export type DaysToExport = (typeof DAYS_TO_EXPORT)[number];
+export const IMPORT_OK = ['yes', 'no', 'none'] as const;
+export type ImportOk = (typeof IMPORT_OK)[number];
 
 /** Onderweg, op één plek, of niet te zeggen (docs/doelgroep.md, Meten, deel B) */
 export type SessionSpread = 'onderweg' | 'plek' | 'onbekend';
@@ -679,6 +699,14 @@ export interface SummaryRow {
   settings?: string[];
   /** Onderweg of op een plek; ontbreekt bij een app van vóór 11 dec 2026 */
   spread?: string;
+  /** De weg naar waarneming.nl; ontbreekt bij een app van vóór 30 dec 2026 */
+  ready?: boolean;
+  exportedObservations?: number;
+  uncertainExported?: number;
+  precise?: number;
+  daysToExport?: string;
+  importOpened?: boolean;
+  importOk?: string;
 }
 
 export interface SessionStats {
@@ -770,13 +798,86 @@ export function perSessionKind(
 ): { kind: SessionKind; stats: SessionStats; waarneming: number }[] {
   return SESSION_KINDS.map((kind) => {
     const list = rows.filter((r) => sessionKindOf(r) === kind);
-    const toWaarneming = list.filter((r) => r.exported === 'waarneming' || r.exported === 'both');
     return {
       kind,
       stats: sessionStats('alle', list),
-      waarneming: list.length ? toWaarneming.length / list.length : 0,
+      waarneming: list.length ? list.filter(toWaarneming).length / list.length : 0,
     };
   }).filter((k) => k.stats.sessions > 0);
+}
+
+const toWaarneming = (r: SummaryRow) => r.exported === 'waarneming' || r.exported === 'both';
+
+export interface ExportFunnel {
+  /** Sessies met waarnemingen, van een app die deze stappen meestuurt */
+  sessions: number;
+  /** Aantallen sessies; elke stap telt ook wie een latere stap haalde */
+  reviewed: number;
+  ready: number;
+  exported: number;
+  opened: number;
+  ok: number;
+}
+
+/**
+ * Van stoppen tot in waarneming.nl (docs/plannen/plan-export-meten.md): hoeveel
+ * sessies elke stap haalden. Zonder waarnemingen valt er niets te exporteren;
+ * die tellen niet mee.
+ */
+export function exportFunnel(rows: SummaryRow[]): ExportFunnel {
+  const list = rows.filter((r) => r.ready !== undefined && r.observations > 0);
+  const ready = (r: SummaryRow) => !!r.ready || toWaarneming(r);
+  const count = (test: (r: SummaryRow) => boolean) => list.filter(test).length;
+  return {
+    sessions: list.length,
+    reviewed: count((r) => ready(r) || r.reviewed >= r.observations),
+    ready: count(ready),
+    exported: count(toWaarneming),
+    opened: count((r) => toWaarneming(r) && !!r.importOpened),
+    ok: count((r) => toWaarneming(r) && !!r.importOpened && r.importOk === 'yes'),
+  };
+}
+
+/** De trechter samen, voor onderweg en op één plek, en per week (nieuwste eerst). */
+export function exportFunnels(rows: SummaryRow[]): {
+  total: ExportFunnel;
+  onderweg: ExportFunnel;
+  plek: ExportFunnel;
+  weeks: { week: string; funnel: ExportFunnel }[];
+} {
+  const kind = (k: SessionKind) => exportFunnel(rows.filter((r) => sessionKindOf(r) === k));
+  return {
+    total: exportFunnel(rows),
+    onderweg: kind('onderweg'),
+    plek: kind('plek'),
+    weeks: [...new Set(rows.map((r) => r.week))]
+      .sort((a, b) => b.localeCompare(a))
+      .map((week) => ({ week, funnel: exportFunnel(rows.filter((r) => r.week === week)) }))
+      .filter((w) => w.funnel.sessions > 0),
+  };
+}
+
+/**
+ * Het hoofdgetal: waarnemingen in een bestand voor waarneming.nl, per vier
+ * weken (de laatste eerst, met de lopende week). Per maand kan niet: de proxy
+ * bewaart alleen de week.
+ */
+export function exportedPerFourWeeks(
+  rows: SummaryRow[],
+  now = new Date(),
+  blocks = 3,
+): { from: string; observations: number }[] {
+  const thisWeek = weekOf(dayOf(now));
+  return Array.from({ length: blocks }, (_, i) => {
+    const from = addDays(thisWeek, -7 * (4 * i + 3));
+    const until = addDays(from, 7 * 4);
+    return {
+      from,
+      observations: rows
+        .filter((r) => r.week >= from && r.week < until)
+        .reduce((sum, r) => sum + (r.exportedObservations ?? 0), 0),
+    };
+  });
 }
 
 /** Keuzes die alleen de app heeft (volumeknop, oortjes, service), niet de browser */

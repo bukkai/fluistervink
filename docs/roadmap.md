@@ -38,7 +38,7 @@ Per stap staat wie hem doet:
 - **Jij, regelen — oortjesmicrofoon, stap 5: tag en Play** (na stap 4): beta naar interne test en Flierefluiters, dan stabiel naar productie; Gegevensveiligheid nalopen. `docs/plannen/plan-oortjesmicrofoon.md`, stap 5
 - **Samen, nagaan — kosten per uitspraak vastleggen** (vanaf 4 jan, na twee weken Mistral): apart voor verstaan en begrijpen, het deel uit de cache, de lengte van de prompt. `docs/plannen/plan-kosten-en-aanbieders.md`, stap 1
 - **Samen, bouwen — `legacyIntegrityNonce` uit de proxy** (#404, vanaf 4 jan). Proxy: eerst overleggen.
-- **Samen, bouwen — het exporteren meten (deel A) met de velden voor Jouw bijdrage**, in één PR met de privacypagina's. Nieuwe gegevens die de telefoon verlaten: eerst overleggen. `docs/plannen/plan-export-meten.md`, `docs/plannen/plan-bijdrage.md`, stap 1
+- **Jij, testen — een export met import op de beta** (na de merge): exporteer een sessie, ga naar de import en kom terug: de app vraagt één keer of het gelukt is. `docs/plannen/plan-export-meten.md`
 - **Samen, bouwen — het begrijpen goedkoper** (cache, kortere prompt), elke wijziging tegen de testset. Na de kosten van 4 jan. `docs/plannen/plan-kosten-en-aanbieders.md`, stap 2; daarna het verstaan (stilte aan begin en eind eraf, stap 3)
 
 - **Jij, testen — de iPhone, beta na #524 en #539:** lang drukken op een knop, uitklapkop en label selecteert geen tekst (#524); het toetsenbord opent vanzelf bij het kopiëren van een waarneming (#539). Android is getest en werkt.

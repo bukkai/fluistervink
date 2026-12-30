@@ -4,8 +4,10 @@
 // hoe goed de herkenning werkt en of mensen nalopen en exporteren, ook bij wie
 // niets deelt. Standaard aan, uit te zetten bij Instellingen.
 //
-// Een sessie gaat pas als hij geëxporteerd is, of een week na het stoppen:
-// dan zegt de samenvatting ook of er nagelopen en geëxporteerd is. Gaat het
+// Een sessie gaat pas als hij geëxporteerd is, of twee weken na het stoppen:
+// dan zegt de samenvatting ook of er nagelopen en geëxporteerd is. Na een
+// export wacht hij hooguit een dag op het antwoord of de import lukte
+// (importQuestion.ts, docs/plannen/plan-export-meten.md). Gaat het
 // mis (geen bereik), dan bij de volgende gelegenheid opnieuw. Alleen sessies
 // die stopten nadat deze functie op de telefoon kwam, niet de hele geschiedenis.
 // Sinds 5 dec ook welke keuzes bij Instellingen anders stonden dan standaard
@@ -13,17 +15,23 @@
 
 import { ApiError, sendSummary } from '../api';
 import { changedSettings } from '../settings/changedSettings';
-import { db, type Position } from '../store/db';
+import { db, type Position, type Session } from '../store/db';
 import { distanceMeters } from '../recording/geo';
 import { isAndroidApp, isIosApp } from '../native';
-import { SUMMARY_SETTINGS, type SessionSpread, type SessionSummary } from '../owner/stats';
+import {
+  SUMMARY_SETTINGS,
+  type DaysToExport,
+  type SessionSpread,
+  type SessionSummary,
+} from '../owner/stats';
+import { IMPORT_WAIT_MS } from '../export/importQuestion';
 import { STORAGE_KEYS } from '../settings/storageKeys';
 
 const ENABLED_KEY = STORAGE_KEYS.anonStats;
 const SENT_KEY = STORAGE_KEYS.anonStatsSent;
 const SINCE_KEY = STORAGE_KEYS.anonStatsSince;
 /** Zo lang na het stoppen gaat een sessie die niet geëxporteerd is alsnog */
-export const WAIT_MS = 7 * 24 * 60 * 60_000;
+export const WAIT_MS = 14 * 24 * 60 * 60_000;
 
 // Het type staat in stats.ts: de proxy gebruikt het ook, en dit bestand haalt
 // browsercode binnen (database, installatie) die de proxy niet kent.
@@ -81,6 +89,15 @@ export function spreadOf(positions: (Position | undefined)[]): SessionSpread {
   return rest.some((p) => distanceMeters(first, p) >= SPREAD_ONDERWEG_M) ? 'onderweg' : 'plek';
 }
 
+/** Een plek binnen zoveel meter telt als precies (docs/plannen/plan-bijdrage.md) */
+const PRECISE_M = 50;
+
+/** Hoeveel dagen tussen stoppen en exporteren, grof */
+export function daysToExport(endedAt: number, exportedAt: number): DaysToExport {
+  const days = Math.floor((exportedAt - endedAt) / (24 * 60 * 60_000));
+  return days < 1 ? '0' : days < 2 ? '1' : days < 8 ? '2-7' : '8+';
+}
+
 /** De cijfers van één gestopte sessie, of `undefined` als die er niet (meer) is. */
 export async function summarize(sessionId: string): Promise<SessionSummary | undefined> {
   const session = await db.sessions.get(sessionId);
@@ -103,6 +120,7 @@ export async function summarize(sessionId: string): Promise<SessionSummary | und
     : session.ebirdExportedAt
       ? 'ebird'
       : 'none';
+  const inFile = observations.filter((o) => o.status === 'exported');
   return {
     minutes: Math.round((session.endedAt - session.startedAt) / 60_000 / 5) * 5,
     utterances: spoken.length,
@@ -124,6 +142,16 @@ export async function summarize(sessionId: string): Promise<SessionSummary | und
     spread: spreadOf(
       [...spoken].sort((a, b) => a.recordedAt - b.recordedAt).map((u) => u.position),
     ),
+    ready: !!session.readyAt,
+    exportedObservations: inFile.length,
+    uncertainExported: inFile.filter((o) => o.uncertain).length,
+    precise: observations.filter((o) => o.position && o.position.accuracy <= PRECISE_M).length,
+    ...(session.exportedAt && { daysToExport: daysToExport(session.endedAt, session.exportedAt) }),
+    importOpened: !!session.importOpenedAt,
+    importOk:
+      session.importResult === 'yes' || session.importResult === 'no'
+        ? session.importResult
+        : 'none',
     // De stand bij het stoppen; een sessie die stopte vóór 5 dec heeft die
     // niet, dan de stand van nu. Alleen namen die de proxy kent (een
     // teruggezette back-up van een nieuwere versie kan er meer hebben).
@@ -133,19 +161,24 @@ export async function summarize(sessionId: string): Promise<SessionSummary | und
   };
 }
 
-/** Sessies die klaar zijn om te gaan: geëxporteerd, of een week gestopt. */
+/**
+ * Geëxporteerd: zodra de import gelukt is, anders na een dag (dan kan de
+ * gebruiker nog importeren, het opnieuw proberen of ook voor eBird
+ * exporteren). Niet geëxporteerd: twee weken na het stoppen.
+ */
+function isDue(s: Session, now: number): boolean {
+  const exportedAt = Math.max(s.exportedAt ?? 0, s.ebirdExportedAt ?? 0);
+  if (exportedAt) return s.importResult === 'yes' || now - exportedAt >= IMPORT_WAIT_MS;
+  return now - s.endedAt! >= WAIT_MS;
+}
+
+/** Sessies die klaar zijn om te gaan (`isDue`). */
 export async function dueSessions(now = Date.now()): Promise<string[]> {
   const from = since();
   const sent = new Set(read<string[]>(SENT_KEY, []));
   const ended = await db.sessions.where('status').equals('ended').toArray();
   return ended
-    .filter(
-      (s) =>
-        !sent.has(s.id) &&
-        !!s.endedAt &&
-        s.endedAt >= from &&
-        (!!s.exportedAt || !!s.ebirdExportedAt || now - s.endedAt >= WAIT_MS),
-    )
+    .filter((s) => !sent.has(s.id) && !!s.endedAt && s.endedAt >= from && isDue(s, now))
     .map((s) => s.id);
 }
 

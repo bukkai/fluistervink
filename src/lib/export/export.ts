@@ -372,6 +372,8 @@ function checkImport(data: {
       !optional(s.checklist, isChecklist) ||
       !optional(s.ebirdExportedAt, isNumber) ||
       !optional(s.reviewMs, isNumber) ||
+      !optional(s.importOpenedAt, isNumber) ||
+      !optional(s.importResult, (r) => r === 'yes' || r === 'no' || r === 'dismissed') ||
       !optional(s.tuintelling, (b) => b === true) ||
       !optional(s.tuintelStartedAt, isNumber) ||
       // Namen van keuzes; een back-up van een nieuwere versie kan een keuze
