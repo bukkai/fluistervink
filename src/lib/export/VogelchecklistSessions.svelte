@@ -1,6 +1,7 @@
 <script lang="ts">
   // Op Sessies, onder waarneming.nl en eBird (instelling "Ik gebruik
   // Vogelchecklist"): aanvinken welke sessies samen één lijst worden.
+  import { liveQuery } from 'dexie';
   import { t } from '../i18n';
   import { dayFormat, timeFormat } from '../format';
   import { preferenceSince } from '../settings/preferences';
@@ -8,7 +9,11 @@
   import { canChoosePlace } from './export';
   import ExportPlace from './ExportPlace.svelte';
   import VogelchecklistHint from './VogelchecklistHint.svelte';
-  import { exportForVogelchecklist, sessionsForVogelchecklist } from './vogelchecklistExport';
+  import {
+    exportForVogelchecklist,
+    sessionsForVogelchecklist,
+    speciesForVogelchecklist,
+  } from './vogelchecklistExport';
 
   /** `sessions`: zonder de lege */
   let { sessions }: { sessions: Session[] } = $props();
@@ -17,6 +22,11 @@
   const choosePlace = canChoosePlace();
 
   let groups = $derived(sessionsForVogelchecklist(sessions, since));
+  let shownIds = $derived([...groups.fresh, ...groups.earlier].map((s) => s.id));
+  let species = $derived.by(() => {
+    const ids = shownIds;
+    return liveQuery(() => speciesForVogelchecklist(ids));
+  });
   /** Alleen wat de gebruiker zelf aan- of uitvinkte; de rest volgt `fresh` */
   let ticked = $state<Record<string, boolean>>({});
   let chosen = $derived([
@@ -88,6 +98,9 @@
                 day: dayFormat.format(session.startedAt),
                 time: timeFormat.format(session.startedAt),
               })}
+              {#if $species?.has(session.id)}
+                · {t('log.speciesCount', { n: $species.get(session.id) ?? 0 })}
+              {/if}
               {#if session.vogelchecklistExportedAt}
                 · {t('sessions.badgeExported')}
               {/if}
