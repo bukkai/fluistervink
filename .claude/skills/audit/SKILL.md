@@ -5,7 +5,7 @@ description: Volledige audit en opschoonactie van Fluistervink — de kwaliteits
 
 # Audit en opschonen
 
-Het moment is direct na `npm run release`. De eigenaar hoeft alleen `/audit` te typen: werk alles af zonder tussenvragen, behalve wat hieronder onder **Eerst vragen** staat.
+Het moment is direct na `npm run release`, eens per maand. De eigenaar hoeft alleen `/audit` te typen: werk alles af zonder tussenvragen, behalve wat hieronder onder **Eerst vragen** staat.
 
 ## 1. Beginstand
 

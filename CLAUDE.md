@@ -36,7 +36,7 @@ Sessie starten (een wandeling, een uur in de hut of de tuin) → knop indrukken 
 - **Tests:** `npm test` (Vitest, fake-indexeddb, nagebootst model, nep-KV), nooit echte API-aanroepen. Nieuwe logica in wachtrij, modelvalidatie, export of proxy krijgt een test; een test over de wachtrij of iets dat de app verstuurt, loopt `STORINGEN` langs (`src/test-helpers.ts`). CI draait opmaak, `check`, tests, proefbuild en `npm audit --omit=dev`.
 - **Opmaak:** `npm run format` vóór het committen (Prettier; `data/` en `testset/` niet).
 - **Licentie:** AGPL-3.0-only; nooit code van anderen overnemen (`CONTRIBUTING.md`).
-- **Kwaliteitsronde** (`docs/kwaliteitsronde.md`, skill `audit` met het opschonen erbij): na elke release naar stable, vóór een nieuwe groep gebruikers of als gegevens een nieuwe kant op gaan.
+- **Kwaliteitsronde** (`docs/kwaliteitsronde.md`, skill `audit` met het opschonen erbij): eens per maand, direct na een release naar stable, en vóór een nieuwe groep gebruikers of als gegevens een nieuwe kant op gaan.
 - **Veldtest:** de skill `veldtest-review` na wijzigingen aan het sessiescherm.
 - **Testronde:** de skill `rondje` als de eigenaar een ronde heeft gelopen.
 - **Continuïteit:** de skill `continuiteit` elke maand (`docs/plannen/plan-continuiteit.md`): wat verloopt of raakt op, en wat de eigenaar nakijkt.

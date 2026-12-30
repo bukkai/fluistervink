@@ -4,7 +4,7 @@ Af en toe de hele codebase na: veiligheid, opbouw van de code, toegankelijkheid 
 
 ## Wanneer
 
-**Direct na een release naar stable** (`npm run release`), op de beta. De verbeteringen lopen dan een paar weken mee in echte sessies en gaan met de volgende release naar stable. Een ronde vlak vóór de release zou juist de nieuwste, ongeteste wijzigingen naar stable sturen.
+**Eens per maand, direct na een release naar stable** (`npm run release`), op de beta (besloten 30 dec; releases zijn wekelijks, dus niet na elke). De verbeteringen lopen dan even mee in echte sessies en gaan met de volgende release naar stable. Een ronde vlak vóór de release zou juist de nieuwste, ongeteste wijzigingen naar stable sturen.
 
 `npm run release` laat zien wanneer de laatste ronde was en hoeveel commits er sindsdien zijn; na zes weken vraagt hij of je toch wilt doorgaan.
 

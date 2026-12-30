@@ -96,4 +96,6 @@ git('push', 'origin', 'origin/main:refs/heads/stable');
 console.log(
   '\nstable is bijgewerkt; Workers Builds deployt fluistervink.nl over een paar minuten.',
 );
-console.log('Nu is een goed moment voor een kwaliteitsronde op de beta: docs/kwaliteitsronde.md');
+console.log(
+  'Laatste kwaliteitsronde een maand oud? Doe er nu een op de beta: docs/kwaliteitsronde.md',
+);
