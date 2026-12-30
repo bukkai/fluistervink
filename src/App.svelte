@@ -16,6 +16,8 @@
     stopSession,
   } from './lib/store/sessions';
   import ActiveSession from './lib/session/ActiveSession.svelte';
+  import Contribution from './lib/session/Contribution.svelte';
+  import { devOptionOn } from './lib/settings/devOptions';
   import { ApiError, claimOwnInstall, getAccessCode, getTester, OWNER, ping } from './lib/api';
   import { getInstallToken } from './lib/install';
   import { listDevNotes } from './lib/share/devNotes';
@@ -303,6 +305,8 @@
     <!-- Database wordt nog geladen -->
   {:else if route === 'sessies'}
     <PastSessions sessions={past} />
+  {:else if route === 'bijdrage' && devOptionOn('bijdrage')}
+    <Contribution />
   {:else if opened}
     <PastSession
       session={opened}

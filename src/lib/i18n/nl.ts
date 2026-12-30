@@ -455,6 +455,26 @@ export const nl = {
   'log.status.ignored': 'niet begrepen',
   'log.status.uncertain': 'onzeker',
   'log.status.done': 'verwerkt',
+  // Jouw bijdrage (Contribution.svelte)
+  'contribution.title': 'Jouw bijdrage',
+  'contribution.period': 'Periode',
+  'contribution.allTime': 'Sinds het begin',
+  'contribution.observations': {
+    one: 'waarneming ingesproken',
+    other: 'waarnemingen ingesproken',
+  },
+  'contribution.exported': {
+    one: '1 daarvan geëxporteerd voor waarneming.nl',
+    other: '{n} daarvan geëxporteerd voor waarneming.nl',
+  },
+  'contribution.sessions': 'Sessies',
+  'contribution.fieldTime': 'In het veld',
+  'contribution.species': 'Soorten',
+  'contribution.earliestStart': 'Vroegste start',
+  'contribution.source':
+    'Berekend uit de sessies op deze telefoon. Verwijder je een sessie, dan telt die niet meer mee.',
+  'contribution.empty':
+    'Na vijf sessies met waarnemingen zie je hier wat je met Fluistervink hebt vastgelegd.',
   // Vorige sessies (PastSessions.svelte)
   'sessions.title': 'Vorige sessies',
   'sessions.cancel': 'Annuleren',

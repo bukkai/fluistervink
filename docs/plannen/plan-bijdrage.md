@@ -1,21 +1,27 @@
 # Bijdrage en datakwaliteit zichtbaar maken
 
-Opgesteld op 18 dec 2026. Status: voorstel. Twee dingen laten zien: wat een gebruiker met Fluistervink heeft bijgedragen (binding), en hoe goed de data is (vertrouwen bij waarneming.nl en Sovon).
+Opgesteld op 18 dec 2026. Status: stap 1 en 2 gebouwd; de rest voorstel. Twee dingen laten zien: wat een gebruiker met Fluistervink heeft bijgedragen (binding), en hoe goed de data is (vertrouwen bij waarneming.nl en Sovon).
 
 Afspraak met de eigenaar: **cijfers over de bijdrage, geen soortenlijsten.** Jaarlijsten, lijsten per plek en "eerste van dit jaar" heeft waarneming.nl al; die blijven onder Bewust niet (`docs/roadmap.md`).
 
 ## Voor de gebruiker: Jouw bijdrage
 
-Een scherm en een deelbare afbeelding (infographic), per jaar en sinds het begin. Alles op de telefoon, er gaat niets nieuws naar buiten:
+Een scherm en later een deelbare afbeelding (infographic), per jaar en sinds het begin. Alles op de telefoon, er gaat niets nieuws naar buiten.
 
-- waarnemingen ingesproken, en hoeveel daarvan naar waarneming.nl gingen;
-- sessies en uren in het veld;
-- hoeveel soorten (alleen het getal);
-- hoeveel waarnemingen een precieze plek hadden (binnen 50 m);
-- hoe vaak de app je meteen goed verstond (zonder correctie);
-- een moment: de drukste sessie, de vroegste start.
+**Gebouwd (31 dec 2026), achter de ontwikkeloptie `bijdrage`:** het scherm `#bijdrage`, met vanaf vijf sessies met waarnemingen een regel onderaan Vorige sessies (`src/lib/session/contribution.ts`, `Contribution.svelte`):
 
-**Wat er nog bij moet:** een **teller die blijft** als iemand oude sessies wist. Nu zijn de cijfers alleen uit de sessies te halen die er nog zijn. Een klein record per jaar in de database (`src/lib/store/db.ts`), bijgewerkt bij het stoppen en exporteren.
+- waarnemingen ingesproken, en hoeveel daarvan geëxporteerd voor waarneming.nl;
+- sessies en tijd in het veld;
+- hoeveel soorten (alleen het getal; verzamelsoorten en alleen onzekere tellen niet);
+- de vroegste start.
+
+Alles wordt bij het openen berekend uit de sessies die nog op de telefoon staan.
+
+**Vervallen:**
+
+- De **teller die blijft** als iemand sessies wist. Verwijderd moet echt weg zijn, en een teller gaat fout tellen na een verbetering of een teruggezette back-up.
+- **Zonder correctie goed verstaan:** "nog drie erbij" telt als correctie, dus het getal zou niet kloppen.
+- De **precieze plek** en de **drukste sessie** op dit scherm.
 
 De afbeelding wordt op de telefoon gemaakt (canvas), zonder kaart of soorten, en gedeeld via de deelknop.
 
@@ -74,6 +80,6 @@ Export van de eigen vogelwaarnemingen van de eigenaar op waarneming.nl, jan 2025
 ## Volgorde
 
 1. De velden in de anonieme cijfers, samen met deel A van `docs/plannen/plan-export-meten.md` (gebouwd 30 dec).
-2. Het scherm Jouw bijdrage met de blijvende teller, achter een ontwikkeloptie.
+2. Het scherm Jouw bijdrage, achter een ontwikkeloptie (gebouwd 31 dec).
 3. De afbeelding om te delen.
 4. De openbare pagina, als er genoeg sessies zijn.

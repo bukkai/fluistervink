@@ -463,6 +463,26 @@ export const en: Dictionary = {
   'log.status.uncertain': 'uncertain',
   'log.status.done': 'processed',
   // Vorige sessies
+  // Jouw bijdrage (Contribution.svelte)
+  'contribution.title': 'Your contribution',
+  'contribution.period': 'Period',
+  'contribution.allTime': 'Since the start',
+  'contribution.observations': {
+    one: 'observation spoken',
+    other: 'observations spoken',
+  },
+  'contribution.exported': {
+    one: '1 of them exported for waarneming.nl',
+    other: '{n} of them exported for waarneming.nl',
+  },
+  'contribution.sessions': 'Sessions',
+  'contribution.fieldTime': 'In the field',
+  'contribution.species': 'Species',
+  'contribution.earliestStart': 'Earliest start',
+  'contribution.source':
+    'Calculated from the sessions on this phone. If you delete a session, it no longer counts.',
+  'contribution.empty':
+    'After five sessions with observations you can see here what you have recorded with Fluistervink.',
   'sessions.title': 'Past sessions',
   'sessions.cancel': 'Cancel',
   'sessions.cleanUp': 'Tidy up',
