@@ -5,6 +5,7 @@ import {
   buildVogelchecklistExport,
   exportForVogelchecklist,
   sessionsForVogelchecklist,
+  speciesForVogelchecklist,
 } from './vogelchecklistExport';
 
 // Het opslaan zelf (download of het venster van Android) nagebootst
@@ -87,6 +88,25 @@ describe('buildVogelchecklistExport', () => {
     expect(result.skipped).toHaveLength(1);
     expect(result.excluded).toHaveLength(1);
     expect(result.unknown).toHaveLength(1);
+  });
+});
+
+describe('speciesForVogelchecklist', () => {
+  it('telt per sessie de soorten die meegaan, elke soort één keer', async () => {
+    const add = (sessionId: string, speciesId: number, extra = {}) =>
+      observation({ sessionId, speciesId, position, ...extra });
+    await db.observations.bulkAdd([
+      add('a', VINK),
+      add('a', VINK),
+      add('a', HOUTDUIF),
+      add('a', REE),
+      add('b', VINK, { uncertain: true }),
+      add('ander', VINK),
+    ]);
+    expect([...(await speciesForVogelchecklist(['a', 'b']))]).toEqual([
+      ['a', 2],
+      ['b', 0],
+    ]);
   });
 });
 

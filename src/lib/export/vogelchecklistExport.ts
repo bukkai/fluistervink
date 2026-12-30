@@ -18,7 +18,7 @@ import { exportFilename, isoDate, toCsv, toRow } from './waarnemingExport';
 // en een lijst kan daar openbaar staan: die waarnemingen blijven er dus uit.
 
 /** "Nieuwe checklist", waar je het bestand kiest */
-export const VOGELCHECKLIST_URL = 'https://vogelchecklist.nl/list';
+export const VOGELCHECKLIST_URL = 'https://vogelchecklist.nl/list/create';
 
 /** Nagelopen: klaargezet, of al naar waarneming.nl */
 function reviewed(s: Session): boolean {
@@ -43,9 +43,8 @@ export function sessionsForVogelchecklist(
   return { fresh: all.filter(isFresh), earlier: all.filter((s) => !isFresh(s)) };
 }
 
-export interface VogelchecklistExport {
-  file: Blob;
-  filename: string;
+/** Wat meegaat, en wat om welke reden niet */
+interface Sifted {
   /** De waarnemingen in het bestand */
   exported: Observation[];
   /** Uitgevinkt bij het nalopen */
@@ -61,14 +60,13 @@ export interface VogelchecklistExport {
   skipped: Observation[];
 }
 
-export async function buildVogelchecklistExport(
-  sessions: Session[],
-): Promise<VogelchecklistExport> {
-  sessions = [...sessions].sort((a, b) => a.startedAt - b.startedAt);
-  // Op volgorde van tijd: Vogelchecklist houdt per soort de eerste
-  let rest = (await Promise.all(sessions.map((s) => listObservations(s.id))))
-    .flat()
-    .sort((a, b) => a.observedAt - b.observedAt || a.createdAt - b.createdAt);
+export interface VogelchecklistExport extends Sifted {
+  file: Blob;
+  filename: string;
+}
+
+function sift(observations: Observation[]): Sifted {
+  let rest = observations;
   // Elke waarneming valt om één reden af, zodat de melding niet dubbel telt
   const take = (test: (obs: Observation) => boolean): Observation[] => {
     const taken = rest.filter(test);
@@ -82,16 +80,30 @@ export async function buildVogelchecklistExport(
   const shielded = take((obs) => isShielded(obs, today));
   const uncertain = take((obs) => !!obs.uncertain);
   const skipped = take((obs) => !obs.position);
+  return { exported: rest, excluded, unknown, notBirds, shielded, uncertain, skipped };
+}
+
+/** Per sessie het aantal soorten dat in het bestand zou komen, voor de lijst met vinkjes */
+export async function speciesForVogelchecklist(sessionIds: string[]): Promise<Map<string, number>> {
+  const observations = await db.observations.where('sessionId').anyOf(sessionIds).toArray();
+  const species = new Map(sessionIds.map((id) => [id, new Set<number>()]));
+  for (const obs of sift(observations).exported) species.get(obs.sessionId)?.add(obs.speciesId);
+  return new Map([...species].map(([id, set]) => [id, set.size]));
+}
+
+export async function buildVogelchecklistExport(
+  sessions: Session[],
+): Promise<VogelchecklistExport> {
+  sessions = [...sessions].sort((a, b) => a.startedAt - b.startedAt);
+  // Op volgorde van tijd: Vogelchecklist houdt per soort de eerste
+  const observations = (await Promise.all(sessions.map((s) => listObservations(s.id))))
+    .flat()
+    .sort((a, b) => a.observedAt - b.observedAt || a.createdAt - b.createdAt);
+  const sifted = sift(observations);
   return {
-    file: toCsv(rest.map(toRow)),
+    ...sifted,
+    file: toCsv(sifted.exported.map(toRow)),
     filename: `${exportFilename(sessions, 'vogelchecklist')}.csv`,
-    exported: rest,
-    excluded,
-    unknown,
-    notBirds,
-    shielded,
-    uncertain,
-    skipped,
   };
 }
 
