@@ -85,7 +85,7 @@ export async function buildExport(
   const rows = exported.map(toRow);
   return {
     file: format === 'xlsx' ? toXlsx(rows) : toCsv(rows),
-    filename: `${filename(sessions)}.${format}`,
+    filename: `${exportFilename(sessions)}.${format}`,
     sessions,
     exported,
     skipped,
@@ -97,12 +97,12 @@ export async function buildExport(
 // Eén sessie: met de begintijd, zodat twee sessies op één dag niet
 // hetzelfde bestand lijken (en je niet per ongeluk het verkeerde uploadt).
 // Meer sessies: van de eerste tot de laatste dag.
-function filename(sessions: Session[]): string {
+export function exportFilename(sessions: Session[], prefix = 'waarneming'): string {
   const first = new Date(sessions[0].startedAt);
-  if (sessions.length === 1) return `waarneming-${fileTimestamp(first)}`;
+  if (sessions.length === 1) return `${prefix}-${fileTimestamp(first)}`;
   const last = new Date(sessions[sessions.length - 1].startedAt);
   const days = [isoDate(first), isoDate(last)];
-  return `waarneming-${days[0] === days[1] ? days[0] : days.join('-tot-')}-${sessions.length}-sessies`;
+  return `${prefix}-${days[0] === days[1] ? days[0] : days.join('-tot-')}-${sessions.length}-sessies`;
 }
 
 /** Na het opslaan: waarnemingen en sessies markeren als geëxporteerd. */
@@ -199,7 +199,7 @@ export async function exportForWaarneming(
     .join(' ');
 }
 
-function toRow(obs: Observation): Row {
+export function toRow(obs: Observation): Row {
   const position = obs.position!;
   const at = new Date(obs.observedAt);
   const codes = codesFor(obs.speciesId);
@@ -242,7 +242,7 @@ function dutch(codes: Code[], id: number | undefined): string {
   return codeName(codes, id) ?? '';
 }
 
-function toCsv(rows: Row[]): Blob {
+export function toCsv(rows: Row[]): Blob {
   const lines = [
     COLUMNS.map(csvField).join(','),
     ...rows.map((row) => COLUMNS.map((column) => csvField(row[column])).join(',')),

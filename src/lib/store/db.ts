@@ -72,6 +72,10 @@ export interface Session {
   checklist?: Checklist;
   /** Laatst geëxporteerd voor eBird (`ebirdExport.ts`) */
   ebirdExportedAt?: number;
+  /** Laatst geëxporteerd voor Vogelchecklist (`vogelchecklistExport.ts`) */
+  vogelchecklistExportedAt?: number;
+  /** Uitgevinkt bij een export voor Vogelchecklist: staat daar niet vanzelf weer aan */
+  skipVogelchecklist?: boolean;
   /**
    * Tuintelling (`tuintelling.ts`): stopt na een half uur, en na afloop per
    * soort het hoogste aantal voor de Nationale Tuinvogeltelling

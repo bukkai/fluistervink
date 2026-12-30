@@ -607,6 +607,7 @@ export const SUMMARY_SETTINGS = [
   'zeldzaamOnzeker',
   'exportHerinnering',
   'ebird',
+  'vogelchecklist',
   'volumeknop',
   'schermAan',
   'schermUit',

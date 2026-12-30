@@ -237,6 +237,9 @@ export const nl = {
   'prefs.ebird': 'Ik gebruik eBird',
   'prefs.ebirdMore':
     'Na het stoppen vraagt de app of je alles hebt genoteerd, en bij een sessie staat een kaartje eBird met de duur en de afstand. Bij Sessies exporteer je de nagelopen sessies in één bestand, dat je zelf bij eBird uploadt. Sessies van vóór het aanzetten doen alleen mee als je de vraag erbij beantwoordt.',
+  'prefs.vogelchecklist': 'Ik gebruik Vogelchecklist',
+  'prefs.vogelchecklistMore':
+    'Voor wie lijstjes bijhoudt op vogelchecklist.nl. Bij Sessies kies je welke nagelopen sessies samen één lijst worden. De app maakt er een bestand van, dat je zelf bij Vogelchecklist uploadt.',
 
   // Back-up (BackupSettings.svelte)
   'backup.title': 'Back-up',
@@ -529,6 +532,7 @@ export const nl = {
   'sessions.badgeReady': 'klaar',
   'sessions.badgeNotExported': 'niet geëxporteerd',
   'sessions.badgeEbird': 'eBird ✓',
+  'sessions.badgeVogelchecklist': 'Vogelchecklist ✓',
   'sessions.when': '{day}, {time}',
 
   // Eén sessie nalopen (PastSession.svelte)
@@ -813,6 +817,45 @@ export const nl = {
   'ebirdExport.shielded': {
     one: '1 afgeschermde waarneming niet meegenomen: eBird kan niet afschermen.',
     other: '{n} afgeschermde waarnemingen niet meegenomen: eBird kan niet afschermen.',
+  },
+
+  // Vogelchecklist (vogelchecklistExport.ts, Vogelchecklist*.svelte)
+  'vogelchecklist.forList': 'Voor Vogelchecklist',
+  'vogelchecklist.chooseHint': 'De aangevinkte sessies worden samen één lijst.',
+  'vogelchecklist.earlier': {
+    one: 'Kies uit 1 eerdere sessie',
+    other: 'Kies uit {n} eerdere sessies',
+  },
+  'vogelchecklist.chooseFirst': 'Vink eerst een sessie aan',
+  'vogelchecklist.export': 'Exporteren voor Vogelchecklist',
+  'vogelchecklist.exportSessions': {
+    one: '1 sessie exporteren voor Vogelchecklist',
+    other: '{n} sessies exporteren voor Vogelchecklist',
+  },
+  'vogelchecklist.hintBefore': 'Upload het bestand bij',
+  'vogelchecklist.hintAfter':
+    'als je daar een nieuwe checklist maakt. Aantallen, geslacht en kleed gaan niet mee; van elke soort telt de eerste waarneming voor de tijd, de plek en de notitie.',
+  'vogelchecklistExport.none': 'Geen waarnemingen om te exporteren.',
+  'vogelchecklistExport.done': {
+    one: '1 soort geëxporteerd voor Vogelchecklist.',
+    other: '{n} soorten geëxporteerd voor Vogelchecklist.',
+  },
+  'vogelchecklistExport.uncertain': {
+    one: '1 onzekere waarneming niet meegenomen: Vogelchecklist kent geen "niet zeker".',
+    other: '{n} onzekere waarnemingen niet meegenomen: Vogelchecklist kent geen "niet zeker".',
+  },
+  'vogelchecklistExport.shielded': {
+    one: '1 afgeschermde waarneming niet meegenomen: Vogelchecklist kan niet afschermen.',
+    other: '{n} afgeschermde waarnemingen niet meegenomen: Vogelchecklist kan niet afschermen.',
+  },
+  'vogelchecklistExport.notBirds': {
+    one: '1 waarneming van andere dieren niet meegenomen: Vogelchecklist is alleen voor vogels.',
+    other:
+      '{n} waarnemingen van andere dieren niet meegenomen: Vogelchecklist is alleen voor vogels.',
+  },
+  'vogelchecklistExport.noLocation': {
+    one: '1 waarneming zonder locatie niet meegenomen.',
+    other: '{n} waarnemingen zonder locatie niet meegenomen.',
   },
 
   // Back-up terugzetten (export.ts)

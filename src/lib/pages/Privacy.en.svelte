@@ -141,8 +141,8 @@
       </li>
       <li>Delete everything: uninstall the app, or clear Fluistervink’s site data in Chrome.</li>
       <li>
-        Only the file you export yourself and upload there goes to waarneming.nl and eBird (without
-        recordings).
+        Only the file you export yourself and upload there goes to waarneming.nl, eBird and
+        Vogelchecklist (without recordings).
       </li>
     </ul>
   </div>
@@ -161,8 +161,8 @@
         the browser) on your phone, until you delete them. A backup under
         <a href="{app}#instellingen">Settings</a> is a file that only goes where you put it. In the Android
         app you choose the place yourself, for example a folder on your phone or Google Drive (an older
-        version of the app always puts it in Downloads). When exporting for waarneming.nl or eBird you
-        can do the same, with "change" below Export.
+        version of the app always puts it in Downloads). When exporting for waarneming.nl, eBird or Vogelchecklist
+        you can do the same, with "change" below Export.
       </p>
       <p>
         In the Android app, Fluistervink shows a notification during a session, so the app keeps

@@ -62,6 +62,7 @@
     },
     { preference: 'exportHerinnering', group: 'review' },
     { preference: 'ebird', group: 'review', more: 'prefs.ebirdMore' },
+    { preference: 'vogelchecklist', group: 'review', more: 'prefs.vogelchecklistMore' },
   ];
 
   // Alleen wat het toestel kan (volumeknop, oortjes, service: Android-app)

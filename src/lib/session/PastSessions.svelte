@@ -24,6 +24,7 @@
   import ExportPlace from '../export/ExportPlace.svelte';
   import ImportQuestion from '../export/ImportQuestion.svelte';
   import { markImportOpened } from '../export/importQuestion';
+  import VogelchecklistSessions from '../export/VogelchecklistSessions.svelte';
   import WaarnemingSteps from '../export/WaarnemingSteps.svelte';
 
   let { sessions }: { sessions: Session[] } = $props();
@@ -71,6 +72,9 @@
       ebirdBusy = false;
     }
   }
+
+  // Eigen kaartje, met een keuze per sessie; lege sessies doen niet mee
+  const vogelchecklist = preferenceOn('vogelchecklist');
 
   // Afgehandelde sessies van meer dan een week geleden ingeklapt, zodat
   // bovenaan staat wat nog aandacht vraagt. Bij opruimen staat alles open.
@@ -287,6 +291,11 @@
       </div>
     </section>
   {/if}
+  {#if !selecting && vogelchecklist && $counts}
+    <VogelchecklistSessions
+      sessions={sessions.filter((s) => ($counts.get(s.id)?.observations ?? 0) > 0)}
+    />
+  {/if}
   {#if selecting}
     <p class="muted select-hint">{t('sessions.selectHint')}</p>
     <p class="quick">
@@ -363,7 +372,7 @@
       <span class="badges">
         {#if session.exportedAt}
           <span class="badge exported">
-            {ebird ? t('sessions.badgeWaarneming') : t('sessions.badgeExported')}
+            {ebird || vogelchecklist ? t('sessions.badgeWaarneming') : t('sessions.badgeExported')}
           </span>
         {:else if session.readyAt}
           <span class="badge ready">{t('sessions.badgeReady')}</span>
@@ -372,6 +381,9 @@
         {/if}
         {#if ebird && session.ebirdExportedAt}
           <span class="badge exported">{t('sessions.badgeEbird')}</span>
+        {/if}
+        {#if vogelchecklist && session.vogelchecklistExportedAt}
+          <span class="badge exported">{t('sessions.badgeVogelchecklist')}</span>
         {/if}
       </span>
     </span>
