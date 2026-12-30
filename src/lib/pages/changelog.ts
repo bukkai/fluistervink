@@ -61,11 +61,8 @@ export const CHANGELOG: ChangelogEntry[] = [
     },
   },
   {
-    date: '2026-12-20', // datum aanpassen aan de merge
+    date: '2026-12-20',
     topics: {
-      Inspreken: [
-        'Nieuw bij Instellingen: opnemen met de microfoon van je oortjes (Android, in de nieuwste versie van de app). Werkt het beste binnen en zonder wind.',
-      ],
       'Over de app': [
         'De kaarten zijn donker als je telefoon op donker staat.',
         'Op de iPhone ga je terug door vanaf de linkerrand naar rechts te vegen. In het menu staat het scherm waar je bent vet.',
@@ -110,23 +107,17 @@ export const CHANGELOG: ChangelogEntry[] = [
   },
   {
     date: '2026-12-16',
-    topics: {
-      Doorluisteren: [
-        'Hoort Doorluisteren een tijd lang vooral gepraat en geen vogels (een gesprek naast je), dan waarschuwt hij één keer met een melding en een tril. Zo loopt hij niet ongemerkt door en kost het geen opnames voor niets.',
-      ],
-      Inspreken: [
-        'Noem je een afstand en daarna meer soorten ("honderd meter west, vijf kuifeenden en één fuut"), dan krijgen alle soorten die plek. Eerder viel de tweede soort soms weg.',
-      ],
-    },
+    items: [
+      'Doorluisteren waarschuwt als hij een tijd vooral gepraat hoort.',
+      'Noem je na een afstand meer soorten, dan krijgen ze allemaal die plek.',
+    ],
   },
   {
     date: '2026-12-13',
-    topics: {
-      Inspreken: [
-        'Twijfelt de app tussen twee of drie soorten (pimpelmees of koolmees?), dan luistert hij eerst zelf nog eens naar je opname. Hoort hij dan duidelijk één van die soorten, dan hoef je niets meer te kiezen.',
-        'Zeg je heel veel soorten in één opname, dan vallen er niet meer ongemerkt waarnemingen weg. Komt de app er niet uit, dan meldt hij dat en kun je het met "Opnieuw" nog eens proberen.',
-      ],
-    },
+    items: [
+      'Twijfelt de app tussen een paar soorten, dan luistert hij eerst zelf nog eens.',
+      'Bij heel veel soorten in één opname vallen er niet meer ongemerkt waarnemingen weg.',
+    ],
   },
   {
     date: '2026-12-12',
