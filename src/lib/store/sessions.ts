@@ -38,7 +38,7 @@ export async function stopSession(id: string, endedAt = Date.now()): Promise<voi
       status: 'ended',
       endedAt,
       // De stand van de keuzes tijdens de sessie, voor de anonieme cijfers
-      // (summaries.ts): die gaan pas bij de export of een week later
+      // (summaries.ts): die gaan pas na de export of twee weken later
       settings: changedSettings(),
       ...(session.effort && { effort: stoppedEffort(session.effort, endedAt) }),
     });

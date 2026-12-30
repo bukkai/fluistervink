@@ -2480,6 +2480,54 @@ describe('/api/summaries (anonieme cijfers per sessie)', () => {
     expect((await list()).map((r) => r.spread)).toEqual(['plek']);
   });
 
+  const route = {
+    ready: true,
+    exportedObservations: 7,
+    uncertainExported: 1,
+    precise: 8,
+    daysToExport: '2-7',
+    importOpened: false,
+    importOk: 'none',
+  };
+
+  it('bewaart de weg naar waarneming.nl, en een oudere app zonder die velden blijft werken', async () => {
+    expect((await post({ ...summary, ...route })).status).toBe(200);
+    expect((await post(summary)).status).toBe(200);
+    const rows = await list();
+    expect(rows[0]).toMatchObject(route);
+    for (const key of Object.keys(route)) expect(rows[1]).not.toHaveProperty(key);
+  });
+
+  it('weigert iets anders in de velden voor waarneming.nl', async () => {
+    for (const wrong of [
+      { ready: 'ja' },
+      { importOpened: 1 },
+      { exportedObservations: -1 },
+      { uncertainExported: 1.5 },
+      { precise: '52.1, 5.2' },
+      { daysToExport: 3 },
+      { daysToExport: '2026-12-30' },
+      { importOk: 'foutmelding' },
+      { importOk: null },
+    ]) {
+      expect((await post({ ...summary, ...route, ...wrong })).status).toBe(400);
+    }
+    expect(await list()).toEqual([]);
+  });
+
+  it('voegt de kolommen voor waarneming.nl toe aan een tabel van vóór 30 dec', async () => {
+    const db = env.USAGE as ReturnType<typeof memoryD1>;
+    db.exec(`CREATE TABLE session_summaries (
+      week TEXT NOT NULL, cohort TEXT NOT NULL, platform TEXT NOT NULL,
+      minutes INTEGER NOT NULL, utterances INTEGER NOT NULL, observations INTEGER NOT NULL,
+      species INTEGER NOT NULL, uncertain INTEGER NOT NULL, not_understood INTEGER NOT NULL,
+      corrections INTEGER NOT NULL, failed INTEGER NOT NULL, reviewed INTEGER NOT NULL,
+      offline INTEGER NOT NULL, trektel INTEGER NOT NULL, tuintelling INTEGER NOT NULL,
+      exported TEXT NOT NULL, settings TEXT, spread TEXT)`);
+    expect((await post({ ...summary, ...route })).status).toBe(200);
+    expect(await list()).toEqual([expect.objectContaining(route)]);
+  });
+
   it('neemt ook sessies uit de iOS-app aan', async () => {
     expect((await post({ ...summary, platform: 'ios' })).status).toBe(200);
     expect(await list()).toEqual([expect.objectContaining({ platform: 'ios' })]);

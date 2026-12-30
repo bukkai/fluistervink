@@ -73,7 +73,7 @@ Export van de eigen vogelwaarnemingen van de eigenaar op waarneming.nl, jan 2025
 
 ## Volgorde
 
-1. De velden in de anonieme cijfers, samen met deel A van `docs/plannen/plan-export-meten.md` (één PR).
+1. De velden in de anonieme cijfers, samen met deel A van `docs/plannen/plan-export-meten.md` (gebouwd 30 dec).
 2. Het scherm Jouw bijdrage met de blijvende teller, achter een ontwikkeloptie.
 3. De afbeelding om te delen.
 4. De openbare pagina, als er genoeg sessies zijn.

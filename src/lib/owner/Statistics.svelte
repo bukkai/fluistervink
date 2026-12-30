@@ -5,6 +5,8 @@
   import { listActivity, listSummaries, listTesters, type Tester } from '../api';
   import {
     cohorts,
+    exportedPerFourWeeks,
+    exportFunnels,
     retentionByKind,
     retentionTotal,
     funnel,
@@ -18,6 +20,7 @@
     settingShares,
     STAY_DAYS,
     weekOf,
+    type ExportFunnel,
     type SessionKind,
     type ActivityRow,
     type UserKind,
@@ -63,6 +66,12 @@
   let sessionWeeks = $derived(perSessionWeek(sessionRows));
   /** Per soort sessie (docs/doelgroep.md, Meten, deel B) */
   let sessionKinds = $derived(perSessionKind(sessionRows));
+  /** De weg naar waarneming.nl (docs/plannen/plan-export-meten.md) */
+  let funnels = $derived(exportFunnels(sessionRows));
+  // Eerdere blokken zonder waarnemingen zijn van vóór deze meting: niet tonen
+  let fourWeeks = $derived(
+    exportedPerFourWeeks(sessionRows).filter((b, i) => i === 0 || b.observations > 0),
+  );
   const SESSION_KIND_LABELS: Record<SessionKind, string> = {
     onderweg: 'Onderweg',
     plek: 'Op één plek',
@@ -461,12 +470,63 @@
         </table>
         <p class="muted hint">
           Van wie anonieme cijfers deelt, zonder te zien van wie. Een sessie komt binnen als hij
-          geëxporteerd is, of een week na het stoppen; de week is die van binnenkomst. Niet
-          begrepen, verbeterd en mislukt: van de uitspraken. Onzeker en nagelopen: van de
-          waarnemingen. De rest: van de sessies. Een percentage pas bij {MIN_GROUP} sessies. Soort sessie:
-          Doorluisteren en Tuintelling eerst; verder onderweg als een uitspraak minstens 250 m van de
-          eerste lag, anders op één plek (docs/doelgroep.md). Onbekend: zonder twee goede plekken, of
-          van een app van vóór 11 december. Naar wnl: geëxporteerd naar waarneming.nl.
+          geëxporteerd is (hooguit een dag later), of twee weken na het stoppen; de week is die van
+          binnenkomst. Niet begrepen, verbeterd en mislukt: van de uitspraken. Onzeker en nagelopen:
+          van de waarnemingen. De rest: van de sessies. Een percentage pas bij {MIN_GROUP} sessies. Soort
+          sessie: Doorluisteren en Tuintelling eerst; verder onderweg als een uitspraak minstens 250 m
+          van de eerste lag, anders op één plek (docs/doelgroep.md). Onbekend: zonder twee goede plekken,
+          of van een app van vóór 11 december. Naar wnl: geëxporteerd naar waarneming.nl.
+        </p>
+      </div>
+    </section>
+  {/if}
+
+  {#if funnels.total.sessions}
+    <section class="card">
+      <div class="card-head">
+        <h2>Naar waarneming.nl</h2>
+        <span class="muted">anoniem, laatste 12 weken</span>
+      </div>
+      <div class="card-body table">
+        <dl class="facts">
+          {#each fourWeeks as block, i (block.from)}
+            <div>
+              <dt>
+                {i === 0
+                  ? 'Waarnemingen, laatste 4 weken'
+                  : `4 weken vanaf ${shortFormat.format(date(block.from))}`}
+              </dt>
+              <dd>{block.observations}</dd>
+            </div>
+          {/each}
+        </dl>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Sessies</th>
+              <th scope="col">n</th>
+              <th scope="col">Nagel.</th>
+              <th scope="col">Klaar</th>
+              <th scope="col">Best.</th>
+              <th scope="col">Open</th>
+              <th scope="col">Gelukt</th>
+            </tr>
+          </thead>
+          <tbody>
+            {@render funnelRow('Alle', funnels.total)}
+            {@render funnelRow('Onderweg', funnels.onderweg)}
+            {@render funnelRow('Eén plek', funnels.plek)}
+            {#each funnels.weeks as w (w.week)}
+              {@render funnelRow(shortFormat.format(date(w.week)), w.funnel)}
+            {/each}
+          </tbody>
+        </table>
+        <p class="muted hint">
+          Welk deel van de sessies met waarnemingen elke stap haalde: nagelopen, klaargezet, bestand
+          gemaakt, importpagina geopend, en ja op de vraag of de import lukte (niet iedereen
+          antwoordt, dus dat is een ondergrens). Alleen van apps die deze stappen meesturen, sinds
+          30 dec. Een percentage pas bij {MIN_GROUP} sessies. De waarnemingen zijn die in de bestanden;
+          of ze echt geïmporteerd zijn, is niet te zien.
         </p>
       </div>
     </section>
@@ -620,6 +680,16 @@
 {:else}
   <p class="muted">Bezig met ophalen…</p>
 {/if}
+
+{#snippet funnelRow(label: string, f: ExportFunnel)}
+  <tr>
+    <th scope="row">{label}</th>
+    <td>{f.sessions}</td>
+    {#each [f.reviewed, f.ready, f.exported, f.opened, f.ok] as step, i (i)}
+      <td>{pct(step / f.sessions, f.sessions)}</td>
+    {/each}
+  </tr>
+{/snippet}
 
 <style>
   .intro {

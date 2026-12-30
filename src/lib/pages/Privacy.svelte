@@ -203,13 +203,18 @@
         5 minuten), hoeveel uitspraken, waarnemingen en verschillende soorten, hoeveel daarvan
         onzeker, niet begrepen, met de stem verbeterd of mislukt waren, of er op bereik gewacht is,
         of je doorluisterde of een tuintelling deed, of je onderweg was of op één plek bleef (alleen
-        dat, niet hoe ver of waar), of je hebt nagelopen en geëxporteerd, en of het de Android-app,
-        een iPhone of de browser was, en welke keuzes bij Instellingen je anders hebt gezet (alleen
-        welke, zoals "Ik gebruik eBird"). Dat gebeurt als je de sessie exporteert, of een week na
-        het stoppen. Niet waar, op welke dag, welke soorten of wat je zei. De server bewaart het
-        zonder je installatie, alleen met de week waarin het binnenkwam en de week waarin je
-        installatie begon, dus het is niet terug te leiden naar jou. Zo ziet de ontwikkelaar hoe
-        goed de app in het veld werkt. Staat standaard aan; uitzetten bij
+        dat, niet hoe ver of waar), of je hebt nagelopen, klaargezet en geëxporteerd, hoeveel
+        waarnemingen er in het bestand voor waarneming.nl zaten en hoeveel daarvan onzeker, na
+        hoeveel dagen (alleen ruwweg), hoeveel waarnemingen een plek hadden die tot op 50 meter
+        klopte (niet welke plek), of je daarna naar de importpagina ging en wat je antwoordde op de
+        vraag of de import gelukt is, en of het de Android-app, een iPhone of de browser was, en
+        welke keuzes bij Instellingen je anders hebt gezet (alleen welke, zoals "Ik gebruik eBird").
+        Dat gebeurt binnen ongeveer een dag nadat je de sessie exporteert, of twee weken na het
+        stoppen; is de app dan dicht, dan als je hem weer opent. Niet waar, op welke dag, welke
+        soorten of wat je zei. De server bewaart het zonder je installatie, alleen met de week
+        waarin het binnenkwam en de week waarin je installatie begon, dus het is niet terug te
+        leiden naar jou. Zo ziet de ontwikkelaar hoe goed de app in het veld werkt. Staat standaard
+        aan; uitzetten bij
         <a href="{app}#instellingen">Instellingen</a>.
       </p>
     </details>

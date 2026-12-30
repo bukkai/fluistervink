@@ -35,6 +35,9 @@ export const CHANGELOG: ChangelogEntry[] = [
   {
     date: '2026-12-30',
     topics: {
+      Export: [
+        'Ging je na het exporteren naar de import van waarneming.nl, dan vraagt de app één keer of die gelukt is. Ging er iets mis, dan kun je dat meteen vertellen.',
+      ],
       Doorluisteren: [
         'Hoort de app een tijd vooral gepraat, dan voel je nu echt een lange, korte en lange tril. Eerst leek het op de twee lange trillen van "gestopt".',
       ],

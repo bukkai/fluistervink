@@ -9,12 +9,15 @@
   let {
     title = t('sessions.step1'),
     done = false,
+    onimport,
     step1,
   }: {
     /** Kop van stap 1 */
     title?: string;
     /** Geëxporteerd: een vinkje in plaats van de 1 */
     done?: boolean;
+    /** Op "Naar de import" getikt (importQuestion.ts) */
+    onimport?: () => void;
     /** Uitleg, knop en uitkomst van stap 1 */
     step1: Snippet;
   } = $props();
@@ -33,7 +36,13 @@
     <div>
       <strong>{t('sessions.step2')}</strong>
       <p class="muted">{t('sessions.step2Hint')}</p>
-      <a class="btn secondary block large" href={IMPORT_URL} target="_blank" rel="noopener">
+      <a
+        class="btn secondary block large"
+        href={IMPORT_URL}
+        target="_blank"
+        rel="noopener"
+        onclick={() => onimport?.()}
+      >
         {t('sessions.toImport')}
       </a>
     </div>
