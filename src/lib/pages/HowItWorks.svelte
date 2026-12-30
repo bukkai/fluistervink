@@ -4,7 +4,7 @@
   // trilpatronen gelijk met feedback.ts. De Engelse versie staat in
   // HowItWorks.en.svelte: een wijziging hier hoort in dezelfde PR ook daar.
   import { devOptionOn } from '../settings/devOptions';
-  import { isAndroidApp, isIosApp } from '../native';
+  import { isAndroidApp, isIosApp, nativeCan } from '../native';
   import { tuintelAvailable } from '../session/tuintelling';
 
   // Tuintelling: alleen als die kan (ontwikkeloptie, of rond het telweekend)
@@ -66,11 +66,14 @@
         stoppen (in de nieuwste versie van de app). Snel beginnen: houd het pictogram van
         Fluistervink ingedrukt en kies "Begin met vogelen".
       </p>
-      <p>
-        Opnemen met de microfoon van je oortjes kan ook, als keuze bij Instellingen (in de nieuwste
-        versie van de app). Dat werkt het beste binnen en zonder wind; buiten verstaat de telefoon
-        je meestal beter. Bij Doorluisteren en met het scherm uit luistert altijd de telefoon.
-      </p>
+      {#if nativeCan('oortjesMicrofoon')}
+        <p>
+          Opnemen met de microfoon van je oortjes kan ook, als keuze bij Instellingen (in de
+          nieuwste versie van de app). Dat werkt het beste binnen en zonder wind; buiten verstaat de
+          telefoon je meestal beter. Bij Doorluisteren en met het scherm uit luistert altijd de
+          telefoon.
+        </p>
+      {/if}
     {/if}
   </div>
 </section>

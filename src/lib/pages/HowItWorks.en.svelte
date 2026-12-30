@@ -3,7 +3,7 @@
   // docs/plannen/plan-engels.md). Een wijziging aan de Nederlandse pagina hoort in
   // dezelfde PR ook hier. Houd de trilpatronen gelijk met feedback.ts.
   import { devOptionOn } from '../settings/devOptions';
-  import { isAndroidApp, isIosApp } from '../native';
+  import { isAndroidApp, isIosApp, nativeCan } from '../native';
   import { tuintelAvailable } from '../session/tuintelling';
 
   // Garden count: only when available (dev option, or around the count weekend)
@@ -66,12 +66,14 @@
         your earbuds start and stop a recording (in the latest version of the app). Quick start:
         press and hold the Fluistervink icon and choose "Start birding".
       </p>
-      <p>
-        Recording with the microphone of your earbuds is also possible, as a choice in Settings (in
-        the latest version of the app). It works best indoors and without wind; outdoors the phone
-        usually understands you better. With Continuous listening and with the screen off, the phone
-        always listens.
-      </p>
+      {#if nativeCan('oortjesMicrofoon')}
+        <p>
+          Recording with the microphone of your earbuds is also possible, as a choice in Settings
+          (in the latest version of the app). It works best indoors and without wind; outdoors the
+          phone usually understands you better. With Continuous listening and with the screen off,
+          the phone always listens.
+        </p>
+      {/if}
     {/if}
   </div>
 </section>
