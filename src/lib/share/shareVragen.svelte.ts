@@ -27,6 +27,8 @@ export function createShareVragen(installProblem: () => string | undefined) {
   const onShareChanged = () => {
     sharing = shareEnabled();
     sentNotes = sentNoteIds();
+    // Ook bij Instellingen te kiezen: dan niet nog eens vragen
+    askShare = !shareChoiceMade();
     askShareAudio = !shareAudioChoiceMade();
   };
   window.addEventListener(SHARE_CHANGED, onShareChanged);

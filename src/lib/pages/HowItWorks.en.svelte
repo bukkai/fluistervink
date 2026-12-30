@@ -71,7 +71,8 @@
           Recording with the microphone of your earbuds is also possible, as a choice in Settings
           (in the latest version of the app). It works best indoors and without wind; outdoors the
           phone usually understands you better. With Continuous listening and with the screen off,
-          the phone always listens.
+          the phone always listens. If your earbuds disconnect during a session, you feel four
+          buzzes and the phone takes over.
         </p>
       {/if}
     {/if}

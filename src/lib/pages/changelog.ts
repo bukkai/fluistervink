@@ -33,6 +33,17 @@ export interface ChangelogEntry {
 // staat in git (vóór de PR "Lanceringsdag").
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: '2026-12-30',
+    topics: {
+      Doorluisteren: [
+        'Hoort de app een tijd vooral gepraat, dan voel je nu echt een lange, korte en lange tril. Eerst leek het op de twee lange trillen van "gestopt".',
+      ],
+      'Over de app': [
+        'Koos je bij Instellingen al of je wilt delen, dan vraagt het startscherm het niet nog eens.',
+      ],
+    },
+  },
+  {
     date: '2026-12-27',
     topics: {
       Inspreken: [
