@@ -32,10 +32,6 @@ Per stap staat wie hem doet:
 - **Samen, bouwen:** een PR. Wat ingrijpend is (wachtrij, proxy, beveiliging, native, gegevens van gebruikers), eerst overleggen.
 - **Samen, nagaan:** cijfers of feedback bekijken; Claude haalt binnen wat het kan, jij kijkt op Developer.
 
-### Vanaf 26 december
-
-- **Jij, testen — de iPhone, beta na #524 en #539:** lang drukken op een knop, uitklapkop en label selecteert geen tekst (#524); het toetsenbord opent vanzelf bij het kopiëren van een waarneming (#539). Android is getest en werkt.
-
 ### Begin januari
 
 - **Jij, testen — oortjesmicrofoon, stap 4: nog een wandeling buiten, op een dag met wind** (de rest van de afvinklijst is op 21 dec gedaan): met de beta-AAB in de interne test, `docs/plannen/draaiboek-testen.md`, kopje Microfoon van de oortjes. `docs/plannen/plan-oortjesmicrofoon.md`, stap 4
@@ -45,6 +41,7 @@ Per stap staat wie hem doet:
 - **Samen, bouwen — het exporteren meten (deel A) met de velden voor Jouw bijdrage**, in één PR met de privacypagina's. Nieuwe gegevens die de telefoon verlaten: eerst overleggen. `docs/plannen/plan-export-meten.md`, `docs/plannen/plan-bijdrage.md`, stap 1
 - **Samen, bouwen — het begrijpen goedkoper** (cache, kortere prompt), elke wijziging tegen de testset. Na de kosten van 4 jan. `docs/plannen/plan-kosten-en-aanbieders.md`, stap 2; daarna het verstaan (stilte aan begin en eind eraf, stap 3)
 
+- **Jij, testen — de iPhone, beta na #524 en #539:** lang drukken op een knop, uitklapkop en label selecteert geen tekst (#524); het toetsenbord opent vanzelf bij het kopiëren van een waarneming (#539). Android is getest en werkt.
 - **Jij, testen — swipen om terug en donkere kaarten op de iPhone** (#554, #555, 20 dec); de menubalk onderin (stap 3) alleen als meer testers erom vragen. `docs/plannen/plan-navigatie.md`
 
 ### Half januari, vóór de tuintelling
