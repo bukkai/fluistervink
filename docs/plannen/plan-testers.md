@@ -45,7 +45,7 @@ Eerst uitwerken: welke opties dan nu "voor testers" zouden zijn, en of dat bij I
 
 ## Stap 4: de uitnodiging op het hoofdscherm (een maand of zo na de productierelease)
 
-Een kaart op het hoofdscherm, direct onder "Start een sessie" (en de knop van de tuintelling, als die er staat), vóór de laatste sessie. Bouwen in `src/lib/BecomeTester.svelte`, aanroepen vanuit `src/lib/Home.svelte`, net als `MoveToStable`.
+Een kaart op het hoofdscherm, direct onder "Start een sessie" (en de knop van de tuintelling, als die er staat), vóór de laatste sessie. Bouwen in een nieuw onderdeel `BecomeTester.svelte` in `src/lib/pages/`, aanroepen vanuit `Home.svelte`, net als `MoveToStable`.
 
 **Wie hem ziet:** alleen in de stabiele Android-app (`CHANNEL === 'stable' && isAndroidApp`), niet bij de eigenaar, en alleen bij wie de app echt gebruikt:
 

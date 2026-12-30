@@ -1,4 +1,4 @@
-// Vooropname (ontwikkeloptie `vooropname`, docs/plannen/plan-spraakherkenning.md stap
+// Vooropname (voor iedereen sinds 19 dec, docs/plannen/plan-spraakherkenning.md stap
 // 2a): zolang het sessiescherm open is, blijft de microfoon aan en loopt het
 // geluid met een halve seconde vertraging naar een eigen spoor. Een opname op
 // dat spoor begint dus met wat de microfoon een halve seconde vóór de druk op
@@ -12,7 +12,7 @@
 //
 // Prijs: de microfoon staat aan zolang de sessie open is (het icoon van
 // Android blijft staan; een andere app als Merlin krijgt hem wel, wij dan
-// stilte). Daarom eerst alleen voor de eigenaar.
+// stilte).
 
 import { logEvent } from '../log';
 import { devOptionOn } from '../settings/devOptions';
@@ -41,10 +41,6 @@ let coolWhenFree = false;
 const endedListeners = new Set<() => void>();
 
 /**
- * Microfoon aan en de vertraging klaarzetten. Geeft true als het lukte (of al
- * zo was). Mislukt het, dan neemt de app gewoon op zoals altijd.
- */
-/**
  * Of de vooropname aan staat: voor iedereen, behalve in de proef met het wake
  * word (daar neemt de service de microfoon voor het woord, niet samen).
  */
@@ -52,6 +48,10 @@ export function preRollEnabled(): boolean {
   return !devOptionOn('wekwoord');
 }
 
+/**
+ * Microfoon aan en de vertraging klaarzetten. Geeft true als het lukte (of al
+ * zo was). Mislukt het, dan neemt de app gewoon op zoals altijd.
+ */
 export function warmUp(): Promise<boolean> {
   coolWhenFree = false;
   if (warm) return Promise.resolve(true);

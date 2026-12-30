@@ -6,11 +6,7 @@
   import { devOptionOn, setDevOption, type DevOption } from './devOptions';
   import { syncInsects } from '../species/insects';
   import { setBreedingEnabled } from '../species/vocab';
-  import {
-    nativeFileSaveSupported,
-    requestBluetoothMicrophone,
-    screenOffSupported,
-  } from '../native';
+  import { nativeFileSaveSupported, screenOffSupported } from '../native';
   import type { SettingsGroup } from './preferences';
 
   interface Item {

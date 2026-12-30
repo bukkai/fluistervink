@@ -26,7 +26,7 @@ import {
 export const TRANSCRIBE_MODEL = 'gpt-transcribe';
 
 /**
- * Mistral, de spraakherkenning voor iedereen sinds de uitrol van docs/plannen/plan-mistral-uitrol.md
+ * Mistral, de spraakherkenning voor iedereen sinds de uitrol van docs/archief/plan-mistral-uitrol.md
  * (stap 4 van docs/plannen/plan-spraakherkenning.md): op 170 opnames van 12 en 17 dec 81 tot 83% van de
  * soortnamen verstaan, evenveel als OpenAI of beter, goedkoper ($0,0035 tegen $0,0045 per
  * minuut) en een Europees bedrijf. Kent geen prompt, wel een lijst woorden met voorrang
