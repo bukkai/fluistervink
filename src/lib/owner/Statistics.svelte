@@ -5,6 +5,7 @@
   import { listActivity, listSummaries, listTesters, type Tester } from '../api';
   import {
     cohorts,
+    destinations,
     exportedPerFourWeeks,
     exportFunnels,
     retentionByKind,
@@ -68,6 +69,7 @@
   let sessionKinds = $derived(perSessionKind(sessionRows));
   /** De weg naar waarneming.nl (docs/plannen/plan-export-meten.md) */
   let funnels = $derived(exportFunnels(sessionRows));
+  let exportDestinations = $derived(destinations(sessionRows));
   // Eerdere blokken zonder waarnemingen zijn van vóór deze meting: niet tonen
   let fourWeeks = $derived(
     exportedPerFourWeeks(sessionRows).filter((b, i) => i === 0 || b.observations > 0),
@@ -449,6 +451,24 @@
         <table style:margin-top="1rem">
           <thead>
             <tr>
+              <th scope="col">Geëxporteerd naar</th>
+              <th scope="col">Sessies</th>
+              <th scope="col">Deel</th>
+            </tr>
+          </thead>
+          <tbody>
+            {#each exportDestinations as d (d.name)}
+              <tr>
+                <th scope="row">{d.name}</th>
+                <td>{d.exported}</td>
+                <td>{pct(d.sessions ? d.exported / d.sessions : 0, d.sessions)}</td>
+              </tr>
+            {/each}
+          </tbody>
+        </table>
+        <table style:margin-top="1rem">
+          <thead>
+            <tr>
               <th scope="col">Soort sessie</th>
               <th scope="col">Sessies</th>
               <th scope="col">Min</th>
@@ -475,7 +495,8 @@
           van de waarnemingen. De rest: van de sessies. Een percentage pas bij {MIN_GROUP} sessies. Soort
           sessie: Doorluisteren en Tuintelling eerst; verder onderweg als een uitspraak minstens 250 m
           van de eerste lag, anders op één plek (docs/doelgroep.md). Onbekend: zonder twee goede plekken,
-          of van een app van vóór 11 december. Naar wnl: geëxporteerd naar waarneming.nl.
+          of van een app van vóór 11 december. Naar wnl: geëxporteerd naar waarneming.nl. Een sessie kan
+          naar meer dan één bestemming; Vogelchecklist telt sinds 30 dec.
         </p>
       </div>
     </section>

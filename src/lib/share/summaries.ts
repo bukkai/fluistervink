@@ -137,6 +137,7 @@ export async function summarize(sessionId: string): Promise<SessionSummary | und
     trektel: spoken.some((u) => u.trektel),
     tuintelling: !!session.tuintelling,
     exported,
+    vogelchecklist: !!session.vogelchecklistExportedAt,
     platform: isAndroidApp ? 'android' : isIosApp ? 'ios' : 'web',
     // Op volgorde van inspreken, zodat de eerste plek de eerste uitspraak is
     spread: spreadOf(
@@ -167,7 +168,11 @@ export async function summarize(sessionId: string): Promise<SessionSummary | und
  * exporteren). Niet geëxporteerd: twee weken na het stoppen.
  */
 function isDue(s: Session, now: number): boolean {
-  const exportedAt = Math.max(s.exportedAt ?? 0, s.ebirdExportedAt ?? 0);
+  const exportedAt = Math.max(
+    s.exportedAt ?? 0,
+    s.ebirdExportedAt ?? 0,
+    s.vogelchecklistExportedAt ?? 0,
+  );
   if (exportedAt) return s.importResult === 'yes' || now - exportedAt >= IMPORT_WAIT_MS;
   return now - s.endedAt! >= WAIT_MS;
 }

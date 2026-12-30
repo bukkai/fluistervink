@@ -9,6 +9,7 @@ import {
   costPerUserWeek,
   costSplit,
   funnel,
+  destinations,
   exportedPerFourWeeks,
   exportFunnel,
   exportFunnels,
@@ -422,6 +423,21 @@ describe('perSessionWeek', () => {
       ['onbekend', 2, 1],
     ]);
     expect(perSessionKind([])).toEqual([]);
+  });
+
+  it('destinations: per bestemming, Vogelchecklist alleen van apps die het meesturen', () => {
+    const rows = [
+      summary('2026-12-28', { exported: 'both', vogelchecklist: false }),
+      summary('2026-12-28', { exported: 'none', vogelchecklist: true }),
+      summary('2026-12-28', { exported: 'ebird' }),
+    ];
+    expect(destinations(rows)).toEqual([
+      { name: 'waarneming.nl', exported: 1, sessions: 3 },
+      { name: 'eBird', exported: 2, sessions: 3 },
+      { name: 'Vogelchecklist', exported: 1, sessions: 2 },
+    ]);
+    // Alleen naar Vogelchecklist telt wel als geëxporteerd
+    expect(perSessionWeek(rows)[0].exported).toBe(1);
   });
 
   it('exportFunnel: elke stap telt ook wie verder kwam; oudere apps en lege sessies niet', () => {

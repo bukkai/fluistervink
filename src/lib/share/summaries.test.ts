@@ -86,6 +86,7 @@ describe('summarize', () => {
       trektel: false,
       tuintelling: false,
       exported: 'waarneming',
+      vogelchecklist: false,
       platform: 'web',
       settings: [],
       // Geen plekken bij de uitspraken
@@ -98,6 +99,13 @@ describe('summarize', () => {
       importOpened: false,
       importOk: 'none',
     });
+  });
+
+  it("noemt Vogelchecklist apart, en verstuurt zo'n sessie een dag na de export", async () => {
+    await session('s1', 2 * DAY, { vogelchecklistExportedAt: NOW - DAY });
+    await session('s2', 2 * DAY, { vogelchecklistExportedAt: NOW });
+    expect(await summarize('s1')).toMatchObject({ exported: 'none', vogelchecklist: true });
+    expect(await dueSessions(NOW)).toEqual(['s1']);
   });
 
   it('sessie van vóór 5 dec: noemt de keuzes van nu die anders staan, alleen die het toestel heeft', async () => {
@@ -241,6 +249,7 @@ describe('sendSummaries', () => {
         'tuintelling',
         'uncertain',
         'utterances',
+        'vogelchecklist',
       ].sort(),
     );
   });
