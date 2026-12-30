@@ -19,6 +19,7 @@ import {
 import { getTester, type Area } from '../api';
 import { APP_VERSION, CHANNEL, logEvent, type LogEvent } from '../log';
 import { DIRECTIONS } from '../recording/spokenPlace';
+import { eventsOfSession } from '../share/share';
 import {
   PLATFORM,
   nativeCan,
@@ -179,10 +180,10 @@ export interface ImportResult {
 /**
  * Leest een JSON-export (van `exportAllJson`) terug in. Alleen sessies die
  * er nog niet zijn, met hun uitspraken, waarnemingen en prullenbak, plus losse
- * feedback die er nog niet is. Van het gebeurtenissenlog alleen wat binnen de
- * tijd van een toegevoegde sessie valt: anders deelt de app die sessies
- * opnieuw zonder log en overschrijft hij de versie die de ontwikkelaar al had
- * (17 nov). Opnames alleen als de export ze bevat. Er wordt niets overschreven.
+ * feedback die er nog niet is. Van het gebeurtenissenlog wat bij een toegevoegde
+ * sessie hoort: anders deelt de app die sessies opnieuw zonder log en
+ * overschrijft hij de versie die de ontwikkelaar al had (17 nov). Opnames alleen
+ * als de export ze bevat. Er wordt niets overschreven.
  */
 export async function importJson(file: File): Promise<ImportResult> {
   const data = JSON.parse(await file.text());
@@ -213,7 +214,7 @@ export async function importJson(file: File): Promise<ImportResult> {
       endedAt: s.endedAt ?? (lastObservation(s.id) || s.startedAt),
     }));
     await db.sessions.bulkAdd(added);
-    await db.events.bulkAdd(await eventsToRestore(events, added));
+    await db.events.bulkAdd(await eventsToRestore(events, added, utterances));
     // Losse feedback hoort bij geen sessie: per uitspraak nagaan
     const loose = utterances.filter((u) => u.sessionId === '');
     const present = new Set(
@@ -255,17 +256,27 @@ export async function importJson(file: File): Promise<ImportResult> {
 }
 
 /**
- * Het log binnen de tijd van de toegevoegde sessies (zoals `snapshot` in
- * share.ts het meestuurt), zonder het nummer uit de andere database en zonder
- * wat er hier al staat (zelfde tijd, soort en exemplaar).
+ * Het log van de toegevoegde sessies, met dezelfde keuze als bij het delen
+ * (`eventsOfSession`, dus ook het verwerken na het stoppen), zonder het nummer
+ * uit de andere database en zonder wat er hier al staat (zelfde tijd, soort en
+ * exemplaar).
  */
 async function eventsToRestore(
   events: LogEvent[],
-  sessions: { startedAt: number; endedAt: number }[],
+  sessions: Session[],
+  utterances: Utterance[],
 ): Promise<LogEvent[]> {
-  const inSession = events.filter((e) =>
-    sessions.some((s) => e.at >= s.startedAt && e.at <= s.endedAt),
-  );
+  const inSession = [
+    ...new Set(
+      sessions.flatMap((s) =>
+        eventsOfSession(
+          events,
+          s,
+          utterances.filter((u) => u.sessionId === s.id),
+        ),
+      ),
+    ),
+  ];
   if (!inSession.length) return [];
   const key = (e: LogEvent) => `${e.at}|${e.type}|${e.instance ?? ''}`;
   const first = Math.min(...inSession.map((e) => e.at));

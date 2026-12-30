@@ -209,6 +209,17 @@ describe('importJson en het log', () => {
     expect(restored.map((e) => e.type)).toEqual(['app_start', 'gps_fix']);
   });
 
+  it('neemt ook het verwerken na het stoppen mee, zoals bij het delen', async () => {
+    const late = [
+      { at: 5000, type: 'queue_resumed', sessionId: 'sessie', utteranceId: 'uitspraak' },
+      { at: 6000, type: 'na het verwerken' },
+    ];
+    await importJson(exportFile({ events: [...events, ...late] }));
+    const types = (await db.events.toArray()).map((e) => e.type);
+    expect(types).toContain('queue_resumed');
+    expect(types).not.toContain('na het verwerken');
+  });
+
   it('weigert een log met een rare soort', async () => {
     const file = exportFile({ events: [{ at: 1, type: { html: '<b>' } }] });
     await expect(importJson(file)).rejects.toThrow('Ongeldige export: log');
