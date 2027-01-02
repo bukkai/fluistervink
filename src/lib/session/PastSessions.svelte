@@ -3,6 +3,8 @@
   import { dayFormat, timeFormat } from '../format';
   import { liveQuery } from 'dexie';
   import type { Session } from '../store/db';
+  import { MIN_SESSIONS } from './contribution';
+  import { devOptionOn } from '../settings/devOptions';
   import {
     countPerSession,
     deleteSessions,
@@ -30,6 +32,13 @@
   let { sessions }: { sessions: Session[] } = $props();
 
   const counts = liveQuery(countPerSession);
+
+  /** Ingang naar Jouw bijdrage, onder de lijst (ontwikkeloptie `bijdrage`) */
+  const contributionOn = devOptionOn('bijdrage');
+  let showContribution = $derived(
+    contributionOn &&
+      sessions.filter((s) => ($counts?.get(s.id)?.observations ?? 0) > 0).length >= MIN_SESSIONS,
+  );
 
   /** Opruimen: sessies aanvinken en in één keer verwijderen */
   let selecting = $state(false);
@@ -326,6 +335,13 @@
     </details>
   {/if}
 
+  {#if !selecting && showContribution}
+    <a class="contribution" href="#bijdrage">
+      {t('contribution.title')}
+      <span class="chevron" aria-hidden="true">›</span>
+    </a>
+  {/if}
+
   {#if selecting}
     <div class="actions">
       <button
@@ -546,6 +562,16 @@
   .badge.exported {
     color: var(--brand-strong);
     background: color-mix(in srgb, var(--brand) 12%, transparent);
+  }
+
+  .contribution {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 3rem;
+    margin-top: 1rem;
+    color: var(--muted);
+    text-decoration: none;
   }
 
   .filed-away {

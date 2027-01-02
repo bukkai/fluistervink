@@ -122,6 +122,14 @@ Alle broedcodes van Sovon als gedrag, voor een broedvogelkartering (`docs/planne
 - **Nog testen:** echte opnames van een BMP-bezoek in het broedseizoen 2027; "extra waarneming" ontbreekt nog.
 - **Lanceren:** pas als de route naar Sovon duidelijk is (`docs/plannen/plan-bmp.md`, Routes); misschien eerder als keuze voor wie losse broedmeldingen op waarneming.nl doet (route D).
 
+### Jouw bijdrage (`bijdrage`)
+
+Het scherm met wat je hebt vastgelegd, onderaan Vorige sessies (`docs/plannen/plan-bijdrage.md`, stap 2).
+
+- **Soort:** web, alleen op de telefoon; er gaat niets naar buiten.
+- **Nog testen:** op de eigen telefoon, met een heel jaar aan sessies.
+- **Lanceren:** de regel voor iedereen (vanaf vijf sessies), met een regel in de changelog en in de uitleg.
+
 ### English (`english`)
 
 Schermen en inspreken in het Engels (`docs/plannen/plan-engels.md`).

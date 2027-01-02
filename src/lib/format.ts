@@ -22,6 +22,14 @@ export const dayFormat = new Intl.DateTimeFormat(LOCALE, {
   month: 'short',
 });
 
+/** "ma 12 okt 2026" */
+export const dayYearFormat = new Intl.DateTimeFormat(LOCALE, {
+  weekday: 'short',
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+});
+
 /** "12 okt 14:32" */
 export const dateTimeFormat = new Intl.DateTimeFormat(LOCALE, {
   day: 'numeric',

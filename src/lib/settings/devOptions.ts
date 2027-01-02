@@ -21,8 +21,11 @@ import { DEV_OPTION_PREFIX } from './storageKeys';
  *   "Fluistervink" en logt alleen (WekwoordLuisteraar.java); een opname met
  *   het scherm uit krijgt de hoogste score (`wakeScore`). Alleen in een
  *   build met het model (debug-APK, wakeword/naar_app.py)
+ * - `bijdrage`: het scherm "Jouw bijdrage" (#bijdrage), met een regel onderaan
+ *   Vorige sessies (contribution.ts, docs/plannen/plan-bijdrage.md, stap 2)
  */
-export type DevOption = 'english' | 'tuintelling' | 'insecten' | 'broedcodes' | 'wekwoord';
+export type DevOption =
+  'english' | 'tuintelling' | 'insecten' | 'broedcodes' | 'wekwoord' | 'bijdrage';
 
 const PREFIX = DEV_OPTION_PREFIX;
 

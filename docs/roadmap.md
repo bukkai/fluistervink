@@ -57,7 +57,7 @@ Per stap staat wie hem doet:
 - **Samen, nagaan — de tuintelling terugkijken** (vanaf 1 feb, skill `rondje`). Ging het goed: een uitnodiging om de app ook mee te nemen op een wandeling, en beslissen over `docs/plannen/plan-jaarrond-tuintelling.md`.
 - **Samen, bouwen — broedcodes af vóór de eerste BMP-bezoeken:** "extra waarneming", en wat het antwoord van Sovon vraagt (wacht op Sovon). `docs/plannen/plan-bmp.md`, stap 2 en 4
 - **Samen, bouwen — het exporteren makkelijker (deel B)**, per knelpunt uit de cijfers van deel A (na een paar weken meten). `docs/plannen/plan-export-meten.md`
-- **Samen, bouwen — Jouw bijdrage:** het scherm met de teller die blijft als iemand sessies wist, achter een ontwikkeloptie; daarna de afbeelding om te delen. Na deel A van het meten. `docs/plannen/plan-bijdrage.md`, stap 2 en 3
+- **Samen, bouwen — Jouw bijdrage, de afbeelding om te delen.** Het scherm staat achter de ontwikkeloptie `bijdrage`. `docs/plannen/plan-bijdrage.md`, stap 3
 - **Jij, beslissen — supporters via Petje af:** wat een supporter terugkrijgt, en hoe de app hem herkent zonder accounts (raakt de proxy). Eerst nagaan of Google een tegenprestatie in de app buiten Play Billing om toestaat. `docs/plannen/plan-verdienmodel.md`, Wat we doen, punt 5
 - **Jij, regelen — continuïteit, stap 3:** een vertrouwenspersoon met toegang tot Cloudflare, Anthropic en de Play Console; samen het draaiboek erbij, en een lijst van alle accounts in een privédocument (stap 6). `docs/plannen/plan-continuiteit.md`
 

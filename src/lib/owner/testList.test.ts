@@ -42,6 +42,7 @@ describe('parseTestList', () => {
       'insecten',
       'broedcodes',
       'wekwoord',
+      'bijdrage',
       'openai',
     ];
     for (const topic of topics) {

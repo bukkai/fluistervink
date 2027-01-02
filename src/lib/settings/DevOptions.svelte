@@ -45,6 +45,12 @@
       hint: 'Een tweede knop op het startscherm: "Tuintelling". Je telt een half uur (twee trillen bij nog vijf minuten, drie lange als het om is, dan stopt de sessie vanzelf). Daarna staat bij de sessie per soort het hoogste aantal, om over te nemen in het formulier van Vogelbescherming (docs/plannen/plan-tuintelling.md).',
     },
     {
+      option: 'bijdrage',
+      group: 'review',
+      label: 'Jouw bijdrage',
+      hint: 'Onderaan Vorige sessies een regel "Jouw bijdrage" (vanaf vijf sessies met waarnemingen): hoeveel waarnemingen je hebt ingesproken, sessies, tijd in het veld, soorten en je vroegste start. Berekend uit de sessies op deze telefoon; er gaat niets naar buiten (docs/plannen/plan-bijdrage.md, stap 2).',
+    },
+    {
       option: 'wekwoord',
       group: 'field',
       label: 'Wake word "Fluistervink" (proef, alleen loggen)',
